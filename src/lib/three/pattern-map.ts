@@ -54,11 +54,17 @@ export function patternTexture(spec: PatternSpec, cmPerUvValue: number, onLoad?:
   const fit = (aspect: number) => tex.repeat.set(cmPerUvValue / spec.scaleCm, cmPerUvValue / (spec.scaleCm * aspect));
   fit(1);
   image(spec.url).then((im) => {
-    const k = Math.min(1, 1024 / Math.max(im.naturalWidth, im.naturalHeight));
-    canvas.width = Math.max(4, Math.round(im.naturalWidth * k)); canvas.height = Math.max(4, Math.round(im.naturalHeight * k));
-    g.fillStyle = spec.ground; g.fillRect(0, 0, canvas.width, canvas.height);
-    g.drawImage(im, 0, 0, canvas.width, canvas.height);
-    fit(canvas.height / canvas.width);
+    // a new canvas at the pattern's size: the GPU texture was allocated for the 4 × 4 placeholder, so it is released
+    // (dispose) and allocated again at the new size on the next render — resizing in place would overflow it
+    const w0 = im.naturalWidth || 512, h0 = im.naturalHeight || 512, k = Math.min(1, 1024 / Math.max(w0, h0));
+    const c = document.createElement("canvas");
+    c.width = Math.max(4, Math.round(w0 * k)); c.height = Math.max(4, Math.round(h0 * k));
+    const cg = c.getContext("2d")!;
+    cg.fillStyle = spec.ground; cg.fillRect(0, 0, c.width, c.height);
+    cg.drawImage(im, 0, 0, c.width, c.height);
+    tex.dispose();
+    tex.image = c;
+    fit(c.height / c.width);
     tex.needsUpdate = true;
     onLoad?.();
   }).catch(() => undefined);
