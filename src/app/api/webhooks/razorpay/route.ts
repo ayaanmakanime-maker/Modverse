@@ -5,13 +5,19 @@ import { getDb } from "@/lib/db/client";
 import { payments } from "@/lib/db/schema";
 import { getActiveIntegration } from "@/lib/integrations/config";
 import { audit } from "@/lib/audit";
+import { BodyTooLargeError, readLimited } from "@/lib/api/body";
 
 /** Razorpay webhook — verified with the webhook secret (HMAC-SHA256 of the raw body). */
 export async function POST(req: NextRequest) {
   const rz = await getActiveIntegration("razorpay");
   if (!rz?.credentials.webhookSecret) return NextResponse.json({ error: "webhook not configured" }, { status: 404 });
-  const raw = await req.text();
-  if (raw.length > 1_000_000) return NextResponse.json({ error: "too large" }, { status: 413 });
+  let raw: string;
+  try {
+    raw = new TextDecoder().decode(await readLimited(req, 1_000_000));
+  } catch (e) {
+    if (e instanceof BodyTooLargeError) return NextResponse.json({ error: "too large" }, { status: 413 });
+    throw e;
+  }
   const sig = req.headers.get("x-razorpay-signature") ?? "";
   const expected = createHmac("sha256", rz.credentials.webhookSecret).update(raw).digest("hex");
   const ok = sig.length === expected.length && timingSafeEqual(Buffer.from(sig), Buffer.from(expected));

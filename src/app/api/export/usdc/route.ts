@@ -17,11 +17,11 @@ export const GET = route({}, async () => ({ available: !!process.env.MODVERSE_US
  * USDZ → USDC (binary crate) with OpenUSD. Off unless MODVERSE_USD_PYTHON names a Python with `pxr` (pip install usd-core).
  * The package is processed in a private temporary folder with a size limit, a member allow-list and a time limit.
  */
-export const POST = route({ auth: "user", rate: { name: "upload", ...LIMITS.upload, by: "user" } }, async ({ req }) => {
+export const POST = route({ auth: "user", rate: { name: "upload", ...LIMITS.upload, by: "user" } }, async ({ req, form: readForm }) => {
   const py = process.env.MODVERSE_USD_PYTHON;
   if (!py) throw new ApiError(501, "converter_unavailable", "USDC needs OpenUSD on the server, which isn't installed here. Download USDZ (it opens everywhere USD does) or USD (text) instead.");
   if (Number(req.headers.get("content-length") ?? 0) > MAX + 100_000) throw badRequest("The model is too large to convert (max 64 MB)");
-  const form = await req.formData();
+  const form = await readForm(MAX + 100_000);
   const file = form.get("file");
   if (!file || typeof file === "string") throw badRequest("Attach the USDZ in the 'file' field");
   const bytes = new Uint8Array(await file.arrayBuffer());

@@ -2,7 +2,7 @@
   "name": "modverse",
   "version": "0.1.0",
   "private": true,
-  "description": "ModVerse — AI-powered personalised fashion design and commerce platform. YOUR WORLD. YOUR STYLE.",
+  "description": "ModVerse \u2014 AI-powered personalised fashion design and commerce platform. YOUR WORLD. YOUR STYLE.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -21,10 +21,11 @@
     "fonts:sync": "tsx scripts/sync-fonts.ts",
     "models:fetch": "tsx scripts/fetch-cv-models.ts",
     "brand:derive": "python3 -I scripts/derive-brand-assets.py",
-    "setup": "npm run library:import && npm run fonts:sync && npm run db:migrate && npm run db:seed && (npm run models:fetch || echo \"models:fetch failed — trial room will use the MediaPipe CDN\")",
+    "setup": "npm run library:import && npm run fonts:sync && npm run db:migrate && npm run db:seed && (npm run models:fetch || echo \"models:fetch failed \u2014 trial room will use the MediaPipe CDN\")",
     "check": "npm run lint && npm run typecheck && npm run test && npm run build",
     "ai:eval": "tsx scripts/ai-eval.ts",
     "perf": "tsx scripts/perf.ts",
+    "security:endpoints": "tsx scripts/security-endpoints.ts",
     "assets:acquire": "tsx scripts/assets/acquire.ts"
   },
   "engines": {
@@ -46,6 +47,7 @@
     "@react-three/fiber": "^9.8.2",
     "clsx": "^2.1.1",
     "drizzle-orm": "^0.45.4",
+    "ioredis": "^5.11.1",
     "lucide-react": "^1.69.0",
     "next": "15.5.29",
     "pdf-lib": "^1.17.1",

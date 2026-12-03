@@ -16,7 +16,9 @@ export function middleware(req: NextRequest) {
     return to ? NextResponse.redirect(new URL(to, req.url)) : NextResponse.next();
   }
   if (SAFE.has(req.method) || req.nextUrl.pathname.startsWith("/api/webhooks/")) return NextResponse.next();
-  const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host");
+  // X-Forwarded-Host is believed only behind a configured proxy (as for the client IP, src/lib/security/request.ts)
+  const behindProxy = Number(process.env.TRUSTED_PROXY_HOPS ?? 0) >= 1 || process.env.TRUST_PROXY === "true" || !!process.env.TRUSTED_CLIENT_IP_HEADER;
+  const host = (behindProxy && req.headers.get("x-forwarded-host")) || req.headers.get("host");
   const origin = req.headers.get("origin") ?? req.headers.get("referer");
   const allowed = (process.env.MODVERSE_ALLOWED_ORIGINS ?? "").split(",").map((s) => s.trim()).filter(Boolean);
   let ok = false;

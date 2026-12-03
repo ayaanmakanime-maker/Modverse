@@ -7,10 +7,10 @@ import { audit } from "@/lib/audit";
 /** Customer font library: list, upload (rights confirmation required) and delete. */
 export const GET = route({ auth: "user" }, async ({ user }) => ({ fonts: await listFonts(user) }));
 
-export const POST = route({ auth: "user", rate: { name: "upload", ...LIMITS.upload, by: "user" } }, async ({ user, req }) => {
+export const POST = route({ auth: "user", rate: { name: "upload", ...LIMITS.upload, by: "user" } }, async ({ user, req, form: readForm }) => {
   const len = Number(req.headers.get("content-length") ?? 0);
   if (len > MAX_FONT_BYTES + 100_000) throw badRequest("Font file too large (max 6 MB)");
-  const form = await req.formData();
+  const form = await readForm(MAX_FONT_BYTES + 100_000);
   const file = form.get("file");
   if (!file || typeof file === "string") throw badRequest("Attach a font file in the 'file' field");
   if (form.get("rightsConfirmed") !== "true") throw badRequest("Confirm that you have the right to use this font on printed products");

@@ -2,7 +2,7 @@ import "server-only";
 import { randomBytes } from "node:crypto";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { and, eq, gt } from "drizzle-orm";
+import { and, eq, gt, ne } from "drizzle-orm";
 import { cache } from "react";
 import { getDb } from "../db/client";
 import { sessions, users } from "../db/schema";
@@ -37,12 +37,18 @@ async function cookieOptions(expires: Date) {
   return { httpOnly: true, secure, sameSite: "lax" as const, path: "/", expires };
 }
 
+/**
+ * A new session for `userId`. Any session the browser already carried (another account's, a guest's, or a stale one)
+ * is ended first, so a sign-in always rotates the session identifier and a pre-set cookie cannot be carried across it.
+ */
 export async function createSession(userId: string): Promise<void> {
   const token = randomBytes(32).toString("base64url");
   const id = sha256(token);
   const expiresAt = new Date(Date.now() + SESSION_TTL_MS);
   const h = await headers();
   const db = await getDb();
+  const previous = (await cookies()).get(SESSION_COOKIE)?.value;
+  if (previous && previous.length <= 200) await db.delete(sessions).where(eq(sessions.id, sha256(previous)));
   await db.insert(sessions).values({ id, userId, expiresAt, userAgent: h.get("user-agent")?.slice(0, 200) ?? null, ipHash: hashIp(clientIp(h)) });
   await db.update(users).set({ lastLoginAt: new Date() }).where(eq(users.id, userId));
   (await cookies()).set(SESSION_COOKIE, token, await cookieOptions(expiresAt));
@@ -85,8 +91,7 @@ export async function destroySession(): Promise<void> {
 
 export async function revokeOtherSessions(userId: string, keepSessionId: string | null): Promise<void> {
   const db = await getDb();
-  const all = await db.select({ id: sessions.id }).from(sessions).where(eq(sessions.userId, userId));
-  for (const s of all) if (s.id !== keepSessionId) await db.delete(sessions).where(eq(sessions.id, s.id));
+  await db.delete(sessions).where(keepSessionId ? and(eq(sessions.userId, userId), ne(sessions.id, keepSessionId)) : eq(sessions.userId, userId));
 }
 
 export function hasRole(user: SessionUser | null, ...roles: Role[]): boolean {

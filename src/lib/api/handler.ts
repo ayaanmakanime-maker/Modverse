@@ -4,6 +4,7 @@ import { ZodError, type ZodType } from "zod";
 import { getCurrentUser, type Role, type SessionUser } from "../auth/session";
 import { rateLimit } from "../security/rate-limit";
 import { clientIp, hashIp } from "../security/request";
+import { BodyTooLargeError, JSON_BODY_LIMIT, readFormLimited, readJsonLimited } from "./body";
 
 export class ApiError extends Error {
   constructor(public status: number, public code: string, message: string, public details?: unknown) {
@@ -21,6 +22,8 @@ export interface RouteCtx<P> {
   user: SessionUser | null;
   ipHash: string;
   body<T>(schema: ZodType<T>): Promise<T>;
+  /** multipart/form-data, at most `maxBytes` (counted while streaming). */
+  form(maxBytes: number): Promise<FormData>;
   query<T>(schema: ZodType<T>): T;
 }
 
@@ -59,7 +62,7 @@ export function route<P>(opts: RouteOptions, fn: (ctx: AuthedCtx<P>) => Promise<
       }
       if (opts.rate) {
         const key = `${opts.rate.name}:${opts.rate.by === "user" && user ? user.id : ipHash}`;
-        const r = rateLimit(key, opts.rate.limit, opts.rate.windowMs);
+        const r = await rateLimit(key, opts.rate.limit, opts.rate.windowMs);
         if (!r.ok) {
           return NextResponse.json({ error: { code: "rate_limited", message: `Too many requests — try again in ${r.retryAfterSec}s` } }, { status: 429, headers: { "Retry-After": String(r.retryAfterSec) } });
         }
@@ -70,15 +73,22 @@ export function route<P>(opts: RouteOptions, fn: (ctx: AuthedCtx<P>) => Promise<
         user,
         ipHash,
         async body<T>(schema: ZodType<T>) {
-          const len = Number(req.headers.get("content-length") ?? 0);
-          if (len > 2_000_000) throw new ApiError(413, "too_large", "Request body too large");
           let raw: unknown;
           try {
-            raw = await req.json();
-          } catch {
+            raw = await readJsonLimited(req, JSON_BODY_LIMIT);
+          } catch (e) {
+            if (e instanceof BodyTooLargeError) throw new ApiError(413, "too_large", "Request body too large");
             throw badRequest("Invalid JSON body");
           }
           return schema.parse(raw);
+        },
+        async form(maxBytes: number) {
+          try {
+            return await readFormLimited(req, maxBytes);
+          } catch (e) {
+            if (e instanceof BodyTooLargeError) throw new ApiError(413, "too_large", `Upload too large (max ${Math.round(maxBytes / 1_000_000)} MB)`);
+            throw badRequest("Invalid form data");
+          }
         },
         query<T>(schema: ZodType<T>) {
           return schema.parse(Object.fromEntries(req.nextUrl.searchParams.entries()));

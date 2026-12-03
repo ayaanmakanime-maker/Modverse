@@ -19,6 +19,8 @@ function key(): Buffer {
     cachedKey = k;
     return k;
   }
+  const mode = process.env.MODVERSE_ENV;
+  if (mode === "production" || mode === "staging") throw new Error("MODVERSE_SECRET_KEY is required in production and staging");
   const dir = path.resolve(process.cwd(), process.env.MODVERSE_DATA_DIR ?? ".data");
   const file = path.join(dir, "secret.key");
   if (existsSync(file)) cachedKey = Buffer.from(readFileSync(file, "utf8").trim(), "base64");

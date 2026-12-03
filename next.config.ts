@@ -24,7 +24,7 @@ const csp = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  serverExternalPackages: ["@electric-sql/pglite", "@node-rs/argon2", "pg"],
+  serverExternalPackages: ["@electric-sql/pglite", "@node-rs/argon2", "pg", "ioredis"],
   outputFileTracingExcludes: { "*": ["assets/**", ".data/**"] },
   eslint: { dirs: ["src", "scripts", "tests"] },
   async headers() {

@@ -17,7 +17,7 @@ const dummy = () => (dummyHash ??= hashPassword(`dummy-${Math.random()}`));
 
 export const POST = route({ rate: { name: "login", ...LIMITS.login } }, async ({ body, ipHash }) => {
   const input = await body(schema);
-  const perEmail = rateLimit(`login-email:${input.email}`, LIMITS.login.limit, LIMITS.login.windowMs);
+  const perEmail = await rateLimit(`login-email:${input.email}`, LIMITS.login.limit, LIMITS.login.windowMs);
   if (!perEmail.ok) throw new ApiError(429, "rate_limited", `Too many attempts for this account — try again in ${perEmail.retryAfterSec}s`);
   const db = await getDb();
   const [u] = await db.select().from(users).where(eq(users.email, input.email));
