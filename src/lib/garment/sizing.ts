@@ -164,7 +164,16 @@ export interface SizeRecommendation {
   chestEase: number;
   notes: string[];
   alternatives: { size: string; chestEase: number; note: string }[];
+  /**
+   * "fits", or the chart does not cover this body: "above-range" (even the largest size leaves less chest ease than
+   * the fit allows, by more than OUT_OF_RANGE_TIGHT_CM) or "below-range" (even the smallest is looser than the fit
+   * allows by more than OUT_OF_RANGE_LOOSE_CM). Out of range, `size` is only the nearest size, not a recommendation.
+   */
+  verdict: "fits" | "above-range" | "below-range";
 }
+
+export const OUT_OF_RANGE_TIGHT_CM = 4;
+export const OUT_OF_RANGE_LOOSE_CM = 8;
 
 /**
  * Recommend a size from body measurements by comparing actual computed garment
@@ -193,10 +202,17 @@ export function recommendSize(
     }
     return { size, chestEase: Math.round(chestEase * 10) / 10, score, m };
   });
+  const sizes = sizesFor(config.audience);
   scored.sort((a, b) => a.score - b.score);
   const best = scored[0];
   const notes: string[] = [];
   const [lo, hi] = fit.easeRange;
+  const verdict: SizeRecommendation["verdict"] =
+    best.size === sizes[sizes.length - 1] && best.chestEase < lo - OUT_OF_RANGE_TIGHT_CM ? "above-range"
+    : best.size === sizes[0] && best.chestEase > hi + OUT_OF_RANGE_LOOSE_CM ? "below-range"
+    : "fits";
+  if (verdict === "above-range") notes.push(`No size fits: even ${best.size} leaves ${best.chestEase} cm of chest ease, below the ${lo} cm this ${config.fit} fit needs. Made-to-measure is needed.`);
+  if (verdict === "below-range") notes.push(`No size fits: even ${best.size} leaves ${best.chestEase} cm of chest ease, well above the ${hi} cm this ${config.fit} fit intends. Made-to-measure is needed.`);
   if (best.chestEase < lo) notes.push(`Chest ease ${best.chestEase} cm is tighter than the ${config.fit} fit intends (${lo}–${hi} cm).`);
   else if (best.chestEase > hi) notes.push(`Chest ease ${best.chestEase} cm is looser than the ${config.fit} fit intends (${lo}–${hi} cm).`);
   else notes.push(`Chest ease ${best.chestEase} cm sits within the intended ${config.fit} range (${lo}–${hi} cm).`);
@@ -210,7 +226,7 @@ export function recommendSize(
     if (Math.abs(diff) > 4) notes.push(`Body length is ${diff > 0 ? "longer" : "shorter"} than typical for your height by ~${Math.abs(Math.round(diff))} cm — adjust length in Atelier.`);
   }
   const provided = ["chest", "waist", "shoulder", "height", "armLength"].filter((k) => (body as Record<string, unknown>)[k]).length;
-  const confidence: SizeRecommendation["confidence"] = provided >= 4 && best.score < 3 ? "high" : provided >= 2 && best.score < 6 ? "medium" : "low";
+  const confidence: SizeRecommendation["confidence"] = verdict !== "fits" ? "low" : provided >= 4 && best.score < 3 ? "high" : provided >= 2 && best.score < 6 ? "medium" : "low";
   return {
     size: best.size,
     confidence,
@@ -218,6 +234,7 @@ export function recommendSize(
     chestEase: best.chestEase,
     notes,
     alternatives: scored.slice(1, 3).map((s) => ({ size: s.size, chestEase: s.chestEase, note: s.chestEase > best.chestEase ? "looser" : "closer" })),
+    verdict,
   };
 }
 

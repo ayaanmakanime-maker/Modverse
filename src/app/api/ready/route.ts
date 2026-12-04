@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { getDbState } from "@/lib/db/client";
 import { redisConfigured, redisPing } from "@/lib/infra/redis";
 import { modverseEnv } from "@/lib/config/env";
+import { jobStats } from "@/lib/jobs/queue";
 
 export const dynamic = "force-dynamic";
 
@@ -25,5 +26,15 @@ export async function GET() {
     checks.redis = r.ok ? { ok: true, ms: r.ms } : { ok: false, error: "unreachable" };
   }
   const ok = Object.values(checks).every((c) => c.ok);
-  return NextResponse.json({ ok, mode: modverseEnv(), checks }, { status: ok ? 200 : 503, headers: { "cache-control": "no-store" } });
+  // background queue: informational (the web tier can serve while the worker catches up)
+  let queue: { dead: number; due: number; oldestDueAgeSec: number } | null = null;
+  if (checks.database.ok) {
+    try {
+      const st = await jobStats();
+      queue = { dead: st.totals.dead ?? 0, due: st.totals.queued ?? 0, oldestDueAgeSec: st.oldestDueAgeSec };
+    } catch {
+      queue = null;
+    }
+  }
+  return NextResponse.json({ ok, mode: modverseEnv(), checks, queue }, { status: ok ? 200 : 503, headers: { "cache-control": "no-store" } });
 }

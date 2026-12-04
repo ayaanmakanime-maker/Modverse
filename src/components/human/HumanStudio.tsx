@@ -338,7 +338,7 @@ export function HumanStudio({ garments, initial = {} }: { garments: HumanStudioG
   const [fitMap, setFitMap] = useState(!initial.colour);
   const yours = measured ? { chest: targets.chest ?? measured.chest, waist: targets.waist ?? measured.waist, hip: targets.hip ?? measured.hip } : null;
   const sizing = useMemo(() => (yours ? sizeFits(audience, yours, [...sizeKeys]) : null), [audience, yours?.chest, yours?.waist, yours?.hip, sizeKeys.join()]); // eslint-disable-line react-hooks/exhaustive-deps
-  const activeSize = size && sizing?.rows.some((r) => r.size === size) ? size : sizing?.recommended ?? "M";
+  const activeSize = size && sizing?.rows.some((r) => r.size === size) ? size : sizing ? sizing.recommended ?? (sizing.verdict.kind === "fits" ? sizing.verdict.size : sizing.verdict.nearest) : "M";
   const userH = measured ? Math.round(measured.height) : 0;
   const wearing = !outfitId && (garment || design);
   const sizeKey = wearing && userH ? `${sex}|${activeSize}|${userH}|${JSON.stringify(fixedControls)}` : "";
@@ -639,7 +639,10 @@ export function HumanStudio({ garments, initial = {} }: { garments: HumanStudioG
                 </button>
               ))}
             </div>
-            {sizing && <p className="text-[0.65rem] text-bone-2" data-testid="hm-recommended">Recommended for your body: <b>{sizing.recommended}</b> <span className="text-mute">(estimate)</span></p>}
+            {sizing && (sizing.recommended
+              ? <p className="text-[0.65rem] text-bone-2" data-testid="hm-recommended" data-verdict="fits">Recommended for your body: <b>{sizing.recommended}</b> <span className="text-mute">(estimate)</span></p>
+              : <p className="rounded-lg border border-warn/40 bg-warn/10 p-2 text-[0.65rem] text-bone-2" data-testid="hm-recommended" data-verdict={sizing.verdict.kind}><b>No standard size fits.</b> {sizing.explanation.join(" ")} <span className="text-mute">Showing {sizing.verdict.kind === "fits" ? "" : sizing.verdict.nearest} for comparison.</span></p>)}
+            {sizing?.recommended && sizing.explanation.length > 0 && <p className="text-[0.6rem] text-mute" data-testid="hm-size-why">{sizing.explanation.join(" ")}</p>}
             {chartRow && (
               <table className="w-full text-[0.62rem]" data-testid="hm-size-table">
                 <thead className="text-mute"><tr><th className="text-left font-normal">Size {activeSize} cut for</th><th className="font-normal">Chart</th><th className="font-normal">You</th><th className="font-normal">Room</th></tr></thead>

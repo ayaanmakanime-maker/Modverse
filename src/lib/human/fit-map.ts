@@ -100,13 +100,55 @@ export function clearanceSummary(c: Float32Array): Record<EaseBand["id"], number
 
 export type SizeKey = "chest" | "waist" | "hip";
 export interface SizeRowFit { size: string; deltas: Record<SizeKey, number>; worst: number }
+
+/** How much smaller than you a size may be cut (cm) and still be recommended: the pattern carries its own ease. */
+export const SIZE_TOLERANCE_CM = 2;
+/** The smallest size is "too big" when it is cut for a body at least this much larger than yours everywhere (cm). */
+export const OVERSIZE_LIMIT_CM = 10;
+
+/**
+ * The verdict, never a silent fallback:
+ *  · fits: the smallest size cut for a body at most SIZE_TOLERANCE_CM smaller than yours in every measured area;
+ *  · above-range: even the largest size is cut for a smaller body — `shortCm` says by how much, per area;
+ *  · below-range: even the smallest size is cut for a body OVERSIZE_LIMIT_CM or more larger than yours everywhere.
+ * `nearest` is the closest size in the chart (for previewing), not a recommendation.
+ */
+export type SizeVerdict =
+  | { kind: "fits"; size: string; limiting: SizeKey; roomCm: number }
+  | { kind: "above-range"; nearest: string; shortCm: Partial<Record<SizeKey, number>> }
+  | { kind: "below-range"; nearest: string; excessCm: number };
+
+export interface SizeFitResult { rows: SizeRowFit[]; recommended: string | null; verdict: SizeVerdict; explanation: string[] }
+
+const LABEL: Record<SizeKey, string> = { chest: "chest", waist: "waist", hip: "hip" };
+
 /** Size chart against the body: delta = size-chart body − yours (negative: the size was cut for a smaller body). */
-export function sizeFits(audience: Audience, body: Record<SizeKey, number>, keys: SizeKey[] = ["chest", "waist", "hip"]): { rows: SizeRowFit[]; recommended: string } {
+export function sizeFits(audience: Audience, body: Record<SizeKey, number>, keys: SizeKey[] = ["chest", "waist", "hip"]): SizeFitResult {
+  const use = keys.filter((k) => Number.isFinite(body[k]) && body[k] > 0);
   const rows = SIZE_CHARTS[audience].map((r) => {
     const deltas = { chest: r.chest - body.chest, waist: r.waist - body.waist, hip: r.hip - body.hip };
-    return { size: r.size, deltas, worst: Math.min(...keys.map((k) => deltas[k])) };
+    return { size: r.size, deltas, worst: use.length ? Math.min(...use.map((k) => deltas[k])) : 0 };
   });
-  // the smallest size cut for a body no more than 2 cm smaller than yours anywhere (the pattern carries its own ease)
-  const ok = rows.find((r) => r.worst >= -2) ?? rows[rows.length - 1];
-  return { rows, recommended: ok.size };
+  const ok = rows.find((r) => r.worst >= -SIZE_TOLERANCE_CM);
+  const first = rows[0], last = rows[rows.length - 1];
+  const explanation: string[] = [];
+  let verdict: SizeVerdict;
+  if (!ok) {
+    const shortCm: Partial<Record<SizeKey, number>> = {};
+    for (const k of use) if (last.deltas[k] < -SIZE_TOLERANCE_CM) shortCm[k] = Math.round(-last.deltas[k] * 10) / 10;
+    verdict = { kind: "above-range", nearest: last.size, shortCm };
+    explanation.push(`No size in this chart fits: the largest, ${last.size}, is cut for a smaller body — ${Object.entries(shortCm).map(([k, v]) => `${v} cm at the ${LABEL[k as SizeKey]}`).join(", ")}.`);
+    explanation.push("Made-to-measure or a different style is needed; ordering a standard size is not recommended.");
+  } else if (ok === first && use.length && Math.min(...use.map((k) => first.deltas[k])) >= OVERSIZE_LIMIT_CM) {
+    const excess = Math.min(...use.map((k) => first.deltas[k]));
+    verdict = { kind: "below-range", nearest: first.size, excessCm: excess };
+    explanation.push(`Every size is too big: the smallest, ${first.size}, is cut for a body at least ${excess} cm larger than yours in every area.`);
+    explanation.push("It would hang loose; made-to-measure is the better option.");
+  } else {
+    const limiting = use.reduce((a, k) => (ok.deltas[k] < ok.deltas[a] ? k : a), use[0] ?? "chest");
+    verdict = { kind: "fits", size: ok.size, limiting, roomCm: ok.deltas[limiting] };
+    explanation.push(`${ok.size} is the smallest size cut for your ${use.map((k) => LABEL[k]).join(", ")}; the ${LABEL[limiting]} decides it (${ok.deltas[limiting] >= 0 ? `${ok.deltas[limiting]} cm of chart room` : `cut ${-ok.deltas[limiting]} cm smaller, within the pattern's ease`}).`);
+    for (const k of use) if (k !== limiting && ok.deltas[k] >= 8) explanation.push(`It is cut ${ok.deltas[k]} cm larger than you at the ${LABEL[k]} — expect it to be roomy there.`);
+  }
+  return { rows, recommended: verdict.kind === "fits" ? verdict.size : null, verdict, explanation };
 }

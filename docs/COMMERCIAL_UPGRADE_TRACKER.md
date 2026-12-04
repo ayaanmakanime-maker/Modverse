@@ -48,8 +48,10 @@ pages public; the gate stays configurable (`MODVERSE_LOGIN_GATE`).
 * [x] External PostgreSQL mandatory in production; PGlite kept for development and tests.
 * [x] Integration suite passes on real PostgreSQL 16 (42 / 42) as well as PGlite.
 * [x] Readiness probe `/api/ready` (database, Redis).
-* [ ] Durable job queue (retries, backoff, dead letter, status, survives restarts) + worker.
-* [ ] Dockerfile + compose (app, worker, PostgreSQL, Redis, proxy), CI workflow.
+* [x] Durable job queue on PostgreSQL (`jobs` table, `FOR UPDATE SKIP LOCKED` claims, leases, exponential backoff with jitter, dead letter, idempotency keys, schedule slots) + worker (`npm run worker`) + Admin → Background jobs (retry / cancel). E-mail now goes through it. 13 integration tests incl. a worker killed mid-job and finished by a new worker on PostgreSQL 16.
+* [x] Reversible migrations: `drizzle/down/<tag>.sql` + `npm run db:rollback` (V4 migrations onward; migrate → rollback → migrate verified on PostgreSQL 16).
+* [x] Dockerfile + compose (app, worker, PostgreSQL, Redis, Caddy proxy) written; CI workflow written (runs on GitHub's runners — not yet seen to run).
+* [ ] Docker image build and compose stack run end to end in this sandbox — see milestone log (in progress).
 * [ ] Shared storage for uploads (object storage or volume).
 * [ ] Backups and restore drill — Awaiting deployment.
 
@@ -61,8 +63,9 @@ pages public; the gate stays configurable (`MODVERSE_LOGIN_GATE`).
 
 ### 5 · Premium storefront — Not started
 ### 6 · Garment rendering and physics — Not started
-### 7 · Human Studio and fit accuracy — Not started
-* [ ] `sizeFits()` returns an explicit out-of-range verdict instead of the largest size.
+### 7 · Human Studio and fit accuracy — In progress
+* [x] `sizeFits()` returns an explicit verdict (`fits` / `above-range` / `below-range`) with the shortfall per measurement instead of the largest size; Human Studio, garment size advice, account page and Muse use it (unit tests with measured inputs).
+* [ ] Fit accuracy against real garments and real bodies — Awaiting physical validation.
 ### 8 · Virtual try-on — Not started
 ### 9 · Manufacturing approval gates — Not started
 ### 10 · Logistics and partners — Not started
@@ -78,4 +81,5 @@ pages public; the gate stays configurable (`MODVERSE_LOGIN_GATE`).
 
 | Commit | Milestone | Checks |
 |---|---|---|
-| (this commit) | V4 security: trusted proxy IP, Redis rate limiter, streaming body limits, session rotation, production start-up checks, readiness probe, endpoint policy + access-control tests | lint, typecheck, build; Vitest 292 / 292 (40 files); integration 42 / 42 on PostgreSQL 16; Playwright authz + platform 10 / 10 |
+| 0737f39 | V4 security: trusted proxy IP, Redis rate limiter, streaming body limits, session rotation, production start-up checks, readiness probe, endpoint policy + access-control tests | lint, typecheck, build; Vitest 292 / 292 (40 files); integration 42 / 42 on PostgreSQL 16; Playwright authz + platform 10 / 10 |
+| (this commit) | V4 durable job queue + worker + admin jobs page, migration rollback, Dockerfile / compose / Caddy, CI workflow, `PRODUCTION_DEPLOYMENT.md`, explicit out-of-range size verdict, instrumentation split so `next build` works with PostgreSQL code in start-up | lint, typecheck, `next build`; Vitest 307 passed / 1 skipped (41 files; the skipped one is the restart drill, which needs PostgreSQL); jobs 13 / 13 on PostgreSQL 16 |

@@ -1,0 +1,17 @@
+node_modules
+.next
+.data
+.git
+.github
+uploads
+test-results
+playwright-report
+blob-report
+coverage
+*.zip
+*.mp4
+.env
+.env.*
+!.env.example
+public/models
+public/mediapipe

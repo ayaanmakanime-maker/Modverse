@@ -106,6 +106,8 @@ filtered by the caller's id or organisation) and tested as described above.
 | `PATCH /api/admin/integrations/[id]` | admin | — | admin only |
 | `DELETE /api/admin/integrations/[id]` | admin | — | admin only |
 | `GET /api/admin/integrations` | admin | — | admin only |
+| `POST /api/admin/jobs/[id]` | admin | — | admin only |
+| `GET /api/admin/jobs` | admin | — | admin only |
 | `PATCH /api/admin/library` | admin | — | admin only |
 | `GET /api/admin/muse` | admin | — | admin only |
 | `POST /api/admin/order-items/[id]/review` | staff | — | staff and admin |

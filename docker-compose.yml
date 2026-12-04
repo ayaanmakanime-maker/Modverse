@@ -1,0 +1,82 @@
+# ModVerse production-like stack: TLS proxy → web (x2 possible) + worker → PostgreSQL + Redis.
+# Required settings come from a .env file next to this one (never committed); see docs/PRODUCTION_DEPLOYMENT.md.
+#   docker compose up -d --build        then open https://$MODVERSE_DOMAIN
+# Images default to Docker Hub; set NODE_IMAGE / POSTGRES_IMAGE / REDIS_IMAGE / CADDY_IMAGE to use a mirror.
+x-app: &app
+  build:
+    context: .
+    args:
+      NODE_IMAGE: ${NODE_IMAGE:-node:22-bookworm-slim}
+  image: modverse:local
+  restart: unless-stopped
+  environment:
+    MODVERSE_ENV: ${MODVERSE_ENV:-production}
+    DATABASE_URL: postgres://modverse:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@postgres:5432/modverse
+    REDIS_URL: redis://redis:6379
+    MODVERSE_SECRET_KEY: ${MODVERSE_SECRET_KEY:?set MODVERSE_SECRET_KEY (openssl rand -base64 32)}
+    MODVERSE_IP_SALT: ${MODVERSE_IP_SALT:?set MODVERSE_IP_SALT (openssl rand -hex 16)}
+    MODVERSE_PUBLIC_URL: ${MODVERSE_PUBLIC_URL:?set MODVERSE_PUBLIC_URL (https://your-domain)}
+    MODVERSE_ALLOWED_ORIGINS: ${MODVERSE_ALLOWED_ORIGINS:-}
+    TRUSTED_PROXY_HOPS: "1"
+    MODVERSE_DEMO_ACCOUNTS: "false"
+    MODVERSE_GUEST_MODE: ${MODVERSE_GUEST_MODE:-false}
+    MODVERSE_LOGIN_GATE: ${MODVERSE_LOGIN_GATE:-off}
+    MODVERSE_EMBEDDED_WORKER: "false"
+    ADMIN_EMAIL: ${ADMIN_EMAIL:?set ADMIN_EMAIL}
+    ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+  volumes:
+    - modverse-data:/data
+  depends_on:
+    postgres: { condition: service_healthy }
+    redis: { condition: service_healthy }
+
+services:
+  app:
+    <<: *app
+    expose: ["3000"]
+
+  worker:
+    <<: *app
+    command: ["npm", "run", "worker"]
+    healthcheck: { disable: true }
+
+  postgres:
+    image: ${POSTGRES_IMAGE:-postgres:16-alpine}
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: modverse
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: modverse
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U modverse -d modverse"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: ${REDIS_IMAGE:-redis:7-alpine}
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "no", "--save", "", "--maxmemory", "128mb", "--maxmemory-policy", "volatile-ttl"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  proxy:
+    image: ${CADDY_IMAGE:-caddy:2-alpine}
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      MODVERSE_DOMAIN: ${MODVERSE_DOMAIN:-localhost}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    depends_on: [app]
+
+volumes:
+  modverse-data:
+  postgres-data:
+  caddy-data:

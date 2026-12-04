@@ -1,14 +1,8 @@
-/**
- * Runs once when the server starts. Strict modes (MODVERSE_ENV=staging|production) refuse to start with an unsafe
- * configuration — see src/lib/config/env.ts and docs/PRODUCTION_DEPLOYMENT.md.
- */
 export async function register() {
-  if (process.env.NEXT_RUNTIME !== "nodejs") return;
-  const { assertEnvironment } = await import("./lib/config/env");
-  try {
-    assertEnvironment();
-  } catch (e) {
-    console.error((e as Error).message);
-    process.exit(1);
+  // Next compiles this file for the Edge runtime too; keeping the Node-only imports behind this exact check
+  // (the pattern Next documents) stops `pg`, `fs` and friends from being bundled there.
+  if (process.env.NEXT_RUNTIME === "nodejs") {
+    const { registerNode } = await import("./instrumentation-node");
+    registerNode();
   }
 }

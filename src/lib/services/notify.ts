@@ -2,11 +2,11 @@ import "server-only";
 import { and, eq, inArray } from "drizzle-orm";
 import { getDb } from "../db/client";
 import * as s from "../db/schema";
-import { sendEmail } from "../email";
+import { dispatch } from "../jobs/dispatch";
 
 /**
  * Workflow notifications for customers, partner organisations and the ModVerse team.
- * Delivered through the email layer: the local simulated mailbox (Account → Mailbox)
+ * Delivered through the email layer as background jobs: the local simulated mailbox (Account → Mailbox)
  * by default, or Resend once an admin has tested and enabled it.
  * A failed notification never fails the business action that triggered it.
  */
@@ -16,12 +16,13 @@ export const link = (path: string) => `${base()}${path}`;
 
 interface Msg { subject: string; body: string }
 
+/** Each message is a durable `email.send` job: retried with backoff if the provider fails, never lost. */
 async function deliver(recipients: { id: string; email: string; name: string }[], msg: Msg) {
   for (const r of recipients) {
     try {
-      await sendEmail({ to: r.email, userId: r.id, subject: msg.subject, body: `Hi ${r.name},\n\n${msg.body}\n\n— ModVerse` });
+      await dispatch("email.send", { to: r.email, userId: r.id, subject: msg.subject, body: `Hi ${r.name},\n\n${msg.body}\n\n— ModVerse` }, { maxAttempts: 6 });
     } catch (e) {
-      console.error("[notify] delivery failed", (e as Error).message);
+      console.error("[notify] could not queue the message", (e as Error).message);
     }
   }
 }

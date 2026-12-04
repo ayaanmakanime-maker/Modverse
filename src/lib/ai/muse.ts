@@ -147,9 +147,9 @@ export function museSuggestions(config: DesignConfig, lib: LibraryLookup, opts: 
   if (opts.body?.chest) {
     const rec = recommendSize(opts.body as BodyMeasurements, config);
     out.push({
-      id: "fit-size", kind: "fit", title: `Recommended size: ${rec.size} (${rec.confidence} confidence)`,
+      id: "fit-size", kind: "fit", title: rec.verdict === "fits" ? `Recommended size: ${rec.size} (${rec.confidence} confidence)` : "No standard size fits your measurements",
       detail: `${rec.notes.join(" ")} This is a measurement-based estimate, not a verified fit.`,
-      ops: rec.size !== config.size ? [{ op: "set", path: "size", value: rec.size }] : undefined,
+      ops: rec.verdict === "fits" && rec.size !== config.size ? [{ op: "set", path: "size", value: rec.size }] : undefined,
     });
   } else out.push({ id: "fit-profile", kind: "fit", title: "Add your measurements for a size recommendation", detail: "Chest, waist, shoulder and height let ModVerse compare real garment dimensions to your body." });
 

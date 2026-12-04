@@ -19,7 +19,32 @@ describe("Human Studio fit map", () => {
     const m = r.rows.find((x) => x.size === "M")!;
     expect(m.deltas.chest).toBe(-5);
     expect(sizeFits("women", { chest: 80, waist: 60, hip: 85 }).recommended).toBe("XS");
-    expect(sizeFits("men", { chest: 140, waist: 130, hip: 140 }).recommended).toBe("3XL"); // beyond the chart: the largest
+  });
+
+  it("says when no size fits instead of recommending the largest or smallest", () => {
+    const big = sizeFits("men", { chest: 140, waist: 130, hip: 140 });
+    expect(big.recommended).toBeNull();
+    expect(big.verdict).toEqual({ kind: "above-range", nearest: "3XL", shortCm: { chest: 18, waist: 22, hip: 20 } });
+    expect(big.explanation[0]).toMatch(/No size in this chart fits.*3XL.*18 cm at the chest/);
+    // just past the largest size's tolerance in one area only (the waist)
+    const waist = sizeFits("men", { chest: 120, waist: 111, hip: 118 });
+    expect(waist.verdict).toMatchObject({ kind: "above-range", shortCm: { waist: 3 } });
+    expect(sizeFits("men", { chest: 124, waist: 110, hip: 122 }).recommended).toBe("3XL"); // within 2 cm everywhere: fits
+    const small = sizeFits("women", { chest: 66, waist: 50, hip: 72 });
+    expect(small.recommended).toBeNull();
+    expect(small.verdict).toEqual({ kind: "below-range", nearest: "XS", excessCm: 13 });
+    expect(sizeFits("women", { chest: 72, waist: 56, hip: 80 }).recommended).toBe("XS"); // roomy but not out of range
+  });
+
+  it("explains which area decides the size", () => {
+    const r = sizeFits("men", { chest: 103, waist: 88, hip: 104 });
+    expect(r.verdict).toMatchObject({ kind: "fits", size: "L", limiting: "chest", roomCm: 1 });
+    expect(r.explanation[0]).toMatch(/L is the smallest size.*the chest decides it/);
+    const pear = sizeFits("women", { chest: 84, waist: 66, hip: 110 });
+    expect(pear.verdict).toMatchObject({ kind: "fits", size: "XL", limiting: "hip" });
+    expect(pear.explanation.join(" ")).toMatch(/larger than you at the chest/);
+    // only the measured areas count
+    expect(sizeFits("men", { chest: 103, waist: NaN, hip: NaN }, ["chest", "waist", "hip"]).recommended).toBe("L");
   });
 
   it("a size cut for a smaller body is tight on you, a larger one is not", () => {

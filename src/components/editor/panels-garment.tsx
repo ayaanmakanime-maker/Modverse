@@ -353,9 +353,10 @@ export function FitPanel({ avatar, setAvatar, pro }: { avatar: AvatarState; setA
         </Group>
       {rec && (
         <Group title="Size recommendation">
+          {rec.verdict !== "fits" && <p className="rounded-lg border border-warn/40 bg-warn/10 p-2 text-[0.7rem]" data-testid="size-out-of-range"><b>No standard size fits your measurements.</b> {rec.size} is only the nearest size.</p>}
           <div className="flex items-center gap-2"><span className="mv-display text-3xl">{rec.size}</span><Badge tone={rec.confidence === "high" ? "ok" : rec.confidence === "medium" ? "warn" : "neutral"}>{rec.confidence} confidence</Badge><Badge tone="info">estimate</Badge></div>
           <ul className="list-disc space-y-0.5 pl-4 text-[0.7rem] text-bone-2">{rec.notes.map((n) => <li key={n}>{n}</li>)}</ul>
-          {rec.size !== config.size && <button className="mv-chip" onClick={() => commit(`Size ${rec.size}`, (d) => void (d.size = rec.size))}>Use size {rec.size}</button>}
+          {rec.verdict === "fits" && rec.size !== config.size && <button className="mv-chip" onClick={() => commit(`Size ${rec.size}`, (d) => void (d.size = rec.size))}>Use size {rec.size}</button>}
           {quick?.rough && !active && <Notice tone="warn">Only height and weight were given, so chest and waist are rough estimates (±8 cm). Measure with a tape for a reliable recommendation.</Notice>}
           <p className="text-[0.65rem] text-mute">Recommended size ≠ verified fit. The avatar is a visual representation, not an exact body scan.</p>
         </Group>

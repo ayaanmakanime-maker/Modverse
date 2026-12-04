@@ -1,0 +1,12 @@
+# TLS-terminating reverse proxy for docker-compose.yml. Caddy appends the client address to X-Forwarded-For,
+# so the app runs with TRUSTED_PROXY_HOPS=1. Set MODVERSE_DOMAIN to a real domain for automatic HTTPS;
+# "localhost" uses Caddy's local certificate authority (browsers warn) for trying the stack out.
+{$MODVERSE_DOMAIN:localhost} {
+	encode zstd gzip
+	request_body {
+		max_size 80MB
+	}
+	reverse_proxy app:3000 {
+		health_uri /api/health
+	}
+}

@@ -113,6 +113,13 @@
       "when": 1794908742520,
       "tag": "0015_v31_garment_design_versions",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1796322888017,
+      "tag": "0016_v4_jobs",
+      "breakpoints": true
     }
   ]
 }

@@ -83,7 +83,25 @@ describe("measurements & sizing", () => {
     const rec = recommendSize({ chest: 104, waist: 90, shoulder: 48, height: 180 }, d);
     expect(rec.size).toBe("L");
     expect(rec.basis).toBe("measurement-estimate");
+    expect(rec.verdict).toBe("fits");
     expect(validateBody("men", { chest: 400 })).not.toHaveLength(0);
+  });
+
+  it("says when no size in the chart fits, for the garment's own fit", () => {
+    const regular = createDesign("tee-classic-crew", "men");
+    const big = recommendSize({ chest: 150, waist: 140, shoulder: 56, height: 185 }, regular);
+    expect(big.verdict).toBe("above-range");
+    expect(big.size).toBe(sizesFor("men").at(-1)); // only the nearest size
+    expect(big.confidence).toBe("low");
+    expect(big.notes[0]).toMatch(/^No size fits/);
+    const small = recommendSize({ chest: 66, waist: 56, height: 150 }, createDesign("tee-slim", "women"));
+    expect(small.verdict).toBe("below-range");
+    expect(small.size).toBe(sizesFor("women")[0]);
+    // the same body can be out of range for one fit and in range for another (ease is garment-aware):
+    // regular 3XL measures 133 cm (0 cm ease, below the 7–16 cm range); oversized 3XL 149 cm (16 cm, within 20–38 − 4)
+    const body = { chest: 133, waist: 118, height: 187 };
+    expect(recommendSize(body, regular).verdict).toBe("above-range");
+    expect(recommendSize(body, createDesign("tee-oversized", "men"))).toMatchObject({ verdict: "fits", size: "3XL" });
   });
 
   it("produces closed flat outlines with a print area inside the panel", () => {

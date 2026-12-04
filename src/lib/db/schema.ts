@@ -950,3 +950,38 @@ export type OrderItem = typeof orderItems.$inferSelect;
 export type DesignProject = typeof designProjects.$inferSelect;
 export type DesignVersion = typeof designVersions.$inferSelect;
 export type CreativeAsset = typeof creativeAssets.$inferSelect;
+
+// ───────────────────────── Background jobs (V4) ─────────────────────────
+/**
+ * Durable job queue (src/lib/jobs). A job is claimed with FOR UPDATE SKIP LOCKED under a lease; a worker that dies
+ * leaves its lease to expire and the job is claimed again. Failures retry with exponential backoff until
+ * `max_attempts`, then the job is "dead" (dead letter) until an admin retries or cancels it.
+ */
+export const jobs = pgTable(
+  "jobs",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    type: text("type").notNull(),
+    payload: jsonb("payload").notNull().default({}),
+    status: text("status", { enum: ["queued", "running", "succeeded", "dead", "cancelled"] }).notNull().default("queued"),
+    priority: integer("priority").notNull().default(0),
+    attempts: integer("attempts").notNull().default(0),
+    maxAttempts: integer("max_attempts").notNull().default(5),
+    runAt: ts("run_at").notNull().defaultNow(),
+    lockedBy: text("locked_by"),
+    lockedUntil: ts("locked_until"),
+    lastError: text("last_error"),
+    result: jsonb("result"),
+    /** Enqueueing twice with the same key returns the first job (exactly-once scheduling). */
+    idempotencyKey: text("idempotency_key"),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+    startedAt: ts("started_at"),
+    finishedAt: ts("finished_at"),
+  },
+  (t) => [
+    index("jobs_due_idx").on(t.status, t.runAt),
+    index("jobs_type_idx").on(t.type, t.status),
+    uniqueIndex("jobs_idempotency_uq").on(t.idempotencyKey),
+  ],
+);

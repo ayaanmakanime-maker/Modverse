@@ -326,6 +326,40 @@ export function AdminAudit() {
   );
 }
 
+interface JobRow { id: string; type: string; status: string; attempts: number; maxAttempts: number; runAt: string; lastError: string | null; updatedAt: string; finishedAt: string | null }
+export function AdminJobs() {
+  const [status, setStatus] = useState("");
+  const { data, error, reload } = useApi<{ stats: { totals: Record<string, number>; oldestDueAgeSec: number }; jobs: JobRow[] }>(`/api/admin/jobs${status ? `?status=${status}` : ""}`);
+  const act = async (id: string, action: "retry" | "cancel") => { try { await api(`/api/admin/jobs/${id}`, { method: "POST", body: { action } }); toast(action === "retry" ? "Queued again" : "Cancelled"); reload(); } catch (e) { toast(errorMessage(e), "bad"); } };
+  if (error) return <Notice tone="bad">{error}</Notice>;
+  if (!data) return <Spinner />;
+  const t = data.stats.totals;
+  return (
+    <div data-testid="admin-jobs">
+      <H1>Background jobs</H1>
+      <p className="mb-4 max-w-2xl text-sm text-mute">E-mails, courier tracking and housekeeping run here. Failed jobs retry with increasing delays; after the last attempt they wait below as <b>dead</b> until you retry or cancel them.</p>
+      <div className="mb-4 flex flex-wrap gap-2">
+        {(["queued", "running", "succeeded", "dead", "cancelled"] as const).map((k) => <button key={k} type="button" onClick={() => setStatus(status === k ? "" : k)} className={clsx("mv-card px-3 py-2 text-left text-sm", status === k && "ring-2 ring-gold")} data-testid={`jobs-total-${k}`}><span className="block text-xs uppercase tracking-wider text-mute">{k}</span><span className="text-xl">{t[k] ?? 0}</span></button>)}
+        <div className="mv-card px-3 py-2 text-sm"><span className="block text-xs uppercase tracking-wider text-mute">Oldest waiting</span><span className="text-xl">{data.stats.oldestDueAgeSec}s</span></div>
+      </div>
+      {data.jobs.length === 0 ? <EmptyState title="No jobs">Nothing in this state.</EmptyState> : (
+        <div className="overflow-x-auto mv-scroll"><table className="w-full min-w-[760px] text-xs">
+          <thead className="text-left uppercase tracking-wider text-mute"><tr><th className="py-2">Updated</th><th>Type</th><th>Status</th><th>Attempts</th><th>Next run</th><th>Last error</th><th /></tr></thead>
+          <tbody>{data.jobs.map((j) => <tr key={j.id} className="border-t border-line align-top" data-testid="job-row">
+            <td className="py-1.5 whitespace-nowrap">{new Date(j.updatedAt).toLocaleString("en-IN")}</td>
+            <td className="font-mono">{j.type}</td>
+            <td><Badge tone={j.status === "dead" ? "bad" : j.status === "succeeded" ? "ok" : "neutral"}>{j.status}</Badge></td>
+            <td>{j.attempts} / {j.maxAttempts}</td>
+            <td className="whitespace-nowrap">{j.status === "queued" ? new Date(j.runAt).toLocaleString("en-IN") : "—"}</td>
+            <td className="max-w-xs truncate font-mono text-mute" title={j.lastError ?? ""}>{j.lastError ?? ""}</td>
+            <td className="whitespace-nowrap text-right">{(j.status === "dead" || j.status === "cancelled") && <Button size="sm" variant="ghost" onClick={() => act(j.id, "retry")}>Retry</Button>}{(j.status === "queued" || j.status === "dead") && <Button size="sm" variant="ghost" onClick={() => act(j.id, "cancel")}>Cancel</Button>}</td>
+          </tr>)}</tbody>
+        </table></div>
+      )}
+    </div>
+  );
+}
+
 export function AdminSettings() {
   const { data, reload } = useApi<{ settings: { key: string; value: unknown }[] }>("/api/admin/settings");
   const [sim, setSim] = useState(true);

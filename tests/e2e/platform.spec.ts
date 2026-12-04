@@ -11,6 +11,7 @@ test("health and readiness probes", async ({ request }) => {
   expect(body.ok).toBe(true);
   expect(body.mode).toBe("test");
   expect(body.checks.database.ok).toBe(true);
+  expect(body.queue).toMatchObject({ dead: expect.any(Number), due: expect.any(Number) });
   expect(r.headers()["cache-control"]).toContain("no-store");
   expect(JSON.stringify(body)).not.toMatch(/postgres:\/\/|redis:\/\/|password/i);
 });
