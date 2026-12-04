@@ -1,0 +1,42 @@
+{
+  "name": "time-dilation-video",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Cinematic vertical explainer: Time Dilation - Why Time Is an Illusion of Perspective",
+  "scripts": {
+    "build": "node scripts/pipeline.mjs",
+    "narration": "node scripts/generate-narration.mjs",
+    "audio": "node scripts/generate-audio-bed.mjs",
+    "mix": "node scripts/mix-audio.mjs",
+    "qc:narration": "node scripts/verify-narration.mjs",
+    "render": "node scripts/render-video.mjs",
+    "encode": "node scripts/encode.mjs",
+    "preview": "node scripts/preview.mjs",
+    "studio": "remotion studio src/index.ts",
+    "check": "tsc --noEmit -p ."
+  },
+  "devDependencies": {
+    "@types/katex": "^0.16.8",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/three": "^0.187.0",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@fontsource/montserrat": "^5.3.0",
+    "@react-three/fiber": "^9.8.2",
+    "@remotion/bundler": "^4.0.548",
+    "@remotion/cli": "^4.0.548",
+    "@remotion/renderer": "^4.0.548",
+    "@remotion/three": "^4.0.548",
+    "katex": "^0.19.1",
+    "kokoro-js": "^1.2.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.548",
+    "three": "^0.187.0"
+  }
+}

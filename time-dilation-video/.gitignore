@@ -1,0 +1,7 @@
+node_modules/
+out/
+scratch/
+# generated audio is reproducible via `npm run build`
+public/audio/music.wav
+public/audio/sfx.wav
+public/audio/master.wav
