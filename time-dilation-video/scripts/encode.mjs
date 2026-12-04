@@ -13,26 +13,34 @@ const files = fs.readdirSync(FRAMES).filter((f) => f.endsWith(".jpeg")).sort();
 if (files.length !== TL.durationFrames) throw new Error(`expected ${TL.durationFrames} frames, found ${files.length}`);
 const digits = files[0].match(/(\d+)\.jpeg$/)[1].length;
 
-console.log(`Encoding ${files.length} frames...`);
-execFileSync(
-  "ffmpeg",
-  [
+// --target-mb N: two-pass encode sized to fit N MB (e.g. GitHub's 100 MB file limit);
+// default is constant quality (CRF 17).
+const ti = process.argv.indexOf("--target-mb");
+const targetMB = ti > 0 ? Number(process.argv[ti + 1]) : 0;
+const seconds = TL.durationFrames / TL.fps;
+const videoKbps = targetMB ? Math.floor((targetMB * 8e3) / seconds - 256 - 40) : 0;
+const rate = targetMB ? ["-b:v", `${videoKbps}k`, "-maxrate", `${Math.round(videoKbps * 1.8)}k`, "-bufsize", `${videoKbps * 3}k`] : ["-crf", "17"];
+const passlog = path.join(ROOT, "out/x264pass");
+console.log(`Encoding ${files.length} frames${targetMB ? ` (two-pass, ${videoKbps} kb/s video for ~${targetMB} MB)` : " (CRF 17)"}...`);
+const encode = (pass) => {
+  const first = pass === 1; // analysis pass: video only, discarded output
+  const args = [
     "-hide_banner", "-loglevel", "error", "-stats", "-y",
     "-framerate", String(TL.fps), "-i", path.join(FRAMES, `element-%0${digits}d.jpeg`),
-    "-i", path.join(ROOT, "public/audio/master.wav"),
-    "-map", "0:v", "-map", "1:a",
+    ...(first ? [] : ["-i", path.join(ROOT, "public/audio/master.wav")]),
+    "-map", "0:v", ...(first ? [] : ["-map", "1:a"]),
     "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
-    "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-profile:v", "high", "-level", "4.2",
+    "-c:v", "libx264", "-preset", "slow", ...rate, "-profile:v", "high", "-level", "4.2",
+    ...(pass ? ["-pass", String(pass), "-passlogfile", passlog] : []),
     "-g", "120", "-bf", "2", "-r", String(TL.fps),
     "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
-    "-c:a", "aac", "-b:a", "256k", "-ar", "48000",
-    "-t", String(TL.durationFrames / TL.fps),
-    "-movflags", "+faststart",
-    "-metadata", "title=Time Dilation: Why Time Is an Illusion of Perspective",
-    OUT,
-  ],
-  { stdio: "inherit" }
-);
+    ...(first ? ["-an"] : ["-c:a", "aac", "-b:a", "256k", "-ar", "48000"]),
+    "-t", String(seconds),
+    ...(first ? ["-f", "mp4", "/dev/null"] : ["-movflags", "+faststart", "-metadata", "title=Time Dilation: Why Time Is an Illusion of Perspective", OUT]),
+  ];
+  execFileSync("ffmpeg", args, { stdio: "inherit" });
+};
+if (targetMB) { encode(1); encode(2); } else encode(0);
 
 // ---- QC ---------------------------------------------------------------------
 const probe = JSON.parse(execFileSync("ffprobe", ["-v", "error", "-show_streams", "-show_format", "-of", "json", OUT]).toString());
@@ -45,6 +53,7 @@ if (v.r_frame_rate !== "60/1") issues.push(`frame rate ${v.r_frame_rate}`);
 if (Number(v.nb_frames) !== TL.durationFrames) issues.push(`frame count ${v.nb_frames} != ${TL.durationFrames}`);
 if (!a) issues.push("no audio stream");
 if (dur < 90 || dur > 125) issues.push(`duration ${dur}s outside target`);
+if (targetMB && fs.statSync(OUT).size > targetMB * 1.06e6) issues.push(`size above ${targetMB} MB target`);
 
 // black / frozen segments (the opening fade-up and closing fade-out are intentional)
 const det = spawnSync("ffmpeg", ["-hide_banner", "-i", OUT, "-vf", "blackdetect=d=0.25:pix_th=0.04,freezedetect=n=0.0008:d=1.5", "-an", "-f", "null", "-"], { encoding: "utf8" }).stderr;

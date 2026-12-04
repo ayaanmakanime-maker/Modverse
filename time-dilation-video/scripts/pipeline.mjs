@@ -26,5 +26,5 @@ step("2/6 Score and sound effects (procedural)", "generate-audio-bed.mjs");
 step("3/6 Mix and master (FFmpeg: ducking, EQ, loudness)", "mix-audio.mjs");
 step("4/6 Narration QC (Whisper transcription vs. script)", "verify-narration.mjs");
 step("5/6 Render frames (Remotion + Three.js)", "render-video.mjs");
-step("6/6 Final encode + QC (FFmpeg)", "encode.mjs");
+step("6/6 Final encode + QC (FFmpeg)", "encode.mjs", ["--target-mb", "92"]);
 console.log("\nDone: Time_Dilation_Final.mp4");

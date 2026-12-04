@@ -11,7 +11,7 @@
     "mix": "node scripts/mix-audio.mjs",
     "qc:narration": "node scripts/verify-narration.mjs",
     "render": "node scripts/render-video.mjs",
-    "encode": "node scripts/encode.mjs",
+    "encode": "node scripts/encode.mjs --target-mb 92",
     "preview": "node scripts/preview.mjs",
     "studio": "remotion studio src/index.ts",
     "check": "tsc --noEmit -p ."
