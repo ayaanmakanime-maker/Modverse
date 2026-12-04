@@ -51,7 +51,7 @@ pages public; the gate stays configurable (`MODVERSE_LOGIN_GATE`).
 * [x] Durable job queue on PostgreSQL (`jobs` table, `FOR UPDATE SKIP LOCKED` claims, leases, exponential backoff with jitter, dead letter, idempotency keys, schedule slots) + worker (`npm run worker`) + Admin → Background jobs (retry / cancel). E-mail now goes through it. 13 integration tests incl. a worker killed mid-job and finished by a new worker on PostgreSQL 16.
 * [x] Reversible migrations: `drizzle/down/<tag>.sql` + `npm run db:rollback` (V4 migrations onward; migrate → rollback → migrate verified on PostgreSQL 16).
 * [x] Dockerfile + compose (app, worker, PostgreSQL, Redis, Caddy proxy) written; CI workflow written (runs on GitHub's runners — not yet seen to run).
-* [ ] Docker image build and compose stack run end to end in this sandbox — see milestone log (in progress).
+* [x] Docker image built and compose stack (app, worker, PostgreSQL 16, Redis 7, Caddy) run end to end in a sandbox: healthy, `/api/ready` 200 through the proxy, worker running scheduled jobs, forged `X-Forwarded-For` does not evade the login rate limit. Building the image exposed a real defect (`pg` bundled for the Edge runtime via `instrumentation.ts`), fixed in `15bcd23`. HSTS added to the Caddyfile for real domains.
 * [ ] Shared storage for uploads (object storage or volume).
 * [ ] Backups and restore drill — Awaiting deployment.
 
@@ -83,3 +83,4 @@ pages public; the gate stays configurable (`MODVERSE_LOGIN_GATE`).
 |---|---|---|
 | 0737f39 | V4 security: trusted proxy IP, Redis rate limiter, streaming body limits, session rotation, production start-up checks, readiness probe, endpoint policy + access-control tests | lint, typecheck, build; Vitest 292 / 292 (40 files); integration 42 / 42 on PostgreSQL 16; Playwright authz + platform 10 / 10 |
 | (this commit) | V4 durable job queue + worker + admin jobs page, migration rollback, Dockerfile / compose / Caddy, CI workflow, `PRODUCTION_DEPLOYMENT.md`, explicit out-of-range size verdict, instrumentation split so `next build` works with PostgreSQL code in start-up | lint, typecheck, `next build`; Vitest 307 passed / 1 skipped (41 files; the skipped one is the restart drill, which needs PostgreSQL); jobs 13 / 13 on PostgreSQL 16 |
+| (next commit) | Docker stack verified end to end; HSTS for real domains in the Caddyfile | `docker compose up` smoke test as described in `PRODUCTION_DEPLOYMENT.md` |

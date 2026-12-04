@@ -97,6 +97,6 @@ drill. Tracked in `docs/LAUNCH_CHECKLIST.md`.
 | Production mode on PostgreSQL 16 + Redis 7 | Implemented and locally tested | local PostgreSQL 16 + redis-server: `/api/ready` 200 with both; rate limit shared in Redis; integration suite 42/42 on PostgreSQL |
 | Job queue survives a killed worker | Implemented and locally tested | `tests/integration/jobs.test.ts` restart drill on PostgreSQL (SIGKILL mid-job, finished by a new worker) |
 | Migration rollback | Implemented and locally tested | `db:migrate` → `db:rollback` → `db:migrate` on PostgreSQL 16 |
-| Docker image and compose stack | See `docs/COMMERCIAL_UPGRADE_TRACKER.md` milestone log | built and run locally where noted; not run on a cloud host |
+| Docker image builds and the compose stack runs | Implemented and locally tested | image built (`next build` inside the container) and `docker compose up` run in a sandbox with throwaway secrets: app, worker, PostgreSQL 16, Redis 7 and Caddy all up, app health check `healthy`, `/api/ready` 200 with database + Redis through the TLS proxy, worker ran the scheduled jobs, 12 login attempts with forged `X-Forwarded-For` → 10 × 401 then 429. Not run on a cloud host. Building behind a corporate or sandbox proxy needs that proxy's CA passed to the build (the stock `Dockerfile` assumes direct registry access) |
 | CI (`.github/workflows/ci.yml`) | Written | runs on GitHub-hosted runners; results visible on the repository's Actions tab |
 | Object storage for uploads, CDN, monitoring/alerting, e-mail domain, backups | Not implemented | — |

@@ -6,6 +6,9 @@
 	request_body {
 		max_size 80MB
 	}
+	# HSTS only for a real domain: on "localhost" it would stick in the browser for every local site on that name.
+	@public not host localhost
+	header @public Strict-Transport-Security "max-age=31536000"
 	reverse_proxy app:3000 {
 		health_uri /api/health
 	}
