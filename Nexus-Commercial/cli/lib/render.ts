@@ -40,15 +40,18 @@ export function contactSheet(files: string[], out: string, cols = 4, labelFrames
   files.forEach((f) => args.push("-i", f));
   const n = files.length;
   const rows = Math.ceil(n / cols);
+  // tile size follows the first frame's aspect (portrait frames get tall tiles)
+  const [fw, fh] = execFileSync("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", files[0]]).toString().trim().split(",").map(Number);
+  const TW = fh > fw ? 360 : 480, TH = Math.round((TW * fh) / fw / 2) * 2;
   const pads: string[] = [];
   files.forEach((f, i) => {
     const label = labelFrames ? `,drawtext=text='${path.basename(f, ".png")}':x=10:y=10:fontsize=18:fontcolor=white:box=1:boxcolor=black@0.5` : "";
-    pads.push(`[${i}:v]scale=480:-1${label}[v${i}]`);
+    pads.push(`[${i}:v]scale=${TW}:${TH}${label}[v${i}]`);
   });
   const blanks = rows * cols - n;
-  for (let b = 0; b < blanks; b++) pads.push(`color=black:s=480x270:d=1[b${b}]`);
+  for (let b = 0; b < blanks; b++) pads.push(`color=black:s=${TW}x${TH}:d=1[b${b}]`);
   const inputs = [...files.map((_, i) => `[v${i}]`), ...Array.from({ length: blanks }, (_, b) => `[b${b}]`)].join("");
-  const layout = Array.from({ length: rows * cols }, (_, i) => `${(i % cols) * 480}_${Math.floor(i / cols) * 270}`).join("|");
+  const layout = Array.from({ length: rows * cols }, (_, i) => `${(i % cols) * TW}_${Math.floor(i / cols) * TH}`).join("|");
   const filter = `${pads.join(";")};${inputs}xstack=inputs=${rows * cols}:layout=${layout}[out]`;
   args.push("-filter_complex", filter, "-map", "[out]", "-frames:v", "1", out);
   execFileSync("ffmpeg", args);

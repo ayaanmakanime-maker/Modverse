@@ -1,0 +1,51 @@
+{
+  "key": "a0d032e1f0aa",
+  "id": "s05_workspace",
+  "segments": [
+    "s05_workspace"
+  ],
+  "text": "One intelligent workspace that brings everything together.",
+  "speed": 1.04,
+  "words": [
+    {
+      "w": "One",
+      "start": 0.0,
+      "end": 0.20804166666666668
+    },
+    {
+      "w": "intelligent",
+      "start": 0.20804166666666668,
+      "end": 0.8080416666666667
+    },
+    {
+      "w": "workspace",
+      "start": 0.8080416666666667,
+      "end": 1.4080416666666666
+    },
+    {
+      "w": "that",
+      "start": 1.4080416666666666,
+      "end": 1.5580416666666665
+    },
+    {
+      "w": "brings",
+      "start": 1.5580416666666665,
+      "end": 1.9205416666666664
+    },
+    {
+      "w": "everything",
+      "start": 1.9205416666666664,
+      "end": 2.4080416666666666
+    },
+    {
+      "w": "together",
+      "start": 2.4080416666666666,
+      "end": 3.1830416666666665
+    }
+  ],
+  "asr": {
+    "heard": "one intelligent workspace that brings everything together.",
+    "wer": 0.0,
+    "retries": 0
+  }
+}

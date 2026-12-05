@@ -35,7 +35,7 @@ type Project = {
   narration: { language: string; script: string; voice: string; voiceOverrides: Record<string, unknown>; pacing: { speedScale: number; gapScale: number } };
   video: { targetDuration_s: number; aspectRatio: string; resolution: [number, number]; fps: number; variants?: Record<string, unknown> };
   style: string;
-  audio: { voiceOnly: boolean; music: boolean; sfx: boolean; endHold_s: number; leadIn_s: number };
+  audio: { voiceOnly: boolean; music: boolean; sfx: boolean; ambience?: boolean; sfxCues?: string; mixLoudness?: { integrated_lufs: number; true_peak_dbtp: number }; endHold_s: number; leadIn_s: number };
   composition: { id: string; entry?: string };
   customAssets?: Record<string, string>;
   outputs: { preview: string; final: string };
@@ -76,6 +76,7 @@ const HELP = `vs — reusable video production engine
   vs style <slug> <styles/x.json>                     select the style profile for a project
   vs storyboard <slug>                                storyboard/<slug>/STORYBOARD.md + keyframe sheet
   vs narration <slug> [--only id,id] [--qa]           generate / regenerate the voiceover
+  vs mix <slug>                                       sound design: word-anchored SFX + ambience + voice → mastered mix
   vs voice <slug> <voices/x.json>                     change the voice and regenerate narration
   vs duration <slug> <seconds>                        retime narration pacing toward a target length
   vs preview <slug> [--animatic]                      540p preview render
@@ -83,7 +84,8 @@ const HELP = `vs — reusable video production engine
   vs scene <slug> <S06> [--full] [--narration]        render one scene (and optionally re-voice it)
   vs stills <comp|slug> --frames a,b [--out dir] [--scale .5] [--cols 4]
   vs qa <slug> [--file path]                          technical QA + sampled frames for inspection
-  vs export <slug> --format landscape|portrait        delivery variants (portrait only after landscape QA passes)
+  vs export <slug> --format landscape|portrait        delivery variants (portrait only after landscape QA passes;
+                                                      renders the <slug>-reel project when it exists)
 `;
 
 export async function run(argv: string[]) {
@@ -245,6 +247,7 @@ export async function run(argv: string[]) {
       const preview = cmd === "preview";
       const out = path.join(ROOT, preview ? p.outputs.preview : p.outputs.final);
       console.log(`${cmd} ${p.slug} (${t.comp}) → ${path.relative(ROOT, out)}`);
+      if (p.audio.sfxCues && !a.animatic) await run(["mix", p.slug]);
       await video(t.comp, out, { scale: preview ? 0.5 : 1, crf: preview ? 22 : 16, props: t.props, concurrency: Number(a.concurrency ?? 4) });
       if (!preview) await run(["qa", p.slug]);
       return;
@@ -284,6 +287,12 @@ export async function run(argv: string[]) {
       console.log(`sheet → ${path.relative(ROOT, path.join(out, "sheet.png"))}`);
       return;
     }
+    case "mix": {
+      const p = load(a._[1]);
+      if (!p.audio.sfxCues) throw new Error(`${p.slug} has no audio.sfxCues (voice-only project)`);
+      py("engine/audio/mix.py", ["--project", p.slug]);
+      return;
+    }
     case "qa": {
       const p = load(a._[1]);
       const file = path.resolve(ROOT, String(a.file ?? p.outputs.final));
@@ -291,7 +300,7 @@ export async function run(argv: string[]) {
       const [w, h] = p.video.resolution;
       const tl = timelineOf(p.slug);
       const d = tl?.duration_s ?? p.video.targetDuration_s;
-      const spec: Spec = { width: preview ? w / 2 : w, height: preview ? h / 2 : h, fps: p.video.fps, minDuration: d - 0.2, maxDuration: d + 0.2, lufs: -16, truePeak: -1 };
+      const spec: Spec = { width: preview ? w / 2 : w, height: preview ? h / 2 : h, fps: p.video.fps, minDuration: d - 0.2, maxDuration: d + 0.2, lufs: p.audio.mixLoudness?.integrated_lufs ?? -16, truePeak: p.audio.mixLoudness?.true_peak_dbtp ?? -1 };
       const outDir = path.join(ROOT, "previews", p.slug, preview ? "qa-preview" : "qa-final");
       const r = qa(file, spec, outDir, Number(a.every ?? 2));
       for (const c of r.checks) console.log(`${c.ok ? "PASS" : "FAIL"}  ${c.name.padEnd(22)} ${c.value}   (expected ${c.expected})`);
@@ -309,6 +318,11 @@ export async function run(argv: string[]) {
       const qaFile = path.join(ROOT, "previews", p.slug, "qa-final", "qa.json");
       const ok = fs.existsSync(qaFile) && JSON.parse(fs.readFileSync(qaFile, "utf8")).checks.every((c: { ok: boolean }) => c.ok);
       if (!ok) throw new Error("portrait export is blocked until the landscape master has passed QA (vs render <slug>)");
+      // a 9:16 cut is its own project (own read, timing, layouts, mix), e.g. nexus → nexus-reel
+      if (fs.existsSync(projPath(`${p.slug}-reel`))) {
+        await run(["render", `${p.slug}-reel`]);
+        return;
+      }
       const comp = `${p.composition.id}Portrait`;
       const rootSrc = fs.readFileSync(path.join(ROOT, "src/Root.tsx"), "utf8");
       if (!rootSrc.includes(`id="${comp}"`))

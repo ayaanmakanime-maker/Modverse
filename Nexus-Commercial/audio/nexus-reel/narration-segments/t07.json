@@ -1,0 +1,42 @@
+{
+  "key": "f9b0b4ed4f72",
+  "id": "t07",
+  "segments": [
+    "s07_connected",
+    "s07_sync"
+  ],
+  "text": "Everything connected. Everything in sync.",
+  "speed": 1.12,
+  "words": [
+    {
+      "w": "Everything",
+      "start": 0.0,
+      "end": 0.4116666666666666
+    },
+    {
+      "w": "connected",
+      "start": 0.4116666666666666,
+      "end": 0.9616666666666666
+    },
+    {
+      "w": "Everything",
+      "start": 1.0366666666666668,
+      "end": 1.4866666666666668
+    },
+    {
+      "w": "in",
+      "start": 1.4866666666666668,
+      "end": 1.6491666666666667
+    },
+    {
+      "w": "sync",
+      "start": 1.6491666666666667,
+      "end": 2.2616666666666667
+    }
+  ],
+  "asr": {
+    "heard": "Everything connected, everything in sync.",
+    "wer": 0.0,
+    "retries": 0
+  }
+}

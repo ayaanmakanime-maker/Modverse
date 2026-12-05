@@ -23,6 +23,7 @@ export function useScene() {
   const { tl, range } = ctx;
   return {
     f,
+    tl,
     dur: range.duration,
     /** local frame of a spoken word */
     w: (seg: string, word: number | string) => tl.word(seg, word) - range.from,

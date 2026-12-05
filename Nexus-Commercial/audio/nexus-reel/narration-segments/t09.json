@@ -1,0 +1,87 @@
+{
+  "key": "7e93e3b5a7a0",
+  "id": "t09",
+  "segments": [
+    "s09_because",
+    "s09_matters"
+  ],
+  "text": "Because productivity isn't about doing more. It's about making room for what actually matters.",
+  "speed": 1.12,
+  "words": [
+    {
+      "w": "Because",
+      "start": 0.0,
+      "end": 0.2872083333333333
+    },
+    {
+      "w": "productivity",
+      "start": 0.2872083333333333,
+      "end": 1.0997083333333335
+    },
+    {
+      "w": "isn't",
+      "start": 1.0997083333333335,
+      "end": 1.3747083333333334
+    },
+    {
+      "w": "about",
+      "start": 1.3747083333333334,
+      "end": 1.6997083333333334
+    },
+    {
+      "w": "doing",
+      "start": 1.6997083333333334,
+      "end": 2.0122083333333336
+    },
+    {
+      "w": "more",
+      "start": 2.0122083333333336,
+      "end": 2.3872083333333336
+    },
+    {
+      "w": "It's",
+      "start": 2.4872083333333332,
+      "end": 2.6247083333333334
+    },
+    {
+      "w": "about",
+      "start": 2.6247083333333334,
+      "end": 2.9122083333333335
+    },
+    {
+      "w": "making",
+      "start": 2.9122083333333335,
+      "end": 3.2747083333333333
+    },
+    {
+      "w": "room",
+      "start": 3.2747083333333333,
+      "end": 3.6122083333333332
+    },
+    {
+      "w": "for",
+      "start": 3.6122083333333332,
+      "end": 3.7372083333333332
+    },
+    {
+      "w": "what",
+      "start": 3.7372083333333332,
+      "end": 3.8872083333333336
+    },
+    {
+      "w": "actually",
+      "start": 3.8872083333333336,
+      "end": 4.312208333333333
+    },
+    {
+      "w": "matters",
+      "start": 4.312208333333333,
+      "end": 5.187208333333333
+    }
+  ],
+  "asr": {
+    "heard": "Because productivity isn't about doing more, it's about making room for what actually matters.",
+    "wer": 0.0,
+    "retries": 0
+  }
+}

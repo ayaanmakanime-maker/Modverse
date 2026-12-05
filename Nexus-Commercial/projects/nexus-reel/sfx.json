@@ -1,0 +1,1410 @@
+{
+ "_note": "Sound-design cue sheet for the reel. Anchors are spoken words (segment:word); offsets are frames at 30 fps. Gains are dB relative to each sound's -1 dBFS peak. Every sound is synthesised by engine/audio/sfx.py.",
+ "seed": 7,
+ "sfxBus_db": 4,
+ "sfxDuck_db": 3.5,
+ "reverbSend": 0.12,
+ "bed": {
+  "seed": 11,
+  "gain_db": -10,
+  "duck_db": 8,
+  "air_db": -26,
+  "fadeOut_s": 1.8,
+  "sections": [
+   {
+    "start": "frame:0",
+    "end": "s02_tasks:tasks",
+    "notes": [
+     "D2",
+     "A2",
+     "D3",
+     "F3"
+    ],
+    "cutoff": [
+     240,
+     420
+    ]
+   },
+   {
+    "start": "s02_tasks:tasks",
+    "end": "s04_meet:meet",
+    "endOffset_s": -0.5,
+    "notes": [
+     "D2",
+     "A2",
+     "D3",
+     "Eb3",
+     "F3"
+    ],
+    "cutoff": [
+     420,
+     1000
+    ],
+    "gain_db": 1
+   },
+   {
+    "start": "s04_meet:meet",
+    "end": "s06_actions:turn",
+    "notes": [
+     "D2",
+     "A2",
+     "D3",
+     "F#3",
+     "A3",
+     "E4"
+    ],
+    "cutoff": [
+     500,
+     1300
+    ]
+   },
+   {
+    "start": "s06_actions:turn",
+    "end": "s07_connected:everything",
+    "notes": [
+     "G2",
+     "D3",
+     "G3",
+     "B3",
+     "D4",
+     "E4"
+    ],
+    "cutoff": [
+     1300,
+     1600
+    ]
+   },
+   {
+    "start": "s07_connected:everything",
+    "end": "s08_switching:less",
+    "notes": [
+     "D2",
+     "A2",
+     "D3",
+     "F#3",
+     "A3",
+     "E4"
+    ],
+    "cutoff": [
+     1200,
+     1800
+    ]
+   },
+   {
+    "start": "s08_switching:less",
+    "end": "s08_clarity:more",
+    "notes": [
+     "D2",
+     "A2",
+     "D3"
+    ],
+    "cutoff": [
+     900,
+     500
+    ]
+   },
+   {
+    "start": "s08_clarity:more",
+    "end": "s09_because:because",
+    "notes": [
+     "D3",
+     "F#3",
+     "A3",
+     "E4",
+     "F#4"
+    ],
+    "cutoff": [
+     1600,
+     3200
+    ]
+   },
+   {
+    "start": "s09_because:because",
+    "end": "s09_matters:matters",
+    "notes": [
+     "D2",
+     "A2",
+     "D3",
+     "F3"
+    ],
+    "cutoff": [
+     300,
+     700
+    ]
+   },
+   {
+    "start": "s09_matters:matters",
+    "end": "end",
+    "notes": [
+     "D2",
+     "A2",
+     "D3",
+     "F#3",
+     "A3",
+     "E4"
+    ],
+    "cutoff": [
+     900,
+     520
+    ]
+   }
+  ]
+ },
+ "cues": [
+  {
+   "sfx": "riser",
+   "at": "s01_hard:hard",
+   "offset": 0,
+   "gain": -21,
+   "align": "end",
+   "args": {
+    "dur": 1.1,
+    "f0": 250,
+    "f1": 3500
+   }
+  },
+  {
+   "sfx": "impact",
+   "at": "s01_hard:hard",
+   "offset": 0,
+   "gain": -13,
+   "align": "start",
+   "args": {
+    "sub_hz": [
+     78,
+     46
+    ],
+    "bright": 0.45,
+    "verb": 0.3
+   }
+  },
+  {
+   "sfx": "whoosh",
+   "at": "s02_manage:but",
+   "offset": -8,
+   "gain": -23,
+   "align": "peak",
+   "args": {
+    "dur": 0.6,
+    "f0": 300,
+    "f1": 2200,
+    "f2": 500
+   }
+  },
+  {
+   "sfx": "swish",
+   "at": "s02_tasks:tasks",
+   "offset": -14,
+   "gain": -25,
+   "align": "start",
+   "args": {
+    "dur": 0.3,
+    "direction": -1
+   }
+  },
+  {
+   "sfx": "swish",
+   "at": "s02_tasks:tasks",
+   "offset": -6,
+   "gain": -26,
+   "align": "start",
+   "args": {
+    "dur": 0.25,
+    "f0": 1200,
+    "f1": 4200,
+    "direction": -1
+   }
+  },
+  {
+   "sfx": "pop",
+   "at": "s02_tasks:tasks",
+   "offset": 0,
+   "gain": -19,
+   "align": "start",
+   "args": {
+    "pitch": 430,
+    "pan_pos": -0.45
+   }
+  },
+  {
+   "sfx": "swish",
+   "at": "s02_meetings:meetings",
+   "offset": -6,
+   "gain": -26,
+   "align": "start",
+   "args": {
+    "dur": 0.25,
+    "f0": 1200,
+    "f1": 4200,
+    "direction": 1
+   }
+  },
+  {
+   "sfx": "pop",
+   "at": "s02_meetings:meetings",
+   "offset": 0,
+   "gain": -19,
+   "align": "start",
+   "args": {
+    "pitch": 520,
+    "pan_pos": 0.45
+   }
+  },
+  {
+   "sfx": "swish",
+   "at": "s02_data:data",
+   "offset": -6,
+   "gain": -26,
+   "align": "start",
+   "args": {
+    "dur": 0.25,
+    "f0": 1200,
+    "f1": 4200,
+    "direction": -1
+   }
+  },
+  {
+   "sfx": "pop",
+   "at": "s02_data:data",
+   "offset": 0,
+   "gain": -19,
+   "align": "start",
+   "args": {
+    "pitch": 470,
+    "pan_pos": -0.35
+   }
+  },
+  {
+   "sfx": "swish",
+   "at": "s02_ideas:ideas",
+   "offset": -6,
+   "gain": -26,
+   "align": "start",
+   "args": {
+    "dur": 0.25,
+    "f0": 1200,
+    "f1": 4200,
+    "direction": 1
+   }
+  },
+  {
+   "sfx": "pop",
+   "at": "s02_ideas:ideas",
+   "offset": 0,
+   "gain": -19,
+   "align": "start",
+   "args": {
+    "pitch": 600,
+    "pan_pos": 0.35
+   }
+  },
+  {
+   "sfx": "whoosh",
+   "at": "s03_scattered:scattered",
+   "offset": 4,
+   "gain": -17,
+   "align": "peak",
+   "args": {
+    "dur": 0.9,
+    "f0": 180,
+    "f1": 1800,
+    "f2": 400,
+    "width": 1.0
+   }
+  },
+  {
+   "sfx": "ticks",
+   "at": "s03_scattered:competing",
+   "offset": 0,
+   "gain": -27,
+   "align": "start",
+   "args": {
+    "n": 12,
+    "dur": 0.5
+   }
+  },
+  {
+   "sfx": "chime",
+   "at": "s03_scattered:competing",
+   "offset": 0,
+   "gain": -25,
+   "align": "start",
+   "args": {
+    "notes": [
+     1046.5,
+     1318.5
+    ],
+    "gap": 0.05,
+    "dur": 0.5,
+    "pan_pos": 0.6
+   }
+  },
+  {
+   "sfx": "chime",
+   "at": "s03_scattered:competing",
+   "offset": 9,
+   "gain": -25,
+   "align": "start",
+   "args": {
+    "notes": [
+     987.8,
+     1244.5
+    ],
+    "gap": 0.05,
+    "dur": 0.5,
+    "pan_pos": 0.5
+   }
+  },
+  {
+   "sfx": "chime",
+   "at": "s03_scattered:your",
+   "offset": 0,
+   "gain": -25,
+   "align": "start",
+   "args": {
+    "notes": [
+     1108.7,
+     1396.9
+    ],
+    "gap": 0.05,
+    "dur": 0.5,
+    "pan_pos": 0.65
+   }
+  },
+  {
+   "sfx": "chime",
+   "at": "s03_scattered:attention",
+   "offset": 2,
+   "gain": -25,
+   "align": "start",
+   "args": {
+    "notes": [
+     1174.7,
+     1480.0
+    ],
+    "gap": 0.05,
+    "dur": 0.5,
+    "pan_pos": 0.55
+   }
+  },
+  {
+   "sfx": "suck",
+   "at": "s04_meet:meet",
+   "offset": -4,
+   "gain": -15,
+   "align": "end",
+   "args": {
+    "dur": 0.85
+   }
+  },
+  {
+   "sfx": "swish",
+   "at": "s04_meet:nexus",
+   "offset": 0,
+   "gain": -21,
+   "align": "end",
+   "args": {
+    "dur": 0.4,
+    "f0": 900,
+    "f1": 5200,
+    "direction": -1
+   }
+  },
+  {
+   "sfx": "swish",
+   "at": "s04_meet:nexus",
+   "offset": 2,
+   "gain": -21,
+   "align": "end",
+   "args": {
+    "dur": 0.4,
+    "f0": 900,
+    "f1": 5200,
+    "direction": 1
+   }
+  },
+  {
+   "sfx": "swish",
+   "at": "s04_meet:nexus",
+   "offset": 4,
+   "gain": -21,
+   "align": "end",
+   "args": {
+    "dur": 0.4,
+    "f0": 900,
+    "f1": 5200,
+    "direction": -1
+   }
+  },
+  {
+   "sfx": "impact",
+   "at": "s04_meet:nexus",
+   "offset": 2,
+   "gain": -9,
+   "align": "start",
+   "args": {
+    "sub_hz": [
+     78,
+     46
+    ],
+    "bright": 1.0,
+    "verb": 0.32
+   }
+  },
+  {
+   "sfx": "shimmer",
+   "at": "s04_meet:nexus",
+   "offset": 3,
+   "gain": -21,
+   "align": "start",
+   "args": {
+    "dur": 1.6
+   }
+  },
+  {
+   "sfx": "whoosh",
+   "at": "s05_workspace:one",
+   "offset": -28,
+   "gain": -22,
+   "align": "start",
+   "args": {
+    "dur": 0.75,
+    "f0": 500,
+    "f1": 3200,
+    "f2": 900,
+    "peak": 0.7
+   }
+  },
+  {
+   "sfx": "whoosh",
+   "at": "s05_workspace:one",
+   "offset": -2,
+   "gain": -22,
+   "align": "start",
+   "args": {
+    "dur": 1.3,
+    "f0": 140,
+    "f1": 900,
+    "f2": 260,
+    "peak": 0.35,
+    "body": 0.6
+   }
+  },
+  {
+   "sfx": "ticks",
+   "at": "s05_workspace:intelligent",
+   "offset": 2,
+   "gain": -30,
+   "align": "start",
+   "args": {
+    "n": 10,
+    "dur": 0.6,
+    "f_lo": 5000,
+    "f_hi": 8000,
+    "spread": 0.3
+   }
+  },
+  {
+   "sfx": "pop",
+   "at": "s05_workspace:brings",
+   "offset": 4,
+   "gain": -18,
+   "align": "start",
+   "args": {
+    "pitch": 360,
+    "pan_pos": -0.5,
+    "dur": 0.2
+   }
+  },
+  {
+   "sfx": "pop",
+   "at": "s05_workspace:brings",
+   "offset": 12,
+   "gain": -18,
+   "align": "start",
+   "args": {
+    "pitch": 400,
+    "pan_pos": 0.5,
+    "dur": 0.2
+   }
+  },
+  {
+   "sfx": "pop",
+   "at": "s05_workspace:everything",
+   "offset": 8,
+   "gain": -18,
+   "align": "start",
+   "args": {
+    "pitch": 340,
+    "pan_pos": -0.5,
+    "dur": 0.2
+   }
+  },
+  {
+   "sfx": "pop",
+   "at": "s05_workspace:everything",
+   "offset": 16,
+   "gain": -18,
+   "align": "start",
+   "args": {
+    "pitch": 420,
+    "pan_pos": 0.5,
+    "dur": 0.2
+   }
+  },
+  {
+   "sfx": "pop",
+   "at": "s05_workspace:everything",
+   "offset": 22,
+   "gain": -18,
+   "align": "start",
+   "args": {
+    "pitch": 380,
+    "pan_pos": 0.0,
+    "dur": 0.2
+   }
+  },
+  {
+   "sfx": "chime",
+   "at": "s05_workspace:together",
+   "offset": 6,
+   "gain": -22,
+   "align": "start",
+   "args": {
+    "notes": [
+     587.3,
+     880.0
+    ],
+    "gap": 0.08,
+    "dur": 1.0
+   }
+  },
+  {
+   "sfx": "whoosh",
+   "at": "s06_actions:turn",
+   "offset": -22,
+   "gain": -15,
+   "align": "start",
+   "args": {
+    "dur": 0.8,
+    "f0": 250,
+    "f1": 2600,
+    "f2": 3200,
+    "peak": 0.95,
+    "body": 0.5
+   }
+  },
+  {
+   "sfx": "shimmer",
+   "at": "s06_actions:turn",
+   "offset": 2,
+   "gain": -29,
+   "align": "start",
+   "args": {
+    "dur": 1.2,
+    "root_hz": 1568.0
+   }
+  },
+  {
+   "sfx": "tick",
+   "at": "s06_actions:conversations",
+   "offset": 2,
+   "gain": -24,
+   "align": "start",
+   "args": {
+    "pitch": 6200,
+    "pan_pos": -0.2
+   }
+  },
+  {
+   "sfx": "tick",
+   "at": "s06_actions:conversations",
+   "offset": 10,
+   "gain": -24,
+   "align": "start",
+   "args": {
+    "pitch": 5800,
+    "pan_pos": -0.2
+   }
+  },
+  {
+   "sfx": "tick",
+   "at": "s06_actions:conversations",
+   "offset": 18,
+   "gain": -24,
+   "align": "start",
+   "args": {
+    "pitch": 5400,
+    "pan_pos": -0.2
+   }
+  },
+  {
+   "sfx": "pop",
+   "at": "s06_actions:actions",
+   "offset": 2,
+   "gain": -19,
+   "align": "start",
+   "args": {
+    "pitch": 820,
+    "pan_pos": 0.0
+   }
+  },
+  {
+   "sfx": "pop",
+   "at": "s06_actions:actions",
+   "offset": 8,
+   "gain": -19,
+   "align": "start",
+   "args": {
+    "pitch": 900,
+    "pan_pos": 0.0
+   }
+  },
+  {
+   "sfx": "pop",
+   "at": "s06_actions:actions",
+   "offset": 14,
+   "gain": -19,
+   "align": "start",
+   "args": {
+    "pitch": 980,
+    "pan_pos": 0.0
+   }
+  },
+  {
+   "sfx": "whoosh",
+   "at": "s06_insights:transform",
+   "offset": -4,
+   "gain": -14,
+   "align": "peak",
+   "args": {
+    "dur": 0.7,
+    "f0": 400,
+    "f1": 3200,
+    "f2": 700,
+    "direction": -1,
+    "peak": 0.55
+   }
+  },
+  {
+   "sfx": "ticks",
+   "at": "s06_insights:data",
+   "offset": -2,
+   "gain": -21,
+   "align": "start",
+   "args": {
+    "n": 24,
+    "dur": 0.75,
+    "f_lo": 3800,
+    "f_hi": 7000
+   }
+  },
+  {
+   "sfx": "rise_pops",
+   "at": "s06_insights:data",
+   "offset": 14,
+   "gain": -19,
+   "align": "start",
+   "args": {
+    "n": 8,
+    "dur": 0.26,
+    "f0": 520,
+    "f1": 1040
+   }
+  },
+  {
+   "sfx": "chime",
+   "at": "s06_insights:insights",
+   "offset": 2,
+   "gain": -22,
+   "align": "start",
+   "args": {
+    "notes": [
+     880.0,
+     1318.5
+    ],
+    "gap": 0.07,
+    "dur": 0.8
+   }
+  },
+  {
+   "sfx": "whoosh",
+   "at": "s06_automate:automate",
+   "offset": -13,
+   "gain": -14,
+   "align": "peak",
+   "args": {
+    "dur": 0.7,
+    "f0": 400,
+    "f1": 3200,
+    "f2": 700,
+    "direction": -1,
+    "peak": 0.55
+   }
+  },
+  {
+   "sfx": "toggle",
+   "at": "s06_automate:automate",
+   "offset": 2,
+   "gain": -11,
+   "align": "start"
+  },
+  {
+   "sfx": "pop",
+   "at": "s06_automate:automate",
+   "offset": 20,
+   "gain": -20,
+   "align": "start",
+   "args": {
+    "pitch": 700,
+    "dur": 0.18
+   }
+  },
+  {
+   "sfx": "pop",
+   "at": "s06_automate:automate",
+   "offset": 27,
+   "gain": -20,
+   "align": "start",
+   "args": {
+    "pitch": 790,
+    "dur": 0.18
+   }
+  },
+  {
+   "sfx": "pop",
+   "at": "s06_automate:automate",
+   "offset": 34,
+   "gain": -20,
+   "align": "start",
+   "args": {
+    "pitch": 880,
+    "dur": 0.18
+   }
+  },
+  {
+   "sfx": "pop",
+   "at": "s06_automate:automate",
+   "offset": 41,
+   "gain": -20,
+   "align": "start",
+   "args": {
+    "pitch": 990,
+    "dur": 0.18
+   }
+  },
+  {
+   "sfx": "chime",
+   "at": "s06_automate:down",
+   "offset": -2,
+   "gain": -19,
+   "align": "start",
+   "args": {
+    "notes": [
+     1174.7,
+     1568.0
+    ],
+    "gap": 0.07,
+    "dur": 1.0
+   }
+  },
+  {
+   "sfx": "whoosh",
+   "at": "s07_connected:everything",
+   "offset": -6,
+   "gain": -16,
+   "align": "peak",
+   "args": {
+    "dur": 0.9,
+    "f0": 200,
+    "f1": 1500,
+    "f2": 300,
+    "peak": 0.5,
+    "body": 0.5
+   }
+  },
+  {
+   "sfx": "swish",
+   "at": "s07_connected:connected",
+   "offset": -2,
+   "gain": -27,
+   "align": "start",
+   "args": {
+    "dur": 0.3,
+    "f0": 2500,
+    "f1": 7000,
+    "direction": -1
+   }
+  },
+  {
+   "sfx": "swish",
+   "at": "s07_connected:connected",
+   "offset": 1,
+   "gain": -27,
+   "align": "start",
+   "args": {
+    "dur": 0.3,
+    "f0": 2500,
+    "f1": 7000,
+    "direction": 1
+   }
+  },
+  {
+   "sfx": "swish",
+   "at": "s07_connected:connected",
+   "offset": 4,
+   "gain": -27,
+   "align": "start",
+   "args": {
+    "dur": 0.3,
+    "f0": 2500,
+    "f1": 7000,
+    "direction": -1
+   }
+  },
+  {
+   "sfx": "swish",
+   "at": "s07_connected:connected",
+   "offset": 7,
+   "gain": -27,
+   "align": "start",
+   "args": {
+    "dur": 0.3,
+    "f0": 2500,
+    "f1": 7000,
+    "direction": 1
+   }
+  },
+  {
+   "sfx": "swish",
+   "at": "s07_connected:connected",
+   "offset": 10,
+   "gain": -27,
+   "align": "start",
+   "args": {
+    "dur": 0.3,
+    "f0": 2500,
+    "f1": 7000,
+    "direction": -1
+   }
+  },
+  {
+   "sfx": "swish",
+   "at": "s07_connected:connected",
+   "offset": 13,
+   "gain": -27,
+   "align": "start",
+   "args": {
+    "dur": 0.3,
+    "f0": 2500,
+    "f1": 7000,
+    "direction": 1
+   }
+  },
+  {
+   "sfx": "riser",
+   "at": "s07_sync:sync",
+   "offset": 0,
+   "gain": -19,
+   "align": "end",
+   "args": {
+    "dur": 0.65,
+    "f0": 600,
+    "f1": 7000
+   }
+  },
+  {
+   "sfx": "impact",
+   "at": "s07_sync:sync",
+   "offset": 0,
+   "gain": -14,
+   "align": "start",
+   "args": {
+    "sub_hz": [
+     82,
+     46
+    ],
+    "bright": 0.35,
+    "verb": 0.35
+   }
+  },
+  {
+   "sfx": "shimmer",
+   "at": "s07_sync:sync",
+   "offset": 1,
+   "gain": -19,
+   "align": "start",
+   "args": {
+    "dur": 1.4
+   }
+  },
+  {
+   "sfx": "whoosh",
+   "at": "s07_sync:sync",
+   "offset": 8,
+   "gain": -19,
+   "align": "start",
+   "args": {
+    "dur": 0.95,
+    "f0": 220,
+    "f1": 2400,
+    "f2": 3400,
+    "peak": 0.95,
+    "body": 0.4
+   }
+  },
+  {
+   "sfx": "tick",
+   "at": "s08_switching:less",
+   "offset": -6,
+   "gain": -23,
+   "align": "start",
+   "args": {
+    "pitch": 4200,
+    "pan_pos": 0.0
+   }
+  },
+  {
+   "sfx": "tick",
+   "at": "s08_switching:less",
+   "offset": -3,
+   "gain": -23,
+   "align": "start",
+   "args": {
+    "pitch": 4200,
+    "pan_pos": 0.0
+   }
+  },
+  {
+   "sfx": "tick",
+   "at": "s08_switching:less",
+   "offset": 0,
+   "gain": -23,
+   "align": "start",
+   "args": {
+    "pitch": 4200,
+    "pan_pos": 0.0
+   }
+  },
+  {
+   "sfx": "tick",
+   "at": "s08_switching:less",
+   "offset": 2,
+   "gain": -23,
+   "align": "start",
+   "args": {
+    "pitch": 4200,
+    "pan_pos": 0.0
+   }
+  },
+  {
+   "sfx": "tick",
+   "at": "s08_switching:less",
+   "offset": 4,
+   "gain": -23,
+   "align": "start",
+   "args": {
+    "pitch": 4200,
+    "pan_pos": 0.0
+   }
+  },
+  {
+   "sfx": "tick",
+   "at": "s08_switching:less",
+   "offset": 6,
+   "gain": -23,
+   "align": "start",
+   "args": {
+    "pitch": 4200,
+    "pan_pos": 0.0
+   }
+  },
+  {
+   "sfx": "tick",
+   "at": "s08_switching:less",
+   "offset": 8,
+   "gain": -23,
+   "align": "start",
+   "args": {
+    "pitch": 4200,
+    "pan_pos": 0.0
+   }
+  },
+  {
+   "sfx": "tick",
+   "at": "s08_switching:less",
+   "offset": 9,
+   "gain": -23,
+   "align": "start",
+   "args": {
+    "pitch": 4200,
+    "pan_pos": 0.0
+   }
+  },
+  {
+   "sfx": "tick",
+   "at": "s08_switching:less",
+   "offset": 10,
+   "gain": -23,
+   "align": "start",
+   "args": {
+    "pitch": 4200,
+    "pan_pos": 0.0
+   }
+  },
+  {
+   "sfx": "tick",
+   "at": "s08_switching:less",
+   "offset": 11,
+   "gain": -23,
+   "align": "start",
+   "args": {
+    "pitch": 4200,
+    "pan_pos": 0.0
+   }
+  },
+  {
+   "sfx": "tick",
+   "at": "s08_switching:less",
+   "offset": 12,
+   "gain": -23,
+   "align": "start",
+   "args": {
+    "pitch": 4200,
+    "pan_pos": 0.0
+   }
+  },
+  {
+   "sfx": "tick",
+   "at": "s08_switching:less",
+   "offset": 13,
+   "gain": -23,
+   "align": "start",
+   "args": {
+    "pitch": 4200,
+    "pan_pos": 0.0
+   }
+  },
+  {
+   "sfx": "suck",
+   "at": "s08_switching:switching",
+   "offset": 12,
+   "gain": -19,
+   "align": "end",
+   "args": {
+    "dur": 0.45
+   }
+  },
+  {
+   "sfx": "impact",
+   "at": "s08_switching:switching",
+   "offset": 8,
+   "gain": -19,
+   "align": "start",
+   "args": {
+    "sub_hz": [
+     96,
+     52
+    ],
+    "bright": 0.6,
+    "verb": 0.2
+   }
+  },
+  {
+   "sfx": "pop",
+   "at": "s08_noise:less",
+   "offset": -8,
+   "gain": -26,
+   "align": "start",
+   "args": {
+    "pitch": 1000,
+    "pan_pos": -0.3,
+    "dur": 0.12
+   }
+  },
+  {
+   "sfx": "pop",
+   "at": "s08_noise:less",
+   "offset": -7,
+   "gain": -26,
+   "align": "start",
+   "args": {
+    "pitch": 1060,
+    "pan_pos": -0.18,
+    "dur": 0.12
+   }
+  },
+  {
+   "sfx": "pop",
+   "at": "s08_noise:less",
+   "offset": -5,
+   "gain": -26,
+   "align": "start",
+   "args": {
+    "pitch": 1120,
+    "pan_pos": -0.06,
+    "dur": 0.12
+   }
+  },
+  {
+   "sfx": "pop",
+   "at": "s08_noise:less",
+   "offset": -4,
+   "gain": -26,
+   "align": "start",
+   "args": {
+    "pitch": 1180,
+    "pan_pos": 0.06,
+    "dur": 0.12
+   }
+  },
+  {
+   "sfx": "pop",
+   "at": "s08_noise:less",
+   "offset": -2,
+   "gain": -26,
+   "align": "start",
+   "args": {
+    "pitch": 1240,
+    "pan_pos": 0.18,
+    "dur": 0.12
+   }
+  },
+  {
+   "sfx": "pop",
+   "at": "s08_noise:less",
+   "offset": -1,
+   "gain": -26,
+   "align": "start",
+   "args": {
+    "pitch": 1300,
+    "pan_pos": 0.3,
+    "dur": 0.12
+   }
+  },
+  {
+   "sfx": "swish",
+   "at": "s08_noise:noise",
+   "offset": -6,
+   "gain": -21,
+   "align": "start",
+   "args": {
+    "dur": 0.55,
+    "f0": 3000,
+    "f1": 9000
+   }
+  },
+  {
+   "sfx": "chime",
+   "at": "s08_noise:noise",
+   "offset": 2,
+   "gain": -20,
+   "align": "start",
+   "args": {
+    "notes": [
+     659.3,
+     987.8
+    ],
+    "gap": 0.08,
+    "dur": 0.9
+   }
+  },
+  {
+   "sfx": "riser",
+   "at": "s08_clarity:clarity",
+   "offset": 2,
+   "gain": -18,
+   "align": "end",
+   "args": {
+    "dur": 0.8,
+    "f0": 1200,
+    "f1": 9000,
+    "tone": false
+   }
+  },
+  {
+   "sfx": "shimmer",
+   "at": "s08_clarity:clarity",
+   "offset": 0,
+   "gain": -14,
+   "align": "start",
+   "args": {
+    "dur": 2.0,
+    "root_hz": 1174.7
+   }
+  },
+  {
+   "sfx": "impact",
+   "at": "s09_because:because",
+   "offset": -3,
+   "gain": -15,
+   "align": "start",
+   "args": {
+    "sub_hz": [
+     78,
+     46
+    ],
+    "bright": 0.15,
+    "verb": 0.4
+   }
+  },
+  {
+   "sfx": "tick",
+   "at": "s09_because:more",
+   "offset": 2,
+   "gain": -25,
+   "align": "start",
+   "args": {
+    "pitch": 3200,
+    "pan_pos": 0.0
+   }
+  },
+  {
+   "sfx": "tick",
+   "at": "s09_because:more",
+   "offset": 3,
+   "gain": -27,
+   "align": "start",
+   "args": {
+    "pitch": 2950,
+    "pan_pos": 0.0
+   }
+  },
+  {
+   "sfx": "tick",
+   "at": "s09_because:more",
+   "offset": 4,
+   "gain": -29,
+   "align": "start",
+   "args": {
+    "pitch": 2700,
+    "pan_pos": 0.0
+   }
+  },
+  {
+   "sfx": "tick",
+   "at": "s09_because:more",
+   "offset": 5,
+   "gain": -31,
+   "align": "start",
+   "args": {
+    "pitch": 2450,
+    "pan_pos": 0.0
+   }
+  },
+  {
+   "sfx": "tick",
+   "at": "s09_because:more",
+   "offset": 7,
+   "gain": -33,
+   "align": "start",
+   "args": {
+    "pitch": 2200,
+    "pan_pos": 0.0
+   }
+  },
+  {
+   "sfx": "suck",
+   "at": "s09_because:more",
+   "offset": 14,
+   "gain": -21,
+   "align": "end",
+   "args": {
+    "dur": 0.3
+   }
+  },
+  {
+   "sfx": "whoosh",
+   "at": "s09_matters:room",
+   "offset": 0,
+   "gain": -23,
+   "align": "start",
+   "args": {
+    "dur": 0.9,
+    "f0": 200,
+    "f1": 900,
+    "f2": 300,
+    "peak": 0.4,
+    "body": 0.0
+   }
+  },
+  {
+   "sfx": "swell",
+   "at": "s09_matters:matters",
+   "offset": -6,
+   "gain": -13,
+   "align": "start",
+   "args": {
+    "dur": 2.6
+   }
+  },
+  {
+   "sfx": "riser",
+   "at": "s10_nexus:nexus",
+   "offset": 0,
+   "gain": -21,
+   "align": "end",
+   "args": {
+    "dur": 1.2,
+    "f0": 250,
+    "f1": 5000
+   }
+  },
+  {
+   "sfx": "impact",
+   "at": "s10_nexus:nexus",
+   "offset": 0,
+   "gain": -12,
+   "align": "start",
+   "args": {
+    "sub_hz": [
+     78,
+     46
+    ],
+    "bright": 0.9,
+    "verb": 0.4
+   }
+  },
+  {
+   "sfx": "shimmer",
+   "at": "s10_nexus:nexus",
+   "offset": 2,
+   "gain": -16,
+   "align": "start",
+   "args": {
+    "dur": 2.4
+   }
+  },
+  {
+   "sfx": "whoosh",
+   "at": "s10_nexus:nexus",
+   "offset": 2,
+   "gain": -23,
+   "align": "start",
+   "args": {
+    "dur": 0.6,
+    "f0": 800,
+    "f1": 4000,
+    "f2": 1500,
+    "peak": 0.4,
+    "direction": 1
+   }
+  },
+  {
+   "sfx": "chime",
+   "at": "s10_tagline:differently",
+   "offset": 2,
+   "gain": -20,
+   "align": "start",
+   "args": {
+    "notes": [
+     587.3,
+     880.0,
+     1174.7
+    ],
+    "gap": 0.09,
+    "dur": 1.6
+   }
+  }
+ ]
+}

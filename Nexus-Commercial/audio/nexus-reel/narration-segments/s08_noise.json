@@ -1,0 +1,26 @@
+{
+  "key": "0f5f79bbf4c0",
+  "id": "s08_noise",
+  "segments": [
+    "s08_noise"
+  ],
+  "text": "Less noise.",
+  "speed": 1.18,
+  "words": [
+    {
+      "w": "Less",
+      "start": 0.0,
+      "end": 0.185625
+    },
+    {
+      "w": "noise",
+      "start": 0.185625,
+      "end": 0.760625
+    }
+  ],
+  "asr": {
+    "heard": "less noise.",
+    "wer": 0.0,
+    "retries": 0
+  }
+}

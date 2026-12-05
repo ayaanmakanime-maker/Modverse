@@ -1,5 +1,5 @@
 import React, { createContext, useContext } from "react";
-import { AbsoluteFill } from "remotion";
+import { AbsoluteFill, useVideoConfig } from "remotion";
 import { Camera, DEFAULT_CAMERA, dofBlur, project, Vec3, viewAngles } from "./camera25d";
 
 type SpaceCtx = { cam: Camera; focus: number; aperture: number; maxBlur: number; W: number; H: number };
@@ -15,11 +15,14 @@ export const Space: React.FC<{
   maxBlur?: number;
   children: React.ReactNode;
   style?: React.CSSProperties;
-}> = ({ camera, focus = 1000, aperture = 0.01, maxBlur = 14, children, style }) => (
-  <Ctx.Provider value={{ cam: camera, focus, aperture, maxBlur, W: 1920, H: 1080 }}>
-    <AbsoluteFill style={{ overflow: "hidden", ...style }}>{children}</AbsoluteFill>
-  </Ctx.Provider>
-);
+}> = ({ camera, focus = 1000, aperture = 0.01, maxBlur = 14, children, style }) => {
+  const { width: W, height: H } = useVideoConfig();
+  return (
+    <Ctx.Provider value={{ cam: camera, focus, aperture, maxBlur, W, H }}>
+      <AbsoluteFill style={{ overflow: "hidden", ...style }}>{children}</AbsoluteFill>
+    </Ctx.Provider>
+  );
+};
 
 /**
  * A planar layer positioned in world space. Rendered at its native pixel size and scaled by the
@@ -40,8 +43,8 @@ export const Layer3D: React.FC<{
   children: React.ReactNode;
   style?: React.CSSProperties;
 }> = ({ at, w, h, yaw = 0, pitch = 0, roll = 0, opacity = 1, extraBlur = 0, noDof, children, style }) => {
-  const { cam, focus, aperture, maxBlur } = useSpace();
-  const p = project(cam, at);
+  const { cam, focus, aperture, maxBlur, W, H } = useSpace();
+  const p = project(cam, at, W, H);
   if (!p.visible || opacity <= 0.001) return null;
   const va = viewAngles(cam);
   const effYaw = yaw - (va.yaw * 180) / Math.PI;

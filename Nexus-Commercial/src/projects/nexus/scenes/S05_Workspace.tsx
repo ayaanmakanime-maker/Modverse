@@ -5,6 +5,7 @@ import { ease } from "../../../engine/motion/easing";
 import { keys, lerp, tween } from "../../../engine/motion/interp";
 import { drift } from "../../../engine/motion/noise";
 import { useScene } from "../../../engine/scene/SceneContext";
+import { pf, useFormat } from "../../../engine/scene/format";
 import { APP_H, APP_W, NexusApp } from "../ui/NexusApp";
 
 /**
@@ -17,6 +18,8 @@ import { APP_H, APP_W, NexusApp } from "../ui/NexusApp";
 const LOGO_APP: [number, number] = [37, 85];
 const K0 = 3.0;
 export const S05_START = { logo: [330, 250] as [number, number], logoPx: 22 * K0, k: K0 };
+/** Where the sidebar logo sits on screen when S05 opens (S04's match move lands here). */
+export const s05Start = (portrait: boolean) => ({ ...S05_START, logo: (portrait ? [170, 560] : S05_START.logo) as [number, number] });
 
 const centerFor = (screen: [number, number], appPt: [number, number], k: number): [number, number] => [
   screen[0] - k * (appPt[0] - APP_W / 2),
@@ -25,6 +28,8 @@ const centerFor = (screen: [number, number], appPt: [number, number], k: number)
 
 export const S05Workspace: React.FC = () => {
   const { f, w, dur } = useScene();
+  const { portrait: P, cx: FX, cy: FY } = useFormat();
+  const START = s05Start(P);
   const S = "s05_workspace";
   const fInt = w(S, "intelligent");
   const fWork = w(S, "workspace");
@@ -34,22 +39,30 @@ export const S05Workspace: React.FC = () => {
   const pushAt = dur - 24;
 
   // camera (expressed as app centre on screen + scale + tilt)
-  const c0 = centerFor(S05_START.logo, LOGO_APP, K0);
-  const c1: [number, number] = [960, 556];
-  const k1 = 0.9;
+  const c0 = centerFor(START.logo, LOGO_APP, K0);
+  // portrait: the 1600-wide app can't fit a 1080 frame at a readable size, so the camera frames the
+  // main column + AI panel, then drifts left to the modules as they dock
+  const k1 = pf(P, 0.9, 1.1);
+  const c1: [number, number] = P
+    ? (() => {
+        const a = centerFor([FX, FY], [1080, 470], k1), b = centerFor([FX, FY], [748, 520], k1);
+        const d = tween(f, fBrings - 8, fEvery + 6, 0, 1, ease.cinematic);
+        return [lerp(a[0], b[0], d), lerp(a[1], b[1], d)];
+      })()
+    : [960, 556];
   const pb = tween(f, 4, fWork + 22, 0, 1, ease.cinematic);
   const settle = tween(f, fWork + 22, pushAt, 0, 1, ease.linear);
   let k = lerp(K0, k1, pb) * (1 + settle * 0.035);
   let cx = lerp(c0[0], c1[0], pb) + drift(f, 11, 0.01) * 6;
   let cy = lerp(c0[1], c1[1], pb) + drift(f, 12, 0.01) * 5;
-  const rx = lerp(0, 9, pb) - settle * 2.5;
-  const ry = lerp(0, -10, pb) + settle * 4;
+  const rx = lerp(0, pf(P, 9, 7), pb) - settle * 2.5;
+  const ry = lerp(0, pf(P, -10, -6), pb) + settle * 4;
   // final push into the meetings card (today's design review)
   const push = tween(f, pushAt, dur, 0, 1, ease.expoIn);
   const meetPt: [number, number] = [1032, 385];
   if (push > 0) {
     const kp = lerp(k, 3.4, push);
-    const cp = centerFor([960, 540], meetPt, kp);
+    const cp = centerFor([FX, P ? FY : 540], meetPt, kp);
     cx = lerp(cx, cp[0], push);
     cy = lerp(cy, cp[1], push);
     k = kp;

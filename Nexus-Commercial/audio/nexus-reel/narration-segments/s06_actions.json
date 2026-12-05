@@ -1,0 +1,36 @@
+{
+  "key": "b97157247233",
+  "id": "s06_actions",
+  "segments": [
+    "s06_actions"
+  ],
+  "text": "Turn conversations into actions.",
+  "speed": 1.14,
+  "words": [
+    {
+      "w": "Turn",
+      "start": 0.0,
+      "end": 0.186625
+    },
+    {
+      "w": "conversations",
+      "start": 0.186625,
+      "end": 0.7991250000000001
+    },
+    {
+      "w": "into",
+      "start": 0.7991250000000001,
+      "end": 1.0366250000000001
+    },
+    {
+      "w": "actions",
+      "start": 1.0366250000000001,
+      "end": 1.836625
+    }
+  ],
+  "asr": {
+    "heard": "Turn conversations into actions.",
+    "wer": 0.0,
+    "retries": 0
+  }
+}

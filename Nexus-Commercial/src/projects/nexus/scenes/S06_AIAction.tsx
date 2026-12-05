@@ -7,6 +7,7 @@ import { keys, lerp, tween } from "../../../engine/motion/interp";
 import { drift } from "../../../engine/motion/noise";
 import { Avatar, Checkbox, Chip, CropMarks, Cursor, Icon, Toggle } from "../../../engine/product/kit";
 import { useScene } from "../../../engine/scene/SceneContext";
+import { useFormat } from "../../../engine/scene/format";
 import { MotionBlur } from "../../../engine/transitions";
 import { CountUp } from "../../../engine/typography/Words";
 import { FONTS } from "../../../engine/typography/fonts";
@@ -90,10 +91,12 @@ const bez = (p0: number[], p1: number[], p2: number[], p3: number[], t: number) 
 };
 
 /* ------------------------------------------------------------------ bay 1 */
-const Bay1: React.FC<{ f: number; t: Record<string, number> }> = ({ f, t }) => {
-  const TX = 150, TY = 200, TW = 800;
+type BayProps = { f: number; t: Record<string, number>; P: boolean; W: number; H: number };
+/* Portrait (9:16): each bay's two cards stack vertically and connectors loop through the side margin. */
+const Bay1: React.FC<BayProps> = ({ f, t, P, W, H }) => {
+  const TX = P ? 140 : 150, TY = P ? 355 : 200, TW = 800;
   const rowY = (i: number) => TY + 128 + i * 118;
-  const AX = 1050, AY = 300, AW = 720;
+  const AX = P ? 180 : 1050, AY = P ? 1010 : 300, AW = 720;
   const actY = (j: number) => AY + 110 + j * 96 + 40;
   const hlRows = [0, 2, 3];
   const scan = tween(f, t.turn + 2, t.turn + 34, 0, 1, ease.quadInOut);
@@ -160,10 +163,10 @@ const Bay1: React.FC<{ f: number; t: Record<string, number> }> = ({ f, t }) => {
         )}
       </Card>
       {/* highlight → task connectors */}
-      <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
+      <svg width={W} height={H} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
         {hlRows.map((r, j) => {
-          const p0 = [TX + TW - 30, rowY(r) - 20], p3 = [AX - 6, actY(j)];
-          const p1 = [p0[0] + 120, p0[1]], p2 = [p3[0] - 140, p3[1]];
+          const p0 = [TX + TW - 30, rowY(r) - 20], p3 = P ? [AX + AW + 6, actY(j)] : [AX - 6, actY(j)];
+          const p1 = [p0[0] + (P ? 60 : 120), p0[1]], p2 = [p3[0] + (P ? 100 : -140), p3[1]];
           const d = `M ${p0[0]} ${p0[1]} C ${p1[0]} ${p1[1]}, ${p2[0]} ${p2[1]}, ${p3[0]} ${p3[1]}`;
           const dp = tween(f, t.into + j * 4, t.into + 16 + j * 4, 0, 1, ease.cubicOut);
           const fade = 1 - tween(f, t.actions + 30, t.actions + 46, 0, 1);
@@ -219,27 +222,30 @@ const Bay1: React.FC<{ f: number; t: Record<string, number> }> = ({ f, t }) => {
 
 /* ------------------------------------------------------------------ bay 2 */
 const BARS = [41, 44, 43, 49, 53, 55, 61, 66];
-const Bay2: React.FC<{ f: number; t: Record<string, number> }> = ({ f, t }) => {
-  const TX = 130, TY = 190, TW = 820;
+const Bay2: React.FC<BayProps> = ({ f, t, P, W, H }) => {
+  const TX = 130, TY = P ? 355 : 190, TW = 820;
+  const rows = P ? 6 : RAW_ROWS.length; // portrait shows a shorter slice of the table
   const cellX = [24, 150, 300, 438, 548, 688];
   const rowH = 40;
   const tableTop = TY + 100 + 46;
   // chart geometry
-  const CX = 1040, CY = 210, CW = 760, CH = 660;
+  const CX = P ? 160 : 1040, CY = P ? 790 : 210, CW = 760, CH = 660;
   const plot = { x: CX + 60, y: CY + 300, w: 640, h: 270 };
   const bw = plot.w / (BARS.length + (BARS.length - 1) * 0.5);
   const barX = (k: number) => plot.x + k * bw * 1.5;
   const maxV = 70;
   const dataAt = t.data;
-  const scanRow = Math.floor(tween(f, t.complex - 6, t.complex + 16, 0, 13, ease.linear));
+  const scanRow = Math.floor(tween(f, t.complex - 6, t.complex + 16, 0, rows, ease.linear));
   const scanOn = f >= t.complex - 6 && f <= t.complex + 18;
-  const cellsFade = tween(f, dataAt + 2, dataAt + 26, 0, 1, ease.quadInOut);
-  const barsP = tween(f, dataAt + 26, dataAt + 40, 0, 1, ease.cubicOut);
-  const dots = RAW_ROWS.flatMap((row, r) => [3, 4, 5].map((c) => ({ r, c })));
+  const T = t.tight === 1;
+  const cellsFade = tween(f, dataAt + 2, dataAt + (T ? 18 : 26), 0, 1, ease.quadInOut);
+  const barsAt = dataAt + (T ? 14 : 24);
+  const barsP = tween(f, dataAt + (T ? 18 : 26), dataAt + (T ? 30 : 40), 0, 1, ease.cubicOut);
+  const dots = RAW_ROWS.slice(0, rows).flatMap((row, r) => [3, 4, 5].map((c) => ({ r, c })));
   const insightP = tween(f, t.clear - 2, t.clear + 14, 0, 1, ease.expoOut);
   return (
     <>
-      <Card x={TX} y={TY} w={TW} h={700} style={{ background: "#FDFCFF" }}>
+      <Card x={TX} y={TY} w={TW} h={P ? 400 : 700} style={{ background: "#FDFCFF" }}>
         <Header icon="sheet" title="events_export.csv" meta="13 of 48,210 rows · 6 columns" right={<Chip bg="#F1EEF7" color={C.lMuted} style={{ fontSize: 13, padding: "4px 9px" }}>Raw data</Chip>} />
         <div style={{ position: "relative", padding: "14px 0 0" }}>
           <div style={{ display: "flex", padding: "0 24px", height: 32, alignItems: "center" }}>
@@ -297,16 +303,16 @@ const Bay2: React.FC<{ f: number; t: Record<string, number> }> = ({ f, t }) => {
       </Card>
       {/* bars grow from the landed points */}
       <div style={{ position: "absolute", left: plot.x, top: plot.y }}>
-        <BarChart data={BARS} w={plot.w} h={plot.h} at={dataAt + 24} step={2} dur={16} max={maxV} gap={0.5} radius={6} colors={(k) => (k === BARS.length - 1 ? C.primary : "rgba(172,116,255,0.45)")} />
+        <BarChart data={BARS} w={plot.w} h={plot.h} at={barsAt} step={T ? 1 : 2} dur={T ? 12 : 16} max={maxV} gap={0.5} radius={6} colors={(k) => (k === BARS.length - 1 ? C.primary : "rgba(172,116,255,0.45)")} />
       </div>
       <div style={{ position: "absolute", left: plot.x, top: plot.y }}>
-        <LineChart data={BARS.map((v) => v + 4)} w={plot.w} h={plot.h} at={t.insights} dur={28} min={0} max={maxV} color={C.primaryDeep} width={3} pad={bw / 2} />
+        <LineChart data={BARS.map((v) => v + 4)} w={plot.w} h={plot.h} at={t.insights} dur={T ? 16 : 28} min={0} max={maxV} color={C.primaryDeep} width={3} pad={bw / 2} />
       </div>
       {/* data points in flight: table cells → bars */}
-      <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
+      <svg width={W} height={H} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
         {dots.map(({ r, c }, i) => {
-          const start = dataAt - 2 + i * 0.55;
-          const p = tween(f, start, start + 22, 0, 1, ease.cinematic);
+          const start = dataAt - 2 + i * (T ? 0.4 : 0.55);
+          const p = tween(f, start, start + (T ? 16 : 22), 0, 1, ease.cinematic);
           if (p <= 0 || barsP >= 1) return null;
           const k = i % BARS.length;
           const stack = Math.floor(i / BARS.length);
@@ -328,37 +334,40 @@ const STEPS: Array<[string, string, string]> = [
   ["mail", "Email stakeholders", "12 recipients"],
   ["hash", "Post to #launch", "Team channel"],
 ];
-const Bay3: React.FC<{ f: number; t: Record<string, number> }> = ({ f, t }) => {
-  const Y = 440, W = 300, H = 200, G = 84, X0 = 330;
-  const sx = (i: number) => X0 + i * (W + G);
+const Bay3: React.FC<BayProps> = ({ f, t, P, W: FW, H: FH }) => {
+  // landscape: steps in a row; portrait: steps in a column under the trigger
+  const Y = P ? 620 : 440, W = P ? 640 : 300, H = P ? 150 : 200, G = P ? 34 : 84, X0 = P ? 220 : 330;
+  const sx = (i: number) => (P ? X0 : X0 + i * (W + G));
+  const sy = (i: number) => (P ? Y + i * (H + G) : Y);
+  const HB = P ? { x: 110, y: 355, w: 860 } : { x: 330, y: 200, w: 1440 };
+  const TRIG = P ? { x: 480, y: 510 } : { x: 150, y: Y + H / 2 - 40 };
   const toggleAt = t.automate + 2;
   const on = tween(f, toggleAt, toggleAt + 8, 0, 1, ease.cubicOut);
   const flow = tween(f, toggleAt + 8, toggleAt + 22, 0, 1, ease.cubicOut);
   const pulseStart = t.work + 2;
   const pulse = tween(f, pulseStart, pulseStart + 30, 0, 1, ease.quadInOut);
   // cursor: one manual click on step 1, then to the toggle
-  const tg = { x: 1570, y: 262 };
-  const cx = keys(f, [
-    [t.automate - 46, sx(0) + 240],
-    [t.automate - 30, sx(0) + 150, ease.cinematic],
-    [t.automate - 18, sx(0) + 150],
-    [toggleAt - 2, tg.x + 18, ease.cinematic],
-  ]);
-  const cy = keys(f, [
-    [t.automate - 46, Y + 330],
-    [t.automate - 30, Y + 110, ease.cinematic],
-    [t.automate - 18, Y + 110],
-    [toggleAt - 2, tg.y + 8, ease.cinematic],
-  ]);
+  const tg = { x: HB.x + HB.w - 200, y: HB.y + 62 };
+  // L = frames the bay is on screen before "Automate". With a full lead (46 f) the cursor first does one
+  // manual click on step 1; with the reel's short lead it goes straight to the toggle.
+  const L = t.b3lead, manual = L >= 30;
+  const s1: [number, number] = [sx(0) + 150, Y + (P ? 100 : 110)];
+  const c0: [number, number] = [sx(0) + 240, Y + (P ? 260 : 330)];
+  const cx = keys(f, manual
+    ? [[t.automate - L, c0[0]], [t.automate - 30, s1[0], ease.cinematic], [t.automate - 18, s1[0]], [toggleAt - 2, tg.x + 18, ease.cinematic]]
+    : [[t.automate - L, c0[0]], [toggleAt - 2, tg.x + 18, ease.cinematic]]);
+  const cy = keys(f, manual
+    ? [[t.automate - L, c0[1]], [t.automate - 30, s1[1], ease.cinematic], [t.automate - 18, s1[1]], [toggleAt - 2, tg.y + 8, ease.cinematic]]
+    : [[t.automate - L, c0[1]], [toggleAt - 2, tg.y + 8, ease.cinematic]]);
   const press = (at: number) => tween(f, at - 2, at, 0, 1) - tween(f, at + 1, at + 5, 0, 1);
-  const manualClick = t.automate - 28;
-  const cursorO = tween(f, t.automate - 46, t.automate - 40, 0, 1) * (1 - tween(f, toggleAt + 8, toggleAt + 16, 0, 1));
+  const manualClick = manual ? t.automate - 28 : -1e6;
+  const cursorO = tween(f, t.automate - L, t.automate - L + 6, 0, 1) * (1 - tween(f, toggleAt + 8, toggleAt + 16, 0, 1));
   const manualMinutes = Math.floor(tween(f, t.automate - 60, toggleAt, 38, 47, ease.linear));
   const result = tween(f, t.down - 4, t.down + 12, 0, 1, ease.expoOut);
   return (
     <>
       {/* header bar */}
-      <Card x={330} y={200} w={1440} h={130}>
+      <Card x={HB.x} y={HB.y} w={HB.w} h={130}>
         <div style={{ display: "flex", alignItems: "center", height: "100%", padding: "0 30px", gap: 18 }}>
           <div style={{ width: 44, height: 44, borderRadius: 12, background: "rgba(118,56,232,0.09)", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <Icon name="bolt" size={24} color={C.primary} stroke={1.8} />
@@ -376,54 +385,61 @@ const Bay3: React.FC<{ f: number; t: Record<string, number> }> = ({ f, t }) => {
         </div>
       </Card>
       {/* trigger node */}
-      <div style={{ position: "absolute", left: 150, top: Y + H / 2 - 40, width: 120, height: 80, opacity: flow, transform: `translateX(${(1 - flow) * -20}px)` }}>
+      <div style={{ position: "absolute", left: TRIG.x, top: TRIG.y, width: 120, height: 80, opacity: flow, transform: P ? `translateY(${(1 - flow) * -20}px)` : `translateX(${(1 - flow) * -20}px)` }}>
         <div style={{ width: 120, height: 80, borderRadius: 16, background: C.primary, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 4, boxShadow: "0 16px 40px rgba(118,56,232,0.35)" }}>
           <Icon name="clock" size={22} color="#fff" stroke={2} />
           <span style={ui(14, 620, "#fff")}>Mon 9:00</span>
         </div>
       </div>
       {/* connectors */}
-      <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
+      <svg width={FW} height={FH} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
         {[-1, 0, 1, 2].map((i) => {
-          const x1 = i < 0 ? 270 : sx(i) + W, x2 = sx(i + 1);
-          const y = Y + H / 2;
           const seg = tween(f, toggleAt + 8 + (i + 1) * 3, toggleAt + 18 + (i + 1) * 3, 0, 1, ease.cubicOut);
+          const d = P
+            ? (() => {
+                const x = X0 + W / 2, y1 = i < 0 ? TRIG.y + 80 : sy(i) + H, y2 = sy(i + 1);
+                return `M ${x} ${y1 + 6} L ${x} ${y2 - 6}`;
+              })()
+            : (() => {
+                const x1 = i < 0 ? 270 : sx(i) + W, x2 = sx(i + 1), y = Y + H / 2;
+                return `M ${x1 + 6} ${y} L ${x2 - 6} ${y}`;
+              })();
           return (
             <g key={i}>
-              <DrawPath d={`M ${x1 + 6} ${y} L ${x2 - 6} ${y}`} p={seg} stroke={C.soft} width={3} />
+              <DrawPath d={d} p={seg} stroke={C.soft} width={3} />
             </g>
           );
         })}
         {pulse > 0 && pulse < 1 && (() => {
-          const x = lerp(270, sx(3) + W, pulse);
+          const [x, y] = P ? [X0 + W / 2, lerp(TRIG.y + 80, sy(3) + H, pulse)] : [lerp(270, sx(3) + W, pulse), Y + H / 2];
           return (
             <g>
-              <circle cx={x} cy={Y + H / 2} r={16} fill={C.soft} opacity={0.25} />
-              <circle cx={x} cy={Y + H / 2} r={7} fill={C.primary} />
+              <circle cx={x} cy={y} r={16} fill={C.soft} opacity={0.25} />
+              <circle cx={x} cy={y} r={7} fill={C.primary} />
             </g>
           );
         })()}
       </svg>
       {STEPS.map(([icon, title, meta], i) => {
         const passed = tween(f, pulseStart + 4 + i * 7, pulseStart + 10 + i * 7, 0, 1, ease.cubicOut);
-        const manualDone = i === 0 ? tween(f, manualClick, manualClick + 8, 0, 1) * (1 - on) : 0;
+        const manualDone = i === 0 && manual ? tween(f, manualClick, manualClick + 8, 0, 1) * (1 - on) : 0;
         return (
           <div
             key={title}
             style={{
               position: "absolute",
               left: sx(i),
-              top: Y,
+              top: sy(i),
               width: W,
               height: H,
               borderRadius: 16,
               background: "#fff",
               border: `1.5px solid ${on > 0.5 ? `color-mix(in srgb, ${C.soft} ${Math.round(flow * 100)}%, ${C.lLine})` : C.lLine}`,
               boxShadow: `0 20px 50px rgba(70,30,140,${0.06 + flow * 0.06})`,
-              padding: 24,
+              padding: P ? 18 : 24,
               display: "flex",
               flexDirection: "column",
-              gap: 14,
+              gap: P ? 10 : 14,
               transform: `translateY(${on > 0 ? 0 : drift(f, i * 3, 0.03) * 3}px)`,
             }}
           >
@@ -439,7 +455,7 @@ const Bay3: React.FC<{ f: number; t: Record<string, number> }> = ({ f, t }) => {
         );
       })}
       {/* result */}
-      <div style={{ position: "absolute", left: 0, right: 0, top: Y + H + 70, display: "flex", justifyContent: "center", opacity: result, transform: `translateY(${(1 - result) * 18}px)` }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: P ? sy(3) + H + 36 : Y + H + 70, display: "flex", justifyContent: "center", opacity: result, transform: `translateY(${(1 - result) * 18}px)` }}>
         <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "16px 26px", borderRadius: 16, background: "#fff", border: `1px solid ${C.lLine}`, boxShadow: "0 20px 50px rgba(70,30,140,0.10)" }}>
           <NexusSymbol size={30} tone="light" bg="#fff" idSuffix="b3" />
           <span style={ui(22, 560)}>Runs on its own —</span>
@@ -456,6 +472,7 @@ const Bay3: React.FC<{ f: number; t: Record<string, number> }> = ({ f, t }) => {
 
 export const S06AIAction: React.FC = () => {
   const { f, w, dur } = useScene();
+  const { portrait: P, W, H } = useFormat();
   const t = {
     turn: w("s06_actions", "turn"),
     conv: w("s06_actions", "conversations"),
@@ -469,22 +486,30 @@ export const S06AIAction: React.FC = () => {
     automate: w("s06_automate", "automate"),
     work: w("s06_automate", "work"),
     down: w("s06_automate", "down"),
+    b3lead: 46,
+    tight: 0,
   };
-  const truck1 = [t.transform - 22, t.transform - 2];
-  const truck2 = [t.automate - 52, t.automate - 34];
+  // "tight" = the reel's faster read: fewer frames per beat, so bay 2's choreography is compressed too
+  const tight = t.automate - t.insights < 60;
+  t.tight = tight ? 1 : 0;
+  const truck1 = tight ? [t.transform - 14, t.transform + 4] : [t.transform - 22, t.transform - 2];
+  // never leave bay 2 before the insight line has started drawing (binds only in the reel's tight read)
+  const t2 = tight ? t.insights + 18 : t.automate - 52;
+  const truck2 = [t2, t2 + 18];
+  t.b3lead = Math.min(46, t.automate - truck2[1] + 6);
   const camX = keys(f, [
     [0, 0],
     [truck1[0], 0],
-    [truck1[1], 1920, ease.heavyInOut],
-    [truck2[0], 1920],
-    [truck2[1], 3840, ease.heavyInOut],
+    [truck1[1], W, ease.heavyInOut],
+    [truck2[0], W],
+    [truck2[1], 2 * W, ease.heavyInOut],
   ]);
   const camX2 = keys(f + 1, [
     [0, 0],
     [truck1[0], 0],
-    [truck1[1], 1920, ease.heavyInOut],
-    [truck2[0], 1920],
-    [truck2[1], 3840, ease.heavyInOut],
+    [truck1[1], W, ease.heavyInOut],
+    [truck2[0], W],
+    [truck2[1], 2 * W, ease.heavyInOut],
   ]);
   const vel = Math.abs(camX2 - camX);
   // within each bay: a slow push (breathing) that resets during the truck
@@ -498,11 +523,11 @@ export const S06AIAction: React.FC = () => {
       <MotionBlur id="s06truck" sx={Math.min(48, vel * 0.32)}>
         <AbsoluteFill style={{ transform: `scale(${push}) translate(${drift(f, 21, 0.01) * 4}px, ${drift(f, 22, 0.01) * 3}px)`, filter: outP > 0 ? `blur(${(outP * 30).toFixed(2)}px)` : inP < 1 ? `blur(${((1 - inP) * 20).toFixed(2)}px)` : undefined, opacity: 1 - outP }}>
           {[Bay1, Bay2, Bay3].map((Bay, i) => {
-            const left = i * 1920 - camX;
-            if (left > 1920 || left < -1920) return null;
+            const left = i * W - camX;
+            if (left > W || left < -W) return null;
             return (
-              <div key={i} style={{ position: "absolute", left, top: 0, width: 1920, height: 1080 }}>
-                <Bay f={f} t={t} />
+              <div key={i} style={{ position: "absolute", left, top: 0, width: W, height: H, transform: P ? "scale(1.1)" : undefined }}>
+                <Bay f={f} t={t} P={P} W={W} H={H} />
               </div>
             );
           })}

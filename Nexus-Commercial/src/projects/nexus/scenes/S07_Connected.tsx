@@ -8,6 +8,7 @@ import { keys, lerp, tween } from "../../../engine/motion/interp";
 import { drift } from "../../../engine/motion/noise";
 import { Avatar, Icon } from "../../../engine/product/kit";
 import { useScene } from "../../../engine/scene/SceneContext";
+import { useFormat } from "../../../engine/scene/format";
 import { FONTS } from "../../../engine/typography/fonts";
 import { NexusSymbol } from "../brand/NexusSymbol";
 import { C } from "../brand/tokens";
@@ -137,6 +138,7 @@ const ModCard: React.FC<{ m: Mod; lit: number; sync: number; flash: number }> = 
 
 export const S07Connected: React.FC = () => {
   const { f, w, dur } = useScene();
+  const { portrait: P, W, H } = useFormat();
   const ev1 = w("s07_connected", "everything");
   const con = w("s07_connected", "connected");
   const ev2 = w("s07_sync", "everything");
@@ -145,28 +147,35 @@ export const S07Connected: React.FC = () => {
   // orbiting camera, slightly above the ring
   const phi = lerp(-16, 10, tween(f, 0, dur, 0, 1, ease.linear)) * (Math.PI / 180);
   const push = tween(f, dur - 34, dur, 0, 1, ease.expoIn);
-  const D = keys(f, [
-    [0, 1640],
-    [con + 20, 1480, ease.cubicOut],
-    [dur - 34, 1420],
-    [dur, 700, ease.expoIn],
-  ]);
-  const camY = lerp(-860, -700, tween(f, 0, dur, 0, 1, ease.quadInOut));
+  // portrait: the ring stands up (x–y plane, a tall ellipse facing the camera) instead of lying flat
+  const D = P
+    ? keys(f, [[0, 1760], [con + 20, 1630, ease.cubicOut], [dur - 34, 1590], [dur, 800, ease.expoIn]])
+    : keys(f, [
+        [0, 1640],
+        [con + 20, 1480, ease.cubicOut],
+        [dur - 34, 1420],
+        [dur, 700, ease.expoIn],
+      ]);
+  const camY = P ? lerp(-230, -120, tween(f, 0, dur, 0, 1, ease.quadInOut)) : lerp(-860, -700, tween(f, 0, dur, 0, 1, ease.quadInOut));
   const cam: Camera = {
-    pos: [Math.sin(phi) * D + drift(f, 71, 0.01) * 10, camY + drift(f, 72, 0.01) * 8, -Math.cos(phi) * D],
-    target: [0, 60, 0],
-    fov: 50,
+    pos: [Math.sin(phi) * D * (P ? 0.7 : 1) + drift(f, 71, 0.01) * 10, camY + drift(f, 72, 0.01) * 8, -Math.cos(phi) * D],
+    target: P ? [0, 95, 0] : [0, 60, 0],
+    fov: P ? 70 : 50,
     roll: drift(f, 73, 0.004) * 0.006,
   };
 
   // module positions on a slightly irregular ring (not a perfect diagram)
   const ring = MODS.map((_, i): Vec3 => {
+    if (P) {
+      const a = ((30 + i * 60) * Math.PI) / 180;
+      return [Math.cos(a) * 345, Math.sin(a) * 650 + drift(f, 80 + i, 0.012) * 12, i % 2 ? 70 : -50];
+    }
     const a = ((i * 60 - 90 + 30) * Math.PI) / 180;
     const r = 760 + (i % 2 ? 50 : -30);
     return [Math.cos(a) * r, (i % 3 === 0 ? -60 : i % 3 === 1 ? 50 : -10) + drift(f, 80 + i, 0.012) * 12, Math.sin(a) * r * 0.8];
   });
   const core: Vec3 = [0, 0, 0];
-  const pc = project(cam, core);
+  const pc = project(cam, core, W, H);
 
   const syncP = (i: number) => tween(f, sync + 1, sync + 9, 0, 1, ease.expoOut);
   const flash = tween(f, sync, sync + 3, 0, 1) * (1 - tween(f, sync + 4, sync + 28, 0, 1, ease.cubicOut));
@@ -193,12 +202,12 @@ export const S07Connected: React.FC = () => {
         />
         {/* sync ring: a light wave on the ring's plane (projected ellipse) */}
         {ringP > 0 && ringP < 1 && (
-          <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0 }}>
+          <svg width={W} height={H} style={{ position: "absolute", left: 0, top: 0 }}>
             {(() => {
               const pts = Array.from({ length: 64 }, (_, k) => {
                 const a = (k / 64) * Math.PI * 2;
-                const r = lerp(80, 1100, ringP);
-                const p = project(cam, [Math.cos(a) * r, 0, Math.sin(a) * r * 0.8]);
+                const r = lerp(80, P ? 1000 : 1100, ringP);
+                const p = project(cam, P ? [Math.cos(a) * r * 0.55, Math.sin(a) * r, 0] : [Math.cos(a) * r, 0, Math.sin(a) * r * 0.8], W, H);
                 return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
               });
               return <polygon points={pts.join(" ")} fill="none" stroke={C.soft} strokeWidth={lerp(5, 1, ringP)} opacity={(1 - ringP) * 0.9} />;
@@ -206,7 +215,7 @@ export const S07Connected: React.FC = () => {
           </svg>
         )}
         {/* threads */}
-        <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
+        <svg width={W} height={H} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
           <defs>
             <linearGradient id="s07thread" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0" stopColor={C.soft} stopOpacity={0.9} />
@@ -214,9 +223,9 @@ export const S07Connected: React.FC = () => {
             </linearGradient>
           </defs>
           {ring.map((pos, i) => {
-            const pe = project(cam, pos);
-            // control point above the ring plane: threads arc instead of running straight
-            const mid = project(cam, [pos[0] * 0.5, -220, pos[2] * 0.5]);
+            const pe = project(cam, pos, W, H);
+            // control point off the ring plane: threads arc instead of running straight
+            const mid = project(cam, P ? [pos[0] * 0.5, pos[1] * 0.5, -260] : [pos[0] * 0.5, -220, pos[2] * 0.5], W, H);
             const dp = tween(f, con - 2 + i * 3, con + 18 + i * 3, 0, 1, ease.cubicOut);
             const d = `M ${pc.x} ${pc.y} Q ${mid.x} ${mid.y} ${pe.x} ${pe.y}`;
             const at = (t: number) => {

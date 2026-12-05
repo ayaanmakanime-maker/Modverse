@@ -11,7 +11,7 @@ import { S07Connected } from "./scenes/S07_Connected";
 import { S08Clarity } from "./scenes/S08_Clarity";
 import { S09Matters } from "./scenes/S09_Matters";
 import { S10EndCard } from "./scenes/S10_EndCard";
-import { ORDER, SCENES, SceneId, TL } from "./timeline";
+import { ORDER, SceneId, scenesFor, timelineFor, TL, TL_REEL, Variant } from "./timeline";
 
 const REGISTRY: Partial<Record<SceneId, React.FC>> = {
   S01: S01Opening,
@@ -26,19 +26,29 @@ const REGISTRY: Partial<Record<SceneId, React.FC>> = {
   S10: S10EndCard,
 };
 
-/** Master timeline: scenes are placed from narration-derived ranges; later scenes overlap earlier ones. */
-export const NexusCommercial: React.FC<{ only?: SceneId[]; mute?: boolean }> = ({ only, mute }) => (
-  <AbsoluteFill style={{ background: C.nearBlack }}>
-    {ORDER.filter((id) => !only || only.includes(id)).map((id) => {
-      const Comp = REGISTRY[id];
-      return Comp ? (
-        <SceneSlot key={id} tl={TL} range={SCENES[id]} name={id}>
-          <Comp />
-        </SceneSlot>
-      ) : null;
-    })}
-    {!mute && <Audio src={staticFile("audio/nexus/voiceover.wav")} />}
-  </AbsoluteFill>
-);
+/**
+ * Master timeline: scenes are placed from narration-derived ranges; later scenes overlap earlier ones.
+ * `variant` selects the voiceover/timeline (landscape baritone or reel presenter); the frame size of
+ * the composition selects the layout (scenes re-compose for 9:16 via useFormat()).
+ */
+export const NexusCommercial: React.FC<{ only?: SceneId[]; mute?: boolean; variant?: Variant; audioSrc?: string }> = ({ only, mute, variant = "landscape", audioSrc }) => {
+  const tl = timelineFor(variant);
+  const scenes = scenesFor(variant);
+  const src = audioSrc ?? (variant === "reel" ? "audio/nexus-reel/mix.wav" : "audio/nexus/voiceover.wav");
+  return (
+    <AbsoluteFill style={{ background: C.nearBlack }}>
+      {ORDER.filter((id) => !only || only.includes(id)).map((id) => {
+        const Comp = REGISTRY[id];
+        return Comp ? (
+          <SceneSlot key={id} tl={tl} range={scenes[id]} name={id}>
+            <Comp />
+          </SceneSlot>
+        ) : null;
+      })}
+      {!mute && <Audio src={staticFile(src)} />}
+    </AbsoluteFill>
+  );
+};
 
 export const NEXUS_DURATION = TL.durationInFrames;
+export const NEXUS_REEL_DURATION = TL_REEL.durationInFrames;

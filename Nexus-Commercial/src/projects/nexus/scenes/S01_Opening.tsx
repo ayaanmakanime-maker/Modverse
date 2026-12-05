@@ -5,6 +5,7 @@ import { ease } from "../../../engine/motion/easing";
 import { keys, tween } from "../../../engine/motion/interp";
 import { drift } from "../../../engine/motion/noise";
 import { useScene } from "../../../engine/scene/SceneContext";
+import { useFormat } from "../../../engine/scene/format";
 import { Words } from "../../../engine/typography/Words";
 import { litText, sans, serif } from "../type";
 
@@ -22,7 +23,9 @@ export const S01Opening: React.FC = () => {
   const fGreat = w(S, "great");
   const fIs = w(S, "is");
   const fHard = w(S, "hard");
-  const exitAt = dur - 26;
+  const { portrait } = useFormat();
+  // keep "hard." on screen long enough to read even when the narration is fast (reel)
+  const exitAt = Math.max(dur - 26, fHard + 14);
 
   // light comes up from below
   const light = tween(f, 0, 34, 0, 0.95, ease.cubicOut);
@@ -33,7 +36,7 @@ export const S01Opening: React.FC = () => {
   const lineOut = tween(f, fSomething - 4, fSomething + 14, 0, 1, ease.exit);
 
   // oversized → composed: one continuous camera pull-back on the whole line
-  const big = 2.75;
+  const big = portrait ? 2.1 : 2.75;
   const pull = keys(f, [
     [0, big],
     [fSomething - 6, big * 0.985],
@@ -49,12 +52,14 @@ export const S01Opening: React.FC = () => {
   const push = 1 + tween(f, fGreat + 4, dur, 0, 0.035, ease.linear);
   const dx = drift(f, 3, 0.02) * 4;
 
-  const lineY = 438;
-  const X = 150;
+  // landscape: one line + stepped second line. portrait (9:16): three stacked lines in the safe area.
+  const lineY = portrait ? 700 : 438;
+  const X = portrait ? 86 : 150;
+  const SZ = portrait ? 138 : 112;
 
   return (
     <AbsoluteFill style={{ background: "#050409" }}>
-      <NightField intensity={light} ember={ember} bloomX={0.66} emberX={0.1} seed={2} />
+      <NightField intensity={light} ember={ember} bloomX={portrait ? 0.6 : 0.66} emberX={0.1} seed={2} height={portrait ? 0.75 : 1} />
       <AbsoluteFill style={{ transform: `scale(${push}) translateX(${dx}px)`, transformOrigin: "40% 50%" }}>
         {/* the composed line; scaled from the left edge of "Building" */}
         <div
@@ -72,7 +77,7 @@ export const S01Opening: React.FC = () => {
             <div style={{ overflow: "hidden", paddingTop: 20, marginTop: -20, paddingRight: 12, marginRight: -12, paddingBottom: 30, marginBottom: -30 }}>
               <div
                 style={{
-                  ...sans(112, 300),
+                  ...sans(SZ, 300),
                   ...litText(),
                   transform: `translateY(${tween(f, fBuild - 2, fBuild + 16, 112, 0, ease.expoOut)}%)`,
                   filter: `blur(${tween(f, fBuild - 2, fBuild + 14, 6, 0, ease.cubicOut).toFixed(2)}px)`,
@@ -81,15 +86,17 @@ export const S01Opening: React.FC = () => {
                 Building
               </div>
             </div>
-            <Words
-              style={{ ...sans(112, 300), marginLeft: "0.24em" }}
-              words={[
-                { t: "something", at: fSomething + 4, style: litText() },
-                { t: "great", at: fGreat + 2, style: litText() },
-              ]}
-              enter={{ blur: 18, y: 0.12, dur: 14 }}
-              exit={{ at: exitAt, dur: 18, mode: "trackOut", stagger: 2 }}
-            />
+            {!portrait && (
+              <Words
+                style={{ ...sans(112, 300), marginLeft: "0.24em" }}
+                words={[
+                  { t: "something", at: fSomething + 4, style: litText() },
+                  { t: "great", at: fGreat + 2, style: litText() },
+                ]}
+                enter={{ blur: 18, y: 0.12, dur: 14 }}
+                exit={{ at: exitAt, dur: 18, mode: "trackOut", stagger: 2 }}
+              />
+            )}
             {/* hairline horizon */}
             <div
               style={{
@@ -103,12 +110,25 @@ export const S01Opening: React.FC = () => {
             />
           </div>
         </div>
-        {/* second line: stepped right — "is hard." */}
-        <div style={{ position: "absolute", left: X + 600, top: lineY + 150, display: "flex", alignItems: "baseline", gap: 26 }}>
-          <Words words={[{ t: "is", at: fIs }]} style={sans(112, 300)} enter={{ blur: 16, y: 0.1, dur: 12 }} exit={{ at: exitAt + 4, dur: 16, mode: "trackOut" }} />
+        {portrait && (
+          <div style={{ position: "absolute", left: X, top: lineY + 172 }}>
+            <Words
+              style={sans(104, 300)}
+              words={[
+                { t: "something", at: fSomething + 4, style: litText() },
+                { t: "great", at: fGreat + 2, style: litText() },
+              ]}
+              enter={{ blur: 18, y: 0.12, dur: 12 }}
+              exit={{ at: exitAt, dur: 18, mode: "trackOut", stagger: 2 }}
+            />
+          </div>
+        )}
+        {/* second line: stepped right — "is hard." (portrait: third line) */}
+        <div style={{ position: "absolute", left: portrait ? X + 4 : X + 600, top: portrait ? lineY + 300 : lineY + 150, display: "flex", alignItems: "baseline", gap: 26 }}>
+          <Words words={[{ t: "is", at: fIs }]} style={sans(portrait ? 104 : 112, 300)} enter={{ blur: 16, y: 0.1, dur: 12 }} exit={{ at: exitAt + 4, dur: 16, mode: "trackOut" }} />
           <Words
             words={[{ t: "hard.", at: fHard - 1, style: { ...litText("#FFFFFF", "#C7A9FF") } }]}
-            style={serif(232)}
+            style={serif(portrait ? 260 : 232)}
             enter={{ blur: 30, y: 0.06, dur: 20, scale: 1.06 }}
             exit={{ at: exitAt + 8, dur: 18, mode: "defocus", blur: 26 }}
           />

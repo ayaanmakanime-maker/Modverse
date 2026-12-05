@@ -1,0 +1,146 @@
+{
+  "project": "nexus-reel",
+  "notes": "Same script as the landscape film (display text verbatim). Connected takes (t02, t07, t09) are spoken in one breath for natural presenter intonation; the S02 list is voiced with commas so it flows like speech instead of four separate cards. Gaps come from the reel-presenter delivery presets.",
+  "segments": [
+    {
+      "id": "s01_hard",
+      "scene": "S01",
+      "delivery": "opening",
+      "text": "Building something great is hard."
+    },
+    {
+      "id": "s02_manage",
+      "scene": "S02",
+      "delivery": "problem",
+      "text": "But managing everything around it shouldn't be.",
+      "take": "t02"
+    },
+    {
+      "id": "s02_tasks",
+      "scene": "S02",
+      "delivery": "list",
+      "text": "Your tasks.",
+      "take": "t02",
+      "say": "Your tasks,"
+    },
+    {
+      "id": "s02_meetings",
+      "scene": "S02",
+      "delivery": "list",
+      "text": "Your meetings.",
+      "take": "t02",
+      "say": "your meetings,"
+    },
+    {
+      "id": "s02_data",
+      "scene": "S02",
+      "delivery": "list",
+      "text": "Your data.",
+      "take": "t02",
+      "say": "your data,"
+    },
+    {
+      "id": "s02_ideas",
+      "scene": "S02",
+      "delivery": "list",
+      "text": "Your ideas.",
+      "take": "t02",
+      "say": "your ideas."
+    },
+    {
+      "id": "s03_scattered",
+      "scene": "S03",
+      "delivery": "problem",
+      "text": "Scattered across countless tools, competing for your attention."
+    },
+    {
+      "id": "s04_meet",
+      "scene": "S04",
+      "delivery": "reveal",
+      "text": "Meet Nexus.",
+      "say": "Meet... Nexus."
+    },
+    {
+      "id": "s05_workspace",
+      "scene": "S05",
+      "delivery": "reveal",
+      "text": "One intelligent workspace that brings everything together."
+    },
+    {
+      "id": "s06_actions",
+      "scene": "S06",
+      "delivery": "feature",
+      "text": "Turn conversations into actions."
+    },
+    {
+      "id": "s06_insights",
+      "scene": "S06",
+      "delivery": "feature",
+      "text": "Transform complex data into clear insights."
+    },
+    {
+      "id": "s06_automate",
+      "scene": "S06",
+      "delivery": "feature",
+      "text": "Automate the work that slows you down."
+    },
+    {
+      "id": "s07_connected",
+      "scene": "S07",
+      "delivery": "climax",
+      "text": "Everything connected.",
+      "take": "t07"
+    },
+    {
+      "id": "s07_sync",
+      "scene": "S07",
+      "delivery": "climax",
+      "text": "Everything in sync.",
+      "take": "t07"
+    },
+    {
+      "id": "s08_switching",
+      "scene": "S08",
+      "delivery": "list",
+      "text": "Less switching."
+    },
+    {
+      "id": "s08_noise",
+      "scene": "S08",
+      "delivery": "list",
+      "text": "Less noise."
+    },
+    {
+      "id": "s08_clarity",
+      "scene": "S08",
+      "delivery": "climax",
+      "text": "More clarity."
+    },
+    {
+      "id": "s09_because",
+      "scene": "S09",
+      "delivery": "climax",
+      "text": "Because productivity isn't about doing more.",
+      "take": "t09"
+    },
+    {
+      "id": "s09_matters",
+      "scene": "S09",
+      "delivery": "ending",
+      "text": "It's about making room for what actually matters.",
+      "take": "t09"
+    },
+    {
+      "id": "s10_nexus",
+      "scene": "S10",
+      "delivery": "ending",
+      "text": "Nexus."
+    },
+    {
+      "id": "s10_tagline",
+      "scene": "S10",
+      "delivery": "ending",
+      "text": "Work differently."
+    }
+  ]
+}

@@ -6,7 +6,8 @@ import { keys, lerp, tween } from "../../../engine/motion/interp";
 import { useScene } from "../../../engine/scene/SceneContext";
 import { Stage3D, StudioRig } from "../../../engine/three/Stage3D";
 import { NexusSymbol3D } from "../brand/NexusSymbol3D";
-import { S05_START } from "./S05_Workspace";
+import { s05Start } from "./S05_Workspace";
+import { useFormat } from "../../../engine/scene/format";
 
 /**
  * S04 — "Meet Nexus."
@@ -20,6 +21,10 @@ const GEO = 1.3; // geometry scale (world units per 100 SVG units)
 
 export const S04Meet: React.FC = () => {
   const { f, w, dur } = useScene();
+  const { portrait: P, W, H } = useFormat();
+  const S05_START = s05Start(P);
+  // portrait keeps the landscape pixel scale: widen the vertical FOV so 1 world unit = PX_PER_UNIT px
+  const fov = P ? (2 * Math.atan(H / (2 * 7 * PX_PER_UNIT)) * 180) / Math.PI : 30;
   const fMeet = w("s04_meet", "meet");
   const fNexus = w("s04_meet", "nexus");
   const lock = fNexus + 2;
@@ -37,8 +42,8 @@ export const S04Meet: React.FC = () => {
   const mStart = dur - 30, mEnd = dur - 8;
   const m = tween(f, mStart, mEnd, 0, 1, ease.heavyInOut);
   const targetScale = (S05_START.logoPx / PX_PER_UNIT) / GEO;
-  const tx = (S05_START.logo[0] - 960) / PX_PER_UNIT;
-  const ty = (540 - S05_START.logo[1]) / PX_PER_UNIT;
+  const tx = (S05_START.logo[0] - W / 2) / PX_PER_UNIT;
+  const ty = (H / 2 - S05_START.logo[1]) / PX_PER_UNIT;
   const settle = tween(f, lock, lock + 40, 0, 1, ease.quintOut);
   const rotY = lerp(lerp(-0.75, -0.2, tween(f, 0, lock + 6, 0, 1, ease.cubicOut)), -0.08, settle * 0.6);
   const rotX = lerp(0.28, 0.06, tween(f, 0, lock + 20, 0, 1, ease.cubicOut));
@@ -62,7 +67,7 @@ export const S04Meet: React.FC = () => {
       <AbsoluteFill
         style={{
           background: `radial-gradient(28% 34% at 50% 50%, rgba(118,56,232,${0.28 * glow}) 0%, rgba(118,56,232,0) 70%)`,
-          transform: `translate(${lerp(0, S05_START.logo[0] - 960, m)}px, ${lerp(0, S05_START.logo[1] - 540, m)}px) scale(${lerp(1, 0.25, m)})`,
+          transform: `translate(${lerp(0, S05_START.logo[0] - W / 2, m)}px, ${lerp(0, S05_START.logo[1] - H / 2, m)}px) scale(${lerp(1, 0.25, m)})`,
         }}
       />
       {seed > 0 && (
@@ -79,7 +84,7 @@ export const S04Meet: React.FC = () => {
           />
         </AbsoluteFill>
       )}
-      <Stage3D camera={{ position: [0, 0, 7], fov: 30 }} envIntensity={1.0}>
+      <Stage3D camera={{ position: [0, 0, 7], fov }} envIntensity={1.0}>
         <StudioRig keyLight={1.2} rim={2.6} bounce={0.6} localKey={1.3} />
         <pointLight position={[sweepX, 1.2, 2.4]} intensity={tween(f, lock - 2, lock + 6, 0, 16) * (1 - tween(f, lock + 26, lock + 40, 0, 1))} distance={6} decay={2} color="#FFFFFF" />
         <group position={[lerp(0, tx, m), lerp(0, ty, m), 0]} scale={scaleNow}>

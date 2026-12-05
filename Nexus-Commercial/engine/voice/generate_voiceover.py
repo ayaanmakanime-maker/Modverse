@@ -187,43 +187,71 @@ def main():
     perf = voice["performance"]
 
     qa_report = []
-    placed = []
+    # A "unit" is what Kokoro synthesises in one call: a single segment, or a connected take — several
+    # consecutive segments sharing `take`, spoken as one breath so the intonation flows across lines
+    # like a real presenter (instead of a full-stop reset on every line). Word timestamps split the
+    # take back into its segments, so scene sync is unchanged.
+    units = []
     for seg in script["segments"]:
-        d = perf.get(seg.get("delivery", ""), {})
-        speed = round(seg.get("speed", d.get("speed", voice["base_speed"])) * speed_scale, 4)
-        key = hashlib.sha1(json.dumps([seg.get("say", seg["text"]), voice["blend"], voice["model"], speed,
+        if seg.get("take") and units and units[-1][0].get("take") == seg["take"]:
+            units[-1].append(seg)
+        else:
+            units.append([seg])
+
+    word_re = re.compile(r"[A-Za-z0-9]+(?:['’][A-Za-z0-9]+)*")
+    placed = []  # (segments, audio, [words per segment], gap_after)
+    for unit in units:
+        first = unit[0]
+        uid = first["take"] if len(unit) > 1 else first["id"]
+        d = perf.get(first.get("delivery", ""), {})
+        speed = round(first.get("speed", d.get("speed", voice["base_speed"])) * speed_scale, 4)
+        say = " ".join(sg.get("say", sg["text"]) for sg in unit)
+        text = " ".join(sg["text"] for sg in unit)
+        key = hashlib.sha1(json.dumps([say, voice["blend"], voice["model"], speed,
                                        voice["processing"]["trim_silence_db"], "trim2"]).encode()).hexdigest()[:12]
-        wav, meta_p = seg_dir / f"{seg['id']}.wav", seg_dir / f"{seg['id']}.json"
+        wav, meta_p = seg_dir / f"{uid}.wav", seg_dir / f"{uid}.json"
         cached = meta_p.exists() and wav.exists() and load_json(meta_p).get("key") == key
-        if cached and seg["id"] not in only:
+        if cached and not (only & ({sg["id"] for sg in unit} | {uid})):
             audio, _ = sf.read(wav, dtype="float32")
             meta = load_json(meta_p)
         else:
-            audio, words = synth(seg.get("say", seg["text"]), voice, speed)
+            audio, words = synth(say, voice, speed)
             audio, words = trim(audio, words, voice["processing"]["trim_silence_db"])
-            meta = {"key": key, "id": seg["id"], "text": seg["text"], "speed": speed, "words": words}
+            meta = {"key": key, "id": uid, "segments": [sg["id"] for sg in unit], "text": text, "speed": speed, "words": words}
             if args.qa:
-                wer, heard = asr_check(audio, seg["text"])
+                wer, heard = asr_check(audio, text)
                 tries = 0
                 while wer > 0 and tries < 3:  # nudge speed: Kokoro is deterministic per input
                     tries += 1
                     s2 = round(speed * (1 + 0.03 * tries * (-1) ** tries), 4)
-                    a2, w2 = synth(seg.get("say", seg["text"]), voice, s2)
+                    a2, w2 = synth(say, voice, s2)
                     a2, w2 = trim(a2, w2, voice["processing"]["trim_silence_db"])
-                    wer2, heard2 = asr_check(a2, seg["text"])
+                    wer2, heard2 = asr_check(a2, text)
                     if wer2 < wer:
                         audio, words, wer, heard, speed = a2, w2, wer2, heard2, s2
                         meta.update(words=words, speed=speed)
                 meta["asr"] = {"heard": heard, "wer": round(wer, 3), "retries": tries}
             sf.write(wav, audio, KOKORO_SR, subtype="PCM_24")
             meta_p.write_text(json.dumps(meta, indent=2))
-            print(f"  synth {seg['id']:<16} {len(audio) / KOKORO_SR:5.2f}s speed={speed}"
+            print(f"  synth {uid:<16} {len(audio) / KOKORO_SR:5.2f}s speed={speed}"
                   + (f"  ASR wer={meta['asr']['wer']} '{meta['asr']['heard']}'" if "asr" in meta else ""), flush=True)
         if "asr" in meta:
-            qa_report.append({"id": seg["id"], **meta["asr"]})
-        gain = 10 ** (seg.get("gain_db", d.get("gain_db", 0.0)) / 20)
-        gap = seg.get("gap_after_s", d.get("gap_after_s", 0.4)) * gap_scale
-        placed.append((seg, audio * gain, meta["words"], gap))
+            qa_report.append({"id": uid, **meta["asr"]})
+        # split the unit's words back into its segments
+        counts = [len(word_re.findall(sg.get("say", sg["text"]))) for sg in unit]
+        words = meta["words"]
+        if sum(counts) != len(words):
+            sys.exit(f"take {uid}: {len(words)} timed words but the text has {sum(counts)}; "
+                     "check `say` spellings or split the take")
+        per, i = [], 0
+        for c in counts:
+            per.append(words[i:i + c])
+            i += c
+        gain = 10 ** (first.get("gain_db", d.get("gain_db", 0.0)) / 20)
+        last = unit[-1]
+        dl = perf.get(last.get("delivery", ""), {})
+        gap = last.get("gap_after_s", dl.get("gap_after_s", 0.4)) * gap_scale
+        placed.append((unit, audio * gain, per, gap))
 
     # ---- assemble
     lead = proj["audio"].get("leadIn_s", 0.5)
@@ -231,18 +259,21 @@ def main():
     fade = int(voice["processing"].get("edge_fade_ms", 12) / 1000 * KOKORO_SR)
     t = lead
     pieces, timeline = [np.zeros(int(lead * KOKORO_SR), np.float32)], []
-    for seg, audio, words, gap in placed:
+    for unit, audio, per, gap in placed:
         a = audio.copy()
         if len(a) > 2 * fade:
             ramp = np.linspace(0, 1, fade, dtype=np.float32)
             a[:fade] *= ramp
             a[-fade:] *= ramp[::-1]
         dur = len(a) / KOKORO_SR
-        timeline.append({
-            "id": seg["id"], "scene": seg.get("scene"), "text": seg["text"], "delivery": seg.get("delivery"),
-            "start": round(t, 4), "end": round(t + dur, 4),
-            "words": [{"w": w["w"], "start": round(t + w["start"], 4), "end": round(t + w["end"], 4)} for w in words],
-        })
+        for k, (seg, words) in enumerate(zip(unit, per)):
+            s0 = t if k == 0 else t + words[0]["start"] - 0.03
+            s1 = t + dur if k == len(unit) - 1 else t + words[-1]["end"] + 0.08
+            timeline.append({
+                "id": seg["id"], "scene": seg.get("scene"), "text": seg["text"], "delivery": seg.get("delivery"),
+                "take": seg.get("take"), "start": round(s0, 4), "end": round(s1, 4),
+                "words": [{"w": w["w"], "start": round(t + w["start"], 4), "end": round(t + w["end"], 4)} for w in words],
+            })
         pieces += [a, np.zeros(int(gap * KOKORO_SR), np.float32)]
         t += dur + gap
     # last gap replaced by end hold

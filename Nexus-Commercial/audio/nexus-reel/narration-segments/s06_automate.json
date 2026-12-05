@@ -1,0 +1,51 @@
+{
+  "key": "d6b7e9219a36",
+  "id": "s06_automate",
+  "segments": [
+    "s06_automate"
+  ],
+  "text": "Automate the work that slows you down.",
+  "speed": 1.14,
+  "words": [
+    {
+      "w": "Automate",
+      "start": 0.0,
+      "end": 0.32541666666666663
+    },
+    {
+      "w": "the",
+      "start": 0.32541666666666663,
+      "end": 0.4004166666666667
+    },
+    {
+      "w": "work",
+      "start": 0.4004166666666667,
+      "end": 0.5754166666666667
+    },
+    {
+      "w": "that",
+      "start": 0.5754166666666667,
+      "end": 0.6879166666666667
+    },
+    {
+      "w": "slows",
+      "start": 0.6879166666666667,
+      "end": 0.9754166666666668
+    },
+    {
+      "w": "you",
+      "start": 0.9754166666666668,
+      "end": 1.0879166666666666
+    },
+    {
+      "w": "down",
+      "start": 1.0879166666666666,
+      "end": 1.6629166666666668
+    }
+  ],
+  "asr": {
+    "heard": "Automate the work that slows you down.",
+    "wer": 0.0,
+    "retries": 0
+  }
+}

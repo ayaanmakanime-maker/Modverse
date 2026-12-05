@@ -1,0 +1,26 @@
+{
+  "key": "cd32d05c1838",
+  "id": "s10_tagline",
+  "segments": [
+    "s10_tagline"
+  ],
+  "text": "Work differently.",
+  "speed": 1.02,
+  "words": [
+    {
+      "w": "Work",
+      "start": 0.0,
+      "end": 0.23454166666666665
+    },
+    {
+      "w": "differently",
+      "start": 0.23454166666666665,
+      "end": 1.0095416666666666
+    }
+  ],
+  "asr": {
+    "heard": "Work differently.",
+    "wer": 0.0,
+    "retries": 0
+  }
+}

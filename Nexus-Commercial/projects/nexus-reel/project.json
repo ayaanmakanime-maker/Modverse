@@ -1,0 +1,80 @@
+{
+  "slug": "nexus-reel",
+  "title": "Nexus \u2014 Work differently (Instagram Reel)",
+  "topic": "An AI-powered workspace that unifies project management, analytics, meetings, collaboration and workflow automation",
+  "brand": {
+    "name": "Nexus",
+    "tagline": "Work differently.",
+    "productDescription": "An intelligent AI-powered workspace that combines project management, analytics, meetings, collaboration and workflow automation into a single platform.",
+    "colors": {
+      "nearBlack": "#08070C",
+      "deepViolet": "#211035",
+      "primary": "#7638E8",
+      "soft": "#AC74FF",
+      "lavender": "#EEE5FF",
+      "white": "#FFFFFF",
+      "ember": "#B8472A"
+    }
+  },
+  "targetAudience": "Technology startups, entrepreneurs, creative teams and modern businesses",
+  "objective": "Make viewers feel that Nexus is an established, premium, commercially viable software product.",
+  "tone": [
+    "premium",
+    "confident",
+    "calm",
+    "cinematic"
+  ],
+  "narration": {
+    "language": "en-US",
+    "script": "projects/nexus-reel/script.json",
+    "voice": "voices/reel-presenter.json",
+    "voiceOverrides": {},
+    "pacing": {
+      "speedScale": 1.0,
+      "gapScale": 1.0
+    }
+  },
+  "video": {
+    "targetDuration_s": 45,
+    "aspectRatio": "9:16",
+    "resolution": [
+      1080,
+      1920
+    ],
+    "fps": 30,
+    "platform": "Instagram Reels",
+    "safeZone": {
+      "top": 250,
+      "bottom": 420,
+      "right": 140,
+      "note": "keep key content out of the caption/buttons overlay"
+    }
+  },
+  "style": "styles/reference-style.json",
+  "audio": {
+    "voiceOnly": false,
+    "music": false,
+    "sfx": true,
+    "ambience": true,
+    "sfxCues": "projects/nexus-reel/sfx.json",
+    "mixLoudness": {
+      "integrated_lufs": -14,
+      "true_peak_dbtp": -1.0
+    },
+    "endHold_s": 2.2,
+    "leadIn_s": 0.35
+  },
+  "composition": {
+    "id": "NexusReel",
+    "entry": "src/projects/nexus/NexusCommercial.tsx",
+    "variant": "reel"
+  },
+  "customAssets": {
+    "logo": "assets/branding/nexus-symbol.svg",
+    "wordmark": "assets/branding/nexus-wordmark.svg"
+  },
+  "outputs": {
+    "preview": "previews/nexus-reel/Nexus_Reel_Preview_540x960.mp4",
+    "final": "output/Nexus_Reel_1080x1920.mp4"
+  }
+}

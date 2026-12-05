@@ -1,0 +1,141 @@
+{
+  "line": "Building something great is hard. But managing everything around it shouldn't be. Turn conversations into actions. Meet, Nexus.",
+  "speed": 1.08,
+  "results": {
+    "onyx75_echo25": {
+      "blend": {
+        "am_onyx": 0.75,
+        "am_echo": 0.25
+      },
+      "f0_median_hz": 95.6,
+      "pitch_sd_st": 3.16,
+      "presence_ratio": 0.0176,
+      "centroid_hz": 401,
+      "duration_s": 7.1,
+      "wpm": 152,
+      "asr_wer": 0.0,
+      "heard": "Building something great is hard, but managing everything around it shouldn't be. Turn conversations into actions. Meet Nexus."
+    },
+    "michael100": {
+      "blend": {
+        "am_michael": 1.0
+      },
+      "f0_median_hz": 121.2,
+      "pitch_sd_st": 3.15,
+      "presence_ratio": 0.0784,
+      "centroid_hz": 818,
+      "duration_s": 8.28,
+      "wpm": 130,
+      "asr_wer": 0.0,
+      "heard": "Building something great is hard, but managing everything around it shouldn't be. Turn conversations into actions. Meet Nexus."
+    },
+    "fenrir100": {
+      "blend": {
+        "am_fenrir": 1.0
+      },
+      "f0_median_hz": 137.1,
+      "pitch_sd_st": 5.03,
+      "presence_ratio": 0.0566,
+      "centroid_hz": 738,
+      "duration_s": 7.59,
+      "wpm": 142,
+      "asr_wer": 0.0,
+      "heard": "Building something great is hard, but managing everything around it shouldn't be, turn conversations into actions. Meet Nexus."
+    },
+    "puck100": {
+      "blend": {
+        "am_puck": 1.0
+      },
+      "f0_median_hz": 110.1,
+      "pitch_sd_st": 4.92,
+      "presence_ratio": 0.047,
+      "centroid_hz": 599,
+      "duration_s": 7.42,
+      "wpm": 146,
+      "asr_wer": 0.0,
+      "heard": "Building something great is hard, but managing everything around it shouldn't be. Turn conversations into actions. Meet Nexus."
+    },
+    "eric100": {
+      "blend": {
+        "am_eric": 1.0
+      },
+      "f0_median_hz": 160.0,
+      "pitch_sd_st": 3.68,
+      "presence_ratio": 0.0356,
+      "centroid_hz": 390,
+      "duration_s": 6.28,
+      "wpm": 172,
+      "asr_wer": 0.0,
+      "heard": "Building something great is hard, but managing everything around it shouldn't be turn conversations into actions. Meet Nexus."
+    },
+    "liam100": {
+      "blend": {
+        "am_liam": 1.0
+      },
+      "f0_median_hz": 131.9,
+      "pitch_sd_st": 3.99,
+      "presence_ratio": 0.0526,
+      "centroid_hz": 680,
+      "duration_s": 6.96,
+      "wpm": 155,
+      "asr_wer": 0.0,
+      "heard": "Building something great is hard, but managing everything around it shouldn't be, turn conversations into actions. Meet Nexus."
+    },
+    "michael60_fenrir40": {
+      "blend": {
+        "am_michael": 0.6,
+        "am_fenrir": 0.4
+      },
+      "f0_median_hz": 130.4,
+      "pitch_sd_st": 3.64,
+      "presence_ratio": 0.0644,
+      "centroid_hz": 739,
+      "duration_s": 8.08,
+      "wpm": 134,
+      "asr_wer": 0.0,
+      "heard": "Building something great is hard, but managing everything around it shouldn't be. Turn conversations into actions. Meet Nexus."
+    },
+    "fenrir60_puck40": {
+      "blend": {
+        "am_fenrir": 0.6,
+        "am_puck": 0.4
+      },
+      "f0_median_hz": 126.3,
+      "pitch_sd_st": 5.15,
+      "presence_ratio": 0.0551,
+      "centroid_hz": 664,
+      "duration_s": 7.56,
+      "wpm": 143,
+      "asr_wer": 0.0,
+      "heard": "Building something great is hard, but managing everything around it shouldn't be turn conversations into actions. Meet Nexus."
+    },
+    "michael50_puck50": {
+      "blend": {
+        "am_michael": 0.5,
+        "am_puck": 0.5
+      },
+      "f0_median_hz": 121.2,
+      "pitch_sd_st": 3.94,
+      "presence_ratio": 0.051,
+      "centroid_hz": 640,
+      "duration_s": 7.97,
+      "wpm": 136,
+      "asr_wer": 0.0,
+      "heard": "Building something great is hard, but managing everything around it shouldn't be. Turn conversations into actions. Meet Nexus."
+    },
+    "michael70_onyx30": {
+      "blend": {
+        "am_michael": 0.7,
+        "am_onyx": 0.3
+      },
+      "f0_median_hz": 110.6,
+      "pitch_sd_st": 3.66,
+      "presence_ratio": 0.0471,
+      "centroid_hz": 608,
+      "duration_s": 7.99,
+      "wpm": 135,
+      "asr_wer": 0.0,
+      "heard": "Building something great is hard, but managing everything around it shouldn't be. Turn conversations into actions. Meet Nexus."
+    }
+  }
+}

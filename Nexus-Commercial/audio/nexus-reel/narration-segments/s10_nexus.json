@@ -1,0 +1,21 @@
+{
+  "key": "5f37b776b067",
+  "id": "s10_nexus",
+  "segments": [
+    "s10_nexus"
+  ],
+  "text": "Nexus.",
+  "speed": 1.02,
+  "words": [
+    {
+      "w": "Nexus",
+      "start": 0.008666666666666684,
+      "end": 0.7836666666666666
+    }
+  ],
+  "asr": {
+    "heard": "Nexus.",
+    "wer": 0.0,
+    "retries": 0
+  }
+}

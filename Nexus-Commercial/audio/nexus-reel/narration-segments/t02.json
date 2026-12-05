@@ -1,0 +1,95 @@
+{
+  "key": "244b214b90d4",
+  "id": "t02",
+  "segments": [
+    "s02_manage",
+    "s02_tasks",
+    "s02_meetings",
+    "s02_data",
+    "s02_ideas"
+  ],
+  "text": "But managing everything around it shouldn't be. Your tasks. Your meetings. Your data. Your ideas.",
+  "speed": 1.12,
+  "words": [
+    {
+      "w": "But",
+      "start": 0.0,
+      "end": 0.125875
+    },
+    {
+      "w": "managing",
+      "start": 0.125875,
+      "end": 0.675875
+    },
+    {
+      "w": "everything",
+      "start": 0.675875,
+      "end": 1.163375
+    },
+    {
+      "w": "around",
+      "start": 1.163375,
+      "end": 1.5258749999999999
+    },
+    {
+      "w": "it",
+      "start": 1.5258749999999999,
+      "end": 1.6508749999999999
+    },
+    {
+      "w": "shouldn't",
+      "start": 1.6508749999999999,
+      "end": 1.913375
+    },
+    {
+      "w": "be",
+      "start": 1.913375,
+      "end": 2.2633750000000004
+    },
+    {
+      "w": "Your",
+      "start": 2.3883750000000004,
+      "end": 2.550875
+    },
+    {
+      "w": "tasks",
+      "start": 2.550875,
+      "end": 3.0383750000000003
+    },
+    {
+      "w": "your",
+      "start": 3.088375,
+      "end": 3.213375
+    },
+    {
+      "w": "meetings",
+      "start": 3.213375,
+      "end": 3.588375
+    },
+    {
+      "w": "your",
+      "start": 3.625875,
+      "end": 3.7633750000000004
+    },
+    {
+      "w": "data",
+      "start": 3.7633750000000004,
+      "end": 4.063375
+    },
+    {
+      "w": "your",
+      "start": 4.113375,
+      "end": 4.275875
+    },
+    {
+      "w": "ideas",
+      "start": 4.275875,
+      "end": 5.238375
+    }
+  ],
+  "asr": {
+    "heard": "but managing everything around it shouldn't be. Your tasks, your meetings, your data, your ideas.",
+    "wer": 0.0,
+    "retries": 0
+  }
+}

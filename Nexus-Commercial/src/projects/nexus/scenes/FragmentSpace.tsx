@@ -5,7 +5,8 @@ import { Layer3D, Space } from "../../../engine/camera/Space";
 import { ease } from "../../../engine/motion/easing";
 import { keys, lerp, tween } from "../../../engine/motion/interp";
 import { drift, rand } from "../../../engine/motion/noise";
-import { TL } from "../timeline";
+import { useScene } from "../../../engine/scene/SceneContext";
+import { pf, useFormat } from "../../../engine/scene/format";
 import { AnalyticsDash, CalendarApp, ChatApp, MailApp, NotesApp, TaskBoard, Toast, ToolIcon } from "../ui/ForeignTools";
 import { serif } from "../type";
 
@@ -17,11 +18,13 @@ import { serif } from "../type";
  *  - "Scattered": the composition spreads, more tools arrive, notifications compete
  *  - "attention": everything is pulled into a single point of light (seed of the Nexus symbol)
  */
-const W = (id: string, word: string) => TL.word(id, word);
 
 type Panel = { id: string; pos: Vec3; yaw: number; pitch?: number; roll?: number; w: number; h: number; at: number; el: React.ReactNode; caption?: string; capSide?: "l" | "r"; capBeside?: boolean };
 
 export const FragmentSpace: React.FC<{ abs: number }> = ({ abs }) => {
+  const { tl: TL } = useScene();
+  const { portrait: P, W: FW, H: FH } = useFormat();
+  const W = (id: string, word: string) => TL.word(id, word);
   const tTasks = W("s02_tasks", "tasks");
   const tMeet = W("s02_meetings", "meetings");
   const tData = W("s02_data", "data");
@@ -31,20 +34,22 @@ export const FragmentSpace: React.FC<{ abs: number }> = ({ abs }) => {
   const tComp = W("s03_scattered", "competing");
   const tAtt = W("s03_scattered", "attention");
   const segEnd = TL.seg("s03_scattered").endFrame;
-  const tCollapse = segEnd - 2;
-  const tPoint = segEnd + 22;
+  // the collapse must land before S04 opens (12 f before "Meet"); the reel's tight read pulls it earlier
+  const tMeet0 = W("s04_meet", "meet");
+  const tPoint = Math.min(segEnd + 22, tMeet0 - 4);
+  const tCollapse = Math.min(segEnd - 2, tPoint - 24);
 
   const primary: Panel[] = [
-    { id: "tasks", pos: [-560, -140, 120], yaw: 16, pitch: -4, roll: -1.5, w: 600, h: 370, at: tTasks, el: <TaskBoard />, caption: "tasks.", capSide: "l" },
-    { id: "meet", pos: [600, -230, 380], yaw: -14, pitch: -3, roll: 1.2, w: 560, h: 380, at: tMeet, el: <CalendarApp />, caption: "meetings.", capSide: "r" },
-    { id: "data", pos: [-420, 250, 470], yaw: 12, pitch: 5, roll: 1, w: 580, h: 350, at: tData, el: <AnalyticsDash chartAt={tData} />, caption: "data.", capSide: "l" },
-    { id: "ideas", pos: [640, 215, 90], yaw: -18, pitch: 4, roll: -2, w: 440, h: 380, at: tIdeas, el: <NotesApp />, caption: "ideas.", capSide: "r", capBeside: true },
+    { id: "tasks", pos: pf<Vec3>(P, [-560, -140, 120], [-170, -540, 120]), yaw: 16, pitch: -4, roll: -1.5, w: 600, h: 370, at: tTasks, el: <TaskBoard />, caption: "tasks.", capSide: "l" },
+    { id: "meet", pos: pf<Vec3>(P, [600, -230, 380], [210, -110, 380]), yaw: -14, pitch: -3, roll: 1.2, w: 560, h: 380, at: tMeet, el: <CalendarApp />, caption: "meetings.", capSide: "r" },
+    { id: "data", pos: pf<Vec3>(P, [-420, 250, 470], [-190, 330, 470]), yaw: 12, pitch: 5, roll: 1, w: 580, h: 350, at: tData, el: <AnalyticsDash chartAt={tData} />, caption: "data.", capSide: "l" },
+    { id: "ideas", pos: pf<Vec3>(P, [640, 215, 90], [180, 650, 90]), yaw: -18, pitch: 4, roll: -2, w: 440, h: 380, at: tIdeas, el: <NotesApp />, caption: "ideas.", capSide: "r", capBeside: !P },
   ];
   const secondary: Panel[] = [
-    { id: "chat", pos: [-90, -420, 900], yaw: 6, roll: -3, w: 460, h: 330, at: tCount - 4, el: <ChatApp /> },
-    { id: "mail", pos: [150, 430, -80], yaw: -8, roll: 2.5, w: 480, h: 300, at: tCount + 2, el: <MailApp /> },
-    { id: "board2", pos: [-1050, 40, 1300], yaw: 20, w: 600, h: 370, at: tCount + 8, el: <TaskBoard /> },
-    { id: "cal2", pos: [1100, -60, 1400], yaw: -20, w: 560, h: 380, at: tCount + 12, el: <CalendarApp /> },
+    { id: "chat", pos: pf<Vec3>(P, [-90, -420, 900], [-120, -1000, 900]), yaw: 6, roll: -3, w: 460, h: 330, at: tCount - 4, el: <ChatApp /> },
+    { id: "mail", pos: pf<Vec3>(P, [150, 430, -80], [150, 640, -80]), yaw: -8, roll: 2.5, w: 480, h: 300, at: tCount + 2, el: <MailApp /> },
+    { id: "board2", pos: pf<Vec3>(P, [-1050, 40, 1300], [-640, -260, 1300]), yaw: 20, w: 600, h: 370, at: tCount + 8, el: <TaskBoard /> },
+    { id: "cal2", pos: pf<Vec3>(P, [1100, -60, 1400], [660, 420, 1400]), yaw: -20, w: 560, h: 380, at: tCount + 12, el: <CalendarApp /> },
   ];
 
   // spread outward on "Scattered", then collapse to a point
@@ -65,22 +70,22 @@ export const FragmentSpace: React.FC<{ abs: number }> = ({ abs }) => {
   ]);
   // the camera follows each arrival, then settles centred as the space fills
   const camX = keys(abs, [
-    [tTasks - 30, -160],
-    [tTasks + 10, -190],
-    [tMeet + 10, 70],
-    [tData + 10, -60],
-    [tIdeas + 10, 90],
+    [tTasks - 30, pf(P, -160, -40)],
+    [tTasks + 10, pf(P, -190, -60)],
+    [tMeet + 10, pf(P, 70, 50)],
+    [tData + 10, pf(P, -60, -50)],
+    [tIdeas + 10, pf(P, 90, 40)],
     [tAtt, 0],
   ]);
   const camY = keys(abs, [
-    [tTasks - 30, -70],
-    [tMeet + 10, -90],
-    [tData + 10, 40],
-    [tIdeas + 10, 30],
+    [tTasks - 30, pf(P, -70, -380)],
+    [tMeet + 10, pf(P, -90, -150)],
+    [tData + 10, pf(P, 40, 120)],
+    [tIdeas + 10, pf(P, 30, 300)],
     [tAtt, 0],
   ]);
   const roll = tween(abs, tScatter, tAtt + 10, 0, -0.025, ease.quadInOut) * (1 - collapse);
-  const cam: Camera = { pos: [camX + drift(abs, 4, 0.01) * 14, camY + drift(abs, 5, 0.01) * 10, camZ], target: [camX, camY, 600], fov: 56.7, roll };
+  const cam: Camera = { pos: [camX + drift(abs, 4, 0.01) * 14, camY + drift(abs, 5, 0.01) * 10, camZ], target: [camX, camY, 600], fov: pf(P, 56.7, 87.7), roll };
 
   // rack focus: to the newest panel; during "competing" it hunts between layers
   const focusTarget = (p: Panel) => project(cam, place(p.pos, 0)).depth;
@@ -119,7 +124,7 @@ export const FragmentSpace: React.FC<{ abs: number }> = ({ abs }) => {
     if (a <= 0) return null;
     const r = (k: number) => rand(i * 9.13 + k);
     const ring = (i / 9) * Math.PI * 2 + 0.4;
-    const base: Vec3 = [Math.cos(ring) * (760 + r(1) * 360), Math.sin(ring) * (380 + r(2) * 160), 650 + r(3) * 700];
+    const base: Vec3 = P ? [Math.cos(ring) * (400 + r(1) * 200), Math.sin(ring) * (780 + r(2) * 300), 650 + r(3) * 700] : [Math.cos(ring) * (760 + r(1) * 360), Math.sin(ring) * (380 + r(2) * 160), 650 + r(3) * 700];
     const pos = place(base, 30 + i);
     const badgeP = tween(abs, tComp + (i % 5) * 4, tComp + (i % 5) * 4 + 10, 0, 1, ease.expoOut);
     return (
@@ -143,23 +148,24 @@ export const FragmentSpace: React.FC<{ abs: number }> = ({ abs }) => {
     const idx = list.reduce((acc, p, i) => (abs >= p.at - 1 ? i : acc), -1);
     if (idx < 0 || abs > tScatter + 6) return null;
     const p = list[idx];
-    const pr = project(cam, place(p.pos, idx));
+    const pr = project(cam, place(p.pos, idx), FW, FH);
     const next = list[idx + 1]?.at ?? tScatter;
     const inP = tween(abs, p.at - 1, p.at + 14, 0, 1, ease.typeIn);
     const outP = tween(abs, next - 6, next + 2, 0, 1, ease.exit);
     const half = (p.w / 2) * pr.scale;
-    const x = p.capSide === "l" ? Math.max(90, pr.x - half) : Math.min(1830, pr.x + half);
+    const x = p.capSide === "l" ? Math.max(P ? 70 : 90, pr.x - half) : Math.min(FW - (P ? 70 : 90), pr.x + half);
     const hh = (p.h / 2) * pr.scale;
     // prefer the side facing the frame centre, but never let the caption leave the frame
-    let below = pr.y >= 540;
-    if (below && pr.y + hh + 24 + 110 > 1050) below = false;
-    if (!below && pr.y - hh - 18 - 110 < 30) below = true;
+    const lo = P ? 1440 : FH - 30, hiY = P ? 260 : 30;
+    let below = pr.y >= FH / 2;
+    if (below && pr.y + hh + 24 + 110 > lo) below = false;
+    if (!below && pr.y - hh - 18 - 110 < hiY) below = true;
     return (
       <div
         style={{
           position: "absolute",
           left: p.capBeside ? pr.x - half - 40 : x,
-          top: p.capBeside ? pr.y : below ? Math.min(940, pr.y + hh + 24) : Math.max(140, pr.y - hh - 18),
+          top: p.capBeside ? pr.y : below ? Math.min(lo - 110, pr.y + hh + 24) : Math.max(hiY + 110, pr.y - hh - 18),
           transform: p.capBeside ? "translate(-100%, -50%)" : `translate(${p.capSide === "l" ? "0" : "-100%"}, ${below ? "0" : "-100%"})`,
           display: "flex",
           alignItems: "baseline",
@@ -170,7 +176,7 @@ export const FragmentSpace: React.FC<{ abs: number }> = ({ abs }) => {
         }}
       >
         <span style={{ fontFamily: "Manrope", fontWeight: 300, fontSize: 40, letterSpacing: "-0.03em", color: "rgba(238,229,255,0.75)" }}>Your</span>
-        <span style={serif(96)}>{p.caption}</span>
+        <span style={serif(P ? 104 : 96)}>{p.caption}</span>
       </div>
     );
   })();
@@ -192,8 +198,10 @@ export const FragmentSpace: React.FC<{ abs: number }> = ({ abs }) => {
               key={i}
               style={{
                 position: "absolute",
-                right: 70 + (1 - a) * -440 + out * 300,
-                top: 90 + i * 84,
+                right: (P ? 40 : 70) + (1 - a) * -440 + out * 300,
+                top: (P ? 280 : 90) + i * (P ? 108 : 84),
+                transform: P ? "scale(1.3)" : undefined,
+                transformOrigin: "100% 0",
                 opacity: Math.min(1, a * 1.5) * (1 - out),
                 filter: `blur(${((1 - a) * 8 + out * 16).toFixed(2)}px)`,
                 zIndex: 300000,

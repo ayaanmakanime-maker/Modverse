@@ -1,0 +1,46 @@
+{
+  "key": "4245cd64f71a",
+  "id": "s06_insights",
+  "segments": [
+    "s06_insights"
+  ],
+  "text": "Transform complex data into clear insights.",
+  "speed": 1.14,
+  "words": [
+    {
+      "w": "Transform",
+      "start": 0.0,
+      "end": 0.4375
+    },
+    {
+      "w": "complex",
+      "start": 0.4375,
+      "end": 0.9375
+    },
+    {
+      "w": "data",
+      "start": 0.9375,
+      "end": 1.2375
+    },
+    {
+      "w": "into",
+      "start": 1.2375,
+      "end": 1.4625
+    },
+    {
+      "w": "clear",
+      "start": 1.4625,
+      "end": 1.7375
+    },
+    {
+      "w": "insights",
+      "start": 1.7375,
+      "end": 2.5125
+    }
+  ],
+  "asr": {
+    "heard": "Transform complex data into clear insights.",
+    "wer": 0.0,
+    "retries": 0
+  }
+}

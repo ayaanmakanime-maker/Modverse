@@ -1,0 +1,241 @@
+{
+  "id": "reel-presenter",
+  "description": "Sharp, quick, engaged male presenter for social-first edits (Reels/Shorts). Talks to one person, not to an auditorium. An original Kokoro voice blend; not modelled on any real person.",
+  "engine": "kokoro",
+  "model": "hexgrad/Kokoro-82M",
+  "lang_code": "a",
+  "blend": {
+    "am_fenrir": 0.6,
+    "am_puck": 0.4
+  },
+  "base_speed": 1.12,
+  "render_sample_rate": 48000,
+  "audition": {
+    "test_line": "Building something great is hard. But managing everything around it shouldn't be. Turn conversations into actions. Meet, Nexus.",
+    "speed": 1.08,
+    "candidates": {
+      "onyx75_echo25": {
+        "f0_median_hz": 95.6,
+        "pitch_sd_st": 3.16,
+        "presence_ratio": 0.0176,
+        "wpm": 152,
+        "asr_wer": 0.0
+      },
+      "michael100": {
+        "f0_median_hz": 121.2,
+        "pitch_sd_st": 3.15,
+        "presence_ratio": 0.0784,
+        "wpm": 130,
+        "asr_wer": 0.0
+      },
+      "fenrir100": {
+        "f0_median_hz": 137.1,
+        "pitch_sd_st": 5.03,
+        "presence_ratio": 0.0566,
+        "wpm": 142,
+        "asr_wer": 0.0
+      },
+      "puck100": {
+        "f0_median_hz": 110.1,
+        "pitch_sd_st": 4.92,
+        "presence_ratio": 0.047,
+        "wpm": 146,
+        "asr_wer": 0.0
+      },
+      "eric100": {
+        "f0_median_hz": 160.0,
+        "pitch_sd_st": 3.68,
+        "presence_ratio": 0.0356,
+        "wpm": 172,
+        "asr_wer": 0.0
+      },
+      "liam100": {
+        "f0_median_hz": 131.9,
+        "pitch_sd_st": 3.99,
+        "presence_ratio": 0.0526,
+        "wpm": 155,
+        "asr_wer": 0.0
+      },
+      "michael60_fenrir40": {
+        "f0_median_hz": 130.4,
+        "pitch_sd_st": 3.64,
+        "presence_ratio": 0.0644,
+        "wpm": 134,
+        "asr_wer": 0.0
+      },
+      "fenrir60_puck40": {
+        "f0_median_hz": 126.3,
+        "pitch_sd_st": 5.15,
+        "presence_ratio": 0.0551,
+        "wpm": 143,
+        "asr_wer": 0.0
+      },
+      "michael50_puck50": {
+        "f0_median_hz": 121.2,
+        "pitch_sd_st": 3.94,
+        "presence_ratio": 0.051,
+        "wpm": 136,
+        "asr_wer": 0.0
+      },
+      "michael70_onyx30": {
+        "f0_median_hz": 110.6,
+        "pitch_sd_st": 3.66,
+        "presence_ratio": 0.0471,
+        "wpm": 135,
+        "asr_wer": 0.0
+      }
+    },
+    "selected": "fenrir60_puck40",
+    "reason": "Widest pitch movement of all candidates (5.15 st vs 3.16 st for the cinematic baritone), the main objective marker of an engaged, human-sounding read; ~3x the 2-6 kHz presence of the baritone; still low enough (126 Hz) to sound assured. am_fenrir and am_puck are graded well above am_onyx in Kokoro's published voice quality table. Word-perfect ASR.",
+    "clips": "audio/auditions/reel/*.wav"
+  },
+  "performance": {
+    "opening": {
+      "speed": 1.06,
+      "gap_after_s": 0.32,
+      "gain_db": 0.0,
+      "note": "leaning in, like starting a story to a friend; no announcer weight"
+    },
+    "problem": {
+      "speed": 1.12,
+      "gap_after_s": 0.22,
+      "gain_db": 0.0,
+      "note": "knowing, slightly wry; keep it moving"
+    },
+    "list": {
+      "speed": 1.18,
+      "gap_after_s": 0.1,
+      "gain_db": 0.3,
+      "note": "quick conversational list, rising until the last item"
+    },
+    "reveal": {
+      "speed": 1.04,
+      "gap_after_s": 0.42,
+      "gain_db": 0.8,
+      "note": "confident, a little proud; one beat of space after the name"
+    },
+    "feature": {
+      "speed": 1.14,
+      "gap_after_s": 0.42,
+      "gain_db": 0.0,
+      "note": "energetic, demonstrating \u2014 'look at this'"
+    },
+    "climax": {
+      "speed": 1.12,
+      "gap_after_s": 0.3,
+      "gain_db": 0.3,
+      "note": "punchy, each phrase lands"
+    },
+    "ending": {
+      "speed": 1.02,
+      "gap_after_s": 0.55,
+      "gain_db": 0.0,
+      "note": "warm, sincere, unhurried but not slow"
+    }
+  },
+  "processing": {
+    "trim_silence_db": -55,
+    "edge_fade_ms": 10,
+    "chain": [
+      {
+        "filter": "highpass",
+        "params": {
+          "f": 75,
+          "poles": 2
+        },
+        "why": "clean low end; a presenter mic is not a radio boom"
+      },
+      {
+        "filter": "lowshelf",
+        "params": {
+          "f": 160,
+          "g": -1.5,
+          "w": 0.7
+        },
+        "why": "less chest boom than the cinematic profile"
+      },
+      {
+        "filter": "equalizer",
+        "params": {
+          "f": 290,
+          "t": "q",
+          "w": 1.2,
+          "g": -2.5
+        },
+        "why": "remove muddiness \u2014 the main cause of a 'dull' read"
+      },
+      {
+        "filter": "equalizer",
+        "params": {
+          "f": 3800,
+          "t": "q",
+          "w": 0.9,
+          "g": 3.5
+        },
+        "why": "presence: consonants cut through on phone speakers"
+      },
+      {
+        "filter": "highshelf",
+        "params": {
+          "f": 9500,
+          "g": 2.0
+        },
+        "why": "air and crispness"
+      },
+      {
+        "filter": "deesser",
+        "params": {
+          "i": 0.45,
+          "m": 0.5,
+          "f": 0.5,
+          "s": "o"
+        },
+        "why": "stronger de-essing to balance the brighter EQ"
+      },
+      {
+        "filter": "acompressor",
+        "params": {
+          "threshold": "-22dB",
+          "ratio": 3.2,
+          "attack": 4,
+          "release": 70,
+          "knee": 4,
+          "makeup": 2
+        },
+        "why": "tighter, more upfront dynamics (social delivery)"
+      },
+      {
+        "filter": "aecho",
+        "params": {
+          "in_gain": 1,
+          "out_gain": 1,
+          "delays": "11|17",
+          "decays": "0.05|0.035"
+        },
+        "why": "very small early reflections: a voice recorded in a real room, not a dry synthetic signal"
+      },
+      {
+        "filter": "asoftclip",
+        "params": {
+          "type": "tanh",
+          "threshold": 0.95,
+          "output": 1,
+          "oversample": 4
+        },
+        "why": "peaks only"
+      }
+    ],
+    "pitch_shift_semitones": 0,
+    "pitch_note": "No pitch shift: the blend's natural register is used to avoid processing artefacts."
+  },
+  "loudness": {
+    "integrated_lufs": -16,
+    "true_peak_dbtp": -1.0,
+    "lra": 9,
+    "note": "voice stem level; the final mix with sound design is normalised to -14 LUFS for Instagram"
+  },
+  "restrictions": [
+    "No imitation of any real or celebrity voice.",
+    "No shouting; energy comes from pace and pitch movement, not volume."
+  ]
+}

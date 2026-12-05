@@ -1,0 +1,92 @@
+[
+  {
+    "id": "s01_hard",
+    "heard": "Building something great is hard.",
+    "wer": 0.0,
+    "retries": 0
+  },
+  {
+    "id": "t02",
+    "heard": "but managing everything around it shouldn't be. Your tasks, your meetings, your data, your ideas.",
+    "wer": 0.0,
+    "retries": 0
+  },
+  {
+    "id": "s03_scattered",
+    "heard": "scattered across countless tools competing for your attention.",
+    "wer": 0.0,
+    "retries": 0
+  },
+  {
+    "id": "s04_meet",
+    "heard": "Meet Nexus.",
+    "wer": 0.0,
+    "retries": 0
+  },
+  {
+    "id": "s05_workspace",
+    "heard": "one intelligent workspace that brings everything together.",
+    "wer": 0.0,
+    "retries": 0
+  },
+  {
+    "id": "s06_actions",
+    "heard": "Turn conversations into actions.",
+    "wer": 0.0,
+    "retries": 0
+  },
+  {
+    "id": "s06_insights",
+    "heard": "Transform complex data into clear insights.",
+    "wer": 0.0,
+    "retries": 0
+  },
+  {
+    "id": "s06_automate",
+    "heard": "Automate the work that slows you down.",
+    "wer": 0.0,
+    "retries": 0
+  },
+  {
+    "id": "t07",
+    "heard": "Everything connected, everything in sync.",
+    "wer": 0.0,
+    "retries": 0
+  },
+  {
+    "id": "s08_switching",
+    "heard": "less switching.",
+    "wer": 0.0,
+    "retries": 0
+  },
+  {
+    "id": "s08_noise",
+    "heard": "less noise.",
+    "wer": 0.0,
+    "retries": 0
+  },
+  {
+    "id": "s08_clarity",
+    "heard": "More clarity.",
+    "wer": 0.0,
+    "retries": 0
+  },
+  {
+    "id": "t09",
+    "heard": "Because productivity isn't about doing more, it's about making room for what actually matters.",
+    "wer": 0.0,
+    "retries": 0
+  },
+  {
+    "id": "s10_nexus",
+    "heard": "Nexus.",
+    "wer": 0.0,
+    "retries": 0
+  },
+  {
+    "id": "s10_tagline",
+    "heard": "Work differently.",
+    "wer": 0.0,
+    "retries": 0
+  }
+]

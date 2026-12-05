@@ -1,0 +1,26 @@
+{
+  "key": "b57bce2851bc",
+  "id": "s04_meet",
+  "segments": [
+    "s04_meet"
+  ],
+  "text": "Meet Nexus.",
+  "speed": 1.04,
+  "words": [
+    {
+      "w": "Meet",
+      "start": 0.0,
+      "end": 0.20633333333333337
+    },
+    {
+      "w": "Nexus",
+      "start": 0.29383333333333334,
+      "end": 1.1063333333333334
+    }
+  ],
+  "asr": {
+    "heard": "Meet Nexus.",
+    "wer": 0.0,
+    "retries": 0
+  }
+}
