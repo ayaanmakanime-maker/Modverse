@@ -173,7 +173,8 @@ async function synthLine(text, who, speedFactor) {
   const meta = { words, duration: audio.length / SR, lead: +lead.toFixed(4), trail: +trail.toFixed(4) };
   writeWav(wavF, [audio], SR);
   fs.writeFileSync(jsonF, JSON.stringify(meta));
-  return { ...meta, audio };
+  // use the stored 16-bit samples, so a fresh synthesis and a cache hit give bit-identical stems
+  return { ...meta, audio: readWav(wavF).channels[0] };
 }
 
 /** Mouth-open envelope for lip sync, 30 values per second, 0..99. */
