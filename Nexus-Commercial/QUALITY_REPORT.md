@@ -47,6 +47,8 @@ What was **not** possible: watching the film in real time. Motion smoothness, ti
 | S08→S09 | About 1 s of dead, empty field, then a muddy grey frame where the dawn dimmed through the vignette. | The dawn and "More clarity." hold until S09's 10-frame dissolve, giving a clean cut to night on "Because". |
 | S09 | The "more." echoes were invisible: a faint horizontal smear behind the word. | Echoes now stack vertically as outlined serif copies (a pile of "more"), then collapse. |
 | S10 | The lockup and tagline were under-scaled, leaving the lower frame empty. | Symbol, wordmark and tagline enlarged by about 15%; lockup re-centred. |
+| All statement type | **Found after delivery (user report):** descenders (g, y, p) were sliced flat in "something great", "managing everything", "productivity", "doing" and "making". The gradient-lit text uses `background-clip: text`, which paints only inside the element box. At `line-height: 1` the descenders hang about 0.2 em below that box. My frame reviews missed it: at half-resolution contact-sheet scale the flat cut reads like a short descender. | `litText` extends its box by 0.3 em and cancels the extension with a −0.22 em margin (no layout change). Verified on full-resolution crops of frames 100, 235, 1680 and 1790; master and preview re-rendered. |
+| S09 | The "room" hairline was drawn through the word "making" instead of in the gap. | Removed. |
 | Delivery | The master was full-range `yuvj420p` (JPEG frames). | Renderer sets `colorSpace: bt709`, giving limited-range `yuv420p`. |
 
 ### Refinement passes (Phases F and G)
@@ -59,6 +61,8 @@ What was **not** possible: watching the film in real time. Motion smoothness, ti
 The reference's grammar was adopted: violet-tinted blacks, a floor bloom with a warm ember counter-light, light sans statements with one italic-serif emphasis word, blur-to-focus word arrivals, track-out exits, defocus transitions, a lavender "day" interface world with grid and crop marks, a mean shot of about 2 s, and a long end hold.
 
 None of the reference's branding, presenter, narration, footage or assets is used. All UI, data, logo, copy and 3D are original. Presenter shots were deliberately not reproduced; the product UI carries those moments instead.
+
+**Lesson for the QA pipeline:** typographic defects need full-resolution crops of every text line, not only contact sheets. Section 5's validation was re-run on the corrected render.
 
 ## 4. Known limitations
 

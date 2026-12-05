@@ -114,18 +114,6 @@ export const S09Matters: React.FC = () => {
             />
             <Words words={[{ t: "room", at: room, style: { ...sans(S1, 300), ...white } }]} exit={{ at: line2Exit, mode: "defocus", dur: 14 }} />
           </div>
-          {/* the opened space: a hairline that marks the room that was made */}
-          <div
-            style={{
-              position: "absolute",
-              left: 960 - 80 * split,
-              top: 360 + S1 * 0.55,
-              width: 160 * split,
-              height: 1.5,
-              background: `linear-gradient(90deg, rgba(172,116,255,0), rgba(172,116,255,0.8), rgba(172,116,255,0))`,
-              opacity: split * (1 - tween(f, line2Exit, line2Exit + 10, 0, 1)),
-            }}
-          />
           <div style={{ position: "absolute", left: 0, right: 0, top: 540, display: "flex", justifyContent: "center" }}>
             <Words
               words={[

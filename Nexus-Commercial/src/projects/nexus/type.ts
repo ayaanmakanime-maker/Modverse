@@ -23,11 +23,15 @@ export const serif = (size: number, color = "#F3EDFF"): React.CSSProperties => (
 
 /** Lavender type with a faint vertical light falloff (type lit from below, like the reference). */
 export const litText = (top = "#FFFFFF", bottom = "#CDB8FF"): React.CSSProperties => ({
-  backgroundImage: `linear-gradient(180deg, ${top} 20%, ${bottom} 100%)`,
+  backgroundImage: `linear-gradient(180deg, ${top} 18%, ${bottom} 80%)`,
   WebkitBackgroundClip: "text",
   backgroundClip: "text",
   color: "transparent",
-  paddingBottom: "0.08em",
+  // background-clip:text only paints inside the element's box. With line-height 1 the descenders
+  // (g, y, p) hang ~0.2em below it and were sliced off, so the box is extended downward and the
+  // extension cancelled with a negative margin: glyphs are fully painted, layout is unchanged.
+  paddingBottom: "0.3em",
+  marginBottom: "-0.22em",
 });
 
 export const MARGIN_X = 150;
