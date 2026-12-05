@@ -15,3 +15,5 @@ previews/stills/
 previews/**/tmp/
 .remotion/
 out/
+storyboard/*/keyframes/
+previews/*/qa-*/t_*.png

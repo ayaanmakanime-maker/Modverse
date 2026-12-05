@@ -56,8 +56,8 @@ export const S08Clarity: React.FC = () => {
   const calm = tween(f, noise + 10, noise + 24, 0, 1, ease.expoOut);
 
   /* ---------- beat 3: clarity ---------- */
-  const lift = tween(f, more - 6, clarity + 8, 0, 0.94, ease.cinematic) * (1 - tween(f, dur - 26, dur - 2, 0, 1, ease.quadInOut));
-  const cOut = tween(f, dur - 30, dur - 16, 0, 1, ease.exit);
+  const lift = tween(f, more - 6, clarity + 8, 0, 0.94, ease.cinematic) * (1 - tween(f, dur - 10, dur, 0, 1, ease.quadInOut));
+  const cOut = tween(f, dur - 11, dur - 1, 0, 1, ease.exit);
 
   const ink = "#1A1028";
   return (

@@ -69,6 +69,7 @@ export async function video(compId: string, output: string, opts: { scale?: numb
     scale: opts.scale ?? 1,
     crf: opts.crf ?? 16,
     pixelFormat: "yuv420p",
+    colorSpace: "bt709", // limited-range BT.709 (plain yuv420p, not full-range yuvj420p)
     audioCodec: "aac",
     audioBitrate: "320k",
     x264Preset: "slow",

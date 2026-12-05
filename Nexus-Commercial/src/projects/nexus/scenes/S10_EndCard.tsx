@@ -18,10 +18,10 @@ import { serif } from "../type";
  */
 const PX_PER_UNIT = 1080 / (2 * 7 * Math.tan((15 * Math.PI) / 180));
 const GEO = 1.3;
-const SYM_SCALE = 0.68;
+const SYM_SCALE = 0.78;
 const CY = 468; // lockup optical centre
-const SYM_CX = 728;
-const WORD_X = 852;
+const SYM_CX = 697;
+const WORD_X = 846;
 
 export const S10EndCard: React.FC = () => {
   const { f, w, dur } = useScene();
@@ -59,14 +59,14 @@ export const S10EndCard: React.FC = () => {
           </Stage3D>
           <div style={{ position: "absolute", left: WORD_X, top: CY, transform: "translateY(-56%)" }}>
             <MaskReveal at={nexus} dur={26} from="left" blur={14} overscan="0.18em">
-              <Wordmark size={152} color="#F1EAFF" />
+              <Wordmark size={172} color="#F1EAFF" />
             </MaskReveal>
           </div>
-          <div style={{ position: "absolute", left: 0, right: 0, top: CY + 150, display: "flex", justifyContent: "center" }}>
+          <div style={{ position: "absolute", left: 0, right: 0, top: CY + 170, display: "flex", justifyContent: "center" }}>
             <Words
               words={[
-                { t: "Work", at: work, style: serif(74, "rgba(238,229,255,0.9)") },
-                { t: "differently.", at: diff, style: { ...serif(74, "#C9A9FF"), paddingRight: 8 } },
+                { t: "Work", at: work, style: serif(86, "rgba(238,229,255,0.9)") },
+                { t: "differently.", at: diff, style: { ...serif(86, "#C9A9FF"), paddingRight: 8 } },
               ]}
               enter={{ blur: 18, dur: 18 }}
               gap="0.22em"

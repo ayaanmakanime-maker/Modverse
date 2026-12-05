@@ -97,7 +97,7 @@ const ModCard: React.FC<{ m: Mod; lit: number; sync: number; flash: number }> = 
       borderRadius: 18,
       boxSizing: "border-box",
       padding: "22px 24px",
-      background: "linear-gradient(180deg, rgba(30,24,44,0.94), rgba(18,15,27,0.94))",
+      background: "linear-gradient(180deg, #1E182C, #12101B)",
       border: `1px solid ${flash > 0.01 ? `rgba(172,116,255,${0.25 + flash * 0.6})` : C.appLine2}`,
       boxShadow: `0 30px 80px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.06), 0 0 ${40 * flash}px rgba(118,56,232,${0.5 * flash})`,
       display: "flex",
@@ -246,7 +246,7 @@ export const S07Connected: React.FC = () => {
             );
           })}
         </svg>
-        <Space camera={cam} focus={Math.hypot(1500, 780)} aperture={0.009} maxBlur={9}>
+        <Space camera={cam} focus={Math.hypot(D, camY)} aperture={0.0032} maxBlur={4}>
           {ring.map((pos, i) => {
             const lit = tween(f, ev1 - 2 + i * 2, ev1 + 12 + i * 2, 0, 1, ease.cubicOut);
             const enter = tween(f, i * 1.5, 16 + i * 1.5, 0, 1, ease.expoOut);

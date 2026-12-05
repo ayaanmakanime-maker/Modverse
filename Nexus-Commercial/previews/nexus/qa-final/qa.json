@@ -1,0 +1,80 @@
+{
+  "file": "/home/user/Modverse/Nexus-Commercial/output/Nexus_Commercial_Final.mp4",
+  "probedAt": "2026-12-05T20:57:19.427Z",
+  "duration": 68.309,
+  "fps": 30,
+  "loudness": {
+    "I": -16,
+    "LRA": 3.9,
+    "TP": -4.3
+  },
+  "black": [],
+  "freeze": [],
+  "checks": [
+    {
+      "name": "video codec",
+      "ok": true,
+      "value": "h264",
+      "expected": "h264"
+    },
+    {
+      "name": "pixel format",
+      "ok": true,
+      "value": "yuv420p",
+      "expected": "yuv420p"
+    },
+    {
+      "name": "resolution",
+      "ok": true,
+      "value": "1920x1080",
+      "expected": "1920x1080"
+    },
+    {
+      "name": "frame rate",
+      "ok": true,
+      "value": "30.000",
+      "expected": "30"
+    },
+    {
+      "name": "duration",
+      "ok": true,
+      "value": "68.31 s",
+      "expected": "68.073–68.473 s"
+    },
+    {
+      "name": "audio codec",
+      "ok": true,
+      "value": "aac",
+      "expected": "aac"
+    },
+    {
+      "name": "integrated loudness",
+      "ok": true,
+      "value": "-16 LUFS",
+      "expected": "-16 ±1 LUFS"
+    },
+    {
+      "name": "true peak",
+      "ok": true,
+      "value": "-4.3 dBTP",
+      "expected": "≤ -1 dBTP (AAC tolerance 0.3)"
+    },
+    {
+      "name": "unintended black",
+      "ok": true,
+      "value": "none",
+      "expected": "none except final fade"
+    },
+    {
+      "name": "frozen video (>1.2 s)",
+      "ok": true,
+      "value": "none",
+      "expected": "none except end hold"
+    }
+  ],
+  "sheets": [
+    "/home/user/Modverse/Nexus-Commercial/previews/nexus/qa-final/sheet_01.png",
+    "/home/user/Modverse/Nexus-Commercial/previews/nexus/qa-final/sheet_02.png",
+    "/home/user/Modverse/Nexus-Commercial/previews/nexus/qa-final/sheet_03.png"
+  ]
+}

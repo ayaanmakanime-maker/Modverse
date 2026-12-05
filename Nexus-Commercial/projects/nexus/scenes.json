@@ -1,0 +1,116 @@
+{
+  "project": "nexus",
+  "concept": "Subtraction. The film starts in the dark with scattered light (fragmented tools) and resolves into one clear source (Nexus). Night world = the problem and the thesis; the lavender 'lab' day world = the product working; one lavender dawn on 'clarity'.",
+  "scenes": [
+    {
+      "id": "S01",
+      "title": "Opening statement",
+      "world": "night",
+      "intent": "Hook with the universal truth before any product appears.",
+      "visual": "Violet floor light rises from black; a hairline draws; oversized 'Building' pulls back from 2.75x as it rises out of a mask; 'something great' focuses in; 'is hard.' lands lower right in Instrument Serif with an ember swell.",
+      "camera": "Locked-off with a slow truck-in; the type itself does the camera work (oversize-to-pullback).",
+      "transition": "Words track out and defocus into S02.",
+      "assets": ["Manrope Light", "Instrument Serif Italic", "NightField", "grain tiles"],
+      "keyframes": ["s01_hard:building", "s01_hard:hard"]
+    },
+    {
+      "id": "S02",
+      "title": "Fragmented work",
+      "world": "night",
+      "intent": "Show the cost of fragmentation without saying 'chaos'.",
+      "visual": "Statement line, then a continuous 3D space: four believable third-party tools (task board, calendar, analytics, notes) arrive on their words, each with an editorial caption ('Your tasks.').",
+      "camera": "2.5D perspective camera drifting between panels, rack focus to the panel being named.",
+      "transition": "Continuous space carries straight into S03 (same world, same camera).",
+      "assets": ["ForeignTools: Taskline, Calendr, Metricly, Ideas"],
+      "keyframes": ["s02_tasks:tasks", "s02_ideas:ideas"]
+    },
+    {
+      "id": "S03",
+      "title": "Overload",
+      "world": "night",
+      "intent": "Escalate: too many tools competing for attention.",
+      "visual": "Secondary apps and nine tool icons with badges fill the depth; toasts stack; the focus hunts. On the end of the line everything collapses into a single point of light.",
+      "camera": "Pull back, slight dutch roll, focus hunting during 'competing'.",
+      "transition": "Collapse to a point of light, which seeds S04.",
+      "assets": ["tool icons", "notification toasts"],
+      "keyframes": ["s03_scattered:scattered", "s03_scattered:attention"]
+    },
+    {
+      "id": "S04",
+      "title": "Meet Nexus",
+      "world": "night",
+      "intent": "The reveal. Order arrives from the light.",
+      "visual": "Three bevelled PBR parts of the Nexus symbol fly in from different depths and lock on 'Nexus'; a light sweeps the surface; emissive pulse on contact.",
+      "camera": "Real 3D (R3F) camera, symbol rotates to frontal while settling.",
+      "transition": "Match move: the mark travels and scales to the exact position of the app's sidebar logo in S05.",
+      "assets": ["NexusSymbol3D", "studio PMREM environment"],
+      "keyframes": ["s04_meet:nexus"]
+    },
+    {
+      "id": "S05",
+      "title": "One intelligent workspace",
+      "world": "night",
+      "intent": "Show the product as the answer: everything docks into one place.",
+      "visual": "From the sidebar logo, the camera dollies back to reveal the Nexus workspace with empty slots; on 'brings everything together' the modules dock in from the directions their tools occupied in S02. The AI panel types; a task is checked.",
+      "camera": "Dolly back with tilt (rotateX/Y), slow settle; final push into today's meeting.",
+      "transition": "Push into the meetings card with blur, motivating S06 (the meeting transcript).",
+      "assets": ["NexusApp (dark UI)", "charts", "avatars"],
+      "keyframes": ["s05_workspace:workspace", "s05_workspace:together"]
+    },
+    {
+      "id": "S06",
+      "title": "AI in action",
+      "world": "day",
+      "intent": "Prove the three capabilities as readable transformations.",
+      "visual": "Lavender lab world with blueprint grid and crop marks. Bay 1: transcript → highlighted commitments → assigned action items. Bay 2: raw CSV rows → flying data points → chart with '+24%' insight. Bay 3: manual steps → one 'Automate' toggle → a running flow, '3.5 hours back every week'.",
+      "camera": "Horizontal truck between bays with true directional motion blur; slow push inside each bay.",
+      "transition": "Defocus out to the night world.",
+      "assets": ["light UI kit", "charts", "cursor"],
+      "keyframes": ["s06_actions:actions", "s06_insights:insights", "s06_automate:down"]
+    },
+    {
+      "id": "S07",
+      "title": "Connected and in sync",
+      "world": "night",
+      "intent": "Make 'connected' literal and spatial.",
+      "visual": "Six live modules orbit a glowing Nexus hub in 3D. 'Everything' lights them, 'connected' draws arcing threads, data pulses travel, 'sync' confirms every module at once with a ring of light.",
+      "camera": "Orbit from -16° to +10° looking down on the ring; push into the hub at the end.",
+      "transition": "Push and defocus into S08.",
+      "assets": ["module cards", "projected SVG threads"],
+      "keyframes": ["s07_connected:connected", "s07_sync:sync"]
+    },
+    {
+      "id": "S08",
+      "title": "Less, less, more",
+      "world": "night",
+      "intent": "Three beats of subtraction ending in the only bright frame.",
+      "visual": "An app switcher hunting between nine tools collapses into one Nexus tile. Six notifications dissolve one by one leaving one calm 'Today' card. The night lifts into a lavender dawn for 'More clarity.'",
+      "camera": "Static frames; motion is in the elements (editorial restraint).",
+      "transition": "Defocus between beats; dawn fades back to night for S09.",
+      "assets": ["tool icons", "toasts", "NightField lift"],
+      "keyframes": ["s08_switching:switching", "s08_noise:noise", "s08_clarity:clarity"]
+    },
+    {
+      "id": "S09",
+      "title": "The thesis",
+      "world": "night",
+      "intent": "Land the emotional claim with pure typography.",
+      "visual": "'Because productivity isn't about doing more.' — 'more.' multiplies into outlined echoes that collapse. 'It's about making room' — the line opens on 'room'. 'for what actually matters.' — ember counter-light swells under the serif word.",
+      "camera": "Slow push on each line.",
+      "transition": "Defocus into the end card.",
+      "assets": ["Manrope Light", "Instrument Serif Italic", "ember light"],
+      "keyframes": ["s09_because:more", "s09_matters:matters"]
+    },
+    {
+      "id": "S10",
+      "title": "End card",
+      "world": "night",
+      "intent": "Brand memory: mark, name, line, silence.",
+      "visual": "The 3D mark settles to frontal; a light passes its surface on 'Nexus' as the wordmark slides out from behind it; 'Work differently.' arrives word by word; long hold; fade to black.",
+      "camera": "Very slow push.",
+      "transition": "Fade to black.",
+      "assets": ["NexusSymbol3D", "Wordmark"],
+      "keyframes": ["s10_nexus:nexus", "s10_tagline:differently"]
+    }
+  ]
+}
