@@ -1,0 +1,9 @@
+node_modules/
+.venv/
+out/
+cache/
+# generated, reproducible with `npm run audio` / `npm run mix` (the deliverable copies are kept:
+# Your_Lifetime_Poop_And_Pee_Soundtrack.wav and stems/*.flac)
+public/audio/stems/
+public/audio/master.wav
+__pycache__/

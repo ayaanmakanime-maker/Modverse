@@ -1,0 +1,47 @@
+{
+  "name": "lifetime-poop-video",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "3D animated comedy science short: How Much Poop and Pee Do You Produce Before You Die?",
+  "scripts": {
+    "build": "node scripts/pipeline.mjs",
+    "facts": "node scripts/verify-facts.mjs",
+    "voices": "node scripts/generate-voices.mjs",
+    "audio": "node scripts/run-python.mjs audio/build_audio.py",
+    "mix": "node scripts/mix-audio.mjs",
+    "srt": "node scripts/make-srt.mjs",
+    "qc:voices": "node scripts/verify-voices.mjs",
+    "render": "node scripts/render-video.mjs",
+    "encode": "node scripts/encode.mjs --target-mb 94",
+    "preview": "node scripts/preview.mjs",
+    "studio": "node scripts/prepare-studio.mjs && remotion studio src/index.ts",
+    "check": "tsc --noEmit -p ."
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/three": "^0.187.0",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@fontsource/luckiest-guy": "^5.2.0",
+    "@fontsource/montserrat": "^5.3.0",
+    "@huggingface/transformers": "^3.8.1",
+    "@react-three/fiber": "^9.8.2",
+    "@remotion/bundler": "^4.0.548",
+    "@remotion/cli": "^4.0.548",
+    "@remotion/renderer": "^4.0.548",
+    "@remotion/three": "^4.0.548",
+    "kokoro-js": "^1.2.1",
+    "phonemizer": "^1.2.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.548",
+    "three": "^0.187.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

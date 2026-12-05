@@ -1,0 +1,30 @@
+{
+  "assumptions": {
+    "fecesGPerDay": 128,
+    "urineLPerDay": 1.4,
+    "urineMedianLPerDay": 1.42,
+    "days": 365,
+    "years": 80,
+    "suvKg": 1870,
+    "sackKg": 50,
+    "burgerG": 150,
+    "tankerL": 10000,
+    "bathtubL": 150,
+    "bottleL": 0.5,
+    "poolLengthM": 8,
+    "poolWidthM": 5
+  },
+  "fecesG": 3737600,
+  "fecesKg": 3737.6,
+  "fecesTonnes": 3.74,
+  "urineL": 40880,
+  "urineM3": 40.88,
+  "suvs": 1.999,
+  "sacks": 74.75,
+  "burgers": 24917.3,
+  "tankers": 4.088,
+  "tankerRemainderL": 880,
+  "bathtubs": 272.53,
+  "bottles": 81760,
+  "poolDepthM": 1.022
+}
