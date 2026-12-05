@@ -1,0 +1,114 @@
+{
+  "$schema": "./style-profile.schema.json",
+  "id": "reference-style",
+  "name": "Violet Ember Editorial",
+  "source": {
+    "file": "reference.mp4",
+    "analysis": "reference-analysis/REFERENCE_ANALYSIS.md",
+    "resolution": [736, 414],
+    "fps": 29.97,
+    "duration_s": 68.77
+  },
+  "palette": {
+    "night": {
+      "base": "#08070C",
+      "baseTint": "#06000F",
+      "shadow": "#120822",
+      "deep": "#211035",
+      "bloomPrimary": "#5A22D6",
+      "bloomSecondary": "#7638E8",
+      "magentaBlend": "#5D1287",
+      "ember": "#B8472A",
+      "emberDeep": "#5A1A14",
+      "type": "#EEE5FF",
+      "typeStrong": "#FFFFFF",
+      "accentWord": "#8C6BFF"
+    },
+    "day": {
+      "base": "#F7F3FE",
+      "paper": "#FFFFFF",
+      "grid": "rgba(80, 40, 140, 0.10)",
+      "lavender": "#E6DDF5",
+      "violetFade": "#B487D9",
+      "ink": "#16111F",
+      "inkMuted": "#6B6478",
+      "accent": "#7638E8"
+    },
+    "rules": [
+      "Blacks are always violet-tinted, never #000.",
+      "Every dark frame has one low, off-centre violet light source and an opposing warm ember counter-light.",
+      "Top 40-50% of dark frames stays near-black so type sits in negative space.",
+      "Exactly one accent word per line may switch colour."
+    ]
+  },
+  "typography": {
+    "sans": { "family": "Manrope", "weights": [300, 400, 500], "tracking_em": -0.035, "use": "statements, information" },
+    "serifItalic": { "family": "Instrument Serif", "style": "italic", "tracking_em": -0.01, "use": "emotion, emphasis, the one word that matters" },
+    "display": { "family": "Bodoni Moda", "style": "italic", "tracking_em": 0.32, "use": "a single dramatic spaced-caps word, at most once per film" },
+    "ui": { "family": "Inter", "weights": [400, 500, 600], "use": "product interfaces only" },
+    "mono": { "family": "JetBrains Mono", "use": "data labels, timestamps" },
+    "scale": {
+      "hero_vh": 0.22,
+      "statement_vh": 0.085,
+      "supporting_vh": 0.045,
+      "oversize_overscan": 1.25
+    },
+    "leading": { "stacked_lockup": 0.86, "statement": 1.05 },
+    "rules": [
+      "Pair a light grotesk with a condensed italic serif; contrast, never mix two sans.",
+      "Stacked lockups step diagonally; they are offset, not centred.",
+      "Sentence case. No all-caps sans. No drop shadows.",
+      "Type colour is lavender-white on dark, rarely pure white."
+    ]
+  },
+  "composition": {
+    "margins_pct": { "x": 0.065, "y": 0.08 },
+    "alignment": ["left-at-margin", "dead-centre"],
+    "grid": { "visibleOnDayScenes": true, "columns": 6, "lineAlpha": 0.1 },
+    "density": { "maxSimultaneousCards": 3, "maxChips": 6, "statementsPerFrame": 1 },
+    "depth": "atmospheric gradients and defocus, not drop shadows"
+  },
+  "animation": {
+    "arrival": { "curve": "expoOut", "duration_frames": [10, 18], "blur_px_1080p": [18, 30], "stagger_frames": [3, 5] },
+    "settle": { "residualDriftPct": 0.025, "duration_s": [0.5, 1.0] },
+    "exit": ["trackOut", "defocus", "slideWithMotionBlur"],
+    "springs": "none; no overshoot, no bounce",
+    "microDrift": { "scalePerShot": 0.03, "glowDriftPctPerSecond": 0.03 },
+    "eventInterval_s": [0.4, 0.9]
+  },
+  "transitions": {
+    "preferred": [
+      { "id": "defocus", "description": "full-frame Gaussian defocus out, cut, defocus in" },
+      { "id": "oversizePullback", "description": "oversized word trucks across frame with motion blur, then camera pulls back to a small sharp line" },
+      { "id": "trackOut", "description": "letter-spacing widens while blurring; words drift apart" },
+      { "id": "screenSwap", "description": "locked camera, only the screen content changes" },
+      { "id": "matchCut", "description": "an object's position or shape carries across the cut" }
+    ],
+    "avoid": ["crossfade-only", "wipes", "3D cube", "zoom-blur bursts", "glitch"]
+  },
+  "lighting": {
+    "night": "single low indigo/violet bloom below frame + warm ember from the opposite lower corner; slow drift",
+    "day": "flat soft lavender light, vertical fade to violet at the bottom edge",
+    "3d": "large soft key from above-left, violet rim from behind, warm bounce from below; restrained specular"
+  },
+  "editing": {
+    "meanShot_s": 2.2,
+    "shotRange_s": [0.5, 6.0],
+    "worlds": ["night-type", "day-lab", "environment"],
+    "rhythm": "alternate worlds every 2-6 s; fastest in the middle third; long held ending over silence",
+    "endHold_s": 2.5
+  },
+  "camera": {
+    "behaviour": "slow dolly-in (2-4% per shot), lateral truck on oversize type, locked-off for product screens",
+    "dof": "shallow on 3D shots; background planes defocused",
+    "avoid": ["arbitrary rotation", "repeated zoom in/out", "handheld shake"]
+  },
+  "visualDensity": "low-to-medium; one idea per moment",
+  "motionPrinciples": [
+    "Fast arrival, slow settle.",
+    "Optical effects (blur, defocus, motion smear) instead of flat fades.",
+    "Every held element keeps a small amount of drift.",
+    "One or two new elements per event; never everything at once.",
+    "Data moves meaningfully: counts up, grows, connects."
+  ]
+}

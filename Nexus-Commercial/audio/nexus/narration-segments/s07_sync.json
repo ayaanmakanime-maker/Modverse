@@ -1,0 +1,28 @@
+{
+  "key": "dbf02653bca9",
+  "id": "s07_sync",
+  "text": "Everything in sync.",
+  "speed": 0.88,
+  "words": [
+    {
+      "w": "Everything",
+      "start": 0.077375,
+      "end": 0.6398750000000001
+    },
+    {
+      "w": "in",
+      "start": 0.6398750000000001,
+      "end": 0.927375
+    },
+    {
+      "w": "sync",
+      "start": 0.927375,
+      "end": 1.8023749999999998
+    }
+  ],
+  "asr": {
+    "heard": "Everything in sync.",
+    "wer": 0.0,
+    "retries": 0
+  }
+}

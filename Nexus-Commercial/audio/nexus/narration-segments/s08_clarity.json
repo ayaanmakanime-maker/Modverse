@@ -1,0 +1,23 @@
+{
+  "key": "0edc043c5630",
+  "id": "s08_clarity",
+  "text": "More clarity.",
+  "speed": 0.88,
+  "words": [
+    {
+      "w": "More",
+      "start": 0.10266666666666668,
+      "end": 0.47766666666666663
+    },
+    {
+      "w": "clarity",
+      "start": 0.47766666666666663,
+      "end": 1.3526666666666667
+    }
+  ],
+  "asr": {
+    "heard": "more clarity.",
+    "wer": 0.0,
+    "retries": 0
+  }
+}

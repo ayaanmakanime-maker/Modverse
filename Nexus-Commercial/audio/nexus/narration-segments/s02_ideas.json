@@ -1,0 +1,23 @@
+{
+  "key": "34df27b9a7d7",
+  "id": "s02_ideas",
+  "text": "Your ideas.",
+  "speed": 0.92,
+  "words": [
+    {
+      "w": "Your",
+      "start": 0.04566666666666669,
+      "end": 0.2956666666666667
+    },
+    {
+      "w": "ideas",
+      "start": 0.2956666666666667,
+      "end": 1.1456666666666666
+    }
+  ],
+  "asr": {
+    "heard": "your ideas.",
+    "wer": 0.0,
+    "retries": 0
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "key": "ab68c868f122",
+  "id": "s09_matters",
+  "text": "It's about making room for what actually matters.",
+  "speed": 0.84,
+  "words": [
+    {
+      "w": "It's",
+      "start": 0.016041666666666676,
+      "end": 0.20354166666666668
+    },
+    {
+      "w": "about",
+      "start": 0.20354166666666668,
+      "end": 0.49104166666666665
+    },
+    {
+      "w": "making",
+      "start": 0.49104166666666665,
+      "end": 0.8785416666666666
+    },
+    {
+      "w": "room",
+      "start": 0.8785416666666666,
+      "end": 1.2910416666666666
+    },
+    {
+      "w": "for",
+      "start": 1.2910416666666666,
+      "end": 1.4160416666666666
+    },
+    {
+      "w": "what",
+      "start": 1.4160416666666666,
+      "end": 1.6035416666666666
+    },
+    {
+      "w": "actually",
+      "start": 1.6035416666666666,
+      "end": 2.1035416666666666
+    },
+    {
+      "w": "matters",
+      "start": 2.1035416666666666,
+      "end": 3.2910416666666666
+    }
+  ],
+  "asr": {
+    "heard": "It's about making room for what actually matters.",
+    "wer": 0.0,
+    "retries": 0
+  }
+}

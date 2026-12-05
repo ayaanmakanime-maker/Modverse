@@ -1,0 +1,53 @@
+{
+  "key": "bd86253fa645",
+  "id": "s03_scattered",
+  "text": "Scattered across countless tools, competing for your attention.",
+  "speed": 0.9,
+  "words": [
+    {
+      "w": "Scattered",
+      "start": 0.04745833333333335,
+      "end": 0.45995833333333336
+    },
+    {
+      "w": "across",
+      "start": 0.45995833333333336,
+      "end": 0.8099583333333334
+    },
+    {
+      "w": "countless",
+      "start": 0.8099583333333334,
+      "end": 1.3099583333333333
+    },
+    {
+      "w": "tools",
+      "start": 1.3099583333333333,
+      "end": 1.8724583333333333
+    },
+    {
+      "w": "competing",
+      "start": 1.947458333333333,
+      "end": 2.4974583333333333
+    },
+    {
+      "w": "for",
+      "start": 2.4974583333333333,
+      "end": 2.6474583333333332
+    },
+    {
+      "w": "your",
+      "start": 2.6474583333333332,
+      "end": 2.822458333333333
+    },
+    {
+      "w": "attention",
+      "start": 2.822458333333333,
+      "end": 3.9724583333333334
+    }
+  ],
+  "asr": {
+    "heard": "scattered across countless tools competing for your attention.",
+    "wer": 0.0,
+    "retries": 0
+  }
+}

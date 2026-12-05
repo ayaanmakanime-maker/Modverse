@@ -1,0 +1,219 @@
+{
+  "id": "cinematic-baritone",
+  "description": "Deep, resonant, controlled male narrator for premium technology commercials. An original Kokoro voice blend; not modelled on any real person.",
+  "engine": "kokoro",
+  "model": "hexgrad/Kokoro-82M",
+  "lang_code": "a",
+  "blend": {
+    "am_onyx": 0.75,
+    "am_echo": 0.25
+  },
+  "base_speed": 0.9,
+  "render_sample_rate": 48000,
+  "audition": {
+    "test_line": "Building something great is hard. Meet Nexus. Because productivity isn't about doing more.",
+    "candidates": {
+      "am_onyx": {
+        "f0_median_hz": 87.6,
+        "pitch_sd_st": 2.6,
+        "low_energy_60_250": 0.21,
+        "centroid_hz": 1497
+      },
+      "bm_lewis": {
+        "f0_median_hz": 93.4,
+        "pitch_sd_st": 4.0,
+        "low_energy_60_250": 0.175,
+        "centroid_hz": 2293
+      },
+      "am_michael": {
+        "f0_median_hz": 120.0,
+        "pitch_sd_st": 3.02,
+        "low_energy_60_250": 0.141,
+        "centroid_hz": 2612
+      },
+      "am_echo": {
+        "f0_median_hz": 114.6,
+        "pitch_sd_st": 3.59,
+        "low_energy_60_250": 0.208,
+        "centroid_hz": 2603
+      },
+      "am_fenrir": {
+        "f0_median_hz": 143.7,
+        "pitch_sd_st": 4.81,
+        "low_energy_60_250": 0.113,
+        "centroid_hz": 2385
+      },
+      "bm_george": {
+        "f0_median_hz": 142.9,
+        "pitch_sd_st": 3.43,
+        "low_energy_60_250": 0.24,
+        "centroid_hz": 2274
+      },
+      "onyx70_lewis30": {
+        "f0_median_hz": 91.6,
+        "pitch_sd_st": 2.72,
+        "low_energy_60_250": 0.191,
+        "centroid_hz": 1747
+      },
+      "onyx75_echo25": {
+        "f0_median_hz": 93.0,
+        "pitch_sd_st": 2.91,
+        "low_energy_60_250": 0.208,
+        "centroid_hz": 1762
+      }
+    },
+    "selected": "onyx75_echo25",
+    "reason": "Deepest usable fundamental with the darkest spectrum, and the widest pitch movement of the deep options, so it sounds less flat. Whisper transcription of the test line was word-perfect."
+  },
+  "performance": {
+    "opening": {
+      "speed": 0.84,
+      "gap_after_s": 0.85,
+      "gain_db": 0.0,
+      "note": "deep, mysterious, attention-grabbing"
+    },
+    "problem": {
+      "speed": 0.9,
+      "gap_after_s": 0.45,
+      "gain_db": 0.0,
+      "note": "serious, gradually increasing intensity"
+    },
+    "list": {
+      "speed": 0.92,
+      "gap_after_s": 0.32,
+      "gain_db": 0.5,
+      "note": "clipped, rhythmic"
+    },
+    "reveal": {
+      "speed": 0.82,
+      "gap_after_s": 0.9,
+      "gain_db": 1.0,
+      "note": "powerful, confident, dramatic"
+    },
+    "feature": {
+      "speed": 0.92,
+      "gap_after_s": 0.75,
+      "gain_db": 0.0,
+      "note": "authoritative and engaging"
+    },
+    "climax": {
+      "speed": 0.88,
+      "gap_after_s": 0.5,
+      "gain_db": 0.5,
+      "note": "emotionally impactful, intense"
+    },
+    "ending": {
+      "speed": 0.8,
+      "gap_after_s": 1.0,
+      "gain_db": -0.5,
+      "note": "slow, controlled, memorable"
+    }
+  },
+  "processing": {
+    "trim_silence_db": -55,
+    "edge_fade_ms": 12,
+    "chain": [
+      {
+        "filter": "highpass",
+        "params": {
+          "f": 55,
+          "poles": 2
+        },
+        "why": "remove sub-rumble below the voice"
+      },
+      {
+        "filter": "lowshelf",
+        "params": {
+          "f": 120,
+          "g": 2.5,
+          "w": 0.7
+        },
+        "why": "subtle bass enhancement"
+      },
+      {
+        "filter": "equalizer",
+        "params": {
+          "f": 220,
+          "t": "q",
+          "w": 1.1,
+          "g": 1.2
+        },
+        "why": "controlled low-mid resonance / chest"
+      },
+      {
+        "filter": "equalizer",
+        "params": {
+          "f": 480,
+          "t": "q",
+          "w": 1.4,
+          "g": -1.8
+        },
+        "why": "remove boxiness"
+      },
+      {
+        "filter": "equalizer",
+        "params": {
+          "f": 3200,
+          "t": "q",
+          "w": 1.0,
+          "g": 1.0
+        },
+        "why": "articulation and clarity"
+      },
+      {
+        "filter": "highshelf",
+        "params": {
+          "f": 11000,
+          "g": -1.5
+        },
+        "why": "warmth; tame synthetic top end"
+      },
+      {
+        "filter": "deesser",
+        "params": {
+          "i": 0.35,
+          "m": 0.5,
+          "f": 0.5,
+          "s": "o"
+        },
+        "why": "de-essing"
+      },
+      {
+        "filter": "acompressor",
+        "params": {
+          "threshold": "-21dB",
+          "ratio": 2.6,
+          "attack": 12,
+          "release": 160,
+          "knee": 6,
+          "makeup": 2
+        },
+        "why": "gentle dynamic control"
+      },
+      {
+        "filter": "asoftclip",
+        "params": {
+          "type": "tanh",
+          "threshold": 0.95,
+          "output": 1,
+          "oversample": 4
+        },
+        "why": "minimal saturation on peaks only"
+      }
+    ],
+    "pitch_shift_semitones": 0,
+    "pitch_note": "No pitch shift needed: the blend already sits at ~93 Hz median F0. The brief allows a pitch shift only if necessary, and pitch shifting adds artefacts."
+  },
+  "loudness": {
+    "integrated_lufs": -16,
+    "true_peak_dbtp": -1.0,
+    "lra": 9
+  },
+  "restrictions": [
+    "no music",
+    "no sound effects",
+    "no ambience",
+    "no echo or reverb",
+    "no celebrity imitation"
+  ]
+}

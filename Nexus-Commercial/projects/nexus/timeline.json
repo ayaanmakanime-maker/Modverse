@@ -1,0 +1,763 @@
+{
+  "project": "nexus",
+  "fps": 30,
+  "duration_s": 68.273,
+  "durationInFrames": 2049,
+  "voice": "cinematic-baritone",
+  "blend": {
+    "am_onyx": 0.75,
+    "am_echo": 0.25
+  },
+  "audio": "audio/nexus/voiceover.wav",
+  "loudness": {
+    "integrated_lufs": -16.0,
+    "lra_lu": 3.9,
+    "true_peak_dbtp": -1.3
+  },
+  "segments": [
+    {
+      "id": "s01_hard",
+      "scene": "S01",
+      "text": "Building something great is hard.",
+      "delivery": "opening",
+      "start": 0.8,
+      "end": 3.7608,
+      "words": [
+        {
+          "w": "Building",
+          "start": 0.8708,
+          "end": 1.3333,
+          "frame": 26
+        },
+        {
+          "w": "something",
+          "start": 1.3333,
+          "end": 1.8708,
+          "frame": 40
+        },
+        {
+          "w": "great",
+          "start": 1.8708,
+          "end": 2.3833,
+          "frame": 56
+        },
+        {
+          "w": "is",
+          "start": 2.3833,
+          "end": 2.5708,
+          "frame": 71
+        },
+        {
+          "w": "hard",
+          "start": 2.5708,
+          "end": 3.6208,
+          "frame": 77
+        }
+      ],
+      "startFrame": 24,
+      "endFrame": 113
+    },
+    {
+      "id": "s02_manage",
+      "scene": "S02",
+      "text": "But managing everything around it shouldn't be.",
+      "delivery": "problem",
+      "start": 4.8108,
+      "end": 8.0579,
+      "words": [
+        {
+          "w": "But",
+          "start": 4.8108,
+          "end": 4.9179,
+          "frame": 144
+        },
+        {
+          "w": "managing",
+          "start": 4.9179,
+          "end": 5.5304,
+          "frame": 148
+        },
+        {
+          "w": "everything",
+          "start": 5.5304,
+          "end": 6.0679,
+          "frame": 166
+        },
+        {
+          "w": "around",
+          "start": 6.0679,
+          "end": 6.5179,
+          "frame": 182
+        },
+        {
+          "w": "it",
+          "start": 6.5179,
+          "end": 6.6929,
+          "frame": 196
+        },
+        {
+          "w": "shouldn't",
+          "start": 6.6929,
+          "end": 7.0929,
+          "frame": 201
+        },
+        {
+          "w": "be",
+          "start": 7.0929,
+          "end": 7.9179,
+          "frame": 213
+        }
+      ],
+      "startFrame": 144,
+      "endFrame": 242
+    },
+    {
+      "id": "s02_tasks",
+      "scene": "S02",
+      "text": "Your tasks.",
+      "delivery": "list",
+      "start": 8.6879,
+      "end": 9.9074,
+      "words": [
+        {
+          "w": "Your",
+          "start": 8.7674,
+          "end": 8.9799,
+          "frame": 263
+        },
+        {
+          "w": "tasks",
+          "start": 8.9799,
+          "end": 9.7674,
+          "frame": 269
+        }
+      ],
+      "startFrame": 261,
+      "endFrame": 297
+    },
+    {
+      "id": "s02_meetings",
+      "scene": "S02",
+      "text": "Your meetings.",
+      "delivery": "list",
+      "start": 10.2434,
+      "end": 11.3984,
+      "words": [
+        {
+          "w": "Your",
+          "start": 10.3039,
+          "end": 10.5164,
+          "frame": 309
+        },
+        {
+          "w": "meetings",
+          "start": 10.5164,
+          "end": 11.2539,
+          "frame": 315
+        }
+      ],
+      "startFrame": 307,
+      "endFrame": 342
+    },
+    {
+      "id": "s02_data",
+      "scene": "S02",
+      "text": "Your data.",
+      "delivery": "list",
+      "start": 11.7344,
+      "end": 12.848,
+      "words": [
+        {
+          "w": "Your",
+          "start": 11.808,
+          "end": 12.083,
+          "frame": 354
+        },
+        {
+          "w": "data",
+          "start": 12.083,
+          "end": 12.708,
+          "frame": 362
+        }
+      ],
+      "startFrame": 352,
+      "endFrame": 385
+    },
+    {
+      "id": "s02_ideas",
+      "scene": "S02",
+      "text": "Your ideas.",
+      "delivery": "list",
+      "start": 13.184,
+      "end": 14.4696,
+      "words": [
+        {
+          "w": "Your",
+          "start": 13.2296,
+          "end": 13.4796,
+          "frame": 397
+        },
+        {
+          "w": "ideas",
+          "start": 13.4796,
+          "end": 14.3296,
+          "frame": 404
+        }
+      ],
+      "startFrame": 396,
+      "endFrame": 434
+    },
+    {
+      "id": "s03_scattered",
+      "scene": "S03",
+      "text": "Scattered across countless tools, competing for your attention.",
+      "delivery": "problem",
+      "start": 15.0471,
+      "end": 19.1596,
+      "words": [
+        {
+          "w": "Scattered",
+          "start": 15.0946,
+          "end": 15.5071,
+          "frame": 453
+        },
+        {
+          "w": "across",
+          "start": 15.5071,
+          "end": 15.8571,
+          "frame": 465
+        },
+        {
+          "w": "countless",
+          "start": 15.8571,
+          "end": 16.3571,
+          "frame": 476
+        },
+        {
+          "w": "tools",
+          "start": 16.3571,
+          "end": 16.9196,
+          "frame": 491
+        },
+        {
+          "w": "competing",
+          "start": 16.9946,
+          "end": 17.5446,
+          "frame": 510
+        },
+        {
+          "w": "for",
+          "start": 17.5446,
+          "end": 17.6946,
+          "frame": 526
+        },
+        {
+          "w": "your",
+          "start": 17.6946,
+          "end": 17.8696,
+          "frame": 531
+        },
+        {
+          "w": "attention",
+          "start": 17.8696,
+          "end": 19.0196,
+          "frame": 536
+        }
+      ],
+      "startFrame": 451,
+      "endFrame": 575
+    },
+    {
+      "id": "s04_meet",
+      "scene": "S04",
+      "text": "Meet Nexus.",
+      "delivery": "reveal",
+      "start": 20.2621,
+      "end": 21.83,
+      "words": [
+        {
+          "w": "Meet",
+          "start": 20.365,
+          "end": 20.69,
+          "frame": 611
+        },
+        {
+          "w": "Nexus",
+          "start": 20.7775,
+          "end": 21.69,
+          "frame": 623
+        }
+      ],
+      "startFrame": 608,
+      "endFrame": 655
+    },
+    {
+      "id": "s05_workspace",
+      "scene": "S05",
+      "text": "One intelligent workspace that brings everything together.",
+      "delivery": "reveal",
+      "start": 23.09,
+      "end": 27.3072,
+      "words": [
+        {
+          "w": "One",
+          "start": 23.1422,
+          "end": 23.4172,
+          "frame": 694
+        },
+        {
+          "w": "intelligent",
+          "start": 23.4172,
+          "end": 24.1422,
+          "frame": 703
+        },
+        {
+          "w": "workspace",
+          "start": 24.1422,
+          "end": 24.8672,
+          "frame": 724
+        },
+        {
+          "w": "that",
+          "start": 24.8672,
+          "end": 25.0672,
+          "frame": 746
+        },
+        {
+          "w": "brings",
+          "start": 25.0672,
+          "end": 25.5672,
+          "frame": 752
+        },
+        {
+          "w": "everything",
+          "start": 25.5672,
+          "end": 26.1422,
+          "frame": 767
+        },
+        {
+          "w": "together",
+          "start": 26.1422,
+          "end": 27.1672,
+          "frame": 784
+        }
+      ],
+      "startFrame": 693,
+      "endFrame": 819
+    },
+    {
+      "id": "s06_actions",
+      "scene": "S06",
+      "text": "Turn conversations into actions.",
+      "delivery": "feature",
+      "start": 28.4622,
+      "end": 31.2372,
+      "words": [
+        {
+          "w": "Turn",
+          "start": 28.4722,
+          "end": 28.7722,
+          "frame": 854
+        },
+        {
+          "w": "conversations",
+          "start": 28.7722,
+          "end": 29.6722,
+          "frame": 863
+        },
+        {
+          "w": "into",
+          "start": 29.6722,
+          "end": 29.9472,
+          "frame": 890
+        },
+        {
+          "w": "actions",
+          "start": 29.9472,
+          "end": 31.0972,
+          "frame": 898
+        }
+      ],
+      "startFrame": 854,
+      "endFrame": 937
+    },
+    {
+      "id": "s06_insights",
+      "scene": "S06",
+      "text": "Transform complex data into clear insights.",
+      "delivery": "feature",
+      "start": 32.4447,
+      "end": 35.9657,
+      "words": [
+        {
+          "w": "Transform",
+          "start": 32.4507,
+          "end": 33.0257,
+          "frame": 974
+        },
+        {
+          "w": "complex",
+          "start": 33.0257,
+          "end": 33.6132,
+          "frame": 991
+        },
+        {
+          "w": "data",
+          "start": 33.6132,
+          "end": 34.1132,
+          "frame": 1008
+        },
+        {
+          "w": "into",
+          "start": 34.1132,
+          "end": 34.3632,
+          "frame": 1023
+        },
+        {
+          "w": "clear",
+          "start": 34.3632,
+          "end": 34.6757,
+          "frame": 1031
+        },
+        {
+          "w": "insights",
+          "start": 34.6757,
+          "end": 35.8257,
+          "frame": 1040
+        }
+      ],
+      "startFrame": 973,
+      "endFrame": 1079
+    },
+    {
+      "id": "s06_automate",
+      "scene": "S06",
+      "text": "Automate the work that slows you down.",
+      "delivery": "feature",
+      "start": 37.1732,
+      "end": 39.9609,
+      "words": [
+        {
+          "w": "Automate",
+          "start": 37.1959,
+          "end": 37.6459,
+          "frame": 1116
+        },
+        {
+          "w": "the",
+          "start": 37.6459,
+          "end": 37.7709,
+          "frame": 1129
+        },
+        {
+          "w": "work",
+          "start": 37.7709,
+          "end": 38.0459,
+          "frame": 1133
+        },
+        {
+          "w": "that",
+          "start": 38.0459,
+          "end": 38.2709,
+          "frame": 1141
+        },
+        {
+          "w": "slows",
+          "start": 38.2709,
+          "end": 38.7459,
+          "frame": 1148
+        },
+        {
+          "w": "you",
+          "start": 38.7459,
+          "end": 38.8959,
+          "frame": 1162
+        },
+        {
+          "w": "down",
+          "start": 38.8959,
+          "end": 39.8209,
+          "frame": 1167
+        }
+      ],
+      "startFrame": 1115,
+      "endFrame": 1199
+    },
+    {
+      "id": "s07_connected",
+      "scene": "S07",
+      "text": "Everything connected.",
+      "delivery": "climax",
+      "start": 41.0109,
+      "end": 42.9393,
+      "words": [
+        {
+          "w": "Everything",
+          "start": 41.0847,
+          "end": 41.7222,
+          "frame": 1233
+        },
+        {
+          "w": "connected",
+          "start": 41.7222,
+          "end": 42.7597,
+          "frame": 1252
+        }
+      ],
+      "startFrame": 1230,
+      "endFrame": 1288
+    },
+    {
+      "id": "s07_sync",
+      "scene": "S07",
+      "text": "Everything in sync.",
+      "delivery": "climax",
+      "start": 43.4118,
+      "end": 45.3952,
+      "words": [
+        {
+          "w": "Everything",
+          "start": 43.4892,
+          "end": 44.0517,
+          "frame": 1305
+        },
+        {
+          "w": "in",
+          "start": 44.0517,
+          "end": 44.3392,
+          "frame": 1322
+        },
+        {
+          "w": "sync",
+          "start": 44.3392,
+          "end": 45.2142,
+          "frame": 1330
+        }
+      ],
+      "startFrame": 1302,
+      "endFrame": 1362
+    },
+    {
+      "id": "s08_switching",
+      "scene": "S08",
+      "text": "Less switching.",
+      "delivery": "list",
+      "start": 46.3927,
+      "end": 47.7964,
+      "words": [
+        {
+          "w": "Less",
+          "start": 46.4814,
+          "end": 46.8189,
+          "frame": 1394
+        },
+        {
+          "w": "switching",
+          "start": 46.8189,
+          "end": 47.6564,
+          "frame": 1405
+        }
+      ],
+      "startFrame": 1392,
+      "endFrame": 1434
+    },
+    {
+      "id": "s08_noise",
+      "scene": "S08",
+      "text": "Less noise.",
+      "delivery": "list",
+      "start": 48.2164,
+      "end": 49.3537,
+      "words": [
+        {
+          "w": "Less",
+          "start": 48.3109,
+          "end": 48.6234,
+          "frame": 1449
+        },
+        {
+          "w": "noise",
+          "start": 48.6234,
+          "end": 49.2109,
+          "frame": 1459
+        }
+      ],
+      "startFrame": 1446,
+      "endFrame": 1481
+    },
+    {
+      "id": "s08_clarity",
+      "scene": "S08",
+      "text": "More clarity.",
+      "delivery": "climax",
+      "start": 49.8787,
+      "end": 51.3714,
+      "words": [
+        {
+          "w": "More",
+          "start": 49.9814,
+          "end": 50.3564,
+          "frame": 1499
+        },
+        {
+          "w": "clarity",
+          "start": 50.3564,
+          "end": 51.2314,
+          "frame": 1511
+        }
+      ],
+      "startFrame": 1496,
+      "endFrame": 1541
+    },
+    {
+      "id": "s09_because",
+      "scene": "S09",
+      "text": "Because productivity isn't about doing more.",
+      "delivery": "climax",
+      "start": 52.5264,
+      "end": 55.8889,
+      "words": [
+        {
+          "w": "Because",
+          "start": 52.5264,
+          "end": 52.8614,
+          "frame": 1576
+        },
+        {
+          "w": "productivity",
+          "start": 52.8614,
+          "end": 53.8114,
+          "frame": 1586
+        },
+        {
+          "w": "isn't",
+          "start": 53.8114,
+          "end": 54.1239,
+          "frame": 1614
+        },
+        {
+          "w": "about",
+          "start": 54.1239,
+          "end": 54.4614,
+          "frame": 1624
+        },
+        {
+          "w": "doing",
+          "start": 54.4614,
+          "end": 54.8239,
+          "frame": 1634
+        },
+        {
+          "w": "more",
+          "start": 54.8239,
+          "end": 55.7489,
+          "frame": 1645
+        }
+      ],
+      "startFrame": 1576,
+      "endFrame": 1677
+    },
+    {
+      "id": "s09_matters",
+      "scene": "S09",
+      "text": "It's about making room for what actually matters.",
+      "delivery": "ending",
+      "start": 56.6239,
+      "end": 60.0549,
+      "words": [
+        {
+          "w": "It's",
+          "start": 56.6399,
+          "end": 56.8274,
+          "frame": 1699
+        },
+        {
+          "w": "about",
+          "start": 56.8274,
+          "end": 57.1149,
+          "frame": 1705
+        },
+        {
+          "w": "making",
+          "start": 57.1149,
+          "end": 57.5024,
+          "frame": 1713
+        },
+        {
+          "w": "room",
+          "start": 57.5024,
+          "end": 57.9149,
+          "frame": 1725
+        },
+        {
+          "w": "for",
+          "start": 57.9149,
+          "end": 58.0399,
+          "frame": 1737
+        },
+        {
+          "w": "what",
+          "start": 58.0399,
+          "end": 58.2274,
+          "frame": 1741
+        },
+        {
+          "w": "actually",
+          "start": 58.2274,
+          "end": 58.7274,
+          "frame": 1747
+        },
+        {
+          "w": "matters",
+          "start": 58.7274,
+          "end": 59.9149,
+          "frame": 1762
+        }
+      ],
+      "startFrame": 1699,
+      "endFrame": 1802
+    },
+    {
+      "id": "s10_nexus",
+      "scene": "S10",
+      "text": "Nexus.",
+      "delivery": "ending",
+      "start": 61.4199,
+      "end": 62.5312,
+      "words": [
+        {
+          "w": "Nexus",
+          "start": 61.5654,
+          "end": 62.3904,
+          "frame": 1847
+        }
+      ],
+      "startFrame": 1843,
+      "endFrame": 1876
+    },
+    {
+      "id": "s10_tagline",
+      "scene": "S10",
+      "text": "Work differently.",
+      "delivery": "ending",
+      "start": 63.3188,
+      "end": 65.273,
+      "words": [
+        {
+          "w": "Work",
+          "start": 63.4168,
+          "end": 63.8668,
+          "frame": 1903
+        },
+        {
+          "w": "differently",
+          "start": 63.8668,
+          "end": 65.0418,
+          "frame": 1916
+        }
+      ],
+      "startFrame": 1900,
+      "endFrame": 1958
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "key": "32da6709fde7",
+  "id": "s02_meetings",
+  "text": "Your meetings.",
+  "speed": 0.92,
+  "words": [
+    {
+      "w": "Your",
+      "start": 0.060500000000000026,
+      "end": 0.273
+    },
+    {
+      "w": "meetings",
+      "start": 0.273,
+      "end": 1.0105000000000002
+    }
+  ],
+  "asr": {
+    "heard": "Your meetings.",
+    "wer": 0.0,
+    "retries": 0
+  }
+}

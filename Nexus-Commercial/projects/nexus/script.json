@@ -1,0 +1,154 @@
+{
+  "project": "nexus",
+  "notes": "Brief script used verbatim. Lines that need precise visual sync are split into separate segments. Each segment has a performance tag (see voices/*.json \u2192 performance) and optional per-line overrides.",
+  "segments": [
+    {
+      "id": "s01_hard",
+      "scene": "S01",
+      "delivery": "opening",
+      "text": "Building something great is hard.",
+      "gap_after_s": 1.0
+    },
+    {
+      "id": "s02_manage",
+      "scene": "S02",
+      "delivery": "problem",
+      "text": "But managing everything around it shouldn't be.",
+      "gap_after_s": 0.6
+    },
+    {
+      "id": "s02_tasks",
+      "scene": "S02",
+      "delivery": "list",
+      "text": "Your tasks."
+    },
+    {
+      "id": "s02_meetings",
+      "scene": "S02",
+      "delivery": "list",
+      "text": "Your meetings."
+    },
+    {
+      "id": "s02_data",
+      "scene": "S02",
+      "delivery": "list",
+      "text": "Your data."
+    },
+    {
+      "id": "s02_ideas",
+      "scene": "S02",
+      "delivery": "list",
+      "text": "Your ideas.",
+      "gap_after_s": 0.55
+    },
+    {
+      "id": "s03_scattered",
+      "scene": "S03",
+      "delivery": "problem",
+      "text": "Scattered across countless tools, competing for your attention.",
+      "speed": 0.9,
+      "gap_after_s": 1.05
+    },
+    {
+      "id": "s04_meet",
+      "scene": "S04",
+      "delivery": "reveal",
+      "text": "Meet Nexus.",
+      "gap_after_s": 1.2,
+      "say": "Meet, Nexus.",
+      "speed": 0.84
+    },
+    {
+      "id": "s05_workspace",
+      "scene": "S05",
+      "delivery": "reveal",
+      "text": "One intelligent workspace that brings everything together.",
+      "speed": 0.88,
+      "gap_after_s": 1.1
+    },
+    {
+      "id": "s06_actions",
+      "scene": "S06",
+      "delivery": "feature",
+      "text": "Turn conversations into actions.",
+      "gap_after_s": 1.15
+    },
+    {
+      "id": "s06_insights",
+      "scene": "S06",
+      "delivery": "feature",
+      "text": "Transform complex data into clear insights.",
+      "gap_after_s": 1.15
+    },
+    {
+      "id": "s06_automate",
+      "scene": "S06",
+      "delivery": "feature",
+      "text": "Automate the work that slows you down.",
+      "gap_after_s": 1.0
+    },
+    {
+      "id": "s07_connected",
+      "scene": "S07",
+      "delivery": "climax",
+      "text": "Everything connected.",
+      "gap_after_s": 0.45
+    },
+    {
+      "id": "s07_sync",
+      "scene": "S07",
+      "delivery": "climax",
+      "text": "Everything in sync.",
+      "gap_after_s": 0.95
+    },
+    {
+      "id": "s08_switching",
+      "scene": "S08",
+      "delivery": "list",
+      "text": "Less switching.",
+      "gap_after_s": 0.4
+    },
+    {
+      "id": "s08_noise",
+      "scene": "S08",
+      "delivery": "list",
+      "text": "Less noise.",
+      "gap_after_s": 0.5
+    },
+    {
+      "id": "s08_clarity",
+      "scene": "S08",
+      "delivery": "climax",
+      "text": "More clarity.",
+      "gap_after_s": 1.1
+    },
+    {
+      "id": "s09_because",
+      "scene": "S09",
+      "delivery": "climax",
+      "text": "Because productivity isn't about doing more.",
+      "gap_after_s": 0.7
+    },
+    {
+      "id": "s09_matters",
+      "scene": "S09",
+      "delivery": "ending",
+      "text": "It's about making room for what actually matters.",
+      "speed": 0.84,
+      "gap_after_s": 1.3
+    },
+    {
+      "id": "s10_nexus",
+      "scene": "S10",
+      "delivery": "ending",
+      "text": "Nexus.",
+      "gap_after_s": 0.75
+    },
+    {
+      "id": "s10_tagline",
+      "scene": "S10",
+      "delivery": "ending",
+      "text": "Work differently."
+    }
+  ]
+}

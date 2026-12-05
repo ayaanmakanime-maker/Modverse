@@ -1,0 +1,23 @@
+{
+  "key": "5a12e53e5da4",
+  "id": "s10_tagline",
+  "text": "Work differently.",
+  "speed": 0.8,
+  "words": [
+    {
+      "w": "Work",
+      "start": 0.098,
+      "end": 0.548
+    },
+    {
+      "w": "differently",
+      "start": 0.548,
+      "end": 1.7229999999999999
+    }
+  ],
+  "asr": {
+    "heard": "Work differently.",
+    "wer": 0.0,
+    "retries": 0
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "key": "39318f2cb9a3",
+  "id": "s09_because",
+  "text": "Because productivity isn't about doing more.",
+  "speed": 0.88,
+  "words": [
+    {
+      "w": "Because",
+      "start": 0.0,
+      "end": 0.335
+    },
+    {
+      "w": "productivity",
+      "start": 0.335,
+      "end": 1.2850000000000001
+    },
+    {
+      "w": "isn't",
+      "start": 1.2850000000000001,
+      "end": 1.5975000000000001
+    },
+    {
+      "w": "about",
+      "start": 1.5975000000000001,
+      "end": 1.935
+    },
+    {
+      "w": "doing",
+      "start": 1.935,
+      "end": 2.2975
+    },
+    {
+      "w": "more",
+      "start": 2.2975,
+      "end": 3.2225
+    }
+  ],
+  "asr": {
+    "heard": "because productivity isn't about doing more.",
+    "wer": 0.0,
+    "retries": 0
+  }
+}

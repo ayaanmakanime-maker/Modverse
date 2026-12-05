@@ -1,0 +1,48 @@
+{
+  "key": "c6d093eafe90",
+  "id": "s02_manage",
+  "text": "But managing everything around it shouldn't be.",
+  "speed": 0.9,
+  "words": [
+    {
+      "w": "But",
+      "start": 0.0,
+      "end": 0.10708333333333331
+    },
+    {
+      "w": "managing",
+      "start": 0.10708333333333331,
+      "end": 0.7195833333333334
+    },
+    {
+      "w": "everything",
+      "start": 0.7195833333333334,
+      "end": 1.257083333333333
+    },
+    {
+      "w": "around",
+      "start": 1.257083333333333,
+      "end": 1.7070833333333333
+    },
+    {
+      "w": "it",
+      "start": 1.7070833333333333,
+      "end": 1.882083333333333
+    },
+    {
+      "w": "shouldn't",
+      "start": 1.882083333333333,
+      "end": 2.282083333333333
+    },
+    {
+      "w": "be",
+      "start": 2.282083333333333,
+      "end": 3.107083333333333
+    }
+  ],
+  "asr": {
+    "heard": "but managing everything around it shouldn't be.",
+    "wer": 0.0,
+    "retries": 0
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "key": "cb84527c2916",
+  "id": "s07_connected",
+  "text": "Everything connected.",
+  "speed": 0.88,
+  "words": [
+    {
+      "w": "Everything",
+      "start": 0.07374999999999998,
+      "end": 0.7112499999999999
+    },
+    {
+      "w": "connected",
+      "start": 0.7112499999999999,
+      "end": 1.74875
+    }
+  ],
+  "asr": {
+    "heard": "everything connected.",
+    "wer": 0.0,
+    "retries": 0
+  }
+}

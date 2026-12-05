@@ -1,0 +1,77 @@
+{
+  "slug": "nexus",
+  "title": "Nexus \u2014 Work differently",
+  "topic": "An AI-powered workspace that unifies project management, analytics, meetings, collaboration and workflow automation",
+  "brand": {
+    "name": "Nexus",
+    "tagline": "Work differently.",
+    "productDescription": "An intelligent AI-powered workspace that combines project management, analytics, meetings, collaboration and workflow automation into a single platform.",
+    "colors": {
+      "nearBlack": "#08070C",
+      "deepViolet": "#211035",
+      "primary": "#7638E8",
+      "soft": "#AC74FF",
+      "lavender": "#EEE5FF",
+      "white": "#FFFFFF",
+      "ember": "#B8472A"
+    }
+  },
+  "targetAudience": "Technology startups, entrepreneurs, creative teams and modern businesses",
+  "objective": "Make viewers feel that Nexus is an established, premium, commercially viable software product.",
+  "tone": [
+    "premium",
+    "confident",
+    "calm",
+    "cinematic"
+  ],
+  "narration": {
+    "language": "en-US",
+    "script": "projects/nexus/script.json",
+    "voice": "voices/cinematic-baritone.json",
+    "voiceOverrides": {},
+    "pacing": {
+      "speedScale": 1.0,
+      "gapScale": 1.05
+    }
+  },
+  "video": {
+    "targetDuration_s": 66,
+    "aspectRatio": "16:9",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "fps": 30,
+    "variants": {
+      "landscape": {
+        "width": 1920,
+        "height": 1080
+      },
+      "portrait": {
+        "width": 1080,
+        "height": 1920,
+        "status": "deferred until landscape is validated"
+      }
+    }
+  },
+  "style": "styles/reference-style.json",
+  "audio": {
+    "voiceOnly": true,
+    "music": false,
+    "sfx": false,
+    "endHold_s": 3.0,
+    "leadIn_s": 0.8
+  },
+  "composition": {
+    "id": "Nexus",
+    "entry": "src/projects/nexus/NexusCommercial.tsx"
+  },
+  "customAssets": {
+    "logo": "assets/branding/nexus-symbol.svg",
+    "wordmark": "assets/branding/nexus-wordmark.svg"
+  },
+  "outputs": {
+    "preview": "previews/nexus/Nexus_Preview_540p.mp4",
+    "final": "output/Nexus_Commercial_Final.mp4"
+  }
+}

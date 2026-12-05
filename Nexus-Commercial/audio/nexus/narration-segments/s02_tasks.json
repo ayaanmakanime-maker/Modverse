@@ -1,0 +1,23 @@
+{
+  "key": "ac184a6e9fd7",
+  "id": "s02_tasks",
+  "text": "Your tasks.",
+  "speed": 0.92,
+  "words": [
+    {
+      "w": "Your",
+      "start": 0.07950000000000002,
+      "end": 0.292
+    },
+    {
+      "w": "tasks",
+      "start": 0.292,
+      "end": 1.0795
+    }
+  ],
+  "asr": {
+    "heard": "your tasks.",
+    "wer": 0.0,
+    "retries": 0
+  }
+}

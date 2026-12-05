@@ -1,0 +1,128 @@
+[
+  {
+    "id": "s01_hard",
+    "heard": "Building something great is hard.",
+    "wer": 0.0,
+    "retries": 0
+  },
+  {
+    "id": "s02_manage",
+    "heard": "but managing everything around it shouldn't be.",
+    "wer": 0.0,
+    "retries": 0
+  },
+  {
+    "id": "s02_tasks",
+    "heard": "your tasks.",
+    "wer": 0.0,
+    "retries": 0
+  },
+  {
+    "id": "s02_meetings",
+    "heard": "Your meetings.",
+    "wer": 0.0,
+    "retries": 0
+  },
+  {
+    "id": "s02_data",
+    "heard": "your data.",
+    "wer": 0.0,
+    "retries": 0
+  },
+  {
+    "id": "s02_ideas",
+    "heard": "your ideas.",
+    "wer": 0.0,
+    "retries": 0
+  },
+  {
+    "id": "s03_scattered",
+    "heard": "scattered across countless tools competing for your attention.",
+    "wer": 0.0,
+    "retries": 0
+  },
+  {
+    "id": "s04_meet",
+    "heard": "Meet Nexus.",
+    "wer": 0.0,
+    "retries": 0
+  },
+  {
+    "id": "s05_workspace",
+    "heard": "one intelligent workspace that brings everything together.",
+    "wer": 0.0,
+    "retries": 0
+  },
+  {
+    "id": "s06_actions",
+    "heard": "Turn conversations into actions.",
+    "wer": 0.0,
+    "retries": 0
+  },
+  {
+    "id": "s06_insights",
+    "heard": "Transform complex data into clear insights.",
+    "wer": 0.0,
+    "retries": 0
+  },
+  {
+    "id": "s06_automate",
+    "heard": "Automate the work that slows you down.",
+    "wer": 0.0,
+    "retries": 0
+  },
+  {
+    "id": "s07_connected",
+    "heard": "everything connected.",
+    "wer": 0.0,
+    "retries": 0
+  },
+  {
+    "id": "s07_sync",
+    "heard": "Everything in sync.",
+    "wer": 0.0,
+    "retries": 0
+  },
+  {
+    "id": "s08_switching",
+    "heard": "Less Switching.",
+    "wer": 0.0,
+    "retries": 0
+  },
+  {
+    "id": "s08_noise",
+    "heard": "Less noise.",
+    "wer": 0.0,
+    "retries": 0
+  },
+  {
+    "id": "s08_clarity",
+    "heard": "more clarity.",
+    "wer": 0.0,
+    "retries": 0
+  },
+  {
+    "id": "s09_because",
+    "heard": "because productivity isn't about doing more.",
+    "wer": 0.0,
+    "retries": 0
+  },
+  {
+    "id": "s09_matters",
+    "heard": "It's about making room for what actually matters.",
+    "wer": 0.0,
+    "retries": 0
+  },
+  {
+    "id": "s10_nexus",
+    "heard": "Nexus.",
+    "wer": 0.0,
+    "retries": 0
+  },
+  {
+    "id": "s10_tagline",
+    "heard": "Work differently.",
+    "wer": 0.0,
+    "retries": 0
+  }
+]

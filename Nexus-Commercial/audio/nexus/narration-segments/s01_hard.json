@@ -1,0 +1,38 @@
+{
+  "key": "1a789eada14d",
+  "id": "s01_hard",
+  "text": "Building something great is hard.",
+  "speed": 0.84,
+  "words": [
+    {
+      "w": "Building",
+      "start": 0.07083333333333333,
+      "end": 0.5333333333333333
+    },
+    {
+      "w": "something",
+      "start": 0.5333333333333333,
+      "end": 1.0708333333333333
+    },
+    {
+      "w": "great",
+      "start": 1.0708333333333333,
+      "end": 1.5833333333333333
+    },
+    {
+      "w": "is",
+      "start": 1.5833333333333333,
+      "end": 1.7708333333333333
+    },
+    {
+      "w": "hard",
+      "start": 1.7708333333333333,
+      "end": 2.8208333333333333
+    }
+  ],
+  "asr": {
+    "heard": "Building something great is hard.",
+    "wer": 0.0,
+    "retries": 0
+  }
+}

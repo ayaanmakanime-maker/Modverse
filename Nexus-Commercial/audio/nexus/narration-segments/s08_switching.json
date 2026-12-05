@@ -1,0 +1,23 @@
+{
+  "key": "c9d48ad31302",
+  "id": "s08_switching",
+  "text": "Less switching.",
+  "speed": 0.92,
+  "words": [
+    {
+      "w": "Less",
+      "start": 0.08866666666666664,
+      "end": 0.4261666666666666
+    },
+    {
+      "w": "switching",
+      "start": 0.4261666666666666,
+      "end": 1.2636666666666667
+    }
+  ],
+  "asr": {
+    "heard": "Less Switching.",
+    "wer": 0.0,
+    "retries": 0
+  }
+}
