@@ -1,0 +1,81 @@
+{
+  "file": "/home/user/Modverse/Nexus-Commercial/previews/nexus-reel/Nexus_Reel_Preview_540x960.mp4",
+  "probedAt": "2026-12-05T21:52:54.255Z",
+  "duration": 41.387,
+  "fps": 30,
+  "loudness": {
+    "I": -14.1,
+    "LRA": 2,
+    "TP": -1.4
+  },
+  "black": [],
+  "freeze": [],
+  "checks": [
+    {
+      "name": "video codec",
+      "ok": true,
+      "value": "h264",
+      "expected": "h264"
+    },
+    {
+      "name": "pixel format",
+      "ok": true,
+      "value": "yuv420p",
+      "expected": "yuv420p"
+    },
+    {
+      "name": "resolution",
+      "ok": true,
+      "value": "540x960",
+      "expected": "540x960"
+    },
+    {
+      "name": "frame rate",
+      "ok": true,
+      "value": "30.000",
+      "expected": "30"
+    },
+    {
+      "name": "duration",
+      "ok": true,
+      "value": "41.39 s",
+      "expected": "41.145999999999994–41.546 s"
+    },
+    {
+      "name": "audio codec",
+      "ok": true,
+      "value": "aac",
+      "expected": "aac"
+    },
+    {
+      "name": "integrated loudness",
+      "ok": true,
+      "value": "-14.1 LUFS",
+      "expected": "-14 ±1 LUFS"
+    },
+    {
+      "name": "true peak",
+      "ok": true,
+      "value": "-1.4 dBTP",
+      "expected": "≤ -1 dBTP (AAC tolerance 0.3)"
+    },
+    {
+      "name": "unintended black",
+      "ok": true,
+      "value": "none",
+      "expected": "none except final fade"
+    },
+    {
+      "name": "frozen video (>1.2 s)",
+      "ok": true,
+      "value": "none",
+      "expected": "none except end hold"
+    }
+  ],
+  "sheets": [
+    "/home/user/Modverse/Nexus-Commercial/previews/nexus-reel/qa-preview/sheet_01.png",
+    "/home/user/Modverse/Nexus-Commercial/previews/nexus-reel/qa-preview/sheet_02.png",
+    "/home/user/Modverse/Nexus-Commercial/previews/nexus-reel/qa-preview/sheet_03.png",
+    "/home/user/Modverse/Nexus-Commercial/previews/nexus-reel/qa-preview/sheet_04.png"
+  ]
+}

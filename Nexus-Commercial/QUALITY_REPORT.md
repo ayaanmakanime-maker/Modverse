@@ -69,7 +69,7 @@ None of the reference's branding, presenter, narration, footage or assets is use
 - **No real-time viewing** (see section 1).
 - **Synthetic voice.** The baritone is a blend of Kokoro's stock voices (onyx 75 % + echo 25 %, F0 ≈ 93 Hz), processed with EQ, compression and de-essing. It is deep, calm and natural for local TTS, but a trained ear will still hear synthesis, mainly in prosody on long lines. No pitch shift was applied (the profile documents why).
 - **2.5D interfaces.** UI panels are CSS-3D planes under a real perspective camera, with depth sorting and depth of field. Only the Nexus symbol is true WebGL PBR geometry. This was a deliberate choice for crisp text, but the panels have no thickness.
-- **Portrait version not produced.** The brief allows it only after the landscape master is validated, and a 9:16 cut needs re-composed layouts per scene; cropping would cut the UI. `vs export --format portrait` is QA-gated and requires a registered `NexusPortrait` composition, which has not been built.
+- **Portrait version:** produced after the landscape master was validated, as the Instagram Reel cut (section 6).
 - **ASR long-context drift** in whole-file transcription (see section 2). Per-sentence transcription is correct for all 21 lines (`audio/nexus/asr_report.json`).
 - **Fonts.** Wordmark SVGs use live text (Manrope). Outline them before print use.
 
@@ -102,3 +102,42 @@ Measured by `vs qa nexus` (`cli/lib/qa.ts`) on the delivered file. Raw output: `
 - `analyze_reference.py` on the reference: mean shot 2.29 s, against 2.2 s from the manual study.
 - `vs storyboard nexus` regenerated `storyboard/nexus/STORYBOARD.md` and its keyframes.
 - `tsc --noEmit` is clean.
+
+## 6. Instagram Reel cut (9:16, sound design, presenter voice)
+
+**Deliverable:** `output/Nexus_Reel_1080x1920.mp4`. Design notes: `projects/nexus-reel/REEL_NOTES.md`.
+
+### How it was checked
+
+- **Layouts.** Every scene was rendered as portrait stills at its key frames and inspected (about 12 rounds). Each round led to changes, listed below.
+- **Preview.** The 540 × 960 preview was sampled at 1 frame per second (41 frames, `previews/nexus-reel/qa-preview/`). Every sheet was inspected.
+- **Final master.** Inspected with full-resolution crops of every text line (the lesson from the descender bug), plus a safe-area check.
+- **Audio.** Checked by measurement only:
+  - loudness of each stem over time
+  - spectrum
+  - Whisper transcription of the finished mix (0 % word error, the same as the voice alone)
+- **Not done:** no one has listened to the mix or watched the reel in real time. A listen on a phone speaker and on headphones is recommended before posting.
+
+### Problems found in reel renders, and the changes made
+
+| Where | Problem (seen in rendered frames) | Change |
+|---|---|---|
+| Contact sheets | Portrait frames were tiled into 16:9 cells, so frames overlapped. | Tile size now follows the frame's aspect ratio. |
+| S02 | With the faster read, the statement was still on screen when the first tool panel and its caption landed on it. | The statement exits 14 frames before "tasks" whenever the read is tight. |
+| S03→S04 | The collapse into a point started after S03 had already cut away: the clutter froze, then S04 popped in. | The collapse is timed to finish 4 frames before "Meet". |
+| S05 | At the landscape scale the app's interface text was about 11 px on a 1080-wide frame. | The camera frames the main column and AI panel at 1.1×, then drifts to the modules as they dock. |
+| S06 | The stacked cards sat high, and the camera left bay 2 before the bars and insight line had drawn. | Re-spaced into the safe area at 1.1×. In the tight read, bay 2's dots, bars and line run faster, and the truck waits for the line. The cursor skips the manual click, which also fixed a step that showed as checked when it shouldn't have. |
+| S08 | Beat 2's notifications slid over "Less switching." | Beat 1 exits earlier; beats 1 and 2 overlap only as a blur dissolve. The notifications are centred. |
+| S09 | The "more." echoes had no time before "It's about", and "It's" overlapped "productivity". | The echoes run at double speed; line 1 fades by "It's"; line spacing evened out. |
+| Mix | The ambience bed sat 29 LU under the voice (inaudible), and the impacts put energy below 40 Hz, where phones can't play it. | Bed raised to sit 18.6 LU under the voice (median while speaking); impacts end at 46 Hz or higher; the SFX bus is high-passed at 40 Hz; the end-card logo hit was lowered 4 dB. |
+
+### Landscape film unchanged
+
+Every reel adaptation is gated on portrait or on "tight" word gaps, and the landscape timeline meets none of those conditions:
+
+| Gap | Landscape (frames) | Tight below (frames) |
+|---|---|---|
+| automate − insights | 76 | 60 |
+| "Less" − "switching" | 44 | 36 |
+| "It's" − "more" | 54 | 30 |
+| S02 exit | binds only when "tasks" − statement end < 20 | landscape is 27 |

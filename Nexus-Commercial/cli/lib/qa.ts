@@ -56,7 +56,7 @@ export function qa(file: string, spec: Spec, outDir: string, sampleEvery = 2) {
     { name: "pixel format", ok: v.pix_fmt === "yuv420p", value: v.pix_fmt, expected: "yuv420p" },
     { name: "resolution", ok: Number(v.width) === spec.width && Number(v.height) === spec.height, value: `${v.width}x${v.height}`, expected: `${spec.width}x${spec.height}` },
     { name: "frame rate", ok: Math.abs(fps - spec.fps) < 0.01, value: fps.toFixed(3), expected: String(spec.fps) },
-    { name: "duration", ok: dur >= spec.minDuration && dur <= spec.maxDuration, value: `${dur.toFixed(2)} s`, expected: `${spec.minDuration}–${spec.maxDuration} s` },
+    { name: "duration", ok: dur >= spec.minDuration && dur <= spec.maxDuration, value: `${dur.toFixed(2)} s`, expected: `${spec.minDuration.toFixed(2)}–${spec.maxDuration.toFixed(2)} s` },
     { name: "audio codec", ok: a?.codec_name === "aac", value: a?.codec_name ?? "none", expected: "aac" },
     { name: "integrated loudness", ok: Math.abs(L.I - spec.lufs) <= 1, value: `${L.I} LUFS`, expected: `${spec.lufs} ±1 LUFS` },
     { name: "true peak", ok: L.TP <= spec.truePeak + 0.3, value: `${L.TP} dBTP`, expected: `≤ ${spec.truePeak} dBTP (AAC tolerance 0.3)` },
