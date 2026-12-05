@@ -83,7 +83,21 @@ Other commands:
 
 See `out/voice-qc.json` and `out/final-qc.json` after a build. Results for the committed render:
 
-<!-- QC_RESULTS -->
+| Check | Result |
+| --- | --- |
+| Format | H.264 High, 1080×1920, 60 fps, yuv420p BT.709, 10,679 frames, 3.9 Mb/s; AAC 48 kHz stereo |
+| Duration / size | 177.98 s (2:58); 92.9 MB |
+| Loudness | −14.0 LUFS integrated, −1.4 dBTP true peak (after AAC); master WAV −14.0 LUFS / −1.5 dBTP, LRA 6 LU |
+| Picture | no black segments, no frozen stretches ≥ 2 s; all 12 scenes spot-checked at full resolution |
+| Audio | no silences ≥ 1.5 s; audio and video streams both 177.98 s |
+| Speech (Whisper small.en) | voice lines 1.5 % WER, final mix 2.7 % WER over 401 words; the remaining "errors" are spelling and number formatting (e.g. "3700 and 38") |
+| Facts | every on-screen number recomputed from the assumptions by `npm run facts` |
+
+QC caught and fixed during production: old Bob's line came out as a full-scale burst (FFmpeg's
+biquad filters after `vibrato` went unstable, so the EQ now runs first). Line-initial words were
+swallowed at the fast narration pace ("Your body" → "Our body"), fixed with a short TTS run-up
+and energy-aware trimming. "SUVs" was mispronounced. Fireworks were masking old Bob's line in
+the mix, so they are now pushed back under it.
 
 ## Science
 
