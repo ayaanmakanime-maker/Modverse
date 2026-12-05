@@ -141,3 +141,28 @@ Every reel adaptation is gated on portrait or on "tight" word gaps, and the land
 | "Less" − "switching" | 44 | 36 |
 | "It's" − "more" | 54 | 30 |
 | S02 exit | binds only when "tasks" − statement end < 20 | landscape is 27 |
+
+### Technical validation (reel master)
+
+Measured by `vs qa nexus-reel` on the delivered file. Raw output: `previews/nexus-reel/qa-final/qa.json`.
+
+| Check | Result | Spec | |
+|---|---|---|---|
+| Container / video codec | MP4, H.264 High | H.264 | PASS |
+| Pixel format | yuv420p (tv range, BT.709) | yuv420p | PASS |
+| Resolution | 1080 × 1920 | 1080 × 1920 (9:16) | PASS |
+| Frame rate | 30.000 fps (1241 frames) | 30 fps | PASS |
+| Duration | 41.39 s | timeline ± 0.2 s | PASS |
+| Audio | AAC-LC, 48 kHz stereo, 317 kb/s | AAC | PASS |
+| Integrated loudness | −14.1 LUFS (LRA 2.0 LU) | −14 LUFS (Reels) | PASS |
+| True peak | −1.4 dBTP | ≤ −1 dBTP | PASS |
+| Unintended black frames | none | none | PASS |
+| Frozen video | none | none except end hold | PASS |
+| Audio/video sync | delivered audio cross-correlated against `audio/nexus-reel/mix.wav`: **0 ms lag** | in sync | PASS |
+| Speech intelligibility in the mix | Whisper WER **0 %** on the full mix (the voice stem alone is also 0 %) | no masking | PASS |
+| Text rendering | full-resolution crops of every statement line, the tagline and the UI cards: descenders (g, y, p) intact, UI text crisp | | PASS |
+| File size | 57.4 MB (about 10.8 Mb/s video) | | |
+
+**Preview** (`previews/nexus-reel/Nexus_Reel_Preview_540x960.mp4`): the same 10 automated checks all PASS. 41 frames at 1 fps were inspected (`previews/nexus-reel/qa-preview/`).
+
+**Landscape regression check after the reel changes:** 12 frames spanning every modified scene were re-rendered from the current code and compared with the delivered landscape master. Each re-rendered frame matched the master best at the same frame number (PSNR 35–44 dB, the level expected from H.264 against a lossless still), and the difference images show no shifted elements. The landscape film is unchanged.
