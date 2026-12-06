@@ -10,6 +10,7 @@ import cv2
 
 from . import audio as mixing
 from . import reframe
+from . import director
 from .subtitles import build_ass
 from .util import ASSETS, run
 
@@ -70,6 +71,9 @@ def render_clip(source: Path, edit: dict, work: Path, out_mp4: Path, thumb: Path
         acc += e - s
     if not cfg["assisted_features"]["subject_tracking"] and ecfg.get("layout", "auto") == "auto":
         ecfg = {**ecfg, "layout": "center"}  # manual framing: static centre crop
+    style = director.style(edit.get("category"), cfg)
+    ecfg = {**ecfg, **style["edit"], "reaction_frames": [int(t * fps) for t in director.reactions(
+        edit.get("words") or [], style)]}
     fplan = reframe.plan(analysis, seg_bounds, ecfg, OW, OH)
     n = len(fplan["frames"])
 
@@ -99,7 +103,7 @@ def render_clip(source: Path, edit: dict, work: Path, out_mp4: Path, thumb: Path
         ass = work / (out_mp4.stem + ".ass")
         head_y = reframe.HEADLINE_Y if "screen" in fplan["layouts"] else 260
         shown = build_ass(edit["words"], ass, scfg, y_for_time, n / fps, OW, OH,
-                          headline=edit.get("headline"), headline_y=head_y)
+                          headline=edit.get("headline"), headline_y=head_y, money_colors=style["money_colors"])
         fonts = ASSETS if (ASSETS / scfg["font_file"]).exists() else None
         sub_filter = f"ass='{_esc(ass)}'" + (f":fontsdir='{_esc(fonts)}'" if fonts else "")
 
@@ -152,6 +156,6 @@ def render_clip(source: Path, edit: dict, work: Path, out_mp4: Path, thumb: Path
                     [cv2.IMWRITE_JPEG_QUALITY, 92])
     return {"audio": audio_info, "frames_written": i, "frames_planned": n, "framing": {k: fplan[k] for k in (
         "layouts", "face_presence", "face_in_frame", "multi_person", "scene_cuts", "facecam_upscale",
-        "facecam_rects")},
+        "facecam_rects", "reaction_punches")}, "style": style["name"],
         "subtitle_phrases": shown, "cover_time": round(t_cover, 2), "intermediate": str(inter),
         "screen_dark_fraction": round(sum(dark_samples) / len(dark_samples), 2) if dark_samples else None}

@@ -13,7 +13,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import safety, story
+from . import categories, safety, story
 
 TERMINAL = re.compile(r"[.?!]['\"]?$")
 DANGLING_START = {"and", "but", "so", "because", "which", "that", "it", "this", "they", "he", "she",
@@ -133,7 +133,8 @@ def score_window(sents: list[dict], i: int, j: int, w_cfg: dict, sweet_spot=(35,
     if dangling:
         clarity -= 0.4
     deixis = _count(DEIXIS, text)
-    story_mode = "story" in w_cfg
+    rubric_mode = "payoff" in w_cfg  # 100-point editorial rubric (see categories.rubric)
+    story_mode = "story" in w_cfg or rubric_mode
     # The full trading screen is visible in the story layout, so chart references are fine there.
     clarity -= min(0.2, 0.05 * deixis) if story_mode else min(0.5, 0.15 * deixis)
     if not ends_clean:
@@ -156,17 +157,36 @@ def score_window(sents: list[dict], i: int, j: int, w_cfg: dict, sweet_spot=(35,
         parts["story"] = sp["story"]
         parts["clarity"] = 0.7 * clarity + 0.3 * sp["easy"]
         reasons += sp["reasons"]
-    total = 100 * sum(parts[k] * w_cfg.get(k, 0) for k in parts)
+    full_text = " ".join(s["text"] for s in window)
+    cat = None
+    if rubric_mode:
+        cat = categories.classify(full_text)
+        emo = categories.emotion(full_text, dur)
+        broad = {"funny": 1.0, "financial_drama": 1.0, "psychology": 0.85, "lifestyle_motivation": 0.9,
+                 "education": 0.45}[cat["category"]]
+        rp = {"hook": hook,
+              "retention": 0.5 * retention + 0.3 * sp["arc"] + 0.2 * sp["coherence"],
+              "entertainment": min(1.0, 0.55 * entertainment + 0.45 * emo
+                                   + 0.1 * (cat["category"] in ("funny", "financial_drama"))),
+              "appeal": 0.4 * clarity + 0.3 * sp["easy"] + 0.3 * broad,
+              "payoff": min(1.0, 0.6 * sp["ending"] + 0.25 * sp["resolve"] + 0.15 * bool(payoff))}
+        rub = categories.rubric(rp)
+        parts.update(rp)
+        parts.pop("story", None)
+        total = rub["total"]
+    else:
+        rub = None
+        total = 100 * sum(parts[k] * w_cfg.get(k, 0) for k in parts)
     if story_mode:
         total -= 20 * (1 - story.duration_fit(dur, sweet_spot))
-    full_text = " ".join(s["text"] for s in window)
     safe = safety.screen(full_text, dur)
     total -= safe["penalty"]
     return {"i": i, "j": j, "s": window[0]["s"], "e": window[-1]["e"], "duration": dur,
             "score": round(total, 1), "parts": {k: round(100 * v) for k, v in parts.items()},
             "topic": topic, "topic_hits": hits.get(topic, 0), "text": full_text, "reasons": reasons,
             "exclude": safe["exclude"], "safety_flags": safe["flags"], "hook_line": round(hook, 3),
-            "story": sp,
+            "story": sp, "category": cat and cat["category"], "secondary_category": cat and cat["secondary"],
+            "money": cat["money"] if cat else [], "rubric": rub and rub["points"],
             "flags": (["needs on-screen context (references a chart/visual)"] if deixis else [])
                      + (["opens mid-thought"] if dangling else [])}
 

@@ -101,7 +101,7 @@ def story_parts(sents: list[dict], i: int, j: int) -> dict:
     if continues:
         reasons.append("story continues past the end")
     return {"arc": round(arc, 3), "ending": round(ending, 3), "coherence": round(coherence, 3),
-            "easy": round(easy, 3), "continues": continues, "reasons": reasons,
+            "easy": round(easy, 3), "continues": continues, "reasons": reasons, "resolve": has_resolve,
             "story": round(0.4 * arc + 0.35 * ending + 0.25 * coherence, 3)}
 
 

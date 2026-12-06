@@ -253,6 +253,22 @@ def plan(analysis: dict, seg_bounds: list[int], ecfg: dict, out_w: int = 1080, o
             zoom[s:e] = zoom_amt
             punch_frames.append(s)
 
+    # Screen layout: subtle push-ins on the webcam panel (never the chart). Reactions (exclamations,
+    # money lines, laughter) ease in to `reaction_zoom`; alternate jump-cut segments sit at a slight
+    # punch so cuts read as deliberate. Eased over ~8 frames, no snapping.
+    cam_zoom = np.ones(n)
+    if ecfg.get("screen_punch"):
+        sp = float(ecfg.get("screen_punch_zoom", 1.05))
+        for k, (s, e) in enumerate(zip(seg_bounds, seg_bounds[1:] + [n])):
+            if k % 2 == 1 and e - s >= 45:
+                cam_zoom[s:e] = sp
+        rz = float(ecfg.get("reaction_zoom", 1.12))
+        for f in ecfg.get("reaction_frames", []):
+            a, b = max(0, int(f) - 4), min(n, int(f) + 45)
+            cam_zoom[a:b] = np.maximum(cam_zoom[a:b], rz)
+        ker = np.ones(9) / 9
+        cam_zoom = np.convolve(np.pad(cam_zoom, 4, mode="edge"), ker, mode="valid")[:n]
+
     geo = screen_geometry(W, H, out_w)
     cam_aspect = out_w / geo["cam_h"]
     cam_rects, sub_tops = [], []
@@ -333,7 +349,15 @@ def plan(analysis: dict, seg_bounds: list[int], ecfg: dict, out_w: int = 1080, o
                 face_frames += 1; inside += 1
                 upscale.append(out_w / rw)
         elif lay == "screen" and sc.get("cam_box"):
-            frames.append(("screen", sc["cam_box"], sc.get("overlay")))
+            box = sc["cam_box"]
+            z = float(cam_zoom[i])
+            if z > 1.001:
+                bx, by, bw, bh = box
+                nw, nh = bw / z, bh / z
+                cx = fx[i] if has_face else bx + bw / 2
+                cy = (fy[i] if has_face else by + bh / 2)
+                box = (float(np.clip(cx - nw / 2, bx, bx + bw - nw)), float(np.clip(cy - nh * 0.45, by, by + bh - nh)), nw, nh)
+            frames.append(("screen", box, sc.get("overlay")))
             if has_face:
                 face_frames += 1; inside += 1
                 upscale.append(out_w / sc["cam_box"][2])
@@ -358,6 +382,7 @@ def plan(analysis: dict, seg_bounds: list[int], ecfg: dict, out_w: int = 1080, o
         "facecam_upscale": round(float(np.median(upscale)), 2) if upscale else None,
         "facecam_rects": cam_rects,
         "screen": geo,
+        "reaction_punches": int(len(ecfg.get("reaction_frames", []))) if ecfg.get("screen_punch") else 0,
     }
 
 

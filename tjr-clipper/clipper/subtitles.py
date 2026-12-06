@@ -22,6 +22,26 @@ EMPHASIS = {
 TRADING_TERMS = {"tjr", "fvg", "ict", "nq", "es", "smt", "nasdaq", "s&p", "futures", "stop", "liquidity"}
 
 
+MONEY_RE = re.compile(r"^\$?\d[\d,.]*(k|K|grand)?$|^\$")
+LOSS_W = {"lost", "lose", "losing", "down", "loss", "red", "liquidated", "blew", "minus"}
+GAIN_W = {"made", "make", "making", "up", "profit", "green", "won", "win", "banked", "plus", "paid"}
+
+
+def money_kind(words: list[dict], k: int) -> str | None:
+    """'gain' / 'loss' for a money figure he says right after a win/loss verb, else None."""
+    core = words[k]["w"].strip(".,!?\"'")
+    if not (core.startswith("$") or (MONEY_RE.match(core) and k + 1 < len(words)
+                                     and words[k + 1]["w"].lower().strip(".,!?") in {"k", "grand", "thousand", "dollars"})):
+        return None
+    for j in range(k - 1, max(-1, k - 5), -1):
+        w = re.sub(r"[^\w]", "", words[j]["w"].lower())
+        if w in LOSS_W:
+            return "loss"
+        if w in GAIN_W:
+            return "gain"
+    return None
+
+
 def chunk(words: list[dict], max_words: int, max_chars: int) -> list[list[dict]]:
     chunks, cur = [], []
     for w in words:
@@ -68,10 +88,13 @@ def wrap_headline(text: str, width: int = 24) -> str:
 
 def build_ass(words: list[dict], path: Path, scfg: dict, y_for_time, duration: float,
               out_w: int = 1080, out_h: int = 1920, headline: str | None = None,
-              headline_y: int = 225) -> list[str]:
+              headline_y: int = 225, money_colors: bool = True) -> list[str]:
     """Write the .ass file; return the list of displayed phrases (for QC)."""
     white = hex_to_ass(scfg["text_color"])
     hl = hex_to_ass(scfg["highlight_color"])
+    green = hex_to_ass(scfg.get("gain_color", "#3DDC84"))
+    red = hex_to_ass(scfg.get("loss_color", "#FF4D4D"))
+    kinds = {id(w): money_kind(words, k) for k, w in enumerate(words)} if money_colors else {}
     outline = hex_to_ass(scfg["outline_color"])
     header = f"""[Script Info]
 ScriptType: v4.00+
@@ -105,9 +128,16 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             end = min(nxt, start + 0.3, duration)
         emph = _emph_index(ch)
         parts = []
+        money = {i: kinds.get(id(w)) for i, w in enumerate(ch) if kinds.get(id(w))}
         for i, w in enumerate(ch):
             d = _display(w["w"])
-            parts.append(f"{{\\c{hl}}}{d}{{\\c{white}}}" if i == emph else d)
+            if i in money:
+                col = green if money[i] == "gain" else red
+                parts.append(f"{{\\c{col}}}{d}{{\\c{white}}}")
+            elif i == emph and not money:
+                parts.append(f"{{\\c{hl}}}{d}{{\\c{white}}}")
+            else:
+                parts.append(d)
         text = " ".join(parts)
         y = int(y_for_time((start + end) / 2))
         lines.append(f"Dialogue: 0,{t(start)},{t(end)},Cap,,0,0,0,,{{\\an5\\pos({out_w // 2},{y})}}{text}")

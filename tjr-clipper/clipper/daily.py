@@ -33,7 +33,7 @@ import urllib.request
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-from . import acquire, cli, highlights, rules, screen, sources, story
+from . import acquire, categories, cli, highlights, rules, screen, sources, story
 from .audio import mood_of
 from .transcribe import transcribe
 from .util import TOOL_DIR, load_config, log, output_root, read_json, slugify, ts, write_json
@@ -202,6 +202,7 @@ def shortlist(vods: list[dict], cfg: dict, d: dict, today: date) -> list[dict]:
                 "topic": c["topic"], "mood": mood_of(c["text"], c["topic"]), "parts": c["parts"],
                 "story": {k: c["story"][k] for k in ("arc", "ending", "coherence")} if c.get("story") else None,
                 "reasons": c["reasons"], "cold_open": teaser and teaser["text"], "text": c["text"],
+                "category": c.get("category") or "education", "rubric": c.get("rubric"),
             })
             n_ok += 1
             if n_ok >= d["shortlist_per_vod"]:
@@ -221,6 +222,13 @@ def choose(pool: list[dict], n: int, d: dict, seed: str) -> list[dict]:
     best = max(c["rank_score"] for c in good)
     temp = max(0.5, d.get("random_temperature", 6.0))
     out, per_vod, topics, moods = [], {}, {}, {}
+    target = categories.mix(d.get("_learned_perf"), d.get("category_mix"))
+    cats: dict[str, int] = {}
+
+    def mix_w(c: dict) -> float:
+        # favour categories still below their share of today's draw (30/25/20/15/10 to start)
+        want = target.get(c.get("category") or "education", 0.1) * n - cats.get(c.get("category"), 0)
+        return max(0.15, want)
     while len(out) < n:
         for relax in (False, True):
             opts = [c for c in good if c not in out and per_vod.get(c["vod_id"], 0) < d["max_per_vod"]
@@ -229,8 +237,9 @@ def choose(pool: list[dict], n: int, d: dict, seed: str) -> list[dict]:
                 break
         if not opts:
             break
-        c = rng.choices(opts, weights=[math.exp((o["rank_score"] - best) / temp) for o in opts])[0]
+        c = rng.choices(opts, weights=[math.exp((o["rank_score"] - best) / temp) * mix_w(o) for o in opts])[0]
         out.append(c)
+        cats[c.get("category")] = cats.get(c.get("category"), 0) + 1
         per_vod[c["vod_id"]] = per_vod.get(c["vod_id"], 0) + 1
         topics[c["topic"]] = topics.get(c["topic"], 0) + 1
         moods[c["mood"]] = moods.get(c["mood"], 0) + 1
@@ -257,7 +266,7 @@ def render(picks: list[dict], cfg_path: str | None, root: Path, prepared: dict) 
         rows = []
         for k, p in enumerate(ps):
             row = {"start": p["start"], "end": p["end"], "plan_id": f"{vod_id}@{p['start']}", "why": "daily pick"}
-            for key in ("headline", "mood"):
+            for key in ("headline", "mood", "category"):
                 if p.get(key):
                     row[key] = p[key]
             if p.get("cold_open") is False:
@@ -302,7 +311,8 @@ def deliver(results: list[dict], n: int, root: Path, day: str) -> list[dict]:
     out_dir = root / "daily" / day
     out_dir.mkdir(parents=True, exist_ok=True)
     used = _load("used.json", [])
-    for k, r in enumerate(ok, 1):
+    first = 1 + len(list(out_dir.glob(f"{day}_reel*_caption.txt")))
+    for k, r in enumerate(ok, first):
         c = r["clip"]
         stem = f"{day}_reel{k}_{slugify(' '.join(c['text'].split()[:5]), 30)}"
         shutil.copy2(root / "finished_clips" / c["filename"], out_dir / f"{stem}.mp4")
@@ -314,7 +324,7 @@ def deliver(results: list[dict], n: int, root: Path, day: str) -> list[dict]:
     lines = [f"# TJR Vault: Reels for {day}", "",
              "Review each one, post manually, and submit it on Content Rewards within 30 minutes of posting.",
              "Check Insights: 50%+ of viewers in US/UK/CA/AU/NZ; 5,000-view minimum.", ""]
-    for k, r in enumerate(ok, 1):
+    for k, r in enumerate(ok, first):
         c = r["clip"]
         lines += [f"## Reel {k}: {r['delivered_as']}",
                   f"- From “{r['vod_title']}” ({r.get('vod_date')}), {ts(r['start'])}-{ts(r['end'])}, "
@@ -347,6 +357,11 @@ def main(argv: list[str] | None = None) -> int:
 
     cfg = load_config(a.config)
     d = cfg["daily"]
+    try:  # what real analytics taught the category mix so far (empty until posts have views)
+        from .vault import db as vdb
+        d["_learned_perf"] = vdb.open_db(output_root(cfg, a.out)).get("learned_perf")
+    except Exception:
+        d["_learned_perf"] = None
     n = a.reels or d["reels_per_day"]
     root = output_root(cfg, a.out)
     day = date.today().isoformat()
@@ -453,12 +468,19 @@ def _cleanup(prepared: dict) -> None:
 
 def _finish(delivered, results, root, day, t0, n) -> int:
     out_dir = root / "daily" / day
+    if delivered:
+        try:  # hand the new clips to the publishing queue (TJR_Clips/vault.db); nothing is posted here
+            from .vault import publisher
+            added = publisher.ingest_delivered(root, load_config(None), delivered, day)
+            log(f"{added} clip(s) added to the publishing queue (./vault.sh status)")
+        except Exception as e:
+            log(f"(publishing queue not updated: {str(e)[:120]})")
     log(f"Done in {(time.time() - t0) / 60:.1f} min: {len(delivered)} of {n} Reels delivered to {out_dir}")
     for r in delivered:
         log(f"  {r['delivered_as']}  [{r['clip']['qc']['status']}]")
     if len(delivered) < n:
         log(f"Only {len(delivered)} moment(s) passed the checks today; nothing weaker was padded in.")
-    log("Nothing was posted. Review, post manually, submit within 30 minutes of posting.")
+    log("Nothing was posted. Review the clips (dashboard or daily folder); publishing follows the vault mode.")
     return 0 if delivered else 1
 
 

@@ -9,3 +9,10 @@ assets/music/*
 !assets/music/fetch_music.py
 assets/sfx/*
 !assets/sfx/README.md
+
+# publishing system secrets/state never live in the repo
+*.db
+*.db-wal
+*.db-shm
+client_secret*.json
+.tjr-vault/

@@ -38,16 +38,15 @@
   "highlights": {
     "minutes_per_clip": 6,
     "min_clips": 1,
-    "min_score": 55,
-    "min_duration": 25,
-    "max_duration": 90,
+    "min_score": 65,
+    "min_duration": 18,
+    "max_duration": 60,
     "weights": {
-      "hook": 0.25,
-      "story": 0.2,
-      "retention": 0.15,
-      "entertainment": 0.15,
-      "clarity": 0.15,
-      "shareability": 0.1
+      "hook": 0.3,
+      "retention": 0.25,
+      "entertainment": 0.2,
+      "appeal": 0.15,
+      "payoff": 0.1
     },
     "min_face_presence": 0.6,
     "llm": {
@@ -57,9 +56,10 @@
       "host": "http://127.0.0.1:11434"
     },
     "sweet_spot": [
-      35,
-      75
-    ]
+      20,
+      45
+    ],
+    "_weights_note": "100-point editorial rubric: hook 30, retention 25, entertainment 20, general appeal 15, payoff 10. Heuristics over his own words, not view predictions."
   },
   "edit": {
     "trim_silences_over": 0.6,
@@ -69,7 +69,8 @@
     "layout": "auto",
     "screen_layout": "full",
     "usual_screen": "light",
-    "_usual_screen_note": "TJR's own chart (TradingView) is light-themed. Moments where a dark app (e.g. the MOON betting app or slots) fills the screen are skipped. Set to 'auto' to use each stream's majority look."
+    "_usual_screen_note": "TJR's own chart (TradingView) is light-themed. Moments where a dark app (e.g. the MOON betting app or slots) fills the screen are skipped. Set to 'auto' to use each stream's majority look.",
+    "director": true
   },
   "video": {
     "width": 1080,
@@ -105,7 +106,9 @@
     "outline_color": "#000000",
     "outline": 6,
     "highlight_color": "#E8C34A",
-    "low_confidence": 0.35
+    "low_confidence": 0.35,
+    "gain_color": "#3DDC84",
+    "loss_color": "#FF4D4D"
   },
   "caption": {
     "credit": "@tjr",
@@ -128,7 +131,7 @@
     "max_new_vods_per_run": 2,
     "min_vod_minutes": 10,
     "max_vod_minutes": 240,
-    "min_score": 58,
+    "min_score": 65,
     "max_per_vod": 2,
     "shortlist_per_vod": 20,
     "freshness_penalty_per_day": 0.05,
@@ -149,6 +152,65 @@
       "market open"
     ],
     "_note": "Casino and betting-app streams are skipped: gambling puts TJR in a negative light and the betting app's branding breaks the campaign's no-logos rule.",
-    "random_temperature": 6.0
+    "random_temperature": 6.0,
+    "auto_publish_min_score": 75,
+    "category_mix": {
+      "funny": 0.3,
+      "financial_drama": 0.25,
+      "psychology": 0.2,
+      "lifestyle_motivation": 0.15,
+      "education": 0.1
+    },
+    "_score_note": "Moments need min_score (65) to be rendered for review; only clips scoring auto_publish_min_score (75) or more may be auto-approved in AUTOMATIC mode."
+  },
+  "hooks": {
+    "enabled": true,
+    "auto_headline": true,
+    "min_headline_score": 65,
+    "options": 5
+  },
+  "vault": {
+    "_comment": "Publishing system (./vault.sh). Starts in DRY_RUN: nothing is published until you connect and test accounts and choose a mode.",
+    "campaign_url": "https://contentrewards.com/c/campaigns/a2730f07-3202-4e24-8b92-9d7a34e29383",
+    "clips_per_day": 3,
+    "buffer_days": 7,
+    "low_queue_days": 2,
+    "max_renders_per_run": 5,
+    "slots": [
+      "18:30",
+      "21:00",
+      "23:30",
+      "02:00",
+      "05:30"
+    ],
+    "_slots_note": "IST. The 02:00 and 05:30 slots are used only when submissions can be completed then (submission_mode automated with permission), or if you add them to assisted_windows.",
+    "assisted_windows": [
+      [
+        "18:00",
+        "00:30"
+      ]
+    ],
+    "submission_mode": "assisted",
+    "_submission_note": "Content Rewards has no public clipper API. 'assisted' = alert + copied link + campaign page opens; you submit. Browser automation stays off unless Content Rewards confirms in writing that automated submissions are allowed.",
+    "stagger_minutes": 10,
+    "max_attempts": 6,
+    "youtube": {
+      "enabled": true,
+      "category_id": "24",
+      "quota_per_day": 10000,
+      "insert_cost": 100
+    },
+    "instagram": {
+      "enabled": true
+    },
+    "retention": {
+      "keep_published_days": 30,
+      "temp_days": 2,
+      "max_clips_gb": 25
+    },
+    "inr_per_usd": null,
+    "inr_rate_note": "set inr_per_usd to today's rate to show indicative rupees",
+    "payout_fee_pct": null,
+    "ntfy_topic": null
   }
 }

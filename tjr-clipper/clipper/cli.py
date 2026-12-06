@@ -14,7 +14,7 @@ import sys
 import time
 from pathlib import Path
 
-from . import acquire, captions, deps, highlights, llm, qc, report, rules, screen, sources, story
+from . import acquire, captions, deps, highlights, llm, qc, report, rules, screen, sources, story, hooks
 from .audio import mood_of
 from .render import render_clip
 from .transcribe import extract_audio, transcribe
@@ -62,7 +62,7 @@ def plan_candidates(path: str, transcript: dict, cfg: dict) -> list[dict]:
         c = highlights.score_window(sents, idx[0], idx[-1], cfg["highlights"]["weights"],
                                     cfg["highlights"].get("sweet_spot", (35, 75)))
         c["reasons"].append(row.get("why") or "picked by the daily planner")
-        for k in ("headline", "mood", "cold_open", "plan_id"):
+        for k in ("headline", "mood", "cold_open", "plan_id", "category", "hooks"):
             if k in row:
                 c[k] = row[k]
         out.append(c)
@@ -331,6 +331,13 @@ def main(argv: list[str] | None = None) -> int:
                 acq["mode"] += " (fell back to a full download)"
                 clip_src, shift, align_conf = full_video, 0.0, None
         edit["mood"] = c.get("mood") or mood_of(c["text"], c["topic"])
+        edit["category"] = c.get("category")
+        if not c.get("hooks") and "i" in c and cfg.get("hooks", {}).get("enabled", True):
+            c["hooks"] = hooks.headlines(c, sents, cfg)
+        if not c.get("headline") and c.get("hooks") and cfg.get("hooks", {}).get("auto_headline", True):
+            best = c["hooks"][0]
+            if best["score"] >= cfg.get("hooks", {}).get("min_headline_score", 65):
+                c["headline"] = best["text"]
         if c.get("headline"):
             edit["headline"] = c["headline"]
         render_edit = dict(edit)
@@ -365,6 +372,8 @@ def main(argv: list[str] | None = None) -> int:
             "source_start": round(c["s"], 2), "source_end": round(c["e"], 2),
             "cold_open": edit.get("cold_open"), "mood": edit.get("mood"), "headline": edit.get("headline"),
             "story": c.get("story"), "plan_id": c.get("plan_id"),
+            "category": c.get("category"), "secondary_category": c.get("secondary_category"),
+            "rubric": c.get("rubric"), "money": c.get("money"), "hooks": c.get("hooks"), "style": rinfo.get("style"),
             "duration": edit["duration"], "topic": c["topic"], "score": c["score"], "parts": c["parts"],
             "reasons": c["reasons"], "text": c["text"], "caption": cap["caption"], "hashtags": cap["hashtags"],
             "edit": {k: edit[k] for k in ("cuts", "removed_seconds", "raw_duration", "kept_nonspeech_gaps", "words_dropped")},
