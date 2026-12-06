@@ -134,6 +134,7 @@ def check_clip(mp4: Path, clip: dict, render: dict, cap: dict, others: list[dict
     review = [
         "Watch the full clip with sound: confirm it portrays TJR fairly and keeps his meaning.",
         "Confirm the person in frame is TJR for the whole clip.",
+        "Check the screen for third-party logos or branding (trading apps, sponsors, casinos): the campaign bans logos of any kind.",
         "Read the subtitles for spelling of names and trading terms.",
     ]
     if au.get("music"):
