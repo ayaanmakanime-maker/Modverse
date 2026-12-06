@@ -255,7 +255,7 @@ def main(argv: list[str] | None = None) -> int:
             skipped.append({"s": c["s"], "e": c["e"], "reason": f"only {edit['duration']:.0f}s after removing dead air"})
             continue
         n = len(made) + len(previous) + 1
-        quote = captions._quote(c["text"], [])
+        quote = captions._quote(c["text"], []) or c["topic"]
         name = f"{vid}_{n:02d}_{slugify(' '.join(quote.split()[:6]), 36)}"
         mp4 = root / "finished_clips" / f"{name}.mp4"
         thumb = root / "thumbnails" / f"{name}.jpg"
@@ -300,7 +300,7 @@ def main(argv: list[str] | None = None) -> int:
             mp4.unlink(missing_ok=True); thumb.unlink(missing_ok=True)
             continue
         cap = captions.build(c, n, cfg, (c.get("llm") or {}).get("summary"),
-                             cfg["audio"].get("music_credit") if rinfo["audio"]["music"] else None)
+                             cfg["audio"].get("music_credit") if rinfo["audio"]["music"] else None, title)
         if a.test_footage:
             cap["caption"] = "[TEST FOOTAGE - DO NOT POST]\n\n" + cap["caption"]
         qres = qc.check_clip(mp4, clip, rinfo, cap, others, cfg)

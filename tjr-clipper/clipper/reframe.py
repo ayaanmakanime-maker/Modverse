@@ -183,7 +183,7 @@ def plan(analysis: dict, seg_bounds: list[int], ecfg: dict, out_w: int = 1080, o
     for si, sc in enumerate(scenes):
         scene_of[sc["a"]:sc["b"]] = si
     inside = face_frames = 0
-    face_bottoms, upscale = [], []
+    face_bottoms, face_tops, upscale = [], [], []
     for i in range(n):
         sc = scenes[scene_of[i]]
         lay = sc["layout"]
@@ -202,6 +202,7 @@ def plan(analysis: dict, seg_bounds: list[int], ecfg: dict, out_w: int = 1080, o
                 if x0 <= fx[i] - half * 0.8 and fx[i] + half * 0.8 <= x0 + cw:
                     inside += 1
                 face_bottoms.append((fy[i] + half - y0) * out_h / ch)
+                face_tops.append((fy[i] - half - y0) * out_h / ch)
         elif lay == "split":
             fcx = fx[i] if has_face else W * 0.8
             fcy = fy[i] if has_face else H * 0.8
@@ -234,6 +235,7 @@ def plan(analysis: dict, seg_bounds: list[int], ecfg: dict, out_w: int = 1080, o
         "face_in_frame": round(inside / max(1, face_frames), 3) if face_frames else 0.0,
         "multi_person": round(max((s["multi"] for s in scenes), default=0.0), 3),
         "face_bottom_p90": float(np.percentile(face_bottoms, 90)) if face_bottoms else None,
+        "face_top_p10": float(np.percentile(face_tops, 10)) if face_tops else None,
         "scene_cuts": len(scenes) - 1,
         "facecam_upscale": round(float(np.median(upscale)), 2) if upscale else None,
     }

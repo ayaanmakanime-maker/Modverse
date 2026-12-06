@@ -13,6 +13,8 @@ from pathlib import Path
 
 import numpy as np
 
+from . import safety
+
 TERMINAL = re.compile(r"[.?!]['\"]?$")
 DANGLING_START = {"and", "but", "so", "because", "which", "that", "it", "this", "they", "he", "she",
                   "also", "or", "then", "those", "these", "them", "him", "her", "its", "it's", "there"}
@@ -147,9 +149,13 @@ def score_window(sents: list[dict], i: int, j: int, w_cfg: dict) -> dict:
     parts = {"hook": hook, "retention": retention, "entertainment": entertainment,
              "clarity": clarity, "shareability": share}
     total = 100 * sum(parts[k] * w_cfg[k] for k in parts)
+    full_text = " ".join(s["text"] for s in window)
+    safe = safety.screen(full_text, dur)
+    total -= safe["penalty"]
     return {"i": i, "j": j, "s": window[0]["s"], "e": window[-1]["e"], "duration": dur,
             "score": round(total, 1), "parts": {k: round(100 * v) for k, v in parts.items()},
-            "topic": topic, "text": " ".join(s["text"] for s in window), "reasons": reasons,
+            "topic": topic, "topic_hits": hits.get(topic, 0), "text": full_text, "reasons": reasons,
+            "exclude": safe["exclude"], "safety_flags": safe["flags"],
             "flags": (["needs on-screen context (references a chart/visual)"] if deixis else [])
                      + (["opens mid-thought"] if dangling else [])}
 
@@ -165,8 +171,32 @@ def candidates(transcript: dict, cfg: dict) -> list[dict]:
                 break
             if dur >= h["min_duration"]:
                 out.append(score_window(sents, i, j, h["weights"]))
+    lower_vocab = {re.sub(r"[^\w']", "", w["w"]) for w in transcript["words"] if w["w"][:1].islower()}
+    _taint_neighbors(out, lower_vocab)
     out.sort(key=lambda c: c["score"], reverse=True)
     return out
+
+
+COMMON_CAPS = {"I", "I'm", "I've", "I'll", "I'd", "TJR", "Bro", "Dude", "Yeah", "Okay", "Oh", "God", "Nasdaq", "ES",
+               "NQ", "Twitter", "YouTube", "Instagram", "Kick", "Like", "So", "And", "But", "The", "What", "Why"}
+
+
+def _taint_neighbors(cands: list[dict], lower_vocab: set, reach: float = 120.0) -> None:
+    """A bit that mocks someone often spans several windows: exclude neighbours that name the same people.
+    A "name" is a capitalised word that never appears in lowercase anywhere in the source."""
+    bad = [c for c in cands if c["exclude"] and c["exclude"].startswith("mocks")]
+    if not bad:
+        return
+    for c in cands:
+        if c["exclude"]:
+            continue
+        for b in bad:
+            if c["s"] < b["e"] + reach and b["s"] < c["e"] + reach:
+                names = {re.sub(r"'s$", "", w) for w in re.findall(r"\b[A-Z][a-z]{2,}(?:'s)?\b", b["text"])} - COMMON_CAPS
+                names = {n for n in names if n.lower() not in lower_vocab}
+                if any(re.search(rf"\b{re.escape(n)}", c["text"]) for n in names if len(n) > 2):
+                    c["exclude"] = f"continues a segment that was excluded ({b['exclude']})"
+                    break
 
 
 def _similar(a: str, b: str) -> float:
@@ -180,6 +210,8 @@ def pick(cands: list[dict], limit: int, previous: list[dict] | None = None, marg
     for c in cands:
         if len(taken) >= limit:
             break
+        if c.get("exclude"):
+            continue
         clash = any(c["s"] < t["e"] + margin and t["s"] < c["e"] + margin for t in taken + prev)
         if clash or any(_similar(c["text"], t["text"]) > 0.5 for t in taken + prev):
             continue

@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import re
 
+from . import safety
 from .util import JAPANESE_RE
 
 TOPIC_LINES = {
@@ -42,23 +43,45 @@ BANNED = [r"guarantee", r"risk[- ]free", r"get rich", r"easy money", r"can'?t lo
 
 
 def _quote(text: str, words_hint: list[str]) -> str:
-    """Best quotable sentence (TJR's own words), trimmed at a word boundary."""
-    sents = re.split(r"(?<=[.?!])\s+", text.strip())
+    """Best quotable sentence (TJR's own words, no profanity/insults), trimmed at a word boundary."""
+    sents = [x.strip() for x in re.split(r"(?<=[.?!])\s+", text.strip()) if x.strip()]
+
     def good(s):
         n = len(s.split())
         return 6 <= n <= 24 and not re.match(r"^(and|but|so|because|which|it|this|that|um|uh|yeah)\b", s, re.I)
-    pick = next((s for s in sents if good(s)), sents[0] if sents else text)
+    def ok(s):
+        return safety.clean_sentence(s) and not any(re.search(p, s, re.I) for p in BANNED)
+    pick = (next((s for s in sents if good(s) and ok(s)), None)
+            or next((s for s in sents if ok(s) and len(s.split()) >= 4), None))
+    if not pick:
+        return ""
     if len(pick) > 140:
         pick = pick[:137].rsplit(" ", 1)[0] + "..."
     pick = pick.strip().strip('"')
     return pick[0].upper() + pick[1:] if pick else pick
 
 
-def build(clip: dict, index: int, cfg: dict, llm_line: str | None = None, music_credit: str | None = None) -> dict:
+def source_line(title: str | None) -> str:
+    """Neutral, always-accurate description from the source's own title."""
+    if not title:
+        return "From TJR."
+    t = title.strip()
+    if t.isupper():
+        t = t.title()
+    t = re.sub(r"\bTjr\b", "TJR", t)
+    kind = "stream" if re.search(r"\blive\b|stream", t, re.I) else "video"
+    return f"From TJR's {kind} \u201c{t}\u201d."
+
+
+def build(clip: dict, index: int, cfg: dict, llm_line: str | None = None, music_credit: str | None = None,
+          source_title: str | None = None) -> dict:
     c = cfg["caption"]
     topic = clip["topic"]
-    opener = f"“{_quote(clip['text'], [])}”"
-    desc = llm_line or TOPIC_LINES.get(topic, TOPIC_LINES["trading talk"])
+    q = _quote(clip["text"], [])
+    opener = f"\u201c{q}\u201d" if q else "TJR, unfiltered."
+    # Topic blurbs only when the clip clearly is about that topic; otherwise a neutral, factual line.
+    strong = clip.get("topic_hits", 0) >= 3 and topic in TOPIC_LINES
+    desc = llm_line or (TOPIC_LINES[topic] if strong else source_line(source_title))
     cta = CTAS[index % len(CTAS)]
     tags = [c["required_hashtag"]] + TOPIC_TAGS.get(topic, TOPIC_TAGS["trading talk"])[:4]
     music = f"\n\U0001F3B5 {music_credit}" if music_credit else ""

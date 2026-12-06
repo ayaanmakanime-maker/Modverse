@@ -7,7 +7,6 @@ import subprocess
 from pathlib import Path
 
 import cv2
-import numpy as np
 
 from . import audio as mixing
 from . import reframe
@@ -75,8 +74,18 @@ def render_clip(source: Path, edit: dict, work: Path, out_mp4: Path, thumb: Path
     n = len(fplan["frames"])
 
     # Subtitle vertical position per layout: under the face, inside the safe area.
-    fb = fplan["face_bottom_p90"]
-    y_track = int(np.clip((fb or 1100) + 170, 1180, 1430))
+    # Below the face when there's room inside the safe area, otherwise above it; never on it.
+    fb, ft = fplan["face_bottom_p90"], fplan["face_top_p10"]
+    half_box = scfg["size"] * 0.75  # half the height of a subtitle line incl. outline
+    if fb is None:
+        y_track = 1350
+    elif fb + 60 + half_box <= 1500:
+        y_track = int(max(1180, fb + 60 + half_box))
+    elif ft is not None and ft - 60 - half_box >= 260:
+        y_track = int(ft - 60 - half_box)
+    else:
+        y_track = 1450  # face fills the frame: lowest safe line
+    fplan["subtitle_y"] = y_track
     lay_at = [f[0] for f in fplan["frames"]]
 
     def y_for_time(t: float) -> int:

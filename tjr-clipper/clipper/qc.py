@@ -100,6 +100,11 @@ def check_clip(mp4: Path, clip: dict, render: dict, cap: dict, others: list[dict
         ("references on-screen visuals: " + ", ".join(deixis)) if deixis else
         ("opens mid-thought" if first and first[0] in DANGLING_START else "self-contained"))
 
+    # Brand safety (negative light / hate farming / reach limits)
+    sflags = clip.get("safety_flags") or []
+    add("Brand safety", not sflags and not clip.get("exclude"),
+        "; ".join(sflags) if sflags else (clip.get("exclude") or "no slurs, insults, gambling or heavy profanity found"))
+
     # Duplicates (this run and earlier runs of the same source)
     dup = None
     for o in others:
