@@ -1,6 +1,6 @@
 ---
 name: tjr-daily
-description: Make today's 3 TJR Vault Reels automatically from TJR's Kick streams (kick.com/tjr), with storytelling hooks, the full trading screen, mood-matched CC0 music and captions. Use when the user (or a scheduled task) asks for today's/daily reels, "3 reels a day", or the daily TJR run.
+description: Make today's 3 randomised TJR Vault Reels automatically from TJR's ended Kick streams (kick.com/tjr), with storytelling hooks, the full trading screen, mood-matched CC0 music and captions. Use when the user (or a scheduled task) asks for today's/daily reels, "3 reels a day", or the daily TJR run.
 ---
 
 # Daily TJR Reels
@@ -13,21 +13,21 @@ Everything lives in `tjr-clipper/` (see its README, section "Three Reels a day")
 1. **Setup:** if `tjr-clipper/.venv` is missing (fresh cloud container), run `./setup_cloud.sh`. It
    installs the same free packages, font, face model and CC0 music as the original setup; tell the
    user in one line. On the user's Mac, use `./setup_mac.sh`, which asks first.
-2. **Shortlist** (start it in the background; it transcribes new streams, about 10 min per hour of stream):
+2. **Shortlist.** If it reports that today's Reels were already delivered, tell the user in one line and
+   stop. Start it in the background (it transcribes new streams, about 10 min per hour of stream):
    ```bash
    cd tjr-clipper && ./daily.sh --shortlist --out "$PWD/TJR_Clips"
    ```
-3. **Review** `TJR_Clips/daily/<date>/shortlist.json`. Choose 5 moments (3 plus 2 backups):
-   - **Story:** each tells a clear story a non-trader can follow: a hook, then tension, then a payoff.
-   - **Fair:** it portrays TJR fairly; skip anything mocking people, insulting viewers, or about gambling.
-   - **Varied:** at most 2 per stream; mix topics and moods.
+3. **Review** `TJR_Clips/daily/<date>/suggested_picks.json`: today's random draw (3 plus 2 backups),
+   taken from every quality moment across all of TJR's ended streams. Keep the draw.
+   - **Swap a pick only if it fails a check.** Replace it with a random quality moment from
+     `shortlist.json` if it doesn't tell a clear story a non-trader can follow (hook, then tension,
+     then payoff), or if it portrays TJR unfairly (mocking people, insulting viewers, gambling).
+   - **Add a `headline` to each:** short (max ~8 words) and factual, saying what happens or what he
+     says. Base it only on the transcript text; no invented quotes, profit or virality claims, or
+     Japanese.
 
-   For each, write a short factual `headline` (max ~8 words) that says what happens or what he says.
-   - No invented quotes, profit or virality claims, or Japanese.
-   - Base it only on the transcript text in the shortlist.
-
-   Save the list as `picks.json`, keeping `vod_id`, `start`, `end`, `text` and `score` from the
-   shortlist and adding `headline`. Then render:
+   Save the list as `picks.json` (same fields), then render:
    ```bash
    ./daily.sh --picks picks.json --out "$PWD/TJR_Clips"
    ```

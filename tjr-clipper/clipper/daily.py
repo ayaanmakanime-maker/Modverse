@@ -1,4 +1,4 @@
-"""Daily runner: 3 story-driven Reels a day from TJR's Kick streams, no URL needed.
+"""Daily runner: 3 randomised, story-driven Reels a day from TJR's ended Kick streams, no URL needed.
 
     ./daily.sh                    # discover new streams, pick the day's best moments, render them
     ./daily.sh --shortlist        # stop after ranking: writes shortlist.json for a human/assistant to review
@@ -10,9 +10,10 @@ Each run:
     branding put TJR in a negative light and break the no-logos rule),
  3. for up to `max_new_vods_per_run` new streams: fetches only the low-res copy, transcribes it,
     and records what's on screen (to avoid moments where a betting app fills the screen),
- 4. ranks story moments across recent streams, never reusing a moment that was delivered before,
- 5. renders the best few (plus backups) with the normal pipeline and keeps the top `reels_per_day`
-    that pass QC, in TJR_Clips/daily/<date>/ with their captions.
+ 4. collects every story moment above the quality bar across all ended streams (old and new),
+    never one that was delivered before, and draws the day's mix at random from them,
+ 5. renders the draw (plus backups) with the normal pipeline and delivers `reels_per_day` that
+    pass QC, in TJR_Clips/daily/<date>/ with their captions.
 
 Nothing is posted. Persistent memory (transcripts, screen timelines, delivered moments) lives in
 tjr-clipper/state/ so a fresh machine or cloud session doesn't repeat itself.
@@ -22,6 +23,8 @@ from __future__ import annotations
 import argparse
 import gzip
 import json
+import math
+import random
 import re
 import shutil
 import sys
@@ -204,21 +207,30 @@ def shortlist(vods: list[dict], cfg: dict, d: dict, today: date) -> list[dict]:
     return pool
 
 
-def choose(pool: list[dict], n: int, d: dict) -> list[dict]:
-    """Best first, at most `max_per_vod` from one stream, varied topics and music moods."""
+def choose(pool: list[dict], n: int, d: dict, seed: str) -> list[dict]:
+    """Randomised daily mix: every pick is drawn at random from the moments that clear the quality
+    bar (better-scoring moments a bit likelier), with at most `max_per_vod` per stream and varied
+    topics and music moods. Seeded by the date, so re-running the same day gives the same mix."""
+    rng = random.Random(seed)
+    good = [c for c in pool if c["score"] >= d["min_score"]]
+    if not good:
+        return []
+    best = max(c["rank_score"] for c in good)
+    temp = max(0.5, d.get("random_temperature", 6.0))
     out, per_vod, topics, moods = [], {}, {}, {}
-    for relax in (False, True):
-        for c in pool:
-            if len(out) >= n:
-                return out
-            if c in out or per_vod.get(c["vod_id"], 0) >= d["max_per_vod"]:
-                continue
-            if not relax and (topics.get(c["topic"], 0) >= 2 or moods.get(c["mood"], 0) >= 2):
-                continue
-            out.append(c)
-            per_vod[c["vod_id"]] = per_vod.get(c["vod_id"], 0) + 1
-            topics[c["topic"]] = topics.get(c["topic"], 0) + 1
-            moods[c["mood"]] = moods.get(c["mood"], 0) + 1
+    while len(out) < n:
+        for relax in (False, True):
+            opts = [c for c in good if c not in out and per_vod.get(c["vod_id"], 0) < d["max_per_vod"]
+                    and (relax or (topics.get(c["topic"], 0) < 2 and moods.get(c["mood"], 0) < 2))]
+            if opts:
+                break
+        if not opts:
+            break
+        c = rng.choices(opts, weights=[math.exp((o["rank_score"] - best) / temp) for o in opts])[0]
+        out.append(c)
+        per_vod[c["vod_id"]] = per_vod.get(c["vod_id"], 0) + 1
+        topics[c["topic"]] = topics.get(c["topic"], 0) + 1
+        moods[c["mood"]] = moods.get(c["mood"], 0) + 1
     return out
 
 
@@ -233,6 +245,8 @@ def render(picks: list[dict], cfg_path: str | None, root: Path, prepared: dict) 
     by_vod: dict[str, list[dict]] = {}
     for p in picks:
         by_vod.setdefault(p["vod_id"], []).append(p)
+    for k, p in enumerate(picks):
+        p.setdefault("draw", k)
     for vod_id, ps in by_vod.items():
         v = prepared.get(vod_id) or {}
         url = ps[0]["url"]
@@ -278,7 +292,10 @@ def quality(r: dict) -> tuple:
 
 
 def deliver(results: list[dict], n: int, root: Path, day: str) -> list[dict]:
-    ok = sorted((r for r in results if quality(r)[0] == 0), key=quality)[:n]
+    order = {id(r): k for k, r in enumerate(results)}
+    passing = [r for r in results if quality(r)[0] == 0]
+    # the day's random draw comes first; backups only step in for clips that failed QC
+    ok = sorted(passing, key=lambda r: (r.get("draw", 99), order[id(r)]))[:n]
     out_dir = root / "daily" / day
     out_dir.mkdir(parents=True, exist_ok=True)
     used = _load("used.json", [])
@@ -320,6 +337,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--shortlist", action="store_true", help="Rank only; write shortlist.json and stop")
     ap.add_argument("--picks", help="Render this reviewed list instead of auto-picking")
     ap.add_argument("--reels", type=int, help="Override reels_per_day")
+    ap.add_argument("--force", action="store_true", help="Make another set even if today's was delivered")
     ap.add_argument("--out")
     ap.add_argument("--config")
     a = ap.parse_args(argv)
@@ -330,6 +348,12 @@ def main(argv: list[str] | None = None) -> int:
     root = output_root(cfg, a.out)
     day = date.today().isoformat()
     t0 = time.time()
+
+    done_today = [u for u in _load("used.json", []) if u.get("delivered") == day]
+    if len(done_today) >= n and not a.force:
+        log(f"Today's {len(done_today)} Reels were already delivered ({root / 'daily' / day}); next batch tomorrow. "
+            "Use --force for another set.")
+        return 0
 
     r = rules.check(root)
     if r.get("assisted_restricted"):
@@ -394,15 +418,17 @@ def main(argv: list[str] | None = None) -> int:
     pool = shortlist(list(prepared.values()), cfg, d, date.today())
     out_dir = root / "daily" / day
     out_dir.mkdir(parents=True, exist_ok=True)
-    write_json(out_dir / "shortlist.json", pool[:25])
-    log(f"{len(pool)} unused story moments across {len(prepared)} streams (top 25 in {out_dir / 'shortlist.json'})")
+    write_json(out_dir / "shortlist.json", pool[:40])
+    log(f"{len(pool)} unused story moments across {len(prepared)} streams (top 40 in {out_dir / 'shortlist.json'})")
+    picks = choose(pool, n + d["extra_renders"], d, seed=day)
+    write_json(out_dir / "suggested_picks.json", picks)
     if a.shortlist:
         _cleanup(prepared)
+        log(f"Today's random draw ({len(picks)} incl. backups) is in {out_dir / 'suggested_picks.json'}")
         for k, c in enumerate(pool[:12], 1):
             log(f"  {k:2d}. {c['rank_score']:5.1f} {c['vod_date']} {ts(c['start'])} {c['duration']:.0f}s {c['mood']:9s} "
                 f"{c['text'][:80]}")
         return 0
-    picks = choose(pool, n + d["extra_renders"], d)
     picked = {p["vod_id"] for p in picks}
     _cleanup({k: v for k, v in prepared.items() if k not in picked})
     if not picks:

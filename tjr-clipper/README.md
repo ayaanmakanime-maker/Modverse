@@ -28,17 +28,21 @@ No URL needed. Each run:
    Gambling puts TJR in a negative light, and the betting app's branding breaks the no-logos rule;
 3. for up to 2 new trading streams per run, fetches only the low-res copy and transcribes it. It also
    records what's on screen, so moments where another app fills the screen are never picked;
-4. ranks **story moments** across the last 30 days of streams (newer ones favoured), skipping
-   anything already delivered. It takes at most 2 per stream, with varied topics and music moods;
-5. renders the best 3 plus 2 backups, and delivers the 3 best that pass QC into `daily/<date>/`:
+4. collects every **story moment** above the quality bar across *all* of his ended streams (old and
+   new), skipping anything already delivered. It then **draws the day's mix at random**: better
+   moments are a bit likelier, and the mix takes at most 2 per stream, with varied topics and music
+   moods;
+5. renders the draw plus 2 backups. It delivers 3 that pass QC into `daily/<date>/` (a backup only
+   steps in when a drawn clip fails):
    the MP4, the caption and a `README.md` with the hook, music and QC per Reel. If fewer than 3
    pass, it delivers fewer and says so; it never pads with weak clips.
 
 Memory lives in `state/` (compressed transcripts, screen timelines, delivered moments). Commit it if
 you run the daily job in more than one place, so a moment is never delivered twice.
 
-To review before rendering: `./daily.sh --shortlist` writes `shortlist.json`. Choose moments and
-optionally add a short factual `headline`, then run `./daily.sh --picks picks.json`.
+To review before rendering: `./daily.sh --shortlist` writes `shortlist.json` and today's random draw,
+`suggested_picks.json`. Edit the draw, optionally adding a short factual `headline` to each, then run
+`./daily.sh --picks suggested_picks.json`.
 
 ## Make clips from one video
 

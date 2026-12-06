@@ -122,14 +122,14 @@
     "channel": "tjr",
     "reels_per_day": 3,
     "extra_renders": 2,
-    "lookback_days": 30,
+    "lookback_days": 3650,
     "max_new_vods_per_run": 2,
     "min_vod_minutes": 10,
     "max_vod_minutes": 240,
     "min_score": 58,
     "max_per_vod": 2,
-    "shortlist_per_vod": 12,
-    "freshness_penalty_per_day": 0.3,
+    "shortlist_per_vod": 20,
+    "freshness_penalty_per_day": 0.05,
     "skip_title_patterns": [
       "gambl",
       "casino",
@@ -146,6 +146,7 @@
       "\\btrading\\b",
       "market open"
     ],
-    "_note": "Casino and betting-app streams are skipped: gambling puts TJR in a negative light and the betting app's branding breaks the campaign's no-logos rule."
+    "_note": "Casino and betting-app streams are skipped: gambling puts TJR in a negative light and the betting app's branding breaks the campaign's no-logos rule.",
+    "random_temperature": 6.0
   }
 }
