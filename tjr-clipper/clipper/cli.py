@@ -207,7 +207,8 @@ def main(argv: list[str] | None = None) -> int:
     else:
         tr = transcribe(audio_src, root, vid, cfg)
     screen_tl = screen.timeline(audio_src)  # what's on screen, from the low-res copy (None if audio-only)
-    usual_dark = screen.usual(screen_tl) == "1" if screen_tl else None
+    screen_setting = cfg["edit"].get("usual_screen", "light")
+    usual_dark = screen.usual(screen_tl, screen_setting) == "1" if (screen_tl or screen_setting != "auto") else None
     audio = highlights.Audio(extract_audio(audio_src, root / "work" / f"{vid}.wav"))
     words = tr["words"]
     duration = duration or float(tr.get("duration") or 0)
@@ -292,7 +293,7 @@ def main(argv: list[str] | None = None) -> int:
             if teaser:
                 edit = story.apply_cold_open(edit, teaser, words, fps)
                 c["teaser_text"] = teaser["text"]
-        odd = screen.unusual_fraction(screen_tl, c["s"], c["e"])
+        odd = screen.unusual_fraction(screen_tl, c["s"], c["e"], setting=screen_setting)
         if odd is not None and odd > 0.15 and not a.clips:
             skipped.append({"s": c["s"], "e": c["e"], "reason": f"another app fills the screen for {odd * 100:.0f}% "
                             "of this moment (possible third-party branding)"})

@@ -67,7 +67,9 @@
     "tail_breath": 0.35,
     "punch_in_zoom": 1.07,
     "layout": "auto",
-    "screen_layout": "full"
+    "screen_layout": "full",
+    "usual_screen": "light",
+    "_usual_screen_note": "TJR's own chart (TradingView) is light-themed. Moments where a dark app (e.g. the MOON betting app or slots) fills the screen are skipped. Set to 'auto' to use each stream's majority look."
   },
   "video": {
     "width": 1080,

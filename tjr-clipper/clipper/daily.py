@@ -185,7 +185,10 @@ def shortlist(vods: list[dict], cfg: dict, d: dict, today: date) -> list[dict]:
         for c in highlights.pick(cands, 40, prev):
             if c["score"] < d["min_score"]:
                 break
-            odd = screen.unusual_fraction(v.get("screen_timeline"), c["s"], c["e"])
+            if any(f.startswith(("gambling", "sponsor")) for f in c.get("safety_flags", [])):
+                continue  # never on the page: gambling (negative light) or third-party ads
+            odd = screen.unusual_fraction(v.get("screen_timeline"), c["s"], c["e"],
+                                          setting=cfg["edit"].get("usual_screen", "light"))
             if odd is not None and odd > 0.15:
                 continue
             if any(_similar(c["text"], u["text"]) > 0.5 for u in used):

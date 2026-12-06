@@ -2,7 +2,8 @@
 no hate farming, no reputation-damaging edits).
 
 - exclude: slurs, mocking people for their name/ethnicity/looks. These never become clips.
-- penalize + flag for review: gambling talk, insults aimed at viewers/people, heavy profanity.
+- penalize + flag for review: gambling talk (incl. slot-machine terms), sponsor/promo-code plugs,
+  insults aimed at viewers/people, heavy profanity. The daily runner never picks gambling or sponsor moments.
 """
 from __future__ import annotations
 
@@ -15,7 +16,15 @@ MOCKING = [r"\b(person|people|anyone|guy|guys|girl|girls|nobody|no one)\b[^.?!]{
 INSULTS = [r"\bidiots?\b", r"\bdumbass(es)?\b", r"\bmorons?\b", r"\bnumb ?nuts\b", r"\blosers?\b", r"\bclowns?\b",
            r"\bbrain ?dead\b", r"\bstupid (people|ass)\b", r"\bpieces? of shit\b"]
 GAMBLING = [r"\bgambl(e|ing|er)\b", r"\bcasino\b", r"\bstake\.com\b", r"\bon stake\b", r"\bslots?\b", r"\bblackjack\b",
-            r"\broulette\b", r"\bsports ?bet", r"\bparlay\b", r"\bcrash game\b"]
+            r"\broulette\b", r"\bsports ?bet", r"\bparlay\b", r"\bcrash game\b",
+            # slot-machine talk (streams titled "trading" sometimes switch to slots)
+            r"\bwilds?\b", r"\bsticky\b", r"\bscatters?\b", r"\bfree spins?\b", r"\bspins?\b", r"\bbonus (buy|buys|round)\b",
+            r"\bbonus(es)?\b", r"\bmax win\b", r"\bmultipliers?\b", r"\bjackpot\b", r"\bverses\b", r"\bbet (size|volume)\b",
+            r"\bplace (a |the )?bet\b", r"\bwe'?re due\b", r"\bso due\b"]
+# Sponsor / affiliate plugs: a third-party ad inside a campaign clip (and it isn't TJR's story)
+SPONSOR = [r"\b(my|promo|discount|affiliate) code\b", r"\buse code\b", r"\bcode [a-z]*tjr\b", r"\blink (is )?in (my |the )?bio\b",
+           r"\b(lucid|apex|topstep|tradeify|alpha futures|funded ?next|take ?profit trader|my ?funded ?futures|mffu)\b",
+           r"\bsponsor(ed)?\b", r"\b\d+ ?% off\b"]
 PROFANITY = re.compile(r"\b(fuck\w*|shit\w*|bitch\w*|ass(hole)?s?|damn|dick\w*|pussy|cunt)\b", re.I)
 
 
@@ -36,6 +45,9 @@ def screen(text: str, duration: float) -> dict:
     if gam:
         res["penalty"] += 15
         res["flags"].append("gambling reference: negative-light risk and Instagram may limit reach")
+    if any(re.search(p, t) for p in SPONSOR):
+        res["penalty"] += 15
+        res["flags"].append("sponsor / promo-code plug: a third-party ad, not TJR's story")
     prof = len(PROFANITY.findall(t))
     per_min = prof / max(duration / 60, 0.25)
     if per_min > 6:

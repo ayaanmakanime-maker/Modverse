@@ -31,18 +31,23 @@ def timeline(video: Path) -> str | None:
     return "".join("1" if float((f < 60).mean()) > 0.5 else "0" for f in body)
 
 
-def usual(tl: str | None) -> str | None:
+def usual(tl: str | None, setting: str = "light") -> str | None:
+    """His usual screen theme. Fixed by config (TJR's TradingView is light) because on some streams
+    a betting app fills most of the time, so a majority vote would call the betting app 'usual'."""
+    if setting in ("light", "dark"):
+        return "1" if setting == "dark" else "0"
     if not tl:
         return None
     return "1" if tl.count("1") > len(tl) / 2 else "0"
 
 
-def unusual_fraction(tl: str | None, start: float, end: float, pad: float = 4.0) -> float | None:
+def unusual_fraction(tl: str | None, start: float, end: float, pad: float = 4.0,
+                     setting: str = "light") -> float | None:
     if not tl:
         return None
     a, b = max(0, int((start - pad) / STEP)), min(len(tl), int((end + pad) / STEP) + 1)
     seg = tl[a:b]
     if not seg:
         return None
-    u = usual(tl)
+    u = usual(tl, setting)
     return sum(1 for ch in seg if ch != u) / len(seg)
