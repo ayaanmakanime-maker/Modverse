@@ -7,6 +7,7 @@ Nothing here shows access tokens; account panels show names, ids and status only
 """
 from __future__ import annotations
 
+import errno
 import http.server
 import json
 import mimetypes
@@ -402,8 +403,16 @@ def serve(root: Path, cfg: dict, port: int = 8765, config_path: str | None = Non
             return {"ok": True}
         raise ValueError("unknown endpoint")
 
-    srv = http.server.ThreadingHTTPServer(("127.0.0.1", port), H)
-    print(f"TJR Vault dashboard: http://127.0.0.1:{port}/?t={tok}\n(only this computer can open it; Ctrl+C to stop)")
+    link = f"http://127.0.0.1:{port}/?t={tok}"
+    try:
+        srv = http.server.ThreadingHTTPServer(("127.0.0.1", port), H)
+    except OSError as e:
+        if e.errno not in (errno.EADDRINUSE, 48):
+            raise
+        # usually the background job (launchd) already serves it: just give the link
+        print(f"TJR Vault dashboard (already running in the background): {link}\n(only this computer can open it)")
+        return
+    print(f"TJR Vault dashboard: {link}\n(only this computer can open it; Ctrl+C to stop)")
     try:
         srv.serve_forever()
     except KeyboardInterrupt:
