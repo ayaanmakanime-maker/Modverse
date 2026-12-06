@@ -1,9 +1,12 @@
 """Editing details found while checking real renders."""
+import json
 import unittest
+from pathlib import Path
 
 from clipper import director, hooks
 from clipper.subtitles import wrap_headline
 from clipper.transcribe import normalize_words
+from clipper.vault import metadata
 
 
 def W(w, s, e, p=1.0):
@@ -50,6 +53,29 @@ class Reactions(unittest.TestCase):
     def test_education_has_no_push_ins(self):
         words = [W("no", 3, 3.2), W("way!", 3.2, 3.5)]
         self.assertEqual(director.reactions(words, director.style("education", {})), [])
+
+
+class Captions(unittest.TestCase):
+    cfg = json.loads((Path(__file__).resolve().parent.parent / "config.json").read_text())
+    clip = {"id": "abc", "category": "funny", "headline": "“There's no way that we don't make new lows”",
+            "hooks": [{"text": "“There's no way that we don't make new lows”", "source": "quote"}],
+            "text": "Bro, Bitcoin's at $64,000. We're gonna make new lows on Bitcoin, bro. There's no way that we "
+                    "don't make new lows.", "source_title": "Trading", "source_date": "2026-11-17"}
+
+    def test_opener_is_not_the_headline_again(self):
+        m = metadata.build({**self.clip, "opener": "“We're gonna make new lows on Bitcoin, bro.”"}, self.cfg, [])
+        first, rest = m["ig_caption"].split("\n", 1)
+        self.assertEqual(first, "“We're gonna make new lows on Bitcoin, bro.”")
+        m = metadata.build(self.clip, self.cfg, [])  # only quote available is the headline itself
+        self.assertEqual(m["ig_caption"].lower().count("there's no way that we don't make new lows"), 1)
+
+    def test_rejected_clips_do_not_block_wording(self):
+        old = metadata.build({**self.clip, "id": "old", "opener": "“We're gonna make new lows on Bitcoin, bro.”"},
+                             self.cfg, [])
+        prev = {"id": "old", "status": "rejected", "yt_title": old["yt_title"], "ig_caption": old["ig_caption"]}
+        m = metadata.build({**self.clip, "opener": "“We're gonna make new lows on Bitcoin, bro.”"}, self.cfg, [prev])
+        self.assertTrue(m["ig_caption"].startswith("“We're gonna make new lows"))
+        self.assertEqual(m["yt_title"], old["yt_title"])
 
 
 if __name__ == "__main__":

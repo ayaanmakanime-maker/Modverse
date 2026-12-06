@@ -22,7 +22,7 @@ no new pip dependencies without the user's approval (stdlib + existing packages 
 - [x] 13. Storage manager
 - [x] 14. Dashboard (local, token-protected)
 - [x] 15. Tests: mismatch, duplicates, recovery, full dry run
-- [ ] 16. Docs + Mac setup + report blockers to user
+- [x] 16. Docs + Mac setup + report blockers to user
 
 ## Status notes
 - Steps 2-15 built; 20 unit tests pass (fake YouTube/Instagram servers); 30 h dry-run rehearsal OK;
@@ -30,4 +30,8 @@ no new pip dependencies without the user's approval (stdlib + existing packages 
 - Step 16 (docs) written: docs/VAULT_SETUP.md, README "Publishing system".
 - Remaining work is on the USER: run the setup on the Mac (accounts, Google audit, Meta app, Content
   Rewards confirmation, organizer permission). The cloud session never connects accounts.
-- Verification render with the new editing (production --count 2) in progress / see git log.
+- Verification render done (2026-12-06 reel4/reel5, 1080x1920 H.264/AAC, QC passed). Fixed from it:
+  split numbers in subtitles ($64 ,000 -> $64,000), generic headline beating real quotes, headline
+  line balance / overlap with the chart, multi-word reaction push-ins, caption repeating the headline.
+  29 unit tests pass.
+- ALL CLOUD-SIDE STEPS DONE. Everything left is on the user's Mac (docs/VAULT_SETUP.md).

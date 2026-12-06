@@ -69,8 +69,10 @@ def _pick_headline(clip: dict, taken: list[str]) -> str:
 def build(clip: dict, cfg: dict, existing: list[dict]) -> dict:
     cat = clip.get("category") or "education"
     cc = cfg["caption"]
-    taken_titles = [e.get("yt_title") or "" for e in existing if e.get("id") != clip.get("id")]
-    taken_open = [(e.get("ig_caption") or "").split("\n", 1)[0] for e in existing if e.get("id") != clip.get("id")]
+    # rejected clips are never posted, so their wording is free to reuse
+    others = [e for e in existing if e.get("id") != clip.get("id") and e.get("status") != "rejected"]
+    taken_titles = [e.get("yt_title") or "" for e in others]
+    taken_open = [(e.get("ig_caption") or "").split("\n", 1)[0] for e in others]
 
     head = _pick_headline(clip, [t.replace(" #TJR #shorts", "") for t in taken_titles]).strip("“”\"")
     title = f"{head} #TJR #shorts"
@@ -84,18 +86,20 @@ def build(clip: dict, cfg: dict, existing: list[dict]) -> dict:
     q = captions._quote(clip.get("text") or "", [])
     quotes += [q] if q else []
     opener = next((f"“{x.rstrip('.?!')}{'?' if x.endswith('?') else '.'}”" for x in quotes
-                   if all(_sim(x, t.strip("“”")) < 0.85 for t in taken_open)), f"{head}.")
+                   if _sim(x, head) < 0.85 and all(_sim(x, t.strip("“”")) < 0.85 for t in taken_open)), None)
+    line2 = f"{head}. " if opener else ""  # never the same sentence twice
+    opener = opener or f"{head}."
     stream = _stream(clip.get("source_title"), clip.get("source_date"))
     disclosure = "Unofficial fan page | Paid clipping content: I'm compensated through a TJR clipping campaign. #ad"
 
     description = "\n".join([
-        opener, "", f"{head}. {CONTEXT[cat]}", stream, "",
+        opener, "", f"{line2}{CONTEXT[cat]}", stream, "",
         "🎥 Credit: TJR (kick.com/tjr, @TJRTrades)", disclosure, "", "#TJR #TJRTrades #trading #shorts"])
     tags = ["TJR", "TJR trading", "TJRTrades", "day trading", "trading"] + YT_TAGS[cat] + [f"tjrvault-{clip.get('id', '')}"]
 
     ig_tags = ["#TJR", "#TJRTrades"] + IG_TAGS[cat][:3]
     ig = "\n".join([
-        opener, "", f"{head}. {QUESTION[cat]}", stream, "",
+        opener, "", f"{line2}{QUESTION[cat]}", stream, "",
         "Follow for more TJR highlights.", f"Credit: {cc['credit']}", disclosure, "", " ".join(ig_tags)])
     chk = captions.check(ig, cfg)
     return {"yt_title": title, "yt_description": description, "yt_tags": tags, "ig_caption": ig,
