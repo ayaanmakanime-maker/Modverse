@@ -119,7 +119,7 @@ def _llm_options(text: str, cfg: dict) -> list[dict]:
         prompt = ("Write 5 short headlines (4-10 words each) for a vertical clip of trader TJR, based ONLY on "
                   "this transcript. No invented numbers, quotes or outcomes. No emojis. Return a JSON list of "
                   f"strings.\n\nTranscript: {text[:2500]}")
-        raw = llm.complete(prompt, lcfg) if hasattr(llm, "complete") else None
+        raw = llm.complete(prompt, lcfg)
         items = json.loads(re.search(r"\[.*\]", raw or "", re.S).group(0)) if raw else []
     except Exception:
         return []
@@ -136,6 +136,10 @@ def _llm_options(text: str, cfg: dict) -> list[dict]:
             continue
         if re.search(r"\b(made|won|profit|up)\b", h, re.I) and not any(f["kind"] == "gain" for f in facts) and nums:
             continue
+        content = {w for w in re.findall(r"[a-z']{4,}", h.lower()) if w not in story.STOP and w != "tjr"}
+        said_words = set(re.findall(r"[a-z']{4,}", text.lower()))
+        if len(content & said_words) < min(2, len(content)):
+            continue  # must be about things he actually talks about in this moment
         out.append({"text": h.strip().rstrip("."), "source": "llm", "accuracy": 0.75})
     return out
 

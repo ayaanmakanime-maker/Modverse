@@ -52,3 +52,18 @@ def rate(text: str, lcfg: dict) -> dict | None:
                 "standalone": bool(out.get("standalone")), "summary": s}
     except Exception:
         return None
+
+
+def complete(prompt: str, lcfg: dict) -> str | None:
+    """Plain text completion from the local model (used for headline suggestions, which are then
+    fact-checked against the transcript before they can be used). None if Ollama isn't available."""
+    if not available(lcfg):
+        return None
+    body = json.dumps({"model": lcfg["model"], "prompt": prompt, "stream": False,
+                       "options": {"temperature": 0.4}}).encode()
+    req = urllib.request.Request(lcfg["host"] + "/api/generate", data=body, headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            return json.load(r).get("response")
+    except Exception:
+        return None
