@@ -204,14 +204,15 @@ def main(argv: list[str] | None = None) -> int:
         thumb = root / "thumbnails" / f"{name}.jpg"
         log(f"Rendering {mp4.name}  [{ts(c['s'])}-{ts(c['e'])}, score {c['score']}]")
         clip = {**c, "edit": edit}
-        rinfo = render_clip(src, edit, root / "work", mp4, thumb, cfg)
+        rinfo = render_clip(src, edit, root / "work", mp4, thumb, cfg, n)
         fr = rinfo["framing"]
         if fr["face_presence"] < h["min_face_presence"] and feats["subject_tracking"] and not a.clips:
             log(f"  dropped: a face is on screen only {fr['face_presence'] * 100:.0f}% of the clip (every clip must feature TJR)")
             skipped.append({"s": c["s"], "e": c["e"], "reason": f"TJR on screen only {fr['face_presence'] * 100:.0f}%"})
             mp4.unlink(missing_ok=True); thumb.unlink(missing_ok=True)
             continue
-        cap = captions.build(c, n, cfg, (c.get("llm") or {}).get("summary"))
+        cap = captions.build(c, n, cfg, (c.get("llm") or {}).get("summary"),
+                             cfg["audio"].get("music_credit") if rinfo["audio"]["music"] else None)
         if a.test_footage:
             cap["caption"] = "[TEST FOOTAGE - DO NOT POST]\n\n" + cap["caption"]
         qres = qc.check_clip(mp4, clip, rinfo, cap, others, cfg)
@@ -225,7 +226,7 @@ def main(argv: list[str] | None = None) -> int:
             "duration": edit["duration"], "topic": c["topic"], "score": c["score"], "parts": c["parts"],
             "reasons": c["reasons"], "text": c["text"], "caption": cap["caption"], "hashtags": cap["hashtags"],
             "edit": {k: edit[k] for k in ("cuts", "removed_seconds", "raw_duration", "kept_nonspeech_gaps", "words_dropped")},
-            "framing": fr, "cover_time": rinfo["cover_time"], "qc": qres,
+            "framing": fr, "audio": rinfo["audio"], "cover_time": rinfo["cover_time"], "qc": qres,
             "compliance": "Automated checks passed - needs your review" if qres["status"].startswith("READY") else qres["status"],
             "llm": c.get("llm"),
         }

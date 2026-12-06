@@ -50,7 +50,7 @@ else
   .venv/bin/pip install -q -r requirements.txt && ok "Packages up to date"
 fi
 
-mkdir -p assets
+mkdir -p assets assets/music assets/sfx
 if [[ ! -f assets/Montserrat-Bold.ttf ]]; then
   curl -fsSL -o assets/Montserrat-Bold.ttf "https://fonts.gstatic.com/s/montserrat/v31/JTUHjIg1_i6t8kCHKm4532VJOt5-QNFgpCuM70w-.ttf" \
     && ok "Montserrat Bold font (Google Fonts, SIL Open Font License)" || miss "Font download failed; a system font will be used"
@@ -80,5 +80,6 @@ fi
 
 chmod +x clip.sh
 echo
+ls assets/music 2>/dev/null | grep -qvE "README" || echo "Tip: drop a licensed background track into assets/music/ (see the README there)."
 echo "Setup complete. Make clips with:"
 echo "  ./clip.sh \"https://youtu.be/VIDEO_ID\""

@@ -3,3 +3,7 @@ __pycache__/
 assets/*.ttf
 assets/*.onnx
 TJR_Clips/
+assets/music/*
+!assets/music/README.md
+assets/sfx/*
+!assets/sfx/README.md

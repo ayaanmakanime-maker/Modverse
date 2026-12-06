@@ -59,6 +59,22 @@
     "loudness_lufs": -14
   },
 
+  "audio": {
+    "_comment": "Background music: drop licensed tracks (mp3/wav/m4a) into assets/music/. Never AI-generated music (campaign bans AI content). SFX: soft whoosh on punch-in cuts.",
+    "music_enabled": true,
+    "music_folder": "assets/music",
+    "music_track": null,
+    "music_rotate": false,
+    "music_level_lufs": -24,
+    "music_duck": true,
+    "music_credit": null,
+    "sfx_enabled": true,
+    "sfx_folder": "assets/sfx",
+    "sfx_level_db": -32,
+    "sfx_max_per_clip": 3,
+    "sfx_min_gap": 8
+  },
+
   "subtitles": {
     "font": "Montserrat",
     "font_file": "Montserrat-Bold.ttf",

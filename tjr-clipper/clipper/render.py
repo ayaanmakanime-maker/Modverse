@@ -9,6 +9,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+from . import audio as mixing
 from . import reframe
 from .subtitles import build_ass
 from .util import ASSETS, run
@@ -55,7 +56,8 @@ def _esc(p: Path) -> str:
     return str(p).replace("\\", "\\\\").replace("'", "\\'").replace(":", "\\:")
 
 
-def render_clip(source: Path, edit: dict, work: Path, out_mp4: Path, thumb: Path, cfg: dict) -> dict:
+def render_clip(source: Path, edit: dict, work: Path, out_mp4: Path, thumb: Path, cfg: dict,
+                index: int = 0) -> dict:
     v, scfg, ecfg = cfg["video"], cfg["subtitles"], cfg["edit"]
     fps, OW, OH = v["fps"], v["width"], v["height"]
     work.mkdir(parents=True, exist_ok=True)
@@ -89,11 +91,13 @@ def render_clip(source: Path, edit: dict, work: Path, out_mp4: Path, thumb: Path
         fonts = ASSETS if (ASSETS / scfg["font_file"]).exists() else None
         sub_filter = f"ass='{_esc(ass)}'" + (f":fontsdir='{_esc(fonts)}'" if fonts else "")
 
-    af = _loudnorm_filter(inter, v["loudness_lufs"]) + ",aresample=48000"
+    voice = _loudnorm_filter(inter, v["loudness_lufs"])
+    extra_in, audio_graph, audio_info = mixing.mix_graph(
+        cfg, voice, n / fps, [f / fps for f in fplan["punch_frames"]], index, first_input=2)
     cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{OW}x{OH}",
-           "-r", str(fps), "-i", "-", "-i", str(inter),
-           "-filter_complex", f"[0:v]{sub_filter},format=yuv420p[v]", "-map", "[v]", "-map", "1:a",
-           "-af", af, "-c:v", "libx264", "-preset", v["preset"], "-crf", str(v["crf"]),
+           "-r", str(fps), "-i", "-", "-i", str(inter), *extra_in,
+           "-filter_complex", f"[0:v]{sub_filter},format=yuv420p[v];{audio_graph}", "-map", "[v]", "-map", "[a]",
+           "-t", f"{n / fps:.3f}", "-c:v", "libx264", "-preset", v["preset"], "-crf", str(v["crf"]),
            "-profile:v", "high", "-level", "4.1", "-r", str(fps), "-g", str(fps * 2),
            "-c:a", "aac", "-b:a", v["audio_bitrate"], "-ar", "48000", "-ac", "2",
            "-movflags", "+faststart", "-map_metadata", "-1", "-metadata", "comment=", str(out_mp4)]
@@ -128,6 +132,6 @@ def render_clip(source: Path, edit: dict, work: Path, out_mp4: Path, thumb: Path
     if cover is not None:
         cv2.imwrite(str(thumb), reframe.compose(cover, fplan["frames"][min(n - 1, int(t_cover * fps))], OW, OH),
                     [cv2.IMWRITE_JPEG_QUALITY, 92])
-    return {"frames_written": i, "frames_planned": n, "framing": {k: fplan[k] for k in (
+    return {"audio": audio_info, "frames_written": i, "frames_planned": n, "framing": {k: fplan[k] for k in (
         "layouts", "face_presence", "face_in_frame", "multi_person", "scene_cuts", "facecam_upscale")},
         "subtitle_phrases": shown, "cover_time": round(t_cover, 2), "intermediate": str(inter)}

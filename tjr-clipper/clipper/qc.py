@@ -114,6 +114,14 @@ def check_clip(mp4: Path, clip: dict, render: dict, cap: dict, others: list[dict
     add("Caption compliant (#TJR, credit, disclosure, no Japanese, no profit claims)", cap["checks"]["ok"],
         "; ".join(cap["checks"]["issues"]) or "ok")
     add("No logos, watermarks or overlays added", True, "only burned-in subtitles of TJR's own words")
+    au = render.get("audio") or {}
+    if au.get("music"):
+        m = au["music"]
+        add("Background music under the voice", True,
+            f"{m['file']} at {m['gain_db']} dB" + (", ducked whenever TJR speaks" if m["ducked"] else ""))
+    if au.get("sfx"):
+        add("Sound effects restrained", len(au["sfx"]) <= cfg["audio"]["sfx_max_per_clip"],
+            f"{len(au['sfx'])} soft whoosh(es) at " + ", ".join(f"{x['at']}s" for x in au["sfx"]))
     add("No AI-generated footage, voice or dialogue", True,
         "100% original source audio/video; software used only to transcribe, rank and crop")
 
@@ -123,6 +131,9 @@ def check_clip(mp4: Path, clip: dict, render: dict, cap: dict, others: list[dict
         "Confirm the person in frame is TJR for the whole clip.",
         "Read the subtitles for spelling of names and trading terms.",
     ]
+    if au.get("music"):
+        review.append(f"Confirm you hold a license for '{au['music']['file']}' that allows Instagram use "
+                      "(not AI-generated music; credit it in the caption if the license asks).")
     if flags:
         review = [f"Fix or accept: {f}" for f in flags] + review
     return {"status": status, "checks": checks, "flags": flags, "human_review": review}

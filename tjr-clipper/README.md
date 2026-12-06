@@ -52,13 +52,26 @@ Settings live in `config.json` (clip count, length, subtitle style, output folde
 7. **Subtitles**: Montserrat Bold, white with a black outline, 1-3 word phrases, one muted-yellow
    emphasis word at most. They sit below the face and inside Instagram's safe area. Every word comes
    from the audio transcript.
-8. **Exports** 1080×1920, 30 fps, H.264 High + AAC 192k, −14 LUFS, faststart. No watermark, no logos.
+8. **Mixes audio**: optional background music, ducked under TJR's voice, plus soft whooshes on punch-ins.
+   Then it **exports** 1080×1920, 30 fps, H.264 High + AAC 192k, −14 LUFS, faststart. No watermark, no logos.
 9. **Writes** an Instagram caption per clip: a quote from the clip, a description, a CTA, the credit
    @tjr, a #ad disclosure, #TJR and 4 topic hashtags. It's checked for profit claims and Japanese text.
 10. **QC** on every clip: spec, A/V sync, black bars/frames, face on screen and inside the crop,
     subtitle/transcript match, low-confidence words, edit integrity, standalone sense, duplicates, and
     caption compliance. The best possible status is **READY FOR HUMAN REVIEW**. Anything uncertain is
     marked **NEEDS ATTENTION**.
+
+## Background music and sound effects
+
+- **Music:** drop a licensed track into `assets/music/` (see the README there for free sources).
+  It's level-matched, fades in and out, and dips automatically whenever TJR talks (about 17 dB under his
+  voice), so he's always clear. With no track in the folder, clips are made without music.
+  Don't use AI-generated music: the campaign bans AI content.
+- **Sound effects:** a soft whoosh lands on the punch-in cuts (at most 3 per clip, 8 s apart), with no
+  dings, booms or meme sounds. The whoosh is synthesized by FFmpeg, so it needs no license. Use your own
+  by dropping `whoosh*.wav` files into `assets/sfx/`.
+- Tune everything in `config.json` → `audio` (`music_level_lufs`, `sfx_level_db`, `music_enabled`,
+  `sfx_enabled`, `music_credit` for tracks that require attribution).
 
 ## Output
 

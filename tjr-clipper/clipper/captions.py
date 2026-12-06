@@ -54,14 +54,15 @@ def _quote(text: str, words_hint: list[str]) -> str:
     return pick[0].upper() + pick[1:] if pick else pick
 
 
-def build(clip: dict, index: int, cfg: dict, llm_line: str | None = None) -> dict:
+def build(clip: dict, index: int, cfg: dict, llm_line: str | None = None, music_credit: str | None = None) -> dict:
     c = cfg["caption"]
     topic = clip["topic"]
     opener = f"“{_quote(clip['text'], [])}”"
     desc = llm_line or TOPIC_LINES.get(topic, TOPIC_LINES["trading talk"])
     cta = CTAS[index % len(CTAS)]
     tags = [c["required_hashtag"]] + TOPIC_TAGS.get(topic, TOPIC_TAGS["trading talk"])[:4]
-    body = (f"{opener}\n\n{desc}\n\n{cta}\n\n\U0001F3A5 {c['credit']}\n{c['disclosure']}\n\n" + " ".join(tags))
+    music = f"\n\U0001F3B5 {music_credit}" if music_credit else ""
+    body = (f"{opener}\n\n{desc}\n\n{cta}\n\n\U0001F3A5 {c['credit']}{music}\n{c['disclosure']}\n\n" + " ".join(tags))
     return {"caption": body, "hashtags": tags, "checks": check(body, cfg)}
 
 

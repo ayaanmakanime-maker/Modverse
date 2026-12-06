@@ -172,9 +172,11 @@ def plan(analysis: dict, seg_bounds: list[int], ecfg: dict, out_w: int = 1080, o
 
     # Punch-in on alternate jump-cut segments (talking-head scenes only).
     zoom = np.ones(n)
+    punch_frames = []
     for k, (s, e) in enumerate(zip(seg_bounds, seg_bounds[1:] + [n])):
         if k % 2 == 1 and e - s >= 45:
             zoom[s:e] = zoom_amt
+            punch_frames.append(s)
 
     frames = []
     scene_of = np.zeros(n, dtype=int)
@@ -222,8 +224,10 @@ def plan(analysis: dict, seg_bounds: list[int], ecfg: dict, out_w: int = 1080, o
             cw = min(W, H * out_w / out_h)
             frames.append(("center", ((W - cw) / 2, 0.0, cw, cw * out_h / out_w)))
     layouts = sorted({s["layout"] for s in scenes})
+    punch_frames = [f for f in punch_frames if f < n and frames[f][0] == "track" and zoom_amt > 1.0]
     return {
         "frames": frames,
+        "punch_frames": punch_frames,
         "scenes": scenes,
         "layouts": layouts,
         "face_presence": round(face_frames / max(1, n), 3),
