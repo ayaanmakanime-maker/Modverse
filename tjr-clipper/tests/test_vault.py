@@ -177,7 +177,7 @@ os.environ.update(TJR_YT_TOKEN=f"{B}/token", TJR_YT_API=f"{B}/yt", TJR_YT_UPLOAD
                   TJR_IG_GRAPH=f"{B}/ig", TJR_IG_RUPLOAD=f"{B}/rupload")
 
 from clipper.util import load_config  # noqa: E402  (env must be set first)
-from clipper.vault import db as dbm, instagram, publisher, secrets, youtube  # noqa: E402
+from clipper.vault import db as dbm, instagram, publisher, schedule, secrets, youtube  # noqa: E402
 
 
 def make_root() -> Path:
@@ -376,6 +376,42 @@ class VaultTests(unittest.TestCase):
         out = publisher.tick(self.root, self.cfg, offline=True)
         self.assertTrue(out.get("stopped"))
         self.assertEqual(FAKE.calls, [])
+
+    def test_mac_waking_outside_your_window_does_not_post(self):
+        live_ready(self.db)
+        ist_now = datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)
+        a, mid, b = ((ist_now + timedelta(hours=h)).strftime("%H:%M") for h in (2, 2.5, 3))
+        cfg = {**self.cfg, "vault": {**self.cfg["vault"], "assisted_windows": [[a, b]],  # you're away right now
+                                     "slots": [mid]}}
+        cid = add_clip(self.db, self.root, cfg)
+        self.db.update_clip(cid, status="scheduled")
+        an_hour_ago = (datetime.now(timezone.utc) - timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        for pf in ("youtube", "instagram"):
+            self.db.schedule(cid, pf, an_hour_ago, None)
+        publisher.tick(self.root, cfg, offline=True)
+        self.assertEqual(FAKE.calls, [], "nothing may post while you can't submit it")
+        self.assertEqual(self.db.q("SELECT * FROM posts"), [])
+        self.assertEqual(self.db.clip(cid)["status"], "approved")
+        # next tick gives it a new slot inside your window, both platforms again
+        publisher.tick(self.root, cfg, offline=True)
+        posts = self.db.q("SELECT * FROM posts")
+        self.assertEqual(len(posts), 2)
+        self.assertTrue(all(schedule.assisted_ok(dbm.parse(p["scheduled_at"]), [[a, b]]) for p in posts))
+
+    def test_missed_instagram_half_is_replanned_alone(self):
+        live_ready(self.db)
+        cid = add_clip(self.db, self.root, self.cfg)
+        self.db.update_clip(cid, status="scheduled")
+        old = (datetime.now(timezone.utc) - timedelta(hours=4)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        yt = self.db.schedule(cid, "youtube", old, None)
+        self.db.set_post(yt, state="published", url="https://youtu.be/x")
+        self.db.schedule(cid, "instagram", old, None)  # Mac slept before the Instagram half
+        publisher.tick(self.root, self.cfg, offline=True)
+        publisher.tick(self.root, self.cfg, offline=True)
+        posts = {p["platform"]: p for p in self.db.q("SELECT * FROM posts")}
+        self.assertEqual(posts["youtube"]["state"], "published")
+        self.assertEqual(posts["instagram"]["state"], "scheduled")
+        self.assertGreater(dbm.parse(posts["instagram"]["scheduled_at"]), datetime.now(timezone.utc))
 
     def test_changed_file_is_refused(self):
         live_ready(self.db)

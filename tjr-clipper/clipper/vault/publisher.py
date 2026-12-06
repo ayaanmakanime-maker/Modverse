@@ -467,18 +467,28 @@ def tick(root: Path, cfg: dict, offline: bool = False, at: datetime | None = Non
     if db.mode() == "AUTOMATIC":
         out["auto_approved"] = auto_approve(db, cfg)
     out["scheduled"] = plan(db, cfg, at)
+    v = vcfg(cfg)
+    assisted = v.get("submission_mode", "assisted") != "automated" or not db.get("cr_automation_permitted")
+    windows = v.get("assisted_windows", [["18:00", "00:30"]])
     for p in db.due(at_s) + db.q("SELECT * FROM posts WHERE state='held' AND scheduled_at<=?", at_s):
         if db.get("emergency_stop"):
             break
         if db.get("paused") and db.mode() != "DRY_RUN":
             break
-        # a post that missed its slot by more than 3 h goes back to the queue for a new slot
-        late = (datetime.now(timezone.utc) - parse(p["scheduled_at"])).total_seconds() > 3 * 3600
-        if late and p["state"] in ("scheduled", "held") and db.mode() != "DRY_RUN":
+        # A post that missed its slot (the Mac was asleep or off) goes back to the queue for a new slot
+        # when it is more than 3 h late, or when you couldn't submit it in time right now: a Mac that
+        # wakes at 2 AM must not post the 11:30 PM clip while you're asleep.
+        real_now = datetime.now(timezone.utc)
+        lateness = (real_now - parse(p["scheduled_at"])).total_seconds()
+        missed = lateness > 3 * 3600 or (assisted and lateness > 15 * 60
+                                          and not schedule.assisted_ok(real_now, windows))
+        if missed and p["state"] in ("scheduled", "held") and db.mode() != "DRY_RUN":
             db.x("DELETE FROM posts WHERE id=?", p["id"])
-            if not db.q("SELECT id FROM posts WHERE clip_id=?", p["clip_id"]):
+            # re-plan once nothing of this clip is waiting; plan() only adds the platforms still missing
+            if not db.q("SELECT id FROM posts WHERE clip_id=? AND state IN ('scheduled','held')", p["clip_id"]):
                 db.update_clip(p["clip_id"], status="approved")
-            db.event("reschedule", f"Post {p['id']} missed its slot; clip returned to the queue", level="warn")
+            db.event("reschedule", f"{p['platform']} post {p['id']} missed its slot (Mac asleep or off?); "
+                     "it moves to your next posting window", level="warn")
             continue
         step(db, cfg, root, p)
         out["steps"] += 1
