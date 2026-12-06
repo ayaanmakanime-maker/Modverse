@@ -333,7 +333,7 @@ def plan(analysis: dict, seg_bounds: list[int], ecfg: dict, out_w: int = 1080, o
                 face_frames += 1; inside += 1
                 upscale.append(out_w / rw)
         elif lay == "screen" and sc.get("cam_box"):
-            frames.append(("screen", sc["cam_box"]))
+            frames.append(("screen", sc["cam_box"], sc.get("overlay")))
             if has_face:
                 face_frames += 1; inside += 1
                 upscale.append(out_w / sc["cam_box"][2])
@@ -371,7 +371,7 @@ def compose(frame: np.ndarray, instr, out_w: int = 1080, out_h: int = 1920) -> n
         return cv2.resize(crop, size, interpolation=interp)
 
     if kind == "screen":
-        return compose_screen(frame, instr[1], out_w, out_h)
+        return compose_screen(frame, instr[1], out_w, out_h, instr[2] if len(instr) > 2 else None)
     if kind == "split":
         top = grab(instr[1], (out_w, TOP_H))
         bot = grab(instr[2], (out_w, out_h - TOP_H))
@@ -388,12 +388,33 @@ def _blur_bg(frame: np.ndarray, out_w: int, out_h: int) -> np.ndarray:
     return cv2.convertScaleAbs(cv2.resize(small, (out_w, out_h), interpolation=cv2.INTER_LINEAR), alpha=BLUR_DIM)
 
 
-def compose_screen(frame: np.ndarray, cam_box, out_w: int = 1080, out_h: int = 1920) -> np.ndarray:
-    """Whole trading screen on top (nothing cropped), enlarged webcam below, blurred backdrop."""
+def hide_overlay(frame: np.ndarray, rect) -> np.ndarray:
+    """Copy of the frame with the webcam overlay filled in the screen's own background colour, so his
+    face isn't shown twice. Nothing is invented: the overlay already hid that corner on the stream."""
+    h, w = frame.shape[:2]
+    x, y, rw, rh = (int(round(v)) for v in rect)
+    x0, y0, x1, y1 = max(0, x - 2), max(0, y - 2), min(w, x + rw + 2), min(h, y + rh + 2)
+    strips = []
+    if y0 >= 8:
+        strips.append(frame[y0 - 8:y0 - 2, x0:x1].reshape(-1, 3))
+    if x1 <= w - 8:
+        strips.append(frame[y0:y1, x1 + 2:x1 + 8].reshape(-1, 3))
+    if x0 >= 8:
+        strips.append(frame[y0:y1, x0 - 8:x0 - 2].reshape(-1, 3))
+    fill = np.median(np.concatenate(strips), axis=0) if strips else np.array([255, 255, 255])
+    out = frame.copy()
+    out[y0:y1, x0:x1] = fill.astype(np.uint8)
+    return out
+
+
+def compose_screen(frame: np.ndarray, cam_box, out_w: int = 1080, out_h: int = 1920, overlay=None) -> np.ndarray:
+    """Whole trading screen on top, enlarged webcam below, blurred backdrop. The small webcam
+    overlay inside the screen is hidden so his face appears once."""
     h, w = frame.shape[:2]
     g = screen_geometry(w, h, out_w)
     canvas = _blur_bg(frame, out_w, out_h)
-    scr = cv2.resize(frame, (out_w, g["screen_h"]), interpolation=cv2.INTER_AREA if w > out_w else cv2.INTER_CUBIC)
+    shown = hide_overlay(frame, overlay) if (overlay is not None and cam_box is not None) else frame
+    scr = cv2.resize(shown, (out_w, g["screen_h"]), interpolation=cv2.INTER_AREA if w > out_w else cv2.INTER_CUBIC)
     if cam_box is None:  # no webcam in view: centre the screen
         y = (out_h - g["screen_h"]) // 2
         canvas[y:y + g["screen_h"]] = scr

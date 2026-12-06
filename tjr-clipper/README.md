@@ -99,6 +99,8 @@ Settings live in `config.json` (clip count, length, subtitle style, output folde
    - **Stream with a webcam overlay:** the whole trading screen goes on top, uncropped, so the chart
      context is always readable. His webcam is detected automatically from its straight borders and
      enlarged below the screen, cropped to the webcam only (no chart bleeding in) and lightly sharpened.
+     The small webcam inside the screen is filled with the chart's background colour, so his face
+     appears once, not twice.
      A blurred copy of the stream fills the background, and an optional headline sits above the screen.
    - **Talking head:** a smooth "camera operator" crop follows TJR's face, with subtle punch-ins on
      alternate jump cuts.
