@@ -1,0 +1,57 @@
+"""Re-reads the campaign rules page on every run.
+
+- Warns when the page changed since the last run, so you re-read it.
+- If the page starts restricting AI tools/editing (beyond the existing ban on AI-*generated*
+  content), the software-assisted steps are switched off automatically and the run falls back
+  to manual mode.
+"""
+from __future__ import annotations
+
+import hashlib
+import html
+import re
+import time
+import urllib.request
+from pathlib import Path
+
+from .util import read_json, write_json
+
+RULES_URL = "https://reachclipping.com/TJR"
+ASSIST_RESTRICTION = [
+    r"\b(AI|A\.I\.|artificial intelligence)\b[^.]{0,60}\b(edit|editing|editor|tool|caption|subtitle|clipper|clipping|"
+    r"transcri|auto)",
+    r"\b(no|not|ban|banned|prohibit|forbidden)\b[^.]{0,30}\b(auto[- ]?clip|ai[- ]?clip|opus ?clip|automated)",
+]
+
+
+def _page_text(raw: str) -> str:
+    raw = re.sub(r"(?is)<(script|style|noscript)[^>]*>.*?</\1>", " ", raw)
+    raw = re.sub(r"(?s)<[^>]+>", " ", raw)
+    return re.sub(r"\s+", " ", html.unescape(raw)).strip()
+
+
+def check(root: Path) -> dict:
+    snap_path = root / "reports" / "_campaign_rules.json"
+    prev = read_json(snap_path) if snap_path.exists() else None
+    res = {"url": RULES_URL, "checked_at": time.strftime("%Y-%m-%d %H:%M"), "fetched": False,
+           "changed": False, "ai_sentences": [], "assisted_restricted": False}
+    try:
+        req = urllib.request.Request(RULES_URL, headers={"User-Agent": "Mozilla/5.0 (rules check)"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            text = _page_text(r.read().decode("utf-8", "ignore"))
+        res["fetched"] = True
+    except Exception as e:
+        res["error"] = str(e)[:200]
+        if prev:
+            res.update({k: prev[k] for k in ("ai_sentences", "assisted_restricted") if k in prev})
+            res["note"] = f"could not reach the rules page; using the copy from {prev.get('checked_at')}"
+        return res
+    digest = hashlib.sha256(text.encode()).hexdigest()
+    sentences = re.split(r"(?<=[.!?])\s+", text)
+    res["ai_sentences"] = [s.strip()[:240] for s in sentences if re.search(r"\b(AI|A\.I\.|artificial intelligence)\b", s)]
+    res["assisted_restricted"] = any(
+        re.search(p, s, re.I) for s in res["ai_sentences"] + sentences for p in ASSIST_RESTRICTION
+        if "generated" not in s.lower() or re.search(r"edit|tool|caption|subtitle|transcri", s, re.I))
+    res["changed"] = bool(prev and prev.get("hash") != digest)
+    write_json(snap_path, {**res, "hash": digest})
+    return res

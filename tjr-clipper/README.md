@@ -24,7 +24,7 @@ That's it. The dashboard opens when it's done. Other options:
 
 | Command | When |
 |---|---|
-| `./clip.sh URL --max-clips 5` | fewer clips (cap is 15; you get fewer if the video doesn't have enough strong moments) |
+| `./clip.sh URL --max-clips 5` | override the duration-based clip count (about 1 per 6 min, cap 15) |
 | `./clip.sh URL` again | adds *new* clips from the same video, never repeats moments already clipped |
 | `./clip.sh URL --redo` | throw away this video's clips and pick again |
 | `./clip.sh URL --clips picks.csv` | use your own timestamps (`start,end` per line, e.g. `12:30,13:15`) |
@@ -35,31 +35,42 @@ Settings live in `config.json` (clip count, length, subtitle style, output folde
 
 ## What it does
 
-1. **Checks the source** is one of the campaign's authorized TJR accounts (@TJRTrades, @TRichesTrades,
-   kick.com/tjr, instagram.com/tjr, tiktok.com/@tylerjrichez). It checks the account from metadata
-   *before* downloading. Other accounts are rejected.
-2. **Downloads** with yt-dlp's normal public path (≤1080p). It never bypasses DRM, logins or bot checks.
-   If a platform refuses, it stops and tells you your options.
-3. **Transcribes** locally with Whisper (word-level timestamps, trading-term spelling hints).
-4. **Finds moments**: scores every 20–60 s window that starts and ends on sentence boundaries
+1. **Re-reads the campaign rules** (reachclipping.com/TJR) on every run. It warns you if the page changed.
+   If the page ever restricts AI tools or editing, it switches itself to manual mode.
+2. **Checks dependencies**: FFmpeg and yt-dlp. If either is missing, it asks before installing.
+3. **Checks authorization** before downloading anything. The account must be one of the campaign's TJR
+   sources (@TJRTrades, @TRichesTrades, kick.com/tjr, instagram.com/tjr, tiktok.com/@tylerjrichez), and
+   the platform must serve the video publicly: no DRM, not private or members-only, not live right now.
+4. **Fetches audio first** into a temporary folder: audio-only where the platform offers it, otherwise
+   its smallest variant. Short videos (under 4 minutes) are downloaded once in full instead.
+   It never bypasses DRM, logins or bot checks. If a platform refuses, the run stops and tells you
+   your options.
+5. **Transcribes** locally with Whisper (word-level timestamps, trading-term spelling hints).
+6. **Picks moments** (step 7 below), then **downloads only those sections** at full quality (≤1080p).
+   Each section is aligned to the audio by cross-correlation, so the cuts land on the right words.
+   It never downloads the whole 1080p video unless section downloads fail.
+7. **Finds moments**: about one clip per 6 minutes of source (`highlights.minutes_per_clip`), 1 to 15.
+   It scores every 20–60 s window that starts and ends on sentence boundaries
    (hook 25%, retention 25%, entertainment 20%, standalone clarity 15%, shareability 15%), then drops
    overlapping and near-duplicate picks. If Ollama is running, a local model gives a second opinion.
-5. **Edits**: trims only dead air between words (laughs and reactions are kept), then cuts on exact
+8. **Edits**: trims only dead air between words (laughs and reactions are kept), then cuts on exact
    frame boundaries so audio stays in sync. Speech is never removed or reordered.
-6. **Reframes to 9:16**. For a talking head, a smooth "camera operator" crop follows TJR's face, with
+9. **Reframes to 9:16**. For a talking head, a smooth "camera operator" crop follows TJR's face, with
    subtle punch-ins on alternate jump cuts. For a stream (charts plus a facecam), the screen goes on top
    and the facecam below. Moments where TJR isn't on screen are dropped.
-7. **Subtitles**: Montserrat Bold, white with a black outline, 1-3 word phrases, one muted-yellow
+10. **Subtitles**: Montserrat Bold, white with a black outline, 1-3 word phrases, one muted-yellow
    emphasis word at most. They sit below the face and inside Instagram's safe area. Every word comes
    from the audio transcript.
-8. **Mixes audio**: optional background music, ducked under TJR's voice, plus soft whooshes on punch-ins.
+11. **Mixes audio**: optional background music, ducked under TJR's voice, plus soft whooshes on punch-ins.
    Then it **exports** 1080×1920, 30 fps, H.264 High + AAC 192k, −14 LUFS, faststart. No watermark, no logos.
-9. **Writes** an Instagram caption per clip: a quote from the clip, a description, a CTA, the credit
+12. **Writes** an Instagram caption per clip: a quote from the clip, a description, a CTA, the credit
    @tjr, a #ad disclosure, #TJR and 4 topic hashtags. It's checked for profit claims and Japanese text.
-10. **QC** on every clip: spec, A/V sync, black bars/frames, face on screen and inside the crop,
+13. **QC** on every clip: spec, A/V sync, black bars/frames, face on screen and inside the crop,
     subtitle/transcript match, low-confidence words, edit integrity, standalone sense, duplicates, and
     caption compliance. The best possible status is **READY FOR HUMAN REVIEW**. Anything uncertain is
     marked **NEEDS ATTENTION**.
+14. **Cleans up**: once every export is verified, the temporary downloads are deleted. Finished
+    clips, captions, cover images, transcripts and reports stay. Pass `--keep-temp` to keep the downloads.
 
 ## Background music and sound effects
 
@@ -78,7 +89,7 @@ Settings live in `config.json` (clip count, length, subtitle style, output folde
 ```
 ~/TJR_Clips/
   dashboard.html       review page: watch, copy caption, 30-minute submission timer
-  source/              downloaded videos (reused on re-runs)
+  tmp/                 temporary downloads (deleted after verified exports)
   transcripts/         .json (word timings), .srt, .txt
   finished_clips/      the Reels
   thumbnails/          cover frame taken from each clip itself

@@ -13,7 +13,7 @@ import re
 import subprocess
 from pathlib import Path
 
-from .util import TOOL_DIR, log, run
+from .util import TOOL_DIR, run
 
 AUDIO_EXT = {".mp3", ".wav", ".m4a", ".aac", ".flac", ".ogg"}
 

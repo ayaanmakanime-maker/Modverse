@@ -30,6 +30,13 @@ def write_run_report(root: Path, run: dict) -> Path:
           f"- Software-assisted steps used: {', '.join(k for k, v in run['assisted_features'].items() if v is True)}",
           f"- Organizer written confirmation of software-assisted editing: "
           f"{'yes' if run['organizer_confirmed_ai_assist'] else 'NOT CONFIRMED (you chose to proceed; the campaign bans AI-generated content, and this pipeline generates none)'}",
+          *([f"- Acquisition: {run['acquisition']['mode']}; downloaded {run['acquisition'].get('downloaded_mb', 0):.0f} MB"
+              + (f" instead of ~{run['acquisition']['full_quality_size_mb']:.0f} MB for the whole video at full quality"
+                 if run['acquisition'].get('full_quality_size_mb') else "")
+              + (f"; temporary files {run['acquisition']['temp']}" if run['acquisition'].get('temp') else "")]
+            if run.get("acquisition") else []),
+          *(["- Campaign AI rule(s) on the page: " + " | ".join(run["campaign_ai_rules"])] if run.get("campaign_ai_rules") else []),
+          f"- Source length {run['stats'].get('source_minutes', '?')} min -> target up to {run['stats'].get('target_clips', '?')} clips",
           f"- Candidates scored: {run['stats']['candidates']}; clips exported: {len(run['clips'])}; "
           f"skipped: {len(run['skipped'])}", "",
           "## Clips", ""]

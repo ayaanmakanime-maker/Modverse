@@ -8,12 +8,11 @@ video, DRM), the run stops and asks you to supply the file yourself with
 from __future__ import annotations
 
 import json
-import shutil
 import urllib.parse
 import urllib.request
 from pathlib import Path
 
-from .util import log
+
 
 
 class SourceError(Exception):
@@ -111,65 +110,9 @@ def validate(url: str, cfg: dict, info: dict | None = None) -> dict:
     return result
 
 
-def acquire(url: str, root: Path, cfg: dict, source_file: str | None = None, verify=None) -> tuple[Path, dict]:
-    """Download (or register) the source video. Returns (path, metadata)."""
-    src_dir = root / "source"
-    if source_file:
-        p = Path(source_file).expanduser().resolve()
-        if not p.exists():
-            raise SourceError(f"--source-file not found: {p}")
-        dest = src_dir / p.name
-        if not dest.exists():
-            log(f"Copying local source into {dest}")
-            shutil.copy2(p, dest)
-        meta = {"id": p.stem, "title": p.stem, "webpage_url": url, "local_file": True}
-        return dest, meta
-
-    try:
-        import yt_dlp  # type: ignore
-    except ImportError as e:
-        raise SourceError("yt-dlp is not installed. Run ./setup_mac.sh") from e
-
-    runtimes = {}
-    for rt in ("deno", "node", "bun"):
-        if shutil.which(rt):
-            runtimes[rt] = {}
-    opts = {
-        "quiet": True,
-        "no_warnings": True,
-        "noplaylist": True,
-        "format": f"bv*[height<={cfg['download']['max_height']}][ext=mp4]+ba[ext=m4a]/"
-                  f"bv*[height<={cfg['download']['max_height']}]+ba/b[height<={cfg['download']['max_height']}]/b",
-        "merge_output_format": "mp4",
-        "outtmpl": str(src_dir / "%(extractor_key)s_%(id)s.%(ext)s"),
-        "writeinfojson": True,
-        "allow_unplayable_formats": False,
-    }
-    if runtimes:
-        opts["js_runtimes"] = runtimes
-    browser = cfg["download"].get("cookies_from_browser")
-    if browser:
-        opts["cookiesfrombrowser"] = (browser,)
-
-    with yt_dlp.YoutubeDL(opts) as ydl:
-        try:
-            info = ydl.extract_info(url, download=False)
-        except Exception as e:
-            raise SourceError(
-                "The platform refused the download (" + str(e).splitlines()[0][:200] + ").\n"
-                "Nothing was bypassed. Options: run this on your own home connection, set "
-                "download.cookies_from_browser in config.json to your browser (uses your own login), "
-                "or download the video yourself and pass --source-file PATH."
-            ) from e
-        if verify is not None:
-            verify(info)  # raises SourceError before anything is downloaded
-        expected = Path(ydl.prepare_filename(info)).with_suffix(".mp4")
-        if expected.exists():
-            log(f"Reusing downloaded source {expected.name}")
-        else:
-            log(f"Downloading '{info.get('title')}' ({int(info.get('duration') or 0)//60} min)...")
-            ydl.process_info(info)
-    path = expected if expected.exists() else next(src_dir.glob(f"*_{info['id']}.*"))
-    keep = {k: info.get(k) for k in ("id", "title", "channel", "channel_url", "uploader", "uploader_id",
-                                      "duration", "upload_date", "webpage_url", "width", "height", "extractor_key")}
-    return path, keep
+def acquire(url: str, root: Path, cfg: dict, source_file: str) -> tuple[Path, dict]:
+    """Register a video file you saved yourself (used in place; never deleted by the pipeline)."""
+    p = Path(source_file).expanduser().resolve()
+    if not p.exists():
+        raise SourceError(f"--source-file not found: {p}")
+    return p, {"id": p.stem, "title": p.stem, "webpage_url": url, "local_file": True}
