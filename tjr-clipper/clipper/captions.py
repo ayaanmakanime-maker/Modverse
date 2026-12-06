@@ -1,0 +1,85 @@
+"""Instagram caption per clip: accurate opener, short description, CTA, credit,
+paid disclosure, #TJR plus 3-5 relevant hashtags. Natural American English, no
+profit promises. The opener quotes TJR's own words from the clip, so it can't
+misstate what the clip says.
+"""
+from __future__ import annotations
+
+import re
+
+from .util import JAPANESE_RE
+
+TOPIC_LINES = {
+    "trading psychology": "TJR on the mental side of trading.",
+    "beginner mistakes": "TJR breaks down a mistake a lot of newer traders make.",
+    "discipline and motivation": "TJR on discipline and staying consistent.",
+    "lifestyle": "TJR on life outside the charts.",
+    "trading lessons": "A trading lesson from TJR that's worth hearing more than once.",
+    "personal story": "TJR shares a story from his own journey.",
+    "surprising take": "A take from TJR that a lot of traders might not expect.",
+    "trading talk": "TJR talking trading, straight from the source.",
+}
+TOPIC_TAGS = {
+    "trading psychology": ["#tradingpsychology", "#daytrading", "#tradingmindset", "#futurestrading"],
+    "beginner mistakes": ["#daytrading", "#tradingtips", "#beginnertrader", "#futurestrading"],
+    "discipline and motivation": ["#discipline", "#daytrading", "#tradingmindset", "#traderlife"],
+    "lifestyle": ["#traderlife", "#daytrader", "#entrepreneur", "#daytrading"],
+    "trading lessons": ["#daytrading", "#tradingtips", "#futurestrading", "#riskmanagement"],
+    "personal story": ["#traderlife", "#daytrading", "#tradingjourney", "#tradingmindset"],
+    "surprising take": ["#daytrading", "#tradingtips", "#traderlife", "#tradingmindset"],
+    "trading talk": ["#daytrading", "#futurestrading", "#tradingtips", "#traderlife"],
+}
+CTAS = [
+    "Would you have handled it the same way? Tell me below.",
+    "Save this for your next trading session.",
+    "Send this to the trader who needs to hear it.",
+    "Agree or disagree? Drop your take below.",
+    "Follow for more TJR clips.",
+    "Which part hit hardest for you?",
+]
+BANNED = [r"guarantee", r"risk[- ]free", r"get rich", r"easy money", r"can'?t lose", r"100% win",
+          r"sure thing", r"passive income", r"financial advice", r"make \$?\d+ (a|per) day"]
+
+
+def _quote(text: str, words_hint: list[str]) -> str:
+    """Best quotable sentence (TJR's own words), trimmed at a word boundary."""
+    sents = re.split(r"(?<=[.?!])\s+", text.strip())
+    def good(s):
+        n = len(s.split())
+        return 6 <= n <= 24 and not re.match(r"^(and|but|so|because|which|it|this|that|um|uh|yeah)\b", s, re.I)
+    pick = next((s for s in sents if good(s)), sents[0] if sents else text)
+    if len(pick) > 140:
+        pick = pick[:137].rsplit(" ", 1)[0] + "..."
+    pick = pick.strip().strip('"')
+    return pick[0].upper() + pick[1:] if pick else pick
+
+
+def build(clip: dict, index: int, cfg: dict, llm_line: str | None = None) -> dict:
+    c = cfg["caption"]
+    topic = clip["topic"]
+    opener = f"“{_quote(clip['text'], [])}”"
+    desc = llm_line or TOPIC_LINES.get(topic, TOPIC_LINES["trading talk"])
+    cta = CTAS[index % len(CTAS)]
+    tags = [c["required_hashtag"]] + TOPIC_TAGS.get(topic, TOPIC_TAGS["trading talk"])[:4]
+    body = (f"{opener}\n\n{desc}\n\n{cta}\n\n\U0001F3A5 {c['credit']}\n{c['disclosure']}\n\n" + " ".join(tags))
+    return {"caption": body, "hashtags": tags, "checks": check(body, cfg)}
+
+
+def check(caption: str, cfg: dict) -> dict:
+    req = cfg["caption"]["required_hashtag"]
+    issues = []
+    if req.lower() not in [t.lower() for t in re.findall(r"#\w+", caption)]:
+        issues.append(f"missing {req}")
+    if JAPANESE_RE.search(caption):
+        issues.append("contains Japanese characters")
+    for p in BANNED:
+        if re.search(p, caption, re.I):
+            issues.append(f"risky claim: '{p}'")
+    extra = [t for t in re.findall(r"#\w+", caption) if t.lower() not in (req.lower(), "#ad")]
+    if not 3 <= len(extra) <= 5:
+        issues.append(f"{len(extra)} extra hashtags (want 3-5)")
+    if cfg["caption"]["credit"].lower() not in caption.lower():
+        issues.append("missing credit")
+    if "#ad" not in caption.lower():
+        issues.append("missing paid disclosure")
+    return {"ok": not issues, "issues": issues}

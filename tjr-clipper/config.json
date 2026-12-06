@@ -1,0 +1,80 @@
+{
+  "_comment": "TJR Vault clipping pipeline settings. Edit here once; every run reuses them.",
+
+  "output_dir": "~/TJR_Clips",
+
+  "assisted_features": {
+    "_comment": "Software-assisted steps. None of them generate footage, voices, faces or dialogue. Set any to false to fall back to the manual workflow for that step.",
+    "transcription": true,
+    "highlight_selection": true,
+    "subject_tracking": true,
+    "burned_subtitles": true
+  },
+  "organizer_confirmed_ai_assist": false,
+
+  "authorized_sources": {
+    "youtube_handles": ["@tjrtrades", "@trichestrades"],
+    "kick_channels": ["tjr"],
+    "instagram_users": ["tjr"],
+    "tiktok_users": ["tylerjrichez"]
+  },
+
+  "download": {
+    "max_height": 1080,
+    "cookies_from_browser": null
+  },
+
+  "transcription": {
+    "model": "small.en",
+    "compute_type": "int8",
+    "glossary": "TJR, trading, liquidity, fair value gap, FVG, order block, break of structure, SMT divergence, NQ, ES, Nasdaq, S&P 500, futures, prop firm, funded account, stop loss, take profit, risk to reward, scalping, swing high, swing low, New York open, London session, Asia session, ICT, Apex, Topstep."
+  },
+
+  "highlights": {
+    "max_clips": 10,
+    "min_clips": 1,
+    "min_score": 55,
+    "min_duration": 20,
+    "max_duration": 60,
+    "weights": {"hook": 0.25, "retention": 0.25, "entertainment": 0.20, "clarity": 0.15, "shareability": 0.15},
+    "min_face_presence": 0.6,
+    "llm": {"enabled": true, "provider": "ollama", "model": "llama3.1:8b", "host": "http://127.0.0.1:11434"}
+  },
+
+  "edit": {
+    "trim_silences_over": 0.6,
+    "pad_around_speech": 0.12,
+    "tail_breath": 0.35,
+    "punch_in_zoom": 1.07,
+    "layout": "auto"
+  },
+
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "crf": 18,
+    "preset": "slow",
+    "audio_bitrate": "192k",
+    "loudness_lufs": -14
+  },
+
+  "subtitles": {
+    "font": "Montserrat",
+    "font_file": "Montserrat-Bold.ttf",
+    "size": 90,
+    "max_words": 3,
+    "max_chars": 16,
+    "text_color": "#FFFFFF",
+    "outline_color": "#000000",
+    "outline": 6,
+    "highlight_color": "#E8C34A",
+    "low_confidence": 0.35
+  },
+
+  "caption": {
+    "credit": "@tjr",
+    "disclosure": "Paid clip: I'm compensated through a TJR clipping campaign. #ad",
+    "required_hashtag": "#TJR"
+  }
+}

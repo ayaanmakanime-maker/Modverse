@@ -1,0 +1,102 @@
+"""Burned-in subtitles (ASS) built only from words in TJR's transcribed audio.
+
+Short phrases, white Montserrat Bold with a black outline, one muted-yellow
+emphasis word at most per phrase, kept inside Instagram's safe area and below
+the face. No animation, no flashing.
+"""
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+from .util import hex_to_ass
+
+EMPHASIS = {
+    "never", "always", "biggest", "worst", "best", "only", "money", "million", "millions", "discipline",
+    "patience", "patient", "mistake", "mistakes", "lost", "lose", "losing", "profit", "profitable", "risk",
+    "rules", "rule", "consistent", "consistency", "emotions", "emotional", "fear", "greed", "quit",
+    "everything", "nothing", "nobody", "truth", "secret", "liquidity", "funded", "blew", "broke",
+    "hardest", "easy", "simple", "insane", "crazy", "stop", "important", "key", "free", "freedom",
+    "plan", "strategy", "process", "journal", "confidence", "ego", "revenge", "overtrading",
+}
+TRADING_TERMS = {"tjr", "fvg", "ict", "nq", "es", "smt", "nasdaq", "s&p", "futures", "stop", "liquidity"}
+
+
+def chunk(words: list[dict], max_words: int, max_chars: int) -> list[list[dict]]:
+    chunks, cur = [], []
+    for w in words:
+        if cur:
+            text_len = len(" ".join(x["w"] for x in cur + [w]))
+            prev = cur[-1]
+            brk = (len(cur) >= max_words or text_len > max_chars or w["s"] - prev["e"] > 0.4
+                   or re.search(r"[.?!]$", prev["w"]) or (re.search(r"[,;:]$", prev["w"]) and len(cur) >= 2))
+            if brk:
+                chunks.append(cur)
+                cur = []
+        cur.append(w)
+    if cur:
+        chunks.append(cur)
+    return chunks
+
+
+def _display(word: str) -> str:
+    w = re.sub(r"[.,;:]+$", "", word)
+    return w.replace("\\", "").replace("{", "(").replace("}", ")")
+
+
+def _emph_index(ch: list[dict]) -> int | None:
+    best, best_rank = None, 0
+    for k, w in enumerate(ch):
+        core = re.sub(r"[^\w$%&]", "", w["w"].lower())
+        rank = 3 if re.search(r"\d", core) else 2 if core in EMPHASIS else 1 if core in TRADING_TERMS else 0
+        if rank > best_rank:
+            best, best_rank = k, rank
+    return best
+
+
+def build_ass(words: list[dict], path: Path, scfg: dict, y_for_time, duration: float,
+              out_w: int = 1080, out_h: int = 1920) -> list[str]:
+    """Write the .ass file; return the list of displayed phrases (for QC)."""
+    white = hex_to_ass(scfg["text_color"])
+    hl = hex_to_ass(scfg["highlight_color"])
+    outline = hex_to_ass(scfg["outline_color"])
+    header = f"""[Script Info]
+ScriptType: v4.00+
+PlayResX: {out_w}
+PlayResY: {out_h}
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,{scfg['font']},{scfg['size']},{white},{white},{outline},&H64000000,-1,0,0,0,100,100,0,0,1,{scfg['outline']},1.5,5,90,90,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+
+    def t(x: float) -> str:
+        x = max(0.0, x)
+        h, r = divmod(x, 3600)
+        m, s = divmod(r, 60)
+        return f"{int(h)}:{int(m):02d}:{s:05.2f}"
+
+    chunks = chunk(words, scfg["max_words"], scfg["max_chars"])
+    lines, shown = [], []
+    for k, ch in enumerate(chunks):
+        start = ch[0]["s"]
+        nxt = chunks[k + 1][0]["s"] if k + 1 < len(chunks) else duration
+        end = min(nxt, ch[-1]["e"] + 0.6, duration)
+        if end - start < 0.3:
+            end = min(nxt, start + 0.3, duration)
+        emph = _emph_index(ch)
+        parts = []
+        for i, w in enumerate(ch):
+            d = _display(w["w"])
+            parts.append(f"{{\\c{hl}}}{d}{{\\c{white}}}" if i == emph else d)
+        text = " ".join(parts)
+        y = int(y_for_time((start + end) / 2))
+        lines.append(f"Dialogue: 0,{t(start)},{t(end)},Cap,,0,0,0,,{{\\an5\\pos({out_w // 2},{y})}}{text}")
+        shown.append(" ".join(_display(w["w"]) for w in ch))
+    path.write_text(header + "\n".join(lines) + "\n")
+    return shown
