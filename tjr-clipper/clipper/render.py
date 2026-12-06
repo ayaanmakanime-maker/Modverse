@@ -16,7 +16,7 @@ from .util import ASSETS, run
 
 def cut_intermediate(source: Path, segments: list[list[float]], out: Path, fps: int) -> None:
     """Frame-accurate jump cuts into a lossless-ish working file (video + PCM audio)."""
-    w0, w1 = segments[0][0], segments[-1][1]
+    w0, w1 = min(s for s, _ in segments), max(e for _, e in segments)  # a cold-open teaser comes first
     k = len(segments)
     vs = "".join(f"[v{i}]" for i in range(k))
     as_ = "".join(f"[a{i}]" for i in range(k))
@@ -90,19 +90,25 @@ def render_clip(source: Path, edit: dict, work: Path, out_mp4: Path, thumb: Path
 
     def y_for_time(t: float) -> int:
         lay = lay_at[min(n - 1, max(0, int(t * fps)))] if n else "track"
-        return {"track": y_track, "split": reframe.TOP_H - 70, "center": 1350}[lay]
+        return {"track": y_track, "split": reframe.TOP_H - 70, "center": 1350,
+                "screen": fplan["screen"]["subtitle_y"], "screenonly": 1500}.get(lay, 1350)
 
     shown = []
     sub_filter = "null"
     if cfg["assisted_features"]["burned_subtitles"] and edit.get("words"):
         ass = work / (out_mp4.stem + ".ass")
-        shown = build_ass(edit["words"], ass, scfg, y_for_time, n / fps, OW, OH)
+        head_y = reframe.HEADLINE_Y if "screen" in fplan["layouts"] else 260
+        shown = build_ass(edit["words"], ass, scfg, y_for_time, n / fps, OW, OH,
+                          headline=edit.get("headline"), headline_y=head_y)
         fonts = ASSETS if (ASSETS / scfg["font_file"]).exists() else None
         sub_filter = f"ass='{_esc(ass)}'" + (f":fontsdir='{_esc(fonts)}'" if fonts else "")
 
     voice = _loudnorm_filter(inter, v["loudness_lufs"])
+    co = edit.get("cold_open") or {}
     extra_in, audio_graph, audio_info = mixing.mix_graph(
-        cfg, voice, n / fps, [f / fps for f in fplan["punch_frames"]], index, first_input=2)
+        cfg, voice, n / fps, [f / fps for f in fplan["punch_frames"]], index, first_input=2,
+        mood=edit.get("mood"), music_start=float(co.get("duration", 0.0)),
+        transitions=[float(co["duration"])] if co else [])
     cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{OW}x{OH}",
            "-r", str(fps), "-i", "-", "-i", str(inter), *extra_in,
            "-filter_complex", f"[0:v]{sub_filter},format=yuv420p[v];{audio_graph}", "-map", "[v]", "-map", "[a]",
@@ -112,7 +118,7 @@ def render_clip(source: Path, edit: dict, work: Path, out_mp4: Path, thumb: Path
            "-movflags", "+faststart", "-map_metadata", "-1", "-metadata", "comment=", str(out_mp4)]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.PIPE)
     cap = cv2.VideoCapture(str(inter))
-    sharp = []
+    sharp, dark_samples = [], []
     i = 0
     try:
         while i < n:
@@ -120,6 +126,9 @@ def render_clip(source: Path, edit: dict, work: Path, out_mp4: Path, thumb: Path
             if not ok:
                 break
             out = reframe.compose(frame, fplan["frames"][i], OW, OH)
+            if i % 15 == 0 and fplan["frames"][i][0] == "screen":
+                g = cv2.cvtColor(cv2.resize(frame, (160, 90)), cv2.COLOR_BGR2GRAY)
+                dark_samples.append(float((g < 60).mean()) > 0.5)
             if i % 15 == 0 and 0.1 * n <= i <= 0.6 * n:
                 g = cv2.cvtColor(cv2.resize(out, (270, 480)), cv2.COLOR_BGR2GRAY)
                 sharp.append((cv2.Laplacian(g, cv2.CV_64F).var(), i))
@@ -142,5 +151,7 @@ def render_clip(source: Path, edit: dict, work: Path, out_mp4: Path, thumb: Path
         cv2.imwrite(str(thumb), reframe.compose(cover, fplan["frames"][min(n - 1, int(t_cover * fps))], OW, OH),
                     [cv2.IMWRITE_JPEG_QUALITY, 92])
     return {"audio": audio_info, "frames_written": i, "frames_planned": n, "framing": {k: fplan[k] for k in (
-        "layouts", "face_presence", "face_in_frame", "multi_person", "scene_cuts", "facecam_upscale")},
-        "subtitle_phrases": shown, "cover_time": round(t_cover, 2), "intermediate": str(inter)}
+        "layouts", "face_presence", "face_in_frame", "multi_person", "scene_cuts", "facecam_upscale",
+        "facecam_rects")},
+        "subtitle_phrases": shown, "cover_time": round(t_cover, 2), "intermediate": str(inter),
+        "screen_dark_fraction": round(sum(dark_samples) / len(dark_samples), 2) if dark_samples else None}

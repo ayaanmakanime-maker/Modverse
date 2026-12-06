@@ -14,7 +14,33 @@ cd tjr-clipper
 The script checks what's already installed and reuses it. It asks before installing anything
 (ffmpeg/deno via Homebrew, Python packages into a private `.venv`, the Whisper speech model).
 
-## Make clips
+## Three Reels a day, automatically
+
+```bash
+./daily.sh                 # today's 3 Reels from TJR's Kick streams -> ~/TJR_Clips/daily/<date>/
+./install_daily_mac.sh     # run it every morning on this Mac (asks first; --remove to undo)
+```
+
+No URL needed. Each run:
+
+1. re-checks the campaign rules, then lists **kick.com/tjr/videos**;
+2. **skips casino and betting-app streams** (titles/categories like Stake, gambling, MOON 1000x).
+   Gambling puts TJR in a negative light, and the betting app's branding breaks the no-logos rule;
+3. for up to 2 new trading streams per run, fetches only the low-res copy and transcribes it. It also
+   records what's on screen, so moments where another app fills the screen are never picked;
+4. ranks **story moments** across the last 30 days of streams (newer ones favoured), skipping
+   anything already delivered. It takes at most 2 per stream, with varied topics and music moods;
+5. renders the best 3 plus 2 backups, and delivers the 3 best that pass QC into `daily/<date>/`:
+   the MP4, the caption and a `README.md` with the hook, music and QC per Reel. If fewer than 3
+   pass, it delivers fewer and says so; it never pads with weak clips.
+
+Memory lives in `state/` (compressed transcripts, screen timelines, delivered moments). Commit it if
+you run the daily job in more than one place, so a moment is never delivered twice.
+
+To review before rendering: `./daily.sh --shortlist` writes `shortlist.json`. Choose moments and
+optionally add a short factual `headline`, then run `./daily.sh --picks picks.json`.
+
+## Make clips from one video
 
 ```bash
 ./clip.sh "https://youtu.be/Vulini8xbB0"
@@ -49,19 +75,37 @@ Settings live in `config.json` (clip count, length, subtitle style, output folde
 6. **Picks moments** (step 7 below), then **downloads only those sections** at full quality (≤1080p).
    Each section is aligned to the audio by cross-correlation, so the cuts land on the right words.
    It never downloads the whole 1080p video unless section downloads fail.
-7. **Finds moments**: about one clip per 6 minutes of source (`highlights.minutes_per_clip`), 1 to 15.
-   It scores every 20–60 s window that starts and ends on sentence boundaries
-   (hook 25%, retention 25%, entertainment 20%, standalone clarity 15%, shareability 15%), then drops
-   overlapping and near-duplicate picks. If Ollama is running, a local model gives a second opinion.
+7. **Finds story moments**: about one clip per 6 minutes of source (`highlights.minutes_per_clip`), 1 to 15.
+   It scores every 25–90 s window that starts and ends on sentence boundaries (35–75 s preferred,
+   always well under the 3-minute Reels/Shorts limit). Weights: hook 25%, story 20%, retention 15%,
+   entertainment 15%, clarity 15%, shareability 10%. *Story* rewards three things:
+   - a setup → tension → payoff arc;
+   - an ending that lands (a punchline, a conclusion or a pause, not a cut mid-thought);
+   - sentences that stay on one subject.
+
+   *Clarity* also penalises dense jargon so non-traders can follow. Overlapping and near-duplicate
+   picks are dropped. If Ollama is running, a local model gives a second opinion.
+   **Cold open:** if a later line in the moment hooks harder than its first line (e.g. "I can't believe I
+   fat fingered that"), that line plays first as a 2–5 s teaser. A whoosh follows, then the full moment,
+   where the line is heard again in context. Only his own words are used, and nothing inside the story
+   is reordered or cut.
 8. **Edits**: trims only dead air between words (laughs and reactions are kept), then cuts on exact
    frame boundaries so audio stays in sync. Speech is never removed or reordered.
-9. **Reframes to 9:16**. For a talking head, a smooth "camera operator" crop follows TJR's face, with
-   subtle punch-ins on alternate jump cuts. For a stream (charts plus a facecam), the screen goes on top
-   and the facecam below. Moments where TJR isn't on screen are dropped.
+9. **Reframes to 9:16**.
+   - **Stream with a webcam overlay:** the whole trading screen goes on top, uncropped, so the chart
+     context is always readable. His webcam is detected automatically from its straight borders and
+     enlarged below the screen, cropped to the webcam only (no chart bleeding in) and lightly sharpened.
+     A blurred copy of the stream fills the background, and an optional headline sits above the screen.
+   - **Talking head:** a smooth "camera operator" crop follows TJR's face, with subtle punch-ins on
+     alternate jump cuts.
+   - Moments where TJR isn't on screen are dropped.
 10. **Subtitles**: Montserrat Bold, white with a black outline, 1-3 word phrases, one muted-yellow
-   emphasis word at most. They sit below the face and inside Instagram's safe area. Every word comes
-   from the audio transcript.
-11. **Mixes audio**: optional background music, ducked under TJR's voice, plus soft whooshes on punch-ins.
+   emphasis word at most. In stream layouts they sit on the wall above his head, so they cover
+   neither the chart nor his face. They stay inside Instagram's safe area, and every word comes from
+   the audio transcript.
+11. **Mixes audio**: mood-matched CC0 background music (tense / hype / inspiring / chill, picked from what
+   he says). It enters after the cold open and is ducked under TJR's voice. Soft whooshes mark the
+   teaser cut and punch-ins.
    Then it **exports** 1080×1920, 30 fps, H.264 High + AAC 192k, −14 LUFS, faststart. No watermark, no logos.
 12. **Writes** an Instagram caption per clip: a quote from the clip, a description, a CTA, the credit
    @tjr, a #ad disclosure, #TJR and 4 topic hashtags. It's checked for profit claims and Japanese text.
@@ -74,9 +118,11 @@ Settings live in `config.json` (clip count, length, subtitle style, output folde
 
 ## Background music and sound effects
 
-- **Music:** drop a licensed track into `assets/music/` (see the README there for free sources).
-  It's level-matched, fades in and out, and dips automatically whenever TJR talks (about 17 dB under his
-  voice), so he's always clear. With no track in the folder, clips are made without music.
+- **Music:** 15 CC0 tracks from OpenGameArt.org (public domain: no fee, no credit needed), sorted
+  into mood folders: `python assets/music/fetch_music.py` (setup does this). Each clip gets a track
+  matching its mood, rotated so consecutive Reels differ. It's level-matched, skips the track's
+  intro, and dips automatically whenever TJR talks (about 17 dB under his voice). Add your own
+  licensed tracks to a mood folder if you like.
   Don't use AI-generated music: the campaign bans AI content.
 - **Sound effects:** a soft whoosh lands on the punch-in cuts (at most 3 per clip, 8 s apart), with no
   dings, booms or meme sounds. The whoosh is synthesized by FFmpeg, so it needs no license. Use your own

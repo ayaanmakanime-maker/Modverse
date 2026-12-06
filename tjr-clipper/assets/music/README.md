@@ -1,13 +1,20 @@
-Put your background "theme" track(s) here: .mp3 .wav .m4a .aac .flac .ogg
+# Background music
 
-The first file (alphabetically) is used on every clip, so your page has one consistent sound.
-Set "music_rotate": true in config.json to cycle through several, or "music_track" to name one.
+The clips use mood-matched CC0 tracks from OpenGameArt.org (public domain dedication: free for
+commercial use, no credit or licence fee needed). `tracks.json` lists each one with its source
+page, author, checksum and where its groove starts.
 
-Only use music you're licensed to post on Instagram, for example:
-- YouTube Audio Library (studio.youtube.com > Audio library): filter by "No attribution required"
-- Pixabay Music (pixabay.com/music): free under the Pixabay Content License
-- Tracks you bought with a social-media license (Epidemic Sound, Artlist, etc.)
+    python assets/music/fetch_music.py      # downloads them into chill/ hype/ tense/ inspiring/
 
-Never use AI-generated music: the TJR campaign bans AI-generated content.
-If a license asks for credit, set "music_credit" in config.json and it's added to every caption.
-Alternative: post without music and pick a track in the Instagram app's own music library.
+The pipeline picks the mood from what TJR says in the clip:
+- tense: losses, liquidations, risky trades
+- hype: wins and big moves
+- inspiring: discipline and mindset
+- chill: stories, lifestyle, everything else
+
+It rotates tracks within a mood so consecutive Reels don't all sound the same. The music comes in
+after a cold-open teaser, sits about 10 dB under his voice, and ducks further whenever he speaks.
+
+To use your own tracks, drop them into a mood folder (or set "music_track" in config.json).
+Only use music you're licensed to post on Instagram, and never AI-generated music: the TJR
+campaign bans AI-generated content.

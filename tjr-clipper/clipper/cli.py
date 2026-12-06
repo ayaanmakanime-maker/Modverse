@@ -14,7 +14,8 @@ import sys
 import time
 from pathlib import Path
 
-from . import acquire, captions, deps, highlights, llm, qc, report, rules, sources
+from . import acquire, captions, deps, highlights, llm, qc, report, rules, screen, sources, story
+from .audio import mood_of
 from .render import render_clip
 from .transcribe import extract_audio, transcribe
 from .util import ffprobe, load_config, log, media_duration, output_root, read_json, require_binary, slugify, ts
@@ -41,9 +42,30 @@ def manual_candidates(path: str, transcript: dict, cfg: dict) -> list[dict]:
             if not idx:
                 log(f"No speech found between {row[0]} and {row[1]}; skipped")
                 continue
-            c = highlights.score_window(sents, idx[0], idx[-1], cfg["highlights"]["weights"])
+            c = highlights.score_window(sents, idx[0], idx[-1], cfg["highlights"]["weights"],
+                                         cfg["highlights"].get("sweet_spot", (35, 75)))
             c["reasons"].append("picked manually")
             out.append(c)
+    return out
+
+
+def plan_candidates(path: str, transcript: dict, cfg: dict) -> list[dict]:
+    """Daily runner / reviewer plan: JSON list of {start, end, headline?, mood?, cold_open?}."""
+    sents = highlights.sentences(transcript["words"])
+    out = []
+    for row in read_json(Path(path)):
+        a, b = float(row["start"]), float(row["end"])
+        idx = [k for k, s in enumerate(sents) if s["e"] > a + 0.05 and s["s"] < b - 0.05]
+        if not idx:
+            log(f"No speech found between {ts(a)} and {ts(b)}; skipped")
+            continue
+        c = highlights.score_window(sents, idx[0], idx[-1], cfg["highlights"]["weights"],
+                                    cfg["highlights"].get("sweet_spot", (35, 75)))
+        c["reasons"].append(row.get("why") or "picked by the daily planner")
+        for k in ("headline", "mood", "cold_open", "plan_id"):
+            if k in row:
+                c[k] = row[k]
+        out.append(c)
     return out
 
 
@@ -82,6 +104,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("url", help="Source video URL (must be an authorized TJR account)")
     ap.add_argument("--source-file", help="Use a video file you already downloaded instead of downloading")
     ap.add_argument("--clips", help="CSV of your own picks: start,end (e.g. 12:30,13:15). Skips auto-selection")
+    ap.add_argument("--audio-file", help=argparse.SUPPRESS)  # daily runner: low-res copy it already fetched from this URL
+    ap.add_argument("--plan", help="JSON plan from the daily runner: [{start, end, headline, mood}] in seconds")
     ap.add_argument("--max-clips", type=int, help="Override the duration-based clip count (max 15)")
     ap.add_argument("--out", help="Output folder (default from config.json)")
     ap.add_argument("--config")
@@ -160,6 +184,9 @@ def main(argv: list[str] | None = None) -> int:
             if duration and duration <= cfg["download"].get("full_download_under", 240):
                 full_video = audio_src = remote.fetch_full()
                 acq["mode"] = "full download (short video)"
+            elif a.audio_file:
+                audio_src = Path(a.audio_file)
+                acq["mode"] = "audio-first (fetched by the daily runner), then only the chosen sections at full quality"
             else:
                 audio_src = remote.fetch_audio()
                 acq["mode"] = "audio-first, then only the chosen sections at full quality"
@@ -179,6 +206,8 @@ def main(argv: list[str] | None = None) -> int:
         tr = {"words": []}
     else:
         tr = transcribe(audio_src, root, vid, cfg)
+    screen_tl = screen.timeline(audio_src)  # what's on screen, from the low-res copy (None if audio-only)
+    usual_dark = screen.usual(screen_tl) == "1" if screen_tl else None
     audio = highlights.Audio(extract_audio(audio_src, root / "work" / f"{vid}.wav"))
     words = tr["words"]
     duration = duration or float(tr.get("duration") or 0)
@@ -208,6 +237,9 @@ def main(argv: list[str] | None = None) -> int:
     elif a.clips:
         cands = manual_candidates(a.clips, tr, cfg)
         pool = cands
+    elif a.plan:
+        cands = plan_candidates(a.plan, tr, cfg)
+        pool = cands
     else:
         if not feats["highlight_selection"]:
             sys.exit("Automatic highlight selection is off. Pass --clips picks.csv.")
@@ -231,12 +263,14 @@ def main(argv: list[str] | None = None) -> int:
     # 5. Fetch only what's needed, edit, render, check
     fps = cfg["video"]["fps"]
     pad = cfg["download"].get("section_pad", 4.0)
+    sents = highlights.sentences(words) if words else []
+    picked = bool(a.clips or a.plan)
     made, skipped = [], []
     others = list(previous)
     for c in pool:
         if len(made) >= max_clips:
             break
-        if not a.clips and isinstance(c["score"], (int, float)) and c["score"] < h["min_score"] and len(made) >= h["min_clips"]:
+        if not picked and isinstance(c["score"], (int, float)) and c["score"] < h["min_score"] and len(made) >= h["min_clips"]:
             skipped.append({"s": c["s"], "e": c["e"], "reason": f"score {c['score']} below threshold {h['min_score']}"})
             continue
         if manual:
@@ -251,6 +285,20 @@ def main(argv: list[str] | None = None) -> int:
             edit = highlights.edit_plan(cw, audio, cfg["edit"],
                                         words[k1 + 1]["s"] if k1 + 1 < len(words) else None,
                                         words[k0 - 1]["e"] if k0 > 0 else None, fps)
+            # Storytelling: open on his strongest line when the moment's first line is weaker.
+            teaser = None
+            if c.get("cold_open") is not False and "i" in c:
+                teaser = story.cold_open(sents, c["i"], c["j"], c.get("hook_line", 1.0), cfg)
+            if teaser:
+                edit = story.apply_cold_open(edit, teaser, words, fps)
+                c["teaser_text"] = teaser["text"]
+        odd = screen.unusual_fraction(screen_tl, c["s"], c["e"])
+        if odd is not None and odd > 0.15 and not a.clips:
+            skipped.append({"s": c["s"], "e": c["e"], "reason": f"another app fills the screen for {odd * 100:.0f}% "
+                            "of this moment (possible third-party branding)"})
+            log(f"  skipped {ts(c['s'])}-{ts(c['e'])}: a different app is on screen ({odd * 100:.0f}%)")
+            continue
+        c["usual_dark"] = usual_dark
         if edit["duration"] < 15:
             skipped.append({"s": c["s"], "e": c["e"], "reason": f"only {edit['duration']:.0f}s after removing dead air"})
             continue
@@ -263,14 +311,15 @@ def main(argv: list[str] | None = None) -> int:
         # Full-quality footage for just this moment (aligned to the audio by cross-correlation).
         clip_src, shift, align_conf = full_video, 0.0, None
         if clip_src is None:
-            w0 = max(0.0, edit["segments"][0][0] - pad)
-            w1 = edit["segments"][-1][1] + pad
+            w0 = max(0.0, min(x[0] for x in edit["segments"]) - pad)
+            w1 = max(x[1] for x in edit["segments"]) + pad
             try:
                 log(f"Fetching {ts(w0)}-{ts(w1)} at full quality...")
                 sec = remote.fetch_section(w0, w1, name[:40])
                 shift, align_conf = acquire.align(sec, audio, w0, tmp)
                 sec_len = media_duration(sec)
-                fits = edit["segments"][0][0] - shift >= 0 and edit["segments"][-1][1] - shift <= sec_len - 0.05
+                fits = (min(x[0] for x in edit["segments"]) - shift >= 0
+                        and max(x[1] for x in edit["segments"]) - shift <= sec_len - 0.05)
                 if align_conf < 0.5 or not fits:
                     raise sources.SourceError(f"section alignment unreliable (confidence {align_conf:.2f}, fits={fits})")
                 clip_src = sec
@@ -280,6 +329,9 @@ def main(argv: list[str] | None = None) -> int:
                 full_video = remote.fetch_full()
                 acq["mode"] += " (fell back to a full download)"
                 clip_src, shift, align_conf = full_video, 0.0, None
+        edit["mood"] = c.get("mood") or mood_of(c["text"], c["topic"])
+        if c.get("headline"):
+            edit["headline"] = c["headline"]
         render_edit = dict(edit)
         if shift:
             render_edit["segments"] = []
@@ -294,7 +346,7 @@ def main(argv: list[str] | None = None) -> int:
         if clip_src is not full_video:
             clip_src.unlink(missing_ok=True)  # section no longer needed
         fr = rinfo["framing"]
-        if fr["face_presence"] < h["min_face_presence"] and feats["subject_tracking"] and not a.clips:
+        if fr["face_presence"] < h["min_face_presence"] and feats["subject_tracking"] and not picked:
             log(f"  dropped: a face is on screen only {fr['face_presence'] * 100:.0f}% of the clip (every clip must feature TJR)")
             skipped.append({"s": c["s"], "e": c["e"], "reason": f"TJR on screen only {fr['face_presence'] * 100:.0f}%"})
             mp4.unlink(missing_ok=True); thumb.unlink(missing_ok=True)
@@ -309,7 +361,9 @@ def main(argv: list[str] | None = None) -> int:
         (root / "captions" / f"{name}.txt").write_text(cap["caption"] + "\n")
         entry = {
             "filename": mp4.name, "thumbnail": thumb.name, "source_url": a.url,
-            "source_start": round(edit["segments"][0][0], 2), "source_end": round(edit["segments"][-1][1], 2),
+            "source_start": round(c["s"], 2), "source_end": round(c["e"], 2),
+            "cold_open": edit.get("cold_open"), "mood": edit.get("mood"), "headline": edit.get("headline"),
+            "story": c.get("story"), "plan_id": c.get("plan_id"),
             "duration": edit["duration"], "topic": c["topic"], "score": c["score"], "parts": c["parts"],
             "reasons": c["reasons"], "text": c["text"], "caption": cap["caption"], "hashtags": cap["hashtags"],
             "edit": {k: edit[k] for k in ("cuts", "removed_seconds", "raw_duration", "kept_nonspeech_gaps", "words_dropped")},

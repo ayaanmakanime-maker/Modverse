@@ -28,7 +28,7 @@ def chunk(words: list[dict], max_words: int, max_chars: int) -> list[list[dict]]
         if cur:
             text_len = len(" ".join(x["w"] for x in cur + [w]))
             prev = cur[-1]
-            brk = (len(cur) >= max_words or text_len > max_chars or w["s"] - prev["e"] > 0.4
+            brk = (len(cur) >= max_words or bool(w.get("teaser")) != bool(prev.get("teaser")) or text_len > max_chars or w["s"] - prev["e"] > 0.4
                    or re.search(r"[.?!]$", prev["w"]) or (re.search(r"[,;:]$", prev["w"]) and len(cur) >= 2))
             if brk:
                 chunks.append(cur)
@@ -54,8 +54,21 @@ def _emph_index(ch: list[dict]) -> int | None:
     return best
 
 
+def wrap_headline(text: str, width: int = 24) -> str:
+    """Up to 3 lines; never truncated (a cut headline can change its meaning)."""
+    lines, cur = [], ""
+    for w in text.split():
+        if cur and len(cur) + 1 + len(w) > width:
+            lines.append(cur); cur = w
+        else:
+            cur = f"{cur} {w}".strip()
+    lines.append(cur)
+    return "\\N".join(_display(x) for x in lines)
+
+
 def build_ass(words: list[dict], path: Path, scfg: dict, y_for_time, duration: float,
-              out_w: int = 1080, out_h: int = 1920) -> list[str]:
+              out_w: int = 1080, out_h: int = 1920, headline: str | None = None,
+              headline_y: int = 225) -> list[str]:
     """Write the .ass file; return the list of displayed phrases (for QC)."""
     white = hex_to_ass(scfg["text_color"])
     hl = hex_to_ass(scfg["highlight_color"])
@@ -70,6 +83,7 @@ ScaledBorderAndShadow: yes
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Cap,{scfg['font']},{scfg['size']},{white},{white},{outline},&H64000000,-1,0,0,0,100,100,0,0,1,{scfg['outline']},1.5,5,90,90,0,1
+Style: Head,{scfg['font']},{scfg.get('headline_size', 60)},{white},{white},&H40000000,&H00000000,-1,0,0,0,100,100,0,0,3,16,0,5,60,60,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -98,5 +112,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         y = int(y_for_time((start + end) / 2))
         lines.append(f"Dialogue: 0,{t(start)},{t(end)},Cap,,0,0,0,,{{\\an5\\pos({out_w // 2},{y})}}{text}")
         shown.append(" ".join(_display(w["w"]) for w in ch))
+    if headline:
+        lines.insert(0, f"Dialogue: 1,{t(0)},{t(duration)},Head,,0,0,0,,{{\\an5\\pos({out_w // 2},{headline_y})}}"
+                        f"{wrap_headline(headline)}")
     path.write_text(header + "\n".join(lines) + "\n")
     return shown

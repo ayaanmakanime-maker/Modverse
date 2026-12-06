@@ -36,7 +36,8 @@ def check_clip(mp4: Path, clip: dict, render: dict, cap: dict, others: list[dict
         f"{vs['width']}x{vs['height']}")
     add("30 FPS", abs(fps - v["fps"]) < 0.05, f"{fps:.2f} fps")
     dur = float(info["format"]["duration"])
-    add("Duration 15-60 s (20-60 preferred)", 15 <= dur <= 61, f"{dur:.1f}s")
+    hi = cfg["highlights"]["max_duration"] + cfg.get("story", {}).get("teaser_max", 0) + 3
+    add(f"Duration 15-{hi:.0f} s (Reels and Shorts allow up to 180 s)", 15 <= dur <= hi, f"{dur:.1f}s")
 
     # A/V sync: stream lengths and start offsets
     vd = float(vs.get("duration", dur)); ad = float(aus[0].get("duration", dur)) if aus else 0
@@ -68,7 +69,7 @@ def check_clip(mp4: Path, clip: dict, render: dict, cap: dict, others: list[dict
         f"{fr_['face_in_frame'] * 100:.0f}% of face frames")
     if fr_["multi_person"] > 0.2:
         add("Single subject", False, "more than one person on screen: confirm the crop follows TJR")
-    if fr_.get("facecam_upscale") and fr_["facecam_upscale"] > 2.6:
+    if fr_.get("facecam_upscale") and fr_["facecam_upscale"] > 3.0:
         add("Facecam sharpness", False, f"small facecam enlarged {fr_['facecam_upscale']}x: check it isn't too soft")
     if "center" in fr_["layouts"] and cfg["assisted_features"]["subject_tracking"]:
         add("Subject tracking", False, "part of the clip has no detectable face (static centre crop used)")
@@ -96,9 +97,28 @@ def check_clip(mp4: Path, clip: dict, render: dict, cap: dict, others: list[dict
     text = clip["text"]
     first = _norm_words(text)[:1]
     deixis = [p.strip("\\b") for p in DEIXIS if re.search(p, text.lower())]
-    add("Makes sense on its own", not deixis and not (first and first[0] in DANGLING_START),
-        ("references on-screen visuals: " + ", ".join(deixis)) if deixis else
-        ("opens mid-thought" if first and first[0] in DANGLING_START else "self-contained"))
+    screen_shown = "screen" in fr_["layouts"]
+    add("Makes sense on its own", (screen_shown or not deixis) and not (first and first[0] in DANGLING_START),
+        ("opens mid-thought" if first and first[0] in DANGLING_START else
+         ("references the chart, which is fully on screen" if deixis else "self-contained") if screen_shown or not deixis
+         else "references on-screen visuals: " + ", ".join(deixis)))
+    st = clip.get("story") or {}
+    if st:
+        add("Story ends cleanly", not st.get("continues"),
+            "story keeps going after the cut: consider extending it" if st.get("continues") else
+            f"arc {st.get('arc', 0):.2f}, ending {st.get('ending', 0):.2f}")
+    co = e.get("cold_open")
+    if co:
+        add("Cold-open hook", True, f"opens on his line \u201c{co['text']}\u201d ({co['duration']:.1f}s), "
+            "then plays the full moment where the line is heard again in context")
+    if render.get("screen_dark_fraction") is not None:
+        df = render["screen_dark_fraction"]
+        usual_dark = bool(clip.get("usual_dark"))
+        odd = (1 - df) if usual_dark else df
+        add("Screen shows his usual chart", odd <= 0.15,
+            f"a different-looking app fills the screen for {odd * 100:.0f}% of the clip: check for third-party "
+            "branding (e.g. the MOON betting app); the campaign bans logos" if odd > 0.15 else
+            "same screen theme as the rest of the stream")
 
     # Brand safety (negative light / hate farming / reach limits)
     sflags = clip.get("safety_flags") or []

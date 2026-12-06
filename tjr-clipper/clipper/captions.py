@@ -77,11 +77,14 @@ def build(clip: dict, index: int, cfg: dict, llm_line: str | None = None, music_
           source_title: str | None = None) -> dict:
     c = cfg["caption"]
     topic = clip["topic"]
-    q = _quote(clip["text"], [])
+    teaser = (clip.get("teaser_text") or "").strip().rstrip(",")
+    q = (teaser[0].upper() + teaser[1:]) if teaser and safety.clean_sentence(teaser) else _quote(clip["text"], [])
     opener = f"\u201c{q}\u201d" if q else "TJR, unfiltered."
     # Topic blurbs only when the clip clearly is about that topic; otherwise a neutral, factual line.
     strong = clip.get("topic_hits", 0) >= 3 and topic in TOPIC_LINES
     desc = llm_line or (TOPIC_LINES[topic] if strong else source_line(source_title))
+    if clip.get("headline"):
+        desc = f"{clip['headline'].rstrip('.')}.\n{source_line(source_title)}"
     cta = CTAS[index % len(CTAS)]
     tags = [c["required_hashtag"]] + TOPIC_TAGS.get(topic, TOPIC_TAGS["trading talk"])[:4]
     music = f"\n\U0001F3B5 {music_credit}" if music_credit else ""

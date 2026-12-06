@@ -1,0 +1,61 @@
+---
+name: tjr-daily
+description: Make today's 3 TJR Vault Reels automatically from TJR's Kick streams (kick.com/tjr), with storytelling hooks, the full trading screen, mood-matched CC0 music and captions. Use when the user (or a scheduled task) asks for today's/daily reels, "3 reels a day", or the daily TJR run.
+---
+
+# Daily TJR Reels
+
+Everything lives in `tjr-clipper/` (see its README, section "Three Reels a day"). Output goes to
+`tjr-clipper/TJR_Clips/daily/<date>/`, which the user can open from the app.
+
+## Run
+
+1. **Setup:** if `tjr-clipper/.venv` is missing (fresh cloud container), run `./setup_cloud.sh`. It
+   installs the same free packages, font, face model and CC0 music as the original setup; tell the
+   user in one line. On the user's Mac, use `./setup_mac.sh`, which asks first.
+2. **Shortlist** (start it in the background; it transcribes new streams, about 10 min per hour of stream):
+   ```bash
+   cd tjr-clipper && ./daily.sh --shortlist --out "$PWD/TJR_Clips"
+   ```
+3. **Review** `TJR_Clips/daily/<date>/shortlist.json`. Choose 5 moments (3 plus 2 backups):
+   - **Story:** each tells a clear story a non-trader can follow: a hook, then tension, then a payoff.
+   - **Fair:** it portrays TJR fairly; skip anything mocking people, insulting viewers, or about gambling.
+   - **Varied:** at most 2 per stream; mix topics and moods.
+
+   For each, write a short factual `headline` (max ~8 words) that says what happens or what he says.
+   - No invented quotes, profit or virality claims, or Japanese.
+   - Base it only on the transcript text in the shortlist.
+
+   Save the list as `picks.json`, keeping `vod_id`, `start`, `end`, `text` and `score` from the
+   shortlist and adding `headline`. Then render:
+   ```bash
+   ./daily.sh --picks picks.json --out "$PWD/TJR_Clips"
+   ```
+   Running `./daily.sh --out "$PWD/TJR_Clips"` alone does the whole thing unattended, with no headlines.
+4. **Look at every delivered Reel:** take frames at 1 s and at 25/50/75% (ffmpeg into the
+   scratchpad) and view them.
+   - **Remove it** if a third-party logo or app is on screen (e.g. MOON, casino or sponsor
+     branding), the face is covered, or the subtitles collide with anything. Replace it with a backup
+     from `finished_clips/` (copy it and its caption into `daily/<date>/` and fix README.md there),
+     or deliver fewer.
+   - **Update the memory:** keep `state/used.json` matching what was finally delivered.
+5. **Send** the Reels with SendUserFile, plus each caption and a one-line reason. Then commit
+   `tjr-clipper/state/` and push to the session's branch, so tomorrow's run doesn't repeat moments.
+6. **Remind** the user:
+   - post manually;
+   - submit on Content Rewards within 30 minutes of posting;
+   - check Insights for 50%+ US/UK/CA/AU/NZ viewers;
+   - the 5,000-view minimum applies.
+
+## Rules that never change
+
+- **No bypassing.** Never bypass DRM, logins, bot checks or other access controls. If Kick refuses,
+  say so and stop.
+- **Authorized sources only:** kick.com/tjr (and the other authorized TJR accounts). Casino and
+  betting-app streams stay skipped.
+- **Original content only.** No AI-generated footage, voices, faces, dialogue or music, and no added
+  logos or watermarks. Every caption has #TJR. Words on screen come only from his audio, or from a
+  factual headline.
+- **Assistance stops if the campaign restricts it.** Software-assisted steps run only while
+  reachclipping.com/TJR doesn't restrict them (the pipeline re-checks every run).
+- **Never post or submit anything** for the user. Never say a clip will go viral or be approved.

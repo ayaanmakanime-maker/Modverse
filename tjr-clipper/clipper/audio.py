@@ -37,7 +37,25 @@ def ensure_sfx(cfg: dict) -> list[Path]:
     return [out]
 
 
-def pick_music(cfg: dict, index: int) -> Path | None:
+MOODS = ("chill", "hype", "tense", "inspiring")
+
+
+def _tracks(folder: Path) -> list[Path]:
+    return sorted(f for f in folder.iterdir() if f.is_file() and f.suffix.lower() in AUDIO_EXT) if folder.is_dir() else []
+
+
+def track_info(path: Path) -> dict:
+    """Per-track notes from assets/music/tracks.json (licence, credit, where the music starts)."""
+    manifest = path.parent.parent / "tracks.json" if path.parent.name in MOODS else path.parent / "tracks.json"
+    if manifest.exists():
+        for t in json.loads(manifest.read_text()).get("tracks", []):
+            if t.get("file") == path.name:
+                return t
+    return {}
+
+
+def pick_music(cfg: dict, index: int, mood: str | None = None) -> Path | None:
+    """Theme-matched track: assets/music/<mood>/ when the clip has a mood, else any track."""
     a = cfg["audio"]
     if not a.get("music_enabled"):
         return None
@@ -47,10 +65,35 @@ def pick_music(cfg: dict, index: int) -> Path | None:
         p = Path(a["music_track"]).expanduser()
         p = p if p.is_absolute() else folder / p
         return p if p.exists() else None
-    tracks = sorted(f for f in folder.iterdir() if f.suffix.lower() in AUDIO_EXT)
+    tracks = _tracks(folder / mood) if mood else []
+    if not tracks:
+        tracks = _tracks(folder) or [t for m in MOODS for t in _tracks(folder / m)]
     if not tracks:
         return None
-    return tracks[index % len(tracks)] if a.get("music_rotate") else tracks[0]
+    return tracks[index % len(tracks)] if (a.get("music_rotate") or mood) else tracks[0]
+
+
+MOOD_RULES = {
+    "tense": [r"\bliquidat", r"\bstop(ped)? out\b", r"\blos(e|t|ing)\b", r"\bdown \$?\d", r"\bno way\b",
+              r"\bscared\b", r"\bfat finger", r"\bhorrible\b", r"\brisk", r"\bpray", r"\bdump"],
+    "hype": [r"\blet'?s go\b", r"\bup \$?\d", r"\bprofit", r"\bprint", r"\bracks\b", r"\bwin(ning|ner)?\b",
+             r"\bpaid\b", r"\bsend it\b", r"\bbanger\b", r"!"],
+    "inspiring": [r"\bdisciplin", r"\bconsisten", r"\bdream", r"\bwork (hard|ethic)\b", r"\bgrind",
+                  r"\bpatien", r"\bmindset\b", r"\bnever give up\b", r"\bgoals?\b", r"\bbelieve\b"],
+}
+
+
+def mood_of(text: str, topic: str = "") -> str:
+    """Music mood for a clip from TJR's words: tense (losses, risk), hype (wins), inspiring
+    (discipline/mindset) or chill (stories, lifestyle, everything else)."""
+    t = text.lower()
+    scores = {m: sum(len(re.findall(p, t)) for p in pats) for m, pats in MOOD_RULES.items()}
+    if topic in ("discipline and motivation", "trading psychology"):
+        scores["inspiring"] += 2
+    if topic in ("lifestyle", "personal story"):
+        return "chill" if scores["tense"] < 3 else "tense"
+    best = max(scores, key=scores.get)
+    return best if scores[best] >= 2 else "chill"
 
 
 def _loudness(path: Path) -> float | None:
@@ -85,7 +128,8 @@ def _rms_db(path: Path) -> float:
 
 
 def mix_graph(cfg: dict, voice_filter: str, duration: float, punch_times: list[float],
-              clip_index: int, first_input: int) -> tuple[list[str], str, dict]:
+              clip_index: int, first_input: int, mood: str | None = None, music_start: float = 0.0,
+              transitions: list[float] | None = None) -> tuple[list[str], str, dict]:
     """Return (extra ffmpeg input args, filter_complex audio part ending in [a], info)."""
     a = cfg["audio"]
     inputs: list[str] = []
@@ -94,31 +138,38 @@ def mix_graph(cfg: dict, voice_filter: str, duration: float, punch_times: list[f
     info = {"music": None, "sfx": []}
     nxt = first_input
 
-    music = pick_music(cfg, clip_index)
+    music = pick_music(cfg, clip_index, mood)
     if music:
         lufs = _loudness(music)
         gain = (a["music_level_lufs"] - lufs) if lufs is not None else -18.0
-        inputs += ["-stream_loop", "-1", "-i", str(music)]
-        fade_out = max(0.0, duration - 1.2)
+        offset = float(track_info(music).get("start", 0.0))
+        inputs += ["-stream_loop", "-1", "-ss", f"{offset:.2f}", "-i", str(music)]
+        # Music enters when the story starts (after a cold-open teaser), fades out at the end.
+        mlen = max(0.5, duration - music_start)
+        fade_out = max(0.0, mlen - 1.2)
         parts[0] += ",asplit=2[voice][key]" if a.get("music_duck", True) else "[voice]"
-        parts.append(f"[{nxt}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{duration:.3f},"
-                     f"asetpts=PTS-STARTPTS,volume={gain:.1f}dB,afade=t=in:d=0.8,"
-                     f"afade=t=out:st={fade_out:.3f}:d=1.2[mus0]")
+        parts.append(f"[{nxt}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{mlen:.3f},"
+                     f"asetpts=PTS-STARTPTS,volume={gain:.1f}dB,afade=t=in:d={0.4 if music_start else 0.8},"
+                     f"afade=t=out:st={fade_out:.3f}:d=1.2,adelay={int(music_start * 1000)}:all=1[mus0]")
         if a.get("music_duck", True):
             parts.append("[mus0][key]sidechaincompress=threshold=0.05:ratio=3:attack=30:release=600[mus]")
         else:
             parts.append("[mus0]anull[mus]")
         mix.append("[mus]")
-        info["music"] = {"file": music.name, "gain_db": round(gain, 1), "ducked": a.get("music_duck", True)}
+        ti = track_info(music)
+        info["music"] = {"file": music.name, "gain_db": round(gain, 1), "ducked": a.get("music_duck", True),
+                         "mood": mood, "starts_at": round(music_start, 2), "license": ti.get("license"),
+                         "title": ti.get("title"), "author": ti.get("author"), "source": ti.get("source"),
+                         "credit": ti.get("credit")}
         nxt += 1
     else:
         parts[0] += "[voice]"
         if a.get("music_enabled"):
             info["music_note"] = f"no track in {a['music_folder']}/ - add a licensed track to get background music"
 
-    if a.get("sfx_enabled") and punch_times:
+    if a.get("sfx_enabled") and (punch_times or transitions):
         whooshes = ensure_sfx(cfg)
-        chosen: list[float] = []
+        chosen: list[float] = [t for t in (transitions or []) if 0.5 < t < duration - 1.0]
         for t in punch_times:
             if len(chosen) >= a["sfx_max_per_clip"]:
                 break

@@ -13,7 +13,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import safety
+from . import safety, story
 
 TERMINAL = re.compile(r"[.?!]['\"]?$")
 DANGLING_START = {"and", "but", "so", "because", "which", "that", "it", "this", "they", "he", "she",
@@ -78,7 +78,7 @@ def _count(patterns: list[str], text: str) -> int:
     return sum(len(re.findall(p, text)) for p in patterns)
 
 
-def score_window(sents: list[dict], i: int, j: int, w_cfg: dict) -> dict:
+def score_window(sents: list[dict], i: int, j: int, w_cfg: dict, sweet_spot=(35, 75)) -> dict:
     window = sents[i:j + 1]
     words = [w for s in window for w in s["words"]]
     text = " ".join(s["text"] for s in window).lower()
@@ -133,7 +133,9 @@ def score_window(sents: list[dict], i: int, j: int, w_cfg: dict) -> dict:
     if dangling:
         clarity -= 0.4
     deixis = _count(DEIXIS, text)
-    clarity -= min(0.5, 0.15 * deixis)
+    story_mode = "story" in w_cfg
+    # The full trading screen is visible in the story layout, so chart references are fine there.
+    clarity -= min(0.2, 0.05 * deixis) if story_mode else min(0.5, 0.15 * deixis)
     if not ends_clean:
         clarity -= 0.2
     clarity = max(0.0, clarity)
@@ -148,14 +150,23 @@ def score_window(sents: list[dict], i: int, j: int, w_cfg: dict) -> dict:
 
     parts = {"hook": hook, "retention": retention, "entertainment": entertainment,
              "clarity": clarity, "shareability": share}
-    total = 100 * sum(parts[k] * w_cfg[k] for k in parts)
+    sp = None
+    if story_mode:
+        sp = story.story_parts(sents, i, j)
+        parts["story"] = sp["story"]
+        parts["clarity"] = 0.7 * clarity + 0.3 * sp["easy"]
+        reasons += sp["reasons"]
+    total = 100 * sum(parts[k] * w_cfg.get(k, 0) for k in parts)
+    if story_mode:
+        total -= 20 * (1 - story.duration_fit(dur, sweet_spot))
     full_text = " ".join(s["text"] for s in window)
     safe = safety.screen(full_text, dur)
     total -= safe["penalty"]
     return {"i": i, "j": j, "s": window[0]["s"], "e": window[-1]["e"], "duration": dur,
             "score": round(total, 1), "parts": {k: round(100 * v) for k, v in parts.items()},
             "topic": topic, "topic_hits": hits.get(topic, 0), "text": full_text, "reasons": reasons,
-            "exclude": safe["exclude"], "safety_flags": safe["flags"],
+            "exclude": safe["exclude"], "safety_flags": safe["flags"], "hook_line": round(hook, 3),
+            "story": sp,
             "flags": (["needs on-screen context (references a chart/visual)"] if deixis else [])
                      + (["opens mid-thought"] if dangling else [])}
 
@@ -170,7 +181,7 @@ def candidates(transcript: dict, cfg: dict) -> list[dict]:
             if dur > h["max_duration"]:
                 break
             if dur >= h["min_duration"]:
-                out.append(score_window(sents, i, j, h["weights"]))
+                out.append(score_window(sents, i, j, h["weights"], h.get("sweet_spot", (35, 75))))
     lower_vocab = {re.sub(r"[^\w']", "", w["w"]) for w in transcript["words"] if w["w"][:1].islower()}
     _taint_neighbors(out, lower_vocab)
     out.sort(key=lambda c: c["score"], reverse=True)

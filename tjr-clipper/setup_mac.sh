@@ -78,8 +78,17 @@ if have ollama; then
   fi
 fi
 
-chmod +x clip.sh
+if ! ls assets/music/*/ >/dev/null 2>&1; then
+  if ask "Download the 15 CC0 background tracks listed in assets/music/tracks.json (~45 MB, no licence fee or credit needed)?"; then
+    .venv/bin/python assets/music/fetch_music.py
+  fi
+else
+  ok "Background music library present"
+fi
+
+chmod +x clip.sh daily.sh install_daily_mac.sh
 echo
-ls assets/music 2>/dev/null | grep -qvE "README" || echo "Tip: drop a licensed background track into assets/music/ (see the README there)."
-echo "Setup complete. Make clips with:"
-echo "  ./clip.sh \"https://youtu.be/VIDEO_ID\""
+echo "Setup complete."
+echo "  One video:        ./clip.sh \"https://kick.com/tjr/videos/VIDEO_ID\""
+echo "  Today's 3 Reels:  ./daily.sh"
+echo "  Every day:        ./install_daily_mac.sh   (runs daily.sh automatically each morning)"

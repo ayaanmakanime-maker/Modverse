@@ -1,8 +1,6 @@
 {
   "_comment": "TJR Vault clipping pipeline settings. Edit here once; every run reuses them.",
-
   "output_dir": "~/TJR_Clips",
-
   "assisted_features": {
     "_comment": "Software-assisted steps. None of them generate footage, voices, faces or dialogue. Set any to false to fall back to the manual workflow for that step.",
     "transcription": true,
@@ -11,46 +9,66 @@
     "burned_subtitles": true
   },
   "organizer_confirmed_ai_assist": false,
-
   "authorized_sources": {
-    "youtube_handles": ["@tjrtrades", "@trichestrades"],
-    "kick_channels": ["tjr"],
-    "instagram_users": ["tjr"],
-    "tiktok_users": ["tylerjrichez"]
+    "youtube_handles": [
+      "@tjrtrades",
+      "@trichestrades"
+    ],
+    "kick_channels": [
+      "tjr"
+    ],
+    "instagram_users": [
+      "tjr"
+    ],
+    "tiktok_users": [
+      "tylerjrichez"
+    ]
   },
-
   "download": {
     "max_height": 1080,
     "full_download_under": 240,
     "section_pad": 4,
     "cookies_from_browser": null
   },
-
   "transcription": {
     "model": "small.en",
     "compute_type": "int8",
     "glossary": "TJR, trading, liquidity, fair value gap, FVG, order block, break of structure, SMT divergence, NQ, ES, Nasdaq, S&P 500, futures, prop firm, funded account, stop loss, take profit, risk to reward, scalping, swing high, swing low, New York open, London session, Asia session, ICT, Apex, Topstep."
   },
-
   "highlights": {
     "minutes_per_clip": 6,
     "min_clips": 1,
     "min_score": 55,
-    "min_duration": 20,
-    "max_duration": 60,
-    "weights": {"hook": 0.25, "retention": 0.25, "entertainment": 0.20, "clarity": 0.15, "shareability": 0.15},
+    "min_duration": 25,
+    "max_duration": 90,
+    "weights": {
+      "hook": 0.25,
+      "story": 0.2,
+      "retention": 0.15,
+      "entertainment": 0.15,
+      "clarity": 0.15,
+      "shareability": 0.1
+    },
     "min_face_presence": 0.6,
-    "llm": {"enabled": true, "provider": "ollama", "model": "llama3.1:8b", "host": "http://127.0.0.1:11434"}
+    "llm": {
+      "enabled": true,
+      "provider": "ollama",
+      "model": "llama3.1:8b",
+      "host": "http://127.0.0.1:11434"
+    },
+    "sweet_spot": [
+      35,
+      75
+    ]
   },
-
   "edit": {
     "trim_silences_over": 0.6,
     "pad_around_speech": 0.12,
     "tail_breath": 0.35,
     "punch_in_zoom": 1.07,
-    "layout": "auto"
+    "layout": "auto",
+    "screen_layout": "full"
   },
-
   "video": {
     "width": 1080,
     "height": 1920,
@@ -60,7 +78,6 @@
     "audio_bitrate": "192k",
     "loudness_lufs": -14
   },
-
   "audio": {
     "_comment": "Background music: drop licensed tracks (mp3/wav/m4a) into assets/music/. Never AI-generated music (campaign bans AI content). SFX: soft whoosh on punch-in cuts.",
     "music_enabled": true,
@@ -76,7 +93,6 @@
     "sfx_max_per_clip": 3,
     "sfx_min_gap": 8
   },
-
   "subtitles": {
     "font": "Montserrat",
     "font_file": "Montserrat-Bold.ttf",
@@ -89,10 +105,47 @@
     "highlight_color": "#E8C34A",
     "low_confidence": 0.35
   },
-
   "caption": {
     "credit": "@tjr",
     "disclosure": "Paid clip: I'm compensated through a TJR clipping campaign. #ad",
     "required_hashtag": "#TJR"
+  },
+  "story": {
+    "cold_open": true,
+    "teaser_min": 1.5,
+    "teaser_max": 5.5,
+    "teaser_min_hook": 0.5,
+    "teaser_margin": 0.15,
+    "_note": "Cold open: if a later line in the moment hooks harder than its first line, that line plays first, then the full moment (where it is heard again in context)."
+  },
+  "daily": {
+    "channel": "tjr",
+    "reels_per_day": 3,
+    "extra_renders": 2,
+    "lookback_days": 30,
+    "max_new_vods_per_run": 2,
+    "min_vod_minutes": 10,
+    "max_vod_minutes": 240,
+    "min_score": 58,
+    "max_per_vod": 2,
+    "shortlist_per_vod": 12,
+    "freshness_penalty_per_day": 0.3,
+    "skip_title_patterns": [
+      "gambl",
+      "casino",
+      "\\bstake\\b",
+      "\\bslots?\\b",
+      "\\bmoon\\b",
+      "1000x",
+      "\\bbet(ting)?\\b"
+    ],
+    "skip_categories": [
+      "Slots & Casino"
+    ],
+    "allow_if_title_matches": [
+      "\\btrading\\b",
+      "market open"
+    ],
+    "_note": "Casino and betting-app streams are skipped: gambling puts TJR in a negative light and the betting app's branding breaks the campaign's no-logos rule."
   }
 }

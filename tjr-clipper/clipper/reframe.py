@@ -3,7 +3,10 @@
 Layouts chosen per scene:
   track  - talking head: a 9:16 window follows the face with a deadzone + smoothing
            (a steady "operator" camera, not a jittery auto-crop).
-  split  - small facecam over a screen share: screen on top, facecam below.
+  screen - small facecam over a screen share (default): the WHOLE trading screen, uncropped, on
+           top so viewers see the chart context; the webcam overlay (auto-detected rectangle)
+           enlarged below it; a blurred copy of the stream fills the background.
+  split  - legacy: cropped screen on top, facecam below (edit.screen_layout = "split").
   center - no face found: static centre crop (clip flagged: TJR may not be on screen).
 """
 from __future__ import annotations
@@ -16,6 +19,64 @@ import numpy as np
 from .util import ASSETS
 
 TOP_H = 1150  # split layout: screen panel height (face panel gets the rest)
+
+# screen layout geometry (1080x1920 canvas)
+SCREEN_Y = 300      # top band above the screen holds the optional headline
+CAM_H = 700         # webcam panel height, directly under the screen panel
+HEADLINE_Y = 225    # centre of the headline band
+BLUR_DIM = 0.42     # background brightness
+
+
+def screen_geometry(W: int, H: int, out_w: int = 1080) -> dict:
+    sh = int(round(out_w * H / W / 2) * 2)
+    return {"screen_y": SCREEN_Y, "screen_h": sh, "cam_y": SCREEN_Y + sh, "cam_h": CAM_H,
+            "subtitle_y": SCREEN_Y + sh - 20}
+
+
+def _run(line, gap: int = 3) -> int:
+    """Length of the run of True values from index 0, tolerating short gaps."""
+    n, miss = 0, 0
+    for i, v in enumerate(line):
+        if v:
+            n, miss = i + 1, 0
+        else:
+            miss += 1
+            if miss > gap:
+                break
+    return n
+
+
+def facecam_rect(median: np.ndarray, face, thr: int = 18):
+    """Find the corner-anchored webcam overlay containing `face` (x, y, w, h) in a screen share,
+    from straight edges of a median frame (the mouse cursor and moving candles vanish in the
+    median). Returns (x, y, w, h) or None when no clean rectangle is found."""
+    H, W = median.shape[:2]
+    img = median.astype(np.int16)
+    fx, fy, fw, fh = face
+    cx, cy = fx + fw / 2, fy + fh / 2
+    left, top = cx < W / 2, cy < H / 2
+    if not left:  # flip so the overlay's corner is bottom-left
+        img = img[:, ::-1]; fx = W - fx - fw
+    if top:
+        img = img[::-1]; fy = H - fy - fh
+    dx = np.abs(img[:, 1:] - img[:, :-1]).max(axis=2) > thr
+    best_x, best_run = None, 0
+    for x in range(int(fx + fw), int(0.75 * W)):
+        r = _run(dx[::-1, x])
+        if r > best_run:
+            best_x, best_run = x + 1, r
+    if best_x is None:
+        return None
+    rw, rh = best_x, best_run
+    y_top = H - rh
+    if y_top < 2:
+        return None
+    top_frac = max(float(np.mean(np.abs(img[y] - img[y - 1]).max(axis=1)[:rw] > 10))
+                   for y in range(max(1, y_top - 2), min(H, y_top + 3)))
+    if not (top_frac >= 0.45 and rw > 2 * fw and rh > 1.5 * fh and rh >= 0.2 * H and y_top < fy
+            and rw * rh < 0.5 * W * H):
+        return None
+    return (0 if left else W - rw, H - rh if not top else 0, rw, rh)
 
 
 class FaceDetector:
@@ -51,6 +112,9 @@ def analyze(clip: Path, sample_every: int = 6) -> dict:
     W, H = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
     det = FaceDetector()
     cuts, samples, prev_hist, prev_gray, i = [0], [], None, None, 0
+    stills: list[tuple[int, np.ndarray]] = []
+    total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT)) or 1
+    still_every = max(sample_every, total // 24)
     gs = 480 / W
     while True:
         ok, frame = cap.read()
@@ -63,6 +127,8 @@ def analyze(clip: Path, sample_every: int = 6) -> dict:
             if i - cuts[-1] > 8:
                 cuts.append(i)
         prev_hist = hist
+        if i % still_every == 0:
+            stills.append((i, frame.copy()))
         if i % sample_every == 0:
             gray = cv2.cvtColor(cv2.resize(frame, (480, int(H * gs))), cv2.COLOR_BGR2GRAY).astype(np.int16)
             faces = []
@@ -77,7 +143,7 @@ def analyze(clip: Path, sample_every: int = 6) -> dict:
             prev_gray = gray
         i += 1
     cap.release()
-    return {"W": W, "H": H, "frames": i, "cuts": cuts, "samples": samples}
+    return {"W": W, "H": H, "frames": i, "cuts": cuts, "samples": samples, "stills": stills}
 
 
 def _pick_subject(samples, cuts, W, H):
@@ -128,15 +194,24 @@ def plan(analysis: dict, seg_bounds: list[int], ecfg: dict, out_w: int = 1080, o
         with_face = [p for p in ps if p[1] is not None]
         presence = len(with_face) / max(1, len(ps))
         ratio = float(np.median([p[1][3] / H for p in with_face])) if with_face else 0.0
-        if forced in ("track", "split", "center"):
+        small_face = "screen" if ecfg.get("screen_layout", "full") == "full" else "split"
+        face = tuple(np.median(np.array([p[1][:4] for p in with_face]), axis=0)) if with_face else None
+        stills = [f for k, f in analysis.get("stills", []) if a <= k < b] or [f for _, f in analysis.get("stills", [])]
+        overlay = None
+        if face is not None and stills and ratio < 0.3:
+            overlay = facecam_rect(np.median(np.stack(stills[:24]), axis=0).astype(np.uint8), face)
+        if forced in ("track", "split", "center", "screen"):
             layout = forced
         elif presence < 0.3:
-            layout = "center"
+            layout = "screenonly" if small_face == "screen" and ratio < 0.11 else "center"
+        elif overlay is not None:
+            layout = small_face  # webcam overlay on a screen share, whatever the face size
         elif ratio >= 0.11:
             layout = "track"
         else:
-            layout = "split"
+            layout = small_face
         scenes.append({"a": a, "b": b, "layout": layout, "presence": presence, "face_ratio": ratio,
+                       "face": face, "overlay": overlay,
                        "multi": sum(1 for p in ps if p[2] > 1) / max(1, len(ps))})
 
     # Per-frame face centre (interpolated within each scene, held at the edges).
@@ -178,6 +253,42 @@ def plan(analysis: dict, seg_bounds: list[int], ecfg: dict, out_w: int = 1080, o
             zoom[s:e] = zoom_amt
             punch_frames.append(s)
 
+    geo = screen_geometry(W, H, out_w)
+    cam_aspect = out_w / geo["cam_h"]
+    cam_rects, sub_tops = [], []
+    for sc in scenes:
+        if sc["layout"] != "screen":
+            sc["cam_box"] = None
+            continue
+        face, rect = sc["face"], sc["overlay"]
+        if rect is None and face is not None:  # no clean overlay edge: a generous box around the face
+            rh = min(H, max(face[3] * 3.6, 0.3 * H)); rw = min(W, rh * cam_aspect)
+            rect = (float(np.clip(face[0] + face[2] / 2 - rw / 2, 0, W - rw)),
+                    float(np.clip(face[1] + face[3] * 0.5 - rh * 0.48, 0, H - rh)), rw, rh)
+            sc["cam_detect"] = "face box"
+        else:
+            sc["cam_detect"] = "overlay edges" if rect else None
+        if rect is None:
+            sc["cam_box"] = None
+            continue
+        rx, ry, rw, rh = rect
+        # crop of the panel's aspect inside the overlay, centred on the face (static per scene)
+        if rw / rh > cam_aspect:
+            ch, cw = rh, rh * cam_aspect
+        else:
+            cw, ch = rw, rw / cam_aspect
+        fcx = face[0] + face[2] / 2 if face is not None else rx + rw / 2
+        fcy = face[1] + face[3] / 2 if face is not None else ry + rh / 2
+        bx = float(np.clip(fcx - cw / 2, rx, rx + rw - cw))
+        by = float(np.clip(fcy - ch * 0.45, ry, ry + rh - ch))
+        sc["cam_box"] = (bx, by, cw, ch)
+        cam_rects.append([round(float(v)) for v in rect])
+        if face is not None:  # subtitles go on the wall above his head, never on the face or chart
+            head_top = (face[1] - face[3] * 0.35 - by) * geo["cam_h"] / ch
+            sub_tops.append(head_top)
+
+    if sub_tops:  # centre of a ~130 px subtitle box, kept 25 px clear of the head
+        geo["subtitle_y"] = int(geo["cam_y"] + float(np.clip(min(sub_tops) - 25 - 65, -30, 160)))
     frames = []
     scene_of = np.zeros(n, dtype=int)
     for si, sc in enumerate(scenes):
@@ -221,6 +332,13 @@ def plan(analysis: dict, seg_bounds: list[int], ecfg: dict, out_w: int = 1080, o
             if has_face:
                 face_frames += 1; inside += 1
                 upscale.append(out_w / rw)
+        elif lay == "screen" and sc.get("cam_box"):
+            frames.append(("screen", sc["cam_box"]))
+            if has_face:
+                face_frames += 1; inside += 1
+                upscale.append(out_w / sc["cam_box"][2])
+        elif lay in ("screen", "screenonly"):
+            frames.append(("screen", None))
         else:
             cw = min(W, H * out_w / out_h)
             frames.append(("center", ((W - cw) / 2, 0.0, cw, cw * out_h / out_w)))
@@ -238,6 +356,8 @@ def plan(analysis: dict, seg_bounds: list[int], ecfg: dict, out_w: int = 1080, o
         "face_top_p10": float(np.percentile(face_tops, 10)) if face_tops else None,
         "scene_cuts": len(scenes) - 1,
         "facecam_upscale": round(float(np.median(upscale)), 2) if upscale else None,
+        "facecam_rects": cam_rects,
+        "screen": geo,
     }
 
 
@@ -250,8 +370,40 @@ def compose(frame: np.ndarray, instr, out_w: int = 1080, out_h: int = 1920) -> n
         interp = cv2.INTER_AREA if crop.shape[1] > size[0] else cv2.INTER_CUBIC
         return cv2.resize(crop, size, interpolation=interp)
 
+    if kind == "screen":
+        return compose_screen(frame, instr[1], out_w, out_h)
     if kind == "split":
         top = grab(instr[1], (out_w, TOP_H))
         bot = grab(instr[2], (out_w, out_h - TOP_H))
         return np.vstack([top, bot])
     return grab(instr[1], (out_w, out_h))
+
+
+def _blur_bg(frame: np.ndarray, out_w: int, out_h: int) -> np.ndarray:
+    h, w = frame.shape[:2]
+    sw = max(8, int(round(h * out_w / out_h)))
+    x0 = (w - sw) // 2
+    small = cv2.resize(frame[:, max(0, x0):x0 + sw], (out_w // 12, out_h // 12), interpolation=cv2.INTER_AREA)
+    small = cv2.GaussianBlur(small, (0, 0), 3.0)
+    return cv2.convertScaleAbs(cv2.resize(small, (out_w, out_h), interpolation=cv2.INTER_LINEAR), alpha=BLUR_DIM)
+
+
+def compose_screen(frame: np.ndarray, cam_box, out_w: int = 1080, out_h: int = 1920) -> np.ndarray:
+    """Whole trading screen on top (nothing cropped), enlarged webcam below, blurred backdrop."""
+    h, w = frame.shape[:2]
+    g = screen_geometry(w, h, out_w)
+    canvas = _blur_bg(frame, out_w, out_h)
+    scr = cv2.resize(frame, (out_w, g["screen_h"]), interpolation=cv2.INTER_AREA if w > out_w else cv2.INTER_CUBIC)
+    if cam_box is None:  # no webcam in view: centre the screen
+        y = (out_h - g["screen_h"]) // 2
+        canvas[y:y + g["screen_h"]] = scr
+        return canvas
+    canvas[g["screen_y"]:g["screen_y"] + g["screen_h"]] = scr
+    x, y, cw, ch = cam_box
+    crop = frame[int(round(y)):int(round(y + ch)), int(round(x)):int(round(x + cw))]
+    cam = cv2.resize(crop, (out_w, g["cam_h"]), interpolation=cv2.INTER_LANCZOS4)
+    if out_w / max(1.0, cw) > 1.5:  # gentle unsharp mask to offset the upscale softness
+        blur = cv2.GaussianBlur(cam, (0, 0), 2.0)
+        cam = cv2.addWeighted(cam, 1.35, blur, -0.35, 0)
+    canvas[g["cam_y"]:g["cam_y"] + g["cam_h"]] = cam
+    return canvas

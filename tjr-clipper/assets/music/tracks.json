@@ -1,0 +1,191 @@
+{
+ "_about": "Background music for the clips. Every track is CC0 (public domain dedication) from OpenGameArt.org: free for commercial use, no attribution required, no licence fee. Human-made tracks only; pages that mention AI generation were excluded. Run fetch_music.py to download them into the mood folders. 'start' skips each track's intro so the groove is there from the first second.",
+ "moods": {
+  "chill": "stories, lifestyle, casual talk",
+  "hype": "wins, excitement, big moves",
+  "tense": "losses, risky trades, close calls",
+  "inspiring": "discipline, mindset, motivation"
+ },
+ "tracks": [
+  {
+   "file": "broken-glimmers.m4a",
+   "mood": "chill",
+   "title": "Broken Glimmers",
+   "author": "Tsorthan Grove",
+   "license": "CC0 1.0 (public domain dedication)",
+   "source": "https://opengameart.org/content/broken-glimmers",
+   "download": "https://opengameart.org/sites/default/files/broken_glimmers.flac",
+   "sha256": "eaec8e30cd5f40027163b33ead62ef164afc6b663eeb0b71ccc51f19e32d4057",
+   "start": 4.0,
+   "duration": 209.3
+  },
+  {
+   "file": "chill-lofi-inspired.m4a",
+   "mood": "chill",
+   "title": "Chill lofi inspired",
+   "author": "omfgdude",
+   "license": "CC0 1.0 (public domain dedication)",
+   "source": "https://opengameart.org/content/chill-lofi-inspired",
+   "download": "https://opengameart.org/sites/default/files/ChillLofiR_0.mp3",
+   "sha256": "1796a480e3db0c02d5e58059b2ae7cfbeab344f95e0443496790da022cbe91b5",
+   "start": 3.0,
+   "duration": 123.2
+  },
+  {
+   "file": "funky-hip-hop-lofi-jam.m4a",
+   "mood": "chill",
+   "title": "Funky Hip Hop Lofi Jam",
+   "author": "omfgdude",
+   "license": "CC0 1.0 (public domain dedication)",
+   "source": "https://opengameart.org/content/funky-hip-hop-lofi-jam",
+   "download": "https://opengameart.org/sites/default/files/CVP701Jam_0.ogg",
+   "sha256": "7c213d1c6fe01bc6b67d6c1124c6cd88afae7149ee8ec966c7f55f517eb22af9",
+   "start": 4.0,
+   "duration": 189.3
+  },
+  {
+   "file": "happy-lofi-day.m4a",
+   "mood": "chill",
+   "title": "happy lofi day",
+   "author": "Tarush Singhal",
+   "license": "CC0 1.0 (public domain dedication)",
+   "source": "https://opengameart.org/content/happy-lofi-day",
+   "download": "https://opengameart.org/sites/default/files/rhodes.mp3",
+   "sha256": "50e70d0b7b7a2df31c6b6e900f66d77dee3302a0e631849edcc78fe628cf4c3a",
+   "start": 0.0,
+   "duration": 116.4
+  },
+  {
+   "file": "lofi-hip-hop-loop.m4a",
+   "mood": "chill",
+   "title": "Lofi Hip Hop Loop",
+   "author": "omfgdude",
+   "license": "CC0 1.0 (public domain dedication)",
+   "source": "https://opengameart.org/content/lofi-hip-hop-loop",
+   "download": "https://opengameart.org/sites/default/files/LofiLoop_2.ogg",
+   "sha256": "e57ba821d4db8d66783ca984a2778ec68d1439e862239ec36407344ef3bd1eab",
+   "start": 0.0,
+   "duration": 127.9
+  },
+  {
+   "file": "action-track.m4a",
+   "mood": "hype",
+   "title": "Action Track",
+   "author": "LushoGames",
+   "license": "CC0 1.0 (public domain dedication)",
+   "source": "https://opengameart.org/content/action-track",
+   "download": "https://opengameart.org/sites/default/files/actionTrack_0.mp3",
+   "sha256": "c17d6ea16ba6334f3a1f6a553f3fa25a9102eeb0af871c7956f5129d93c987b1",
+   "start": 0.0,
+   "duration": 138.9
+  },
+  {
+   "file": "cauliflower-day-27.m4a",
+   "mood": "hype",
+   "title": "Cauliflower - Day 27",
+   "author": "Zane Little Music",
+   "license": "CC0 1.0 (public domain dedication)",
+   "source": "https://opengameart.org/content/cauliflower-day-27",
+   "download": "https://opengameart.org/sites/default/files/cauliflower.wav",
+   "sha256": "96aa4053b540984b7a944eed7303eef5a4ce4bf45e6e4887b01df5710bfc0f0d",
+   "start": 15.0,
+   "duration": 94.6
+  },
+  {
+   "file": "pacific-ocean.m4a",
+   "mood": "hype",
+   "title": "Pacific Ocean",
+   "author": "josepharaoh99",
+   "license": "CC0 1.0 (public domain dedication)",
+   "source": "https://opengameart.org/content/pacific-ocean",
+   "download": "https://opengameart.org/sites/default/files/Pacific%20Ocean_0.mp3",
+   "sha256": "d884ef8be7fd25e5a40f0f3b4c992e5f826aded6b2dac5f4cbf35e02d7b1485d",
+   "start": 27.0,
+   "duration": 141.1
+  },
+  {
+   "file": "progress.m4a",
+   "mood": "hype",
+   "title": "Progress",
+   "author": "josepharaoh99",
+   "license": "CC0 1.0 (public domain dedication)",
+   "source": "https://opengameart.org/content/progress",
+   "download": "https://opengameart.org/sites/default/files/Progress.mp3",
+   "sha256": "51e244867ad9e822bd9a11f76b2dbf87c6ed3b07dedae5068c1fb50a5a90bb5e",
+   "start": 16.0,
+   "duration": 129.6
+  },
+  {
+   "file": "midnight.m4a",
+   "mood": "inspiring",
+   "title": "Midnight",
+   "author": "AR",
+   "license": "CC0 1.0 (public domain dedication)",
+   "source": "https://opengameart.org/content/midnight",
+   "download": "https://opengameart.org/sites/default/files/Midnight.mp3",
+   "sha256": "332b3aadb3a3b7d80ef2f036c4a0768c57e91402228ac70e06504e99d855c201",
+   "start": 7.0,
+   "duration": 303.4
+  },
+  {
+   "file": "this-is-heaven.m4a",
+   "mood": "inspiring",
+   "title": "this is heaven",
+   "author": "Pro Sensory",
+   "license": "CC0 1.0 (public domain dedication)",
+   "source": "https://opengameart.org/content/this-is-heaven",
+   "download": "https://opengameart.org/sites/default/files/aug_8_6_19_2021_0.mp3",
+   "sha256": "453374c766fae6f03263028948eef78e26f978e3e7d19170aab17319ec811fbf",
+   "start": 0.0,
+   "duration": 131.2
+  },
+  {
+   "file": "acid-detective.m4a",
+   "mood": "tense",
+   "title": "Acid Detective",
+   "author": "obscure music",
+   "license": "CC0 1.0 (public domain dedication)",
+   "source": "https://opengameart.org/content/acid-detective",
+   "download": "https://opengameart.org/sites/default/files/l_0.mp3",
+   "sha256": "27ff490a1d902384dced4b12f57e065158d7365d2020879049a0b048cadcd217",
+   "start": 4.5,
+   "duration": 175.6
+  },
+  {
+   "file": "dark-alleys-dark-times.m4a",
+   "mood": "tense",
+   "title": "Dark Alleys, Dark Times",
+   "author": "section31",
+   "license": "CC0 1.0 (public domain dedication)",
+   "source": "https://opengameart.org/content/dark-alleys-dark-times",
+   "download": "https://opengameart.org/sites/default/files/S31-Dark%20Alleys%2C%20Dark%20Times.ogg",
+   "sha256": "2dc627e46b531add8bdd5f5eae8813d364ef6918ce73cda3eb36590c51144dcd",
+   "start": 0.0,
+   "duration": 209.5
+  },
+  {
+   "file": "mystery-go-brrrr.m4a",
+   "mood": "tense",
+   "title": "Mystery Go Brrrr",
+   "author": "Fupi",
+   "license": "CC0 1.0 (public domain dedication)",
+   "source": "https://opengameart.org/content/mystery-go-brrrr",
+   "download": "https://opengameart.org/sites/default/files/mysterygobrrrrr.wav",
+   "sha256": "5eace4aece3293d3ffdb757b30b585d67f535a7b4d93c5079e5a9e89a28aa968",
+   "start": 0.0,
+   "duration": 150.0
+  },
+  {
+   "file": "zewrungvergeun.m4a",
+   "mood": "tense",
+   "title": "ZeWrungVergeun",
+   "author": "Sudocolon",
+   "license": "CC0 1.0 (public domain dedication)",
+   "source": "https://opengameart.org/content/zewrungvergeun",
+   "download": "https://opengameart.org/sites/default/files/Wrong%20Vergin.mp3",
+   "sha256": "d07b4c1489cf29ef4de8fb1c3e827b627c6fa739a756673c6e6ded73f5ea1446",
+   "start": 0.0,
+   "duration": 84.8
+  }
+ ]
+}

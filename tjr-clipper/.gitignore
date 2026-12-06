@@ -5,5 +5,7 @@ assets/*.onnx
 TJR_Clips/
 assets/music/*
 !assets/music/README.md
+!assets/music/tracks.json
+!assets/music/fetch_music.py
 assets/sfx/*
 !assets/sfx/README.md
