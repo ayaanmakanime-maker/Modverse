@@ -4,10 +4,17 @@ Everything below happens once, on your Mac, in Terminal inside the `tjr-clipper`
 published until you finish it **and** switch the mode away from DRY RUN. Passwords and one-time codes
 are only ever typed into Google's or Meta's own pages, never into Terminal or chat.
 
-## 0. Update and install the background jobs
+## 0. Get the code, then install the background jobs
+
+First time on this Mac:
+```bash
+git clone https://github.com/ayaanmakanime-maker/Modverse.git
+cd Modverse && git checkout claude/wonderful-gauss-a2bgoa && cd tjr-clipper
+```
+Already have it: `cd` into `Modverse/tjr-clipper`, then
+`git fetch && git checkout claude/wonderful-gauss-a2bgoa && git pull`.
 
 ```bash
-git pull
 ./setup_mac.sh                 # reuses what you have; asks before installing anything
 ./install_vault_mac.sh         # scheduler every 5 min, production daily 07:40, dashboard at login
 ./vault.sh dashboard           # prints your private dashboard link (http://127.0.0.1:8765/?t=...)
@@ -39,6 +46,10 @@ clipping channel**.
    ```bash
    ./vault.sh test youtube
    ```
+7. Once the test works, go back to the consent screen (**Google Auth Platform → Audience**) and click
+   **Publish app** (status "In production"). While the app is in "Testing", Google expires the sign-in
+   every 7 days. You don't need Google's verification for your own use: the next time you connect, Google
+   shows "Google hasn't verified this app". Click **Advanced → Go to (app name)**. It's your own app.
    This uploads a 4-second **unlisted** test card (no TJR footage) and reads back its real status.
 
 **The audit (important).** YouTube locks every upload from an API project that hasn't passed its
