@@ -35,7 +35,7 @@ from pathlib import Path
 
 from . import acquire, categories, cli, highlights, rules, screen, sources, story
 from .audio import mood_of
-from .transcribe import transcribe
+from .transcribe import normalize_words, transcribe
 from .util import TOOL_DIR, load_config, log, output_root, read_json, slugify, ts, write_json
 
 STATE = TOOL_DIR / "state"
@@ -62,7 +62,9 @@ def load_transcript(vid: str) -> dict | None:
     if not p.exists():
         return None
     with gzip.open(p, "rt", encoding="utf-8") as f:
-        return json.load(f)
+        tr = json.load(f)
+    tr["words"] = normalize_words(tr["words"])
+    return tr
 
 
 def save_transcript(vid: str, tr: dict) -> None:

@@ -106,7 +106,7 @@ def _frame_options(text: str) -> list[dict]:
     t = text.lower()
     out = [{"text": h, "source": "frame", "accuracy": 0.9} for h, rx in FRAMES if re.search(rx, t)]
     if re.search(r"(\bno way\b|\boh my god\b|\bholy\b|\bare you serious\b)", t):
-        out.append({"text": "TJR's reaction says it all", "source": "frame", "accuracy": 0.75})
+        out.append({"text": "TJR's reaction says it all", "source": "frame", "accuracy": 0.75, "generic": True})
     return out
 
 
@@ -159,8 +159,9 @@ def score(h: dict, text: str) -> dict:
     parts = {"curiosity": curiosity, "emotion": emotion, "readability": max(0.0, readability),
              "accuracy": h["accuracy"], "relevance": relevance, "appeal": appeal}
     w = {"curiosity": .22, "emotion": .2, "readability": .15, "accuracy": .23, "relevance": .1, "appeal": .1}
+    total = 100 * sum(parts[k] * w[k] for k in w) - (10 if h.get("generic") else 0)  # fits any clip: fallback only
     return {**{k: v for k, v in h.items() if not k.startswith("_")},
-            "score": round(100 * sum(parts[k] * w[k] for k in w), 1),
+            "score": round(total, 1),
             "parts": {k: round(v, 2) for k, v in parts.items()}}
 
 

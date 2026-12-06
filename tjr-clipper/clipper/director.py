@@ -38,10 +38,12 @@ def reactions(words: list[dict], st: dict, min_gap: float = 5.0) -> list[float]:
     if not st["max_reactions"]:
         return []
     hits = []
-    for w in words:
+    for k, w in enumerate(words):
         if w.get("teaser"):
             continue
-        if REACT.search(w["w"]):
+        window = " ".join(x["w"] for x in words[k:k + 3])  # so "no way" / "oh my god" match from their first word
+        m = REACT.search(window)
+        if m and m.start() < len(w["w"]):
             hits.append(w["s"])
     out = []
     for t in hits:

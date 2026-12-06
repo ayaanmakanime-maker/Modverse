@@ -75,15 +75,28 @@ def _emph_index(ch: list[dict]) -> int | None:
 
 
 def wrap_headline(text: str, width: int = 24) -> str:
-    """Up to 3 lines; never truncated (a cut headline can change its meaning)."""
-    lines, cur = [], ""
-    for w in text.split():
+    """Up to 3 balanced lines (no lone word on the last line); never truncated, since a cut
+    headline can change its meaning."""
+    words = text.split()
+    greedy, cur = [], ""
+    for w in words:
         if cur and len(cur) + 1 + len(w) > width:
-            lines.append(cur); cur = w
+            greedy.append(cur); cur = w
         else:
             cur = f"{cur} {w}".strip()
-    lines.append(cur)
-    return "\\N".join(_display(x) for x in lines)
+    greedy.append(cur)
+    n = len(greedy)
+    best, best_cost = greedy, None
+    if 1 < n <= 3:
+        import itertools
+        for cuts in itertools.combinations(range(1, len(words)), n - 1):
+            lines = [" ".join(words[a:b]) for a, b in zip((0,) + cuts, cuts + (len(words),))]
+            if max(len(x) for x in lines) > width:
+                continue
+            cost = max(len(x) for x in lines) - min(len(x) for x in lines)
+            if best_cost is None or cost < best_cost:
+                best, best_cost = lines, cost
+    return "\\N".join(_display(x) for x in best)
 
 
 def build_ass(words: list[dict], path: Path, scfg: dict, y_for_time, duration: float,
@@ -143,7 +156,16 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         lines.append(f"Dialogue: 0,{t(start)},{t(end)},Cap,,0,0,0,,{{\\an5\\pos({out_w // 2},{y})}}{text}")
         shown.append(" ".join(_display(w["w"]) for w in ch))
     if headline:
-        lines.insert(0, f"Dialogue: 1,{t(0)},{t(duration)},Head,,0,0,0,,{{\\an5\\pos({out_w // 2},{headline_y})}}"
-                        f"{wrap_headline(headline)}")
+        # A long headline would need 3 lines and spill onto the chart below the band: set it a size
+        # smaller so it fits in 2 lines, and lift it if it still needs 3.
+        text, fs, y = wrap_headline(headline), "", headline_y
+        for scale, width in ((0.85, 28), (0.72, 33)):
+            if text.count("\\N") < 2:
+                break
+            text = wrap_headline(headline, width=width)
+            fs = f"\\fs{int(scfg.get('headline_size', 60) * scale)}"
+        if text.count("\\N") >= 2:
+            y -= 18 * (text.count("\\N") - 1)
+        lines.insert(0, f"Dialogue: 1,{t(0)},{t(duration)},Head,,0,0,0,,{{\\an5\\pos({out_w // 2},{y}){fs}}}{text}")
     path.write_text(header + "\n".join(lines) + "\n")
     return shown

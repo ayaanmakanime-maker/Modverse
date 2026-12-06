@@ -29,6 +29,21 @@ def extract_audio(video: Path, wav: Path) -> Path:
     return wav
 
 
+def normalize_words(words: list[dict]) -> list[dict]:
+    """Rejoin numbers Whisper splits into two tokens ("$64" ",000." -> "$64,000."), so subtitles,
+    headlines and money detection see the figure he actually said. Only joins; never changes text."""
+    out: list[dict] = []
+    for w in words:
+        prev = out[-1] if out else None
+        if prev and w["s"] - prev["e"] <= 0.35 and (
+                (re.match(r"^[,.]\d", w["w"]) and re.search(r"\d$", prev["w"]))
+                or (re.match(r"^\d{3}\b", w["w"]) and re.search(r"\d,$", prev["w"]))):
+            out[-1] = {**prev, "w": prev["w"] + w["w"], "e": w["e"], "p": min(prev.get("p", 1), w.get("p", 1))}
+            continue
+        out.append(w)
+    return out
+
+
 def _fix_case(word: str) -> str:
     m = re.match(r"^(\W*)([\w&']+)(\W*)$", word)
     if not m:
@@ -45,7 +60,7 @@ def transcribe(video: Path, root: Path, vid: str, cfg: dict) -> dict:
         data = read_json(out)
         if data.get("model") == tcfg["model"]:
             log(f"Reusing transcript {out.name}")
-            return data
+            return {**data, "words": normalize_words(data["words"])}
 
     wav = extract_audio(video, root / "work" / f"{vid}.wav")
     from faster_whisper import WhisperModel  # type: ignore
@@ -78,7 +93,7 @@ def transcribe(video: Path, root: Path, vid: str, cfg: dict) -> dict:
             log(f"  transcribed {int(s.end // 60)} of {int(info.duration // 60)} min")
 
     data = {"model": tcfg["model"], "duration": info.duration, "language": info.language,
-            "words": words, "segments": segs}
+            "words": normalize_words(words), "segments": segs}
     write_json(out, data)
     _write_srt(segs, out.with_suffix(".srt"))
     out.with_suffix(".txt").write_text("\n".join(f"[{int(s['s']//60):02d}:{s['s']%60:04.1f}] {s['text']}" for s in segs))
