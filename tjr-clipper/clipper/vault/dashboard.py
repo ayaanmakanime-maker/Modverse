@@ -15,6 +15,7 @@ import re
 import secrets as pysecrets
 import subprocess
 import sys
+import threading
 import urllib.parse
 from pathlib import Path
 
@@ -175,7 +176,14 @@ _JOBS: dict[str, subprocess.Popen] = {}
 
 def serve(root: Path, cfg: dict, port: int = 8765, config_path: str | None = None) -> None:
     tok = token()
-    db = dbm.open_db(root)
+    local = threading.local()
+
+    class _PerThreadDB:  # sqlite connections stay on the thread that opened them
+        def __getattr__(self, k):
+            if not hasattr(local, "db"):
+                local.db = dbm.open_db(root)
+            return getattr(local.db, k)
+    db = _PerThreadDB()
     hosts = {f"127.0.0.1:{port}", f"localhost:{port}"}
     origins = {f"http://{h}" for h in hosts}
 

@@ -1,8 +1,9 @@
 # TJR Vault clipping pipeline
 
-One URL in → vertical Reels, captions, a compliance report and a review dashboard out.
+Kick streams in → vertical Reels, captions, a compliance report, a publishing queue and a dashboard out.
 Everything runs free and locally on your Mac (FFmpeg, Python, Whisper, OpenCV, optional Ollama).
-Nothing is posted or submitted for you.
+The publishing system starts in **DRY RUN**: nothing is posted until you connect your accounts, pass
+the integration tests and choose a mode (see "Publishing system" below and `docs/VAULT_SETUP.md`).
 
 ## Setup (once)
 
@@ -43,6 +44,55 @@ you run the daily job in more than one place, so a moment is never delivered twi
 To review before rendering: `./daily.sh --shortlist` writes `shortlist.json` and today's random draw,
 `suggested_picks.json`. Edit the draw, optionally adding a short factual `headline` to each, then run
 `./daily.sh --picks suggested_picks.json`.
+
+## Publishing system (TJR Vault)
+
+```bash
+./install_vault_mac.sh        # background jobs: scheduler (5 min), production (daily), dashboard
+./vault.sh dashboard          # private local dashboard link
+./vault.sh status             # queue, mode, accounts, next posts
+```
+
+- **Queue.** Every clip the daily runner makes lands in a SQLite queue (`TJR_Clips/vault.db`). The
+  unique id is the hash of the video, so a file is never queued twice. Production tops the queue up
+  toward 7 days of clips (`vault.buffer_days`), finding new Kick streams on its own, and alerts you
+  when fewer than 2 days are left.
+- **Scoring.** A 100-point editorial rubric: hook 30, retention 25, entertainment 20, general appeal
+  15, payoff 10. Clips need 65 to be made for review and 75 to be auto-approved. Five categories
+  (funny, financial drama, psychology, lifestyle & motivation, education) start at a 30/25/20/15/10
+  mix. The mix shifts slowly toward what real analytics show works (shrunk toward the prior, never
+  below 5% per category). Scores are heuristics, not predictions.
+- **Hooks.** Five headline options per clip, built only from his own words: dollar figures with the
+  verb he used ("up" stays "up", "sim" accounts are labelled), templates that fire only when he says
+  the matching thing, and his own cleanly transcribed lines. Gossip and allegations about real
+  people, drug talk and the MOON betting app are never clipped.
+- **Edit styles.** Funny and money moments get push-ins on his reaction (only where he reacts) and
+  punches on alternate cuts. Education keeps the frame steady. Real gains are green in the subtitles
+  and losses red. The whole chart and his face (once) stay on screen in every style.
+- **Metadata.** Each clip gets a separate YouTube title, description and tags, plus an Instagram
+  caption. All include #TJR, @tjr credit and the paid disclosure. They are unique across the queue
+  and checked again right before upload.
+- **Publishing.** Uses the official YouTube Data API v3 and the Instagram API, with resumable uploads.
+  Each step is saved before the next, so a crash resumes instead of re-uploading, and after an
+  unclear error the platform is checked before any retry. The live account id must match the one
+  you confirmed, or everything pauses. YouTube's real privacy status is read back: unaudited API
+  projects get locked to private, and that is reported, never submitted.
+- **Content Rewards** has no public clipper API, so submission is assisted. You get an alert with
+  sound, the link is copied and the campaign page opens, then you click "I submitted it". The
+  30-minute countdown, 10-minute warning and missed windows are tracked. Posts are only scheduled
+  in hours when you can submit.
+- **Schedule.** IST slots: 6:30 PM, 9:00 PM and 11:30 PM by default (2:00 AM and 5:30 AM are
+  available). YouTube and Instagram are staggered by 10 minutes, and each platform gets up to
+  `vault.clips_per_day` clips a day.
+- **Analytics and revenue.** Views, retention, likes, shares and countries (YouTube) are collected
+  at 24 h, 72 h and 7 d. Estimates use the rate, minimum and cap read from the campaign page; they
+  are kept apart from confirmed earnings and payments you enter. No withdrawals are ever started.
+- **Modes.** Dry run (default), Manual approval, Automatic (gated). Pause and emergency stop are
+  available.
+
+Tests: `.venv/bin/python -m unittest discover -s tests`. They run against fake YouTube and
+Instagram servers and cover duplicates, account mismatch, crash recovery, the private-lock check,
+gates, scheduling, deadlines and learning.
 
 ## Make clips from one video
 

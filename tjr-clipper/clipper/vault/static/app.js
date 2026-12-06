@@ -28,7 +28,7 @@ async function header() {
     const mode = {DRY_RUN: ["Dry run", "warn"], MANUAL_APPROVAL: ["Manual approval", "ok"], AUTOMATIC: ["Automatic", "ok"]}[o.mode];
     $("#status").innerHTML = `<span class="pill ${mode[1]}">${mode[0]}</span>` +
       (o.stopped ? `<span class="pill bad">Emergency stop</span>` : o.paused ? `<span class="pill warn">Paused</span>` : "") +
-      `<span class="pill">${o.queue.days_left} days queued</span>`;
+      `<span class="pill">${o.queue.days_left} day${o.queue.days_left === 1 ? "" : "s"} of clips</span>`;
   } catch (e) { $("#status").innerHTML = `<span class="pill bad">${esc(e.message)}</span>`; }
 }
 

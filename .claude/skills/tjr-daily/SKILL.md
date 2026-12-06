@@ -41,6 +41,9 @@ Everything lives in `tjr-clipper/` (see its README, section "Three Reels a day")
    - **Update the memory:** keep `state/used.json` matching what was finally delivered.
 5. **Send** the Reels with SendUserFile, plus each caption and a one-line reason. Then commit
    `tjr-clipper/state/` and push to the session's branch, so tomorrow's run doesn't repeat moments.
+   Delivered clips also land in the publishing queue (`TJR_Clips/vault.db`; `./vault.sh status`). In
+   the cloud session the queue stays in DRY_RUN: real publishing only happens on the user's Mac
+   (`docs/VAULT_SETUP.md`). Never connect accounts or change the mode from here.
 6. **Remind** the user:
    - post manually;
    - submit on Content Rewards within 30 minutes of posting;

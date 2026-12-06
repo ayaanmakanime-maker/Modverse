@@ -459,7 +459,7 @@ def tick(root: Path, cfg: dict, offline: bool = False, at: datetime | None = Non
     if db.get("emergency_stop"):
         out["stopped"] = True
         return out
-    if db.mode() != "DRY_RUN" and not offline:
+    if not offline:  # the rules check runs in every mode (read-only), so the dashboard shows live terms
         try:
             campaign(db, root)
         except Exception as e:

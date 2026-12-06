@@ -88,6 +88,15 @@ class DB:
         self.c.execute("PRAGMA busy_timeout=30000")
         self.c.executescript(SCHEMA)
 
+    def close(self) -> None:
+        try:
+            self.c.close()
+        except Exception:
+            pass
+
+    def __del__(self):
+        self.close()
+
     # ------------------------------------------------------------ basics
     @contextmanager
     def tx(self):
