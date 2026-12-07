@@ -40,6 +40,8 @@ def write_run_report(root: Path, run: dict) -> Path:
           *([f"- Acquisition: {run['acquisition']['mode']}; downloaded {run['acquisition'].get('downloaded_mb', 0):.0f} MB"
               + (f" instead of ~{run['acquisition']['full_quality_size_mb']:.0f} MB for the whole video at full quality"
                  if run['acquisition'].get('full_quality_size_mb') else "")
+              + (f" (source file {run['acquisition']['source_file_mb']:.0f} MB)"
+                 if run['acquisition'].get('source_file_mb') else "")
               + (f"; temporary files {run['acquisition']['temp']}" if run['acquisition'].get('temp') else "")]
             if run.get("acquisition") else []),
           *(["- Campaign AI rule(s) on the page: " + " | ".join(run["campaign_ai_rules"])] if run.get("campaign_ai_rules") else []),

@@ -172,6 +172,14 @@ class H(http.server.BaseHTTPRequestHandler):
             return self._file(VIDEO, head)
         if p == "/media/silent.mp4":
             return self._file(SILENT, head)
+        if p == "/redir/v.mp4":  # a signed-download style redirect to another host
+            if self.headers.get("Authorization") != f"Bearer {SECRET}":
+                self.send_response(401); self.end_headers(); return
+            self.send_response(302); self.send_header("Location", f"http://localhost:{PORT}/open/v.mp4")
+            self.send_header("Content-Length", "0"); self.end_headers()
+            return
+        if p == "/open/v.mp4":
+            return self._file(VIDEO, head)
         if p == "/drm.m3u8":
             x = b"#EXTM3U\n#EXT-X-KEY:METHOD=SAMPLE-AES,URI=\"skd://key\",KEYFORMAT=\"com.apple.streamingkeydelivery\"\n#EXTINF:4,\nseg.ts\n"
             self.send_response(200); self.send_header("Content-Length", str(len(x))); self.end_headers(); self.wfile.write(x)
@@ -345,6 +353,51 @@ class StreamEngine(unittest.TestCase):
         r.close()
         streams.cleanup(tmp)
         self.assertFalse(tmp.exists())
+
+    def _ranges(self, path):
+        return [c[2].get("Range") for c in S.calls if c[0] == path]
+
+    def test_file_crosses_the_network_once(self):
+        S.calls.clear(); S.served = 0
+        tmp = TMP / "run_once"
+        r = streams.StreamRemote(f"{B}/private/v.mp4", self.cfg, tmp, headers={"Authorization": f"Bearer {SECRET}"})
+        r.probe(); r.fetch_audio()
+        self.assertTrue(r.local_copy)
+        after_analysis = S.served
+        r.fetch_section(10, 15, "a"); r.fetch_section(20, 26, "b")
+        size = VIDEO.stat().st_size
+        self.assertEqual(S.served, after_analysis, "sections come from the temporary copy, not the network")
+        self.assertLessEqual(S.served, size + 65536)
+        self.assertEqual(r.network_bytes, S.served)
+        rngs = self._ranges("/private/v.mp4")
+        self.assertTrue(rngs and all(re.fullmatch(r"bytes=\d+-\d+", x or "") for x in rngs),
+                        f"every request to the host is a bounded range: {rngs}")
+        r.close()
+        self.assertFalse((tmp / ".source_cache").exists(), "the temporary copy is deleted on close")
+        streams.cleanup(tmp)
+
+    def test_without_local_copy_reads_are_bounded_windows(self):
+        S.calls.clear(); S.served = 0
+        cfg = {**self.cfg, "stream": {**self.cfg["stream"], "cache_max_gb": 0}}
+        r = streams.StreamRemote(f"{B}/media/v.mp4", cfg, TMP / "run_nocache")
+        r.probe()
+        sec = r.fetch_section(10, 15, "s")
+        self.assertFalse(r.local_copy)
+        self.assertGreater(sec.stat().st_size, 0)
+        for x in self._ranges("/media/v.mp4"):
+            a, b = map(int, re.fullmatch(r"bytes=(\d+)-(\d+)", x).groups())
+            self.assertLessEqual(b - a + 1, streams.WINDOW_MAX_NOCACHE)
+        r.close(); streams.cleanup(TMP / "run_nocache")
+
+    def test_redirect_to_another_host_drops_the_token(self):
+        S.calls.clear()
+        r = streams.StreamRemote(f"{B}/redir/v.mp4", self.cfg, TMP / "run_redir", headers={"Authorization": f"Bearer {SECRET}"})
+        info = r.probe()
+        self.assertAlmostEqual(info["duration"], 30, delta=0.5)
+        opened = [c for c in S.calls if c[0] == "/open/v.mp4"]
+        self.assertTrue(opened)
+        self.assertFalse(any("Authorization" in c[2] for c in opened), "credentials stay with the original host")
+        r.close(); streams.cleanup(TMP / "run_redir")
 
     def test_wrong_or_missing_token_is_refused_not_bypassed(self):
         r = streams.StreamRemote(f"{B}/private/v.mp4", self.cfg, TMP / "run2", headers={"Authorization": "Bearer wrong"})

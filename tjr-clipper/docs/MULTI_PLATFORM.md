@@ -7,7 +7,7 @@ The Kick pipeline (`./daily.sh`, 3 Reels a day from kick.com/tjr) is unchanged. 
 | Campaigns | `campaigns/<id>.json` | One file per creator campaign: sources, permission evidence, creator-country eligibility, payout, audience, hashtags, watermark, clip length, budget, expiry. Add a creator by adding a file; no code. |
 | Publishing accounts | `campaigns/accounts.json` | Which YouTube/Instagram account posts which campaigns, 3–5 a day each. |
 | Source adapters | `clipper/adapters/` | Kick (existing path), YouTube Data API, Twitch Helix, Google Drive, approved direct URLs/feeds, campaign footage libraries. |
-| Stream engine | `clipper/streams.py` | FFmpeg reads authorised media over HTTP: a small chunked analysis copy, then only the chosen sections at full quality. Temp files are deleted after each run. |
+| Stream engine | `clipper/streams.py` | FFmpeg reads authorised media over HTTP through a local proxy that asks for bounded byte ranges. It makes a small chunked analysis copy. Every byte fetched is kept in a temporary copy, so the file crosses the network once, and the full-quality sections are cut from that copy. That copy needs disk space equal to the file. Above `stream.cache_max_gb` (6 GB) it is skipped, and the sections are fetched again by range. Temp files are deleted after each run. |
 | Hub | `./hub.sh` | discover → link authorised media → clip → review queue. |
 | Vault | `./vault.sh`, dashboard | Review, schedule (US/UK hours, daylight-saving aware), publish (only in the mode you choose), submissions, earnings. |
 
@@ -138,7 +138,7 @@ There is no public clipper API, so submissions stay assisted. When a post goes l
 ## Tests
 
 ```bash
-.venv/bin/python -m unittest discover -s tests -q          # 76 tests, local fakes, ~10 s
+.venv/bin/python -m unittest discover -s tests -q          # unit suite: local fakes only, ~10 s
 .venv/bin/python tests/integration_hub.py --footage FILE    # real pipeline end to end on real footage (few minutes)
 ```
 

@@ -176,6 +176,8 @@ def main() -> int:
         "acquisition": run.get("acquisition"), "temp_left": leftovers,
         "validation": run["validation"]["evidence"]}
     assert not leftovers, leftovers
+    assert STATS["bytes"] <= footage.stat().st_size * 1.05 + 2e6, \
+        f"{STATS['bytes'] / 1e6:.1f} MB fetched for a {footage.stat().st_size / 1e6:.1f} MB file: read more than once"
 
     # 6. vault: review queue -> approve -> schedule -> simulated day -> dashboard JSON
     clips = db.clips("pending_review")

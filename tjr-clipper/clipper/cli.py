@@ -464,8 +464,15 @@ def main(argv: list[str] | None = None) -> int:
     # 6. Verify exports, then delete temporary downloads (finished clips + captions are kept)
     new_ok = all(_verified(root / "finished_clips" / m["filename"], m["duration"]) for m in made)
     if remote:
-        acq["downloaded_mb"] = round(remote.downloaded_bytes / 1e6, 1)
+        net = getattr(remote, "network_bytes", None)
+        acq["downloaded_mb"] = round((remote.downloaded_bytes if net is None else net) / 1e6, 1)
         acq["full_quality_size_mb"] = full_size_estimate(remote.info, cfg)
+        if net is not None:  # stream engine: what crossed the network, measured at the local proxy
+            acq["source_file_mb"] = round(remote.info["size"] / 1e6, 1) if remote.info.get("size") else None
+            acq["temp_files_mb"] = round(remote.downloaded_bytes / 1e6, 1)
+            if getattr(remote, "local_copy", False) and not full_video:
+                acq["mode"] = ("streamed: chunked analysis copy; the full-quality sections were cut from the "
+                               "temporary copy of the bytes already fetched (the file crossed the network once)")
     if remote is not None and hasattr(remote, "close"):
         remote.close()
     for p in list((root / "work").glob(f"{vid}_*.ass")) + [root / "work" / "_cover_src.png"]:

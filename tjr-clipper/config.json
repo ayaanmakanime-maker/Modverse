@@ -252,9 +252,12 @@
     }
   },
   "stream": {
-    "_comment": "Streaming acquisition for Twitch/Drive/direct/library sources: analysis audio is pulled in chunks, only chosen sections are fetched at full quality, temp files are deleted after each run.",
+    "_comment": "Streaming acquisition for Twitch/Drive/direct/library sources: the analysis copy is made in chunks, the file crosses the network once (bytes fetched are kept in a temporary copy, used for the full-quality sections), and temp files are deleted after each run.",
     "chunk_seconds": 600,
-    "retries": 3
+    "retries": 3,
+    "cache_max_gb": 6,
+    "cache_min_free_gb": 2,
+    "_cache_note": "Files above cache_max_gb, or when less than cache_min_free_gb would stay free, are not copied: the sections are then fetched again in bounded ranges (more network, less disk)."
   },
   "hub": {
     "_comment": "Multi-platform hub (./hub.sh). Discovery uses official APIs within these daily budgets; each processed item yields up to clips_per_item clips for your review.",
