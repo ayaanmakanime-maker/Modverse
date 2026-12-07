@@ -112,6 +112,7 @@ def analyze(clip: Path, sample_every: int = 6) -> dict:
     W, H = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
     det = FaceDetector()
     cuts, samples, prev_hist, prev_gray, i = [0], [], None, None, 0
+    action: list[tuple[int, float, float]] = []  # (frame, x of the on-screen action, energy) for no-face crops
     stills: list[tuple[int, np.ndarray]] = []
     total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT)) or 1
     still_every = max(sample_every, total // 24)
@@ -140,10 +141,15 @@ def analyze(clip: Path, sample_every: int = 6) -> dict:
                     motion = float(np.mean(np.abs(gray[y0:y1, x0:x1] - prev_gray[y0:y1, x0:x1]))) if x1 > x0 and y1 > y0 else 0.0
                 faces.append((*f, motion))
             samples.append((i, faces))
+            if prev_gray is not None and cuts[-1] < i - sample_every:
+                col = np.abs(gray - prev_gray).mean(axis=0)
+                tot = float(col.sum())
+                if tot > 0:
+                    action.append((i, float((col * np.arange(len(col))).sum() / tot) / gs, tot / len(col)))
             prev_gray = gray
         i += 1
     cap.release()
-    return {"W": W, "H": H, "frames": i, "cuts": cuts, "samples": samples, "stills": stills}
+    return {"W": W, "H": H, "frames": i, "cuts": cuts, "samples": samples, "stills": stills, "action": action}
 
 
 def _pick_subject(samples, cuts, W, H):
@@ -366,6 +372,8 @@ def plan(analysis: dict, seg_bounds: list[int], ecfg: dict, out_w: int = 1080, o
         else:
             cw = min(W, H * out_w / out_h)
             frames.append(("center", ((W - cw) / 2, 0.0, cw, cw * out_h / out_w)))
+    if ecfg.get("no_face_layout") == "motion_crop" and analysis.get("action"):
+        frames = _motion_crop(frames, analysis, W, H, out_w, out_h)
     layouts = sorted({s["layout"] for s in scenes})
     punch_frames = [f for f in punch_frames if f < n and frames[f][0] == "track" and zoom_amt > 1.0]
     return {
@@ -384,6 +392,30 @@ def plan(analysis: dict, seg_bounds: list[int], ecfg: dict, out_w: int = 1080, o
         "screen": geo,
         "reaction_punches": int(len(ecfg.get("reaction_frames", []))) if ecfg.get("screen_punch") else 0,
     }
+
+
+def _motion_crop(frames: list, analysis: dict, W: int, H: int, out_w: int, out_h: int) -> list:
+    """Gameplay without a facecam: follow where the action is (frame-difference centroid) with a
+    slow, dead-zoned 9:16 crop instead of letterboxing. Only frames that had no face are changed."""
+    act = analysis["action"]
+    n = len(frames)
+    xs = np.interp(np.arange(n), [a[0] for a in act], [a[1] for a in act]) if len(act) > 1 else np.full(n, W / 2)
+    en = np.interp(np.arange(n), [a[0] for a in act], [a[2] for a in act]) if len(act) > 1 else np.zeros(n)
+    cw = min(W, H * out_w / out_h)
+    cuts = set(analysis.get("cuts") or [])
+    out, cx = [], W / 2
+    for i, f in enumerate(frames):
+        if f[0] not in ("center",) and not (f[0] == "screen" and f[1] is None):
+            out.append(f)
+            continue
+        if i in cuts:
+            cx = xs[i]  # new shot: jump straight to its action
+        target = xs[i] if en[i] > 1.5 else cx  # still frames: hold position
+        if abs(target - cx) > cw * 0.12:  # dead zone: ignore small jitter
+            cx += (target - cx) * 0.06
+        x0 = float(np.clip(cx - cw / 2, 0, W - cw))
+        out.append(("center", (x0, 0.0, cw, cw * out_h / out_w)))
+    return out
 
 
 def compose(frame: np.ndarray, instr, out_w: int = 1080, out_h: int = 1920) -> np.ndarray:

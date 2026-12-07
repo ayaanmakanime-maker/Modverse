@@ -56,6 +56,25 @@ def _esc(p: Path) -> str:
     return str(p).replace("\\", "\\\\").replace("'", "\\'").replace(":", "\\:")
 
 
+WM_POS = {"top-right": ("W-w-40", "70"), "top-left": ("40", "70"), "bottom-right": ("W-w-40", "H-h-300"),
+          "bottom-left": ("40", "H-h-300")}
+
+
+def watermark_input(cfg: dict) -> dict | None:
+    """A watermark only when the campaign requires one, and only its own file (never a generated logo)."""
+    wm = (cfg.get("campaign") or {}).get("watermark")
+    if not wm or not wm.get("file"):
+        return None
+    f = Path(wm["file"]).expanduser()
+    if not f.is_absolute():
+        from .util import TOOL_DIR
+        f = TOOL_DIR / f
+    if not f.exists():
+        raise FileNotFoundError(f"campaign watermark file not found: {f}")
+    x, y = WM_POS.get(wm.get("position", "top-right"), WM_POS["top-right"])
+    return {"file": str(f), "width": int(wm.get("width", 180)), "opacity": float(wm.get("opacity", 0.85)), "x": x, "y": y}
+
+
 def render_clip(source: Path, edit: dict, work: Path, out_mp4: Path, thumb: Path, cfg: dict,
                 index: int = 0) -> dict:
     v, scfg, ecfg = cfg["video"], cfg["subtitles"], cfg["edit"]
@@ -113,9 +132,16 @@ def render_clip(source: Path, edit: dict, work: Path, out_mp4: Path, thumb: Path
         cfg, voice, n / fps, [f / fps for f in fplan["punch_frames"]], index, first_input=2,
         mood=edit.get("mood"), music_start=float(co.get("duration", 0.0)),
         transitions=[float(co["duration"])] if co else [])
+    vgraph = f"[0:v]{sub_filter},format=yuv420p[v]"
+    wm = watermark_input(cfg)
+    if wm:
+        k = 2 + sum(1 for x in extra_in if x == "-i")
+        extra_in = [*extra_in, "-i", wm["file"]]
+        vgraph = (f"[0:v]{sub_filter}[vs];[{k}:v]format=rgba,scale={wm['width']}:-1,colorchannelmixer=aa={wm['opacity']}[wm];"
+                  f"[vs][wm]overlay={wm['x']}:{wm['y']},format=yuv420p[v]")
     cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{OW}x{OH}",
            "-r", str(fps), "-i", "-", "-i", str(inter), *extra_in,
-           "-filter_complex", f"[0:v]{sub_filter},format=yuv420p[v];{audio_graph}", "-map", "[v]", "-map", "[a]",
+           "-filter_complex", f"{vgraph};{audio_graph}", "-map", "[v]", "-map", "[a]",
            "-t", f"{n / fps:.3f}", "-c:v", "libx264", "-preset", v["preset"], "-crf", str(v["crf"]),
            "-profile:v", "high", "-level", "4.1", "-r", str(fps), "-g", str(fps * 2),
            "-c:a", "aac", "-b:a", v["audio_bitrate"], "-ar", "48000", "-ac", "2",

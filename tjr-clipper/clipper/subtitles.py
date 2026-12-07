@@ -2,7 +2,7 @@
 
 Short phrases, white Montserrat Bold with a black outline, one muted-yellow
 emphasis word at most per phrase, kept inside Instagram's safe area and below
-the face. No animation, no flashing.
+the face. Phrases ease in (subtitles.animate = "pop", 90 ms; "none" turns it off); never flashing.
 """
 from __future__ import annotations
 
@@ -162,7 +162,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 parts.append(d)
         text = " ".join(parts)
         y = int(y_for_time((start + end) / 2))
-        lines.append(f"Dialogue: 0,{t(start)},{t(end)},Cap,,0,0,0,,{{\\an5\\pos({out_w // 2},{y})}}{text}")
+        anim = ""
+        if scfg.get("animate", "pop") == "pop":  # each phrase eases in: 92% -> 100% over 90 ms, short fade; no flashing
+            anim = "\\fad(60,0)\\fscx92\\fscy92\\t(0,90,\\fscx100\\fscy100)"
+        lines.append(f"Dialogue: 0,{t(start)},{t(end)},Cap,,0,0,0,,{{\\an5\\pos({out_w // 2},{y}){anim}}}{text}")
         shown.append(" ".join(_display(w["w"]) for w in ch))
     if headline:
         # A long headline would need 3 lines and spill onto the chart below the band: set it a size

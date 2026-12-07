@@ -51,13 +51,15 @@ def terms(text: str) -> dict:
     return t
 
 
-def check(root: Path) -> dict:
-    snap_path = root / "reports" / "_campaign_rules.json"
+def check(root: Path, url: str | None = None, key: str = "_campaign_rules") -> dict:
+    """Re-read a campaign's rules page (TJR's by default). `key` names its snapshot file."""
+    url = url or RULES_URL
+    snap_path = root / "reports" / f"{key}.json"
     prev = read_json(snap_path) if snap_path.exists() else None
-    res = {"url": RULES_URL, "checked_at": time.strftime("%Y-%m-%d %H:%M"), "fetched": False,
+    res = {"url": url, "checked_at": time.strftime("%Y-%m-%d %H:%M"), "fetched": False,
            "changed": False, "ai_sentences": [], "assisted_restricted": False}
     try:
-        req = urllib.request.Request(RULES_URL, headers={"User-Agent": "Mozilla/5.0 (rules check)"})
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (rules check)"})
         with urllib.request.urlopen(req, timeout=20) as r:
             text = _page_text(r.read().decode("utf-8", "ignore"))
         res["fetched"] = True

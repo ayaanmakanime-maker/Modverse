@@ -14,7 +14,7 @@ import sys
 import time
 from pathlib import Path
 
-from . import acquire, captions, deps, highlights, llm, qc, report, rules, screen, sources, story, hooks
+from . import acquire, campaigns, captions, deps, highlights, llm, qc, report, rules, screen, signals, sources, story, streams, hooks
 from .audio import mood_of
 from .render import render_clip
 from .transcribe import extract_audio, transcribe
@@ -123,10 +123,26 @@ def main(argv: list[str] | None = None) -> int:
                     help="With --source-file: you confirm the file comes from the URL's authorized TJR account")
     ap.add_argument("--test-footage", action="store_true",
                     help="Pipeline test on non-TJR footage. Outputs are marked TEST ONLY and must not be posted")
+    ap.add_argument("--campaign", help="Campaign id (campaigns/<id>.json): its sources, captions, durations, watermark")
+    ap.add_argument("--media-url", help="Authorised media to stream with FFmpeg (from a source adapter); the URL "
+                                        "argument is then just the page link shown in reports")
+    ap.add_argument("--title", help="Source title (stream mode)")
+    ap.add_argument("--item-uid", help=argparse.SUPPRESS)  # hub: discovery record this run belongs to
+    ap.add_argument("--evidence", help=argparse.SUPPRESS)  # hub: why this media is authorised
+    ap.add_argument("--hints", help=argparse.SUPPRESS)     # hub: JSON engagement hints [{t, weight, why}]
     a = ap.parse_args(argv)
 
     cfg = load_config(a.config)
-    platform = sources.platform_of(a.url)
+    camp = None
+    if a.campaign:
+        try:
+            camp = campaigns.get(a.campaign)
+        except campaigns.CampaignError as e:
+            sys.exit(str(e))
+        cfg = campaigns.overlay(cfg, camp)
+    if a.media_url and not (camp or a.test_footage):
+        sys.exit("--media-url needs --campaign (whose permission covers this source) or --test-footage")
+    platform = "stream" if a.media_url else sources.platform_of(a.url)
     deps.ensure(need_youtube_js=(platform == "youtube" and not a.source_file))
     for b in ("ffmpeg", "ffprobe"):
         require_binary(b)
@@ -135,9 +151,14 @@ def main(argv: list[str] | None = None) -> int:
     t0 = time.time()
 
     # 0. Campaign rules: re-read every run; assisted steps only while the campaign allows them
-    rules_now = rules.check(root)
+    rules_url = (camp or {}).get("rules_url") or rules.RULES_URL
+    rules_now = rules.check(root, url=rules_url, key=campaigns.rules_key(camp) if camp else "_campaign_rules")
+    if camp and not a.test_footage:
+        elig = campaigns.eligibility(camp, rules_snapshot=rules_now)
+        if not elig["process"]:
+            sys.exit(f"Campaign '{camp['id']}' can't be processed right now: {'; '.join(elig['reasons'])}")
     if rules_now.get("changed"):
-        log("WARNING: the campaign rules page changed since your last run. Re-read https://reachclipping.com/TJR")
+        log(f"WARNING: the campaign rules page changed since your last run. Re-read {rules_url}")
     if rules_now.get("assisted_restricted"):
         log("The campaign page now restricts AI tools/editing -> switching to manual mode (no transcription, "
             "auto-selection, tracking or auto-subtitles).")
@@ -148,11 +169,18 @@ def main(argv: list[str] | None = None) -> int:
         log(f"Couldn't reach the campaign rules page ({rules_now.get('error', '')}). "
             + rules_now.get("note", "Proceeding with the last known rules."))
 
-    # 1. Authorization from the URL
-    val = sources.validate(a.url, cfg)
+    # 1. Authorization from the URL (stream mode: the campaign's confirmed permission + the adapter's evidence)
+    if a.media_url:
+        val = {"authorized": True, "platform": "stream", "channel": None,
+               "evidence": [f"campaign {camp['id']}: {camp['permission']['evidence'][:200]}" if camp else "test run"]
+               + ([a.evidence] if a.evidence else [])}
+    else:
+        val = sources.validate(a.url, cfg)
     if a.test_footage:
         val = {"authorized": False, "platform": "test", "channel": None,
                "evidence": ["TEST FOOTAGE: not a TJR source; outputs must not be posted"]}
+    elif platform == "stream":
+        pass
     elif platform == "unknown":
         sys.exit("Rejected: not a YouTube, Kick, Instagram or TikTok URL from an authorized TJR account.")
     elif not val["authorized"] and (platform == "youtube" or val.get("other_account")):
@@ -175,6 +203,23 @@ def main(argv: list[str] | None = None) -> int:
             src, meta = sources.acquire(a.url, root, cfg, a.source_file)
             full_video = audio_src = src
             duration = media_duration(src)
+        elif a.media_url:
+            remote = streams.StreamRemote(a.media_url, cfg, tmp, headers=streams.headers_from_env(), title=a.title,
+                                          item_id=(a.item_uid or "").split(":")[-1] or None,
+                                          evidence=a.evidence or "")
+            remote.probe()
+            val["evidence"] += remote.permission_check()
+            meta = remote.meta()
+            duration = float(meta.get("duration") or 0)
+            log(f"Permitted: {'; '.join(val['evidence'])}")
+            if 0 < duration < cfg["highlights"].get("min_duration", 18):
+                sys.exit(f"Source is only {duration:.0f}s long: shorter than this campaign's minimum clip length.")
+            if duration and duration <= cfg["download"].get("full_download_under", 240):
+                full_video = audio_src = remote.fetch_full()
+                acq["mode"] = "streamed: short source fetched once"
+            else:
+                audio_src = remote.fetch_audio()
+                acq["mode"] = "streamed: chunked analysis copy, then only the chosen sections at full quality"
         else:
             remote = acquire.Remote(a.url, cfg, tmp)
             info = remote.probe()
@@ -199,6 +244,8 @@ def main(argv: list[str] | None = None) -> int:
                 audio_src = remote.fetch_audio()
                 acq["mode"] = "audio-first, then only the chosen sections at full quality"
     except sources.SourceError as e:
+        if remote is not None and hasattr(remote, "close"):
+            remote.close()
         shutil.rmtree(tmp, ignore_errors=True)
         sys.exit(str(e))
     vid = slugify(str(meta.get("id") or Path(audio_src).stem), 30)
@@ -267,6 +314,13 @@ def main(argv: list[str] | None = None) -> int:
             cands = sorted(top, key=lambda c: c["score"], reverse=True) + cands
         else:
             log("Ollama not running: using heuristic scoring only")
+        if (cfg.get("signals") or {}).get("enabled", True):
+            hints = read_json(Path(a.hints)) if a.hints else []
+            motion, scenes = signals.visual_tracks(audio_src)
+            tracks = signals.Tracks(audio, words, duration, scenes, motion, hints)
+            cands = signals.rank(cands, tracks, cfg)
+            log(f"Ranked by predicted engagement (audio, moment type, {len(scenes)} scene changes"
+                + (f", {len(hints)} viewer hints" if hints else "") + ")")
         pool = highlights.pick(cands, max_clips * 3, previous)
 
     # 5. Fetch only what's needed, edit, render, check
@@ -340,6 +394,14 @@ def main(argv: list[str] | None = None) -> int:
                 full_video = remote.fetch_full()
                 acq["mode"] += " (fell back to a full download)"
                 clip_src, shift, align_conf = full_video, 0.0, None
+        if (cfg.get("signals") or {}).get("face_activity", True) and clip_src is not None and c.get("signals") is not None:
+            try:
+                fa = signals.face_activity(clip_src)
+                c["signals"]["face"] = fa
+                if c.get("predicted") is not None:
+                    c["predicted"] = round(min(100.0, c["predicted"] + 4 * fa["expressiveness"] + 2 * fa["head_motion"]), 1)
+            except Exception as e:  # a signal, never a reason to fail the clip
+                log(f"  (face activity unavailable: {str(e)[:80]})")
         edit["mood"] = c.get("mood") or mood_of(c["text"], c["topic"])
         edit["category"] = c.get("category")
         if not c.get("hooks") and "i" in c and cfg.get("hooks", {}).get("enabled", True):
@@ -392,6 +454,8 @@ def main(argv: list[str] | None = None) -> int:
             "source_alignment": None if align_conf is None else round(align_conf, 3),
             "compliance": "Automated checks passed - needs your review" if qres["status"].startswith("READY") else qres["status"],
             "llm": c.get("llm"),
+            "predicted": c.get("predicted"), "signals": c.get("signals"),
+            "campaign": camp["id"] if camp else "tjr", "item_uid": a.item_uid,
         }
         made.append(entry)
         others.append({"s": c["s"], "e": c["e"], "text": c["text"], "filename": mp4.name})
@@ -402,6 +466,8 @@ def main(argv: list[str] | None = None) -> int:
     if remote:
         acq["downloaded_mb"] = round(remote.downloaded_bytes / 1e6, 1)
         acq["full_quality_size_mb"] = full_size_estimate(remote.info, cfg)
+    if remote is not None and hasattr(remote, "close"):
+        remote.close()
     for p in list((root / "work").glob(f"{vid}_*.ass")) + [root / "work" / "_cover_src.png"]:
         p.unlink(missing_ok=True)
     if remote and new_ok and not a.keep_temp:
@@ -424,6 +490,7 @@ def main(argv: list[str] | None = None) -> int:
         "campaign_ai_rules": rules_now.get("ai_sentences", []),
         "assisted_features": feats, "organizer_confirmed_ai_assist": cfg.get("organizer_confirmed_ai_assist", False),
         "acquisition": acq, "test_footage": a.test_footage,
+        "campaign": camp["id"] if camp else "tjr", "item_uid": a.item_uid,
         "stats": {"candidates": len(cands), "target_clips": max_clips, "source_minutes": round(duration / 60, 1),
                   "seconds": round(time.time() - t0)},
         "clips": made, "skipped": skipped,

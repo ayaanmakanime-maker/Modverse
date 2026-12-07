@@ -71,22 +71,28 @@ def _quote(text: str, words_hint: list[str], avoid: str = "") -> str:
     return pick[0].upper() + pick[1:] if pick else pick
 
 
-def source_line(title: str | None) -> str:
+def creator_of(cfg: dict | None) -> str:
+    return (((cfg or {}).get("campaign") or {}).get("creator") or {}).get("name") or "TJR"
+
+
+def source_line(title: str | None, creator: str = "TJR") -> str:
     """Neutral, always-accurate description from the source's own title."""
     if not title:
-        return "From TJR."
+        return f"From {creator}."
     t = title.strip()
     if t.isupper():
         t = t.title()
     t = re.sub(r"\bTjr\b", "TJR", t)
     kind = "stream" if re.search(r"\blive\b|stream", t, re.I) else "video"
-    return f"From TJR's {kind} \u201c{t}\u201d."
+    return f"From {creator}'s {kind} \u201c{t}\u201d."
 
 
 def build(clip: dict, index: int, cfg: dict, llm_line: str | None = None, music_credit: str | None = None,
           source_title: str | None = None) -> dict:
     c = cfg["caption"]
     topic = clip["topic"]
+    who = creator_of(cfg)
+    tjr = who == "TJR"
     # The headline is a title written for viewers ("TJR Begs the Nasdaq to Drop... Live"), so it
     # opens the caption; his own words follow only as a whole, verbatim sentence.
     headline = (clip.get("headline") or "").strip()
@@ -94,35 +100,46 @@ def build(clip: dict, index: int, cfg: dict, llm_line: str | None = None, music_
     q = _quote(clip["text"], [], avoid=head)
     quoted = f"\u201c{q}\u201d" if q else ""
     strong = clip.get("topic_hits", 0) >= 3 and topic in TOPIC_LINES
-    desc = llm_line or (TOPIC_LINES[topic] if strong else source_line(source_title))
+    desc = llm_line or (TOPIC_LINES[topic] if strong and tjr else source_line(source_title, who))
     if headline and headline[:1] not in "\u201c\"":
         opener = headline
-        desc = (f"{quoted}\n" if quoted else "") + source_line(source_title)
+        desc = (f"{quoted}\n" if quoted else "") + source_line(source_title, who)
     elif headline:  # an older quote headline: show it once, with a different sentence as the opener
-        opener = quoted or "TJR, unfiltered."
+        opener = quoted or f"{who}, unfiltered."
         h = headline.rstrip(".")
         end = "" if h.endswith(("?", "!", "\u201d", '"')) else "."
-        desc = f"{h}{end}\n{source_line(source_title)}"
+        desc = f"{h}{end}\n{source_line(source_title, who)}"
     else:
-        opener = quoted or "TJR, unfiltered."
+        opener = quoted or f"{who}, unfiltered."
     cta = CTAS[index % len(CTAS)]
-    tags = [c["required_hashtag"]] + TOPIC_TAGS.get(topic, TOPIC_TAGS["trading talk"])[:4]
+    if tjr:
+        tags = [c["required_hashtag"]] + TOPIC_TAGS.get(topic, TOPIC_TAGS["trading talk"])[:4]
+    else:  # another creator: the campaign's own required + topical hashtags, never trading tags
+        pool = ((cfg.get("campaign") or {}).get("caption") or {}).get("hashtags") or GENERIC_TAGS
+        req = [c["required_hashtag"]] + list(c.get("extra_required_hashtags") or [])
+        tags = req + [t for t in pool if t.lower() not in {r.lower() for r in req}][:4]
     music = f"\n\U0001F3B5 {music_credit}" if music_credit else ""
     body = (f"{opener}\n\n{desc}\n\n{cta}\n\n\U0001F3A5 {c['credit']}{music}\n{c['disclosure']}\n\n" + " ".join(tags))
     return {"caption": body, "hashtags": tags, "checks": check(body, cfg)}
 
 
+GENERIC_TAGS = ["#streamhighlights", "#streamer", "#clips", "#reels"]
+
+
 def check(caption: str, cfg: dict) -> dict:
     req = cfg["caption"]["required_hashtag"]
     issues = []
-    if req.lower() not in [t.lower() for t in re.findall(r"#\w+", caption)]:
-        issues.append(f"missing {req}")
+    present = [t.lower() for t in re.findall(r"#\w+", caption)]
+    for r in [req] + list(cfg["caption"].get("extra_required_hashtags") or []):
+        if r.lower() not in present:
+            issues.append(f"missing {r}")
     if JAPANESE_RE.search(caption):
         issues.append("contains Japanese characters")
     for p in BANNED:
         if re.search(p, caption, re.I):
             issues.append(f"risky claim: '{p}'")
-    extra = [t for t in re.findall(r"#\w+", caption) if t.lower() not in (req.lower(), "#ad")]
+    reqs = {x.lower() for x in [req] + list(cfg["caption"].get("extra_required_hashtags") or [])}
+    extra = [t for t in re.findall(r"#\w+", caption) if t.lower() not in reqs | {"#ad"}]
     if not 3 <= len(extra) <= 5:
         issues.append(f"{len(extra)} extra hashtags (want 3-5)")
     if cfg["caption"]["credit"].lower() not in caption.lower():

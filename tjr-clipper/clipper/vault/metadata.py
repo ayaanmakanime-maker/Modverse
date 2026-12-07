@@ -69,7 +69,54 @@ def _pick_headline(clip: dict, taken: list[str]) -> str:
     return opts[0] + f" ({clip.get('source_date') or 'live'})"
 
 
+def _campaign(cfg: dict) -> dict | None:
+    """The campaign this clip belongs to, unless it is TJR's (whose wording stays as it was)."""
+    c = cfg.get("campaign")
+    return c if c and c.get("id") != "tjr" else None
+
+
+def _required(cfg: dict) -> list[str]:
+    cc = cfg["caption"]
+    return [cc["required_hashtag"]] + list(cc.get("extra_required_hashtags") or [])
+
+
+def build_generic(clip: dict, cfg: dict, existing: list[dict]) -> dict:
+    """Metadata for another creator's campaign: its creator name, credit, disclosure and hashtags."""
+    c, cc = cfg["campaign"], cfg["caption"]
+    who = captions.creator_of(cfg)
+    req = _required(cfg)
+    others = [e for e in existing if e.get("id") != clip.get("id") and e.get("status") != "rejected"]
+    suffix = " " + " ".join(req) + " #shorts"
+    taken = [(e.get("yt_title") or "").replace(suffix, "") for e in others]
+    hooks_ = clip.get("hooks") or []
+    opts = ([clip["headline"]] if clip.get("headline") else []) + \
+        [h["text"] for h in hooks_ if h.get("source") != "quote"] + [f"{who}: a moment from the stream"]
+    head = next((o for o in opts if all(_sim(o, t) < 0.85 for t in taken)),
+                opts[0] + f" ({clip.get('source_date') or 'live'})").strip("\u201c\u201d\"")
+    title = head + suffix
+    if len(title) > 100:
+        title = head[:100 - len(suffix) - 1].rsplit(" ", 1)[0] + suffix
+    q = captions._quote(clip.get("text") or "", [])
+    quote = f"\u201c{q}\u201d" if q and _sim(q, head) < 0.85 else ""
+    src = captions.source_line(clip.get("source_title"), who)
+    disclosure = cc.get("disclosure") or f"Paid clipping content: I'm compensated through a {who} clipping campaign. #ad"
+    if "#ad" not in disclosure.lower():
+        disclosure += " #ad"
+    pool = (c.get("caption") or {}).get("hashtags") or captions.GENERIC_TAGS
+    extra = [t for t in pool if t.lower() not in {r.lower() for r in req}][:3]
+    credit = cc.get("credit") or who
+    description = "\n".join([head, "", *( [quote] if quote else []), src, "",
+                             f"Credit: {credit}", disclosure, "", " ".join(req + extra + ["#shorts"])])
+    tags = [who, f"{who} clips", f"{who} highlights"] + [t.lstrip("#") for t in extra] + [f"tjrvault-{clip.get('id', '')}"]
+    ig = "\n".join([head, "", *( [quote] if quote else []), src, "",
+                    f"Credit: {credit}", disclosure, "", " ".join(req + extra)])
+    return {"yt_title": title, "yt_description": description, "yt_tags": tags, "ig_caption": ig,
+            "check": captions.check(ig, cfg), "headline_used": head}
+
+
 def build(clip: dict, cfg: dict, existing: list[dict]) -> dict:
+    if _campaign(cfg):
+        return build_generic(clip, cfg, existing)
     cat = clip.get("category") or "education"
     cc = cfg["caption"]
     # rejected clips are never posted, so their wording is free to reuse
@@ -118,8 +165,10 @@ def validate(meta: dict, cfg: dict) -> list[str]:
     """Hard rules checked again right before publishing (an edited caption must still comply)."""
     issues = list(captions.check(meta["ig_caption"], cfg)["issues"])
     for field in ("yt_title", "yt_description"):
-        if "#tjr" not in meta[field].lower():
-            issues.append(f"{field} missing #TJR")
+        present = [t.lower() for t in re.findall(r"#\w+", meta[field])]
+        for tag in _required(cfg):
+            if tag.lower() not in present:
+                issues.append(f"{field} missing {tag}")
         if captions.JAPANESE_RE.search(meta[field]):
             issues.append(f"{field} contains Japanese characters")
     if "#ad" not in meta["yt_description"].lower():

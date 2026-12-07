@@ -1,0 +1,52 @@
+{
+  "id": "tjr",
+  "name": "TJR $100,000 Clipping Campaign",
+  "enabled": true,
+  "creator": {"name": "TJR", "credit": "@tjr", "credit_line": "TJR (kick.com/tjr, @TJRTrades)"},
+  "rules_url": "https://reachclipping.com/TJR",
+  "submit_url": "https://contentrewards.com/c/campaigns/a2730f07-3202-4e24-8b92-9d7a34e29383",
+  "permission": {
+    "confirmed": true,
+    "evidence": "reachclipping.com/TJR: 'CONTENT TO CLIP: YouTube @TJRTrades & @TRichesTrades, Kick kick.com/tjr, Instagram @tjr' and 'Content may be sourced from any video/stream/clip featuring TJR.'",
+    "checked_on": "2026-12-07"
+  },
+  "creator_eligibility": {
+    "countries": ["worldwide"],
+    "confirmed": true,
+    "evidence": "The campaign page states no creator-country restriction (checked 2026-12-07); only the audience is restricted."
+  },
+  "sources": [
+    {"platform": "kick", "channel": "tjr", "enabled": true, "pipeline": "daily",
+     "note": "Handled by the existing daily runner (./daily.sh): discovery, gambling filter, 3 Reels a day."},
+    {"platform": "youtube", "channel": "@TJRTrades", "enabled": true, "media": "campaign_library",
+     "note": "Discovery via the YouTube Data API. Video files come only from an authorised library (see docs/MULTI_PLATFORM.md)."},
+    {"platform": "youtube", "channel": "@TRichesTrades", "enabled": true, "media": "campaign_library"}
+  ],
+  "approved_sources": {
+    "youtube_handles": ["@tjrtrades", "@trichestrades"],
+    "kick_channels": ["tjr"],
+    "instagram_users": ["tjr"],
+    "tiktok_users": ["tylerjrichez"],
+    "twitch_logins": [],
+    "drive_folders": [],
+    "direct_hosts": []
+  },
+  "publish_platforms": ["instagram", "youtube", "tiktok"],
+  "payout": {"rate_per_1k_usd": 0.65, "min_payout_usd": 3.25, "max_payout_usd": 500, "min_views": 5000},
+  "audience": {"eligible_countries": ["US", "CA", "AU", "GB", "NZ"], "min_share": 0.5, "worldwide": false},
+  "caption": {
+    "required_hashtags": ["#TJR"],
+    "credit": "@tjr",
+    "disclosure": "Paid clip: I'm compensated through a TJR clipping campaign. #ad",
+    "banned": ["japanese"]
+  },
+  "watermark": null,
+  "logos_allowed": false,
+  "duration": {"min": 18, "max": 60},
+  "budget": {"total_usd": 100000, "remaining_usd": null, "as_of": "2026-12-07",
+             "note": "The page shows the total only. Enter the remaining budget when Content Rewards shows it."},
+  "expires": null,
+  "submit_within_minutes": 30,
+  "content_rules": ["must feature TJR", "never portray TJR negatively", "no logos", "no Japanese captions",
+                    "no reposts or collab posts", "no AI-generated content", "no gambling moments"]
+}

@@ -1,0 +1,33 @@
+{
+  "_comment": "Copy this file to <id>.json and fill it in. Files starting with _ are ignored. A campaign is processed only when enabled, permission.confirmed and creator_eligibility.confirmed are true and it has not expired or run out of budget.",
+  "id": "example",
+  "name": "Example creator campaign",
+  "enabled": false,
+  "creator": {"name": "Creator Name", "credit": "@creator", "credit_line": "Creator Name (twitch.tv/creator)"},
+  "rules_url": "https://example.com/campaign-rules",
+  "submit_url": "https://contentrewards.com/c/campaigns/...",
+  "permission": {"confirmed": false, "evidence": "Quote the campaign text that authorises clipping these sources.", "checked_on": null},
+  "creator_eligibility": {"countries": ["worldwide"], "confirmed": false, "evidence": "Quote the rule about which creator countries may join."},
+  "sources": [
+    {"platform": "twitch", "channel": "creator_login", "enabled": true, "media": "twitch_clips",
+     "note": "Clip files download only if TWITCH_USER_TOKEN belongs to an editor of this channel; otherwise clips only rank moments."},
+    {"platform": "youtube", "channel": "@creator", "enabled": true, "media": "campaign_library"},
+    {"platform": "gdrive", "folder_id": "1AbC...", "enabled": true, "note": "Footage folder the campaign shared with clippers."},
+    {"platform": "direct", "urls": ["https://cdn.example.com/campaign/vod1.mp4"], "feed": null, "enabled": false},
+    {"platform": "library", "path": "~/Footage/creator", "manifest": null, "enabled": false}
+  ],
+  "approved_sources": {"youtube_handles": ["@creator"], "kick_channels": [], "instagram_users": [], "tiktok_users": [],
+                       "twitch_logins": ["creator_login"], "drive_folders": ["1AbC..."], "direct_hosts": ["cdn.example.com"]},
+  "publish_platforms": ["instagram", "youtube"],
+  "payout": {"rate_per_1k_usd": 1.0, "min_payout_usd": 1.0, "max_payout_usd": 300, "min_views": 1000},
+  "audience": {"eligible_countries": [], "min_share": 0, "worldwide": true},
+  "caption": {"required_hashtags": ["#creator"], "credit": "@creator",
+              "disclosure": "Paid clip: I'm compensated through a clipping campaign. #ad", "banned": []},
+  "watermark": null,
+  "logos_allowed": false,
+  "duration": {"min": 15, "max": 60},
+  "budget": {"total_usd": null, "remaining_usd": null, "as_of": null},
+  "expires": "2027-01-31",
+  "submit_within_minutes": 60,
+  "content_rules": []
+}
