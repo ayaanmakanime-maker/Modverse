@@ -116,6 +116,19 @@ class HypotheticalMoney(unittest.TestCase):
         from clipper import subtitles
         ws = [W(x, i, i + .5) for i, x in enumerate("I could have made like $300,000 from the shorts".split())]
         self.assertIsNone(subtitles.money_kind(ws, 5))
+        self.assertEqual(subtitles.money_kind(ws, 5, hypo=True), "hypo")
+
+    def test_hypothetical_amount_gets_no_highlight(self):
+        import tempfile
+        from clipper import subtitles
+        ws = [W(x, i * .5, i * .5 + .4) for i, x in enumerate("I could have made like $300,000".split())]
+        cfg = {"text_color": "#FFFFFF", "highlight_color": "#FFD54A", "outline_color": "#000000", "font": "Montserrat",
+               "size": 70, "outline": 6, "max_words": 4, "max_chars": 22}
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "s.ass"
+            subtitles.build_ass(ws, path, cfg, lambda t: 1200, 4.0)
+            line = [x for x in path.read_text().splitlines() if "300,000" in x][0]
+        self.assertNotIn("\\c", line.split("300,000")[0].rsplit(" ", 1)[-1] + "300,000")
         ws = [W(x, i, i + .5) for i, x in enumerate("So I just lost $70,000.".split())]
         self.assertEqual(subtitles.money_kind(ws, 4), "loss")
 

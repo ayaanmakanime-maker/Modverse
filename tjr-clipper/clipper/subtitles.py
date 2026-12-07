@@ -28,15 +28,16 @@ LOSS_W = {"lost", "lose", "losing", "down", "loss", "red", "liquidated", "blew",
 GAIN_W = {"made", "make", "making", "up", "profit", "green", "won", "win", "banked", "plus", "paid"}
 
 
-def money_kind(words: list[dict], k: int) -> str | None:
-    """'gain' / 'loss' for a money figure he says right after a win/loss verb, else None."""
+def money_kind(words: list[dict], k: int, hypo: bool = False) -> str | None:
+    """'gain' / 'loss' for a money figure he says right after a win/loss verb, else None.
+    With hypo=True, 'hypo' for an amount he only could/would have made (never highlighted)."""
     core = words[k]["w"].strip(".,!?\"'")
     if not (core.startswith("$") or (MONEY_RE.match(core) and k + 1 < len(words)
                                      and words[k + 1]["w"].lower().strip(".,!?") in {"k", "grand", "thousand", "dollars"})):
         return None
     before = " ".join(x["w"] for x in words[max(0, k - 8):k]).lower()
     if HYPO.search(before):
-        return None  # "could have made $300,000": not a gain or loss he had, so no green/red
+        return "hypo" if hypo else None  # "could have made $300,000": not money he had, so no colour
     for j in range(k - 1, max(-1, k - 5), -1):
         w = re.sub(r"[^\w]", "", words[j]["w"].lower())
         if w in LOSS_W:
@@ -111,7 +112,9 @@ def build_ass(words: list[dict], path: Path, scfg: dict, y_for_time, duration: f
     hl = hex_to_ass(scfg["highlight_color"])
     green = hex_to_ass(scfg.get("gain_color", "#3DDC84"))
     red = hex_to_ass(scfg.get("loss_color", "#FF4D4D"))
-    kinds = {id(w): money_kind(words, k) for k, w in enumerate(words)} if money_colors else {}
+    kinds = {id(w): money_kind(words, k, hypo=True) for k, w in enumerate(words)}
+    if not money_colors:
+        kinds = {i: v for i, v in kinds.items() if v == "hypo"}
     outline = hex_to_ass(scfg["outline_color"])
     header = f"""[Script Info]
 ScriptType: v4.00+
@@ -143,9 +146,11 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         end = min(nxt, ch[-1]["e"] + 0.6, duration)
         if end - start < 0.3:
             end = min(nxt, start + 0.3, duration)
-        emph = _emph_index(ch)
+        plain = [w for w in ch if kinds.get(id(w)) != "hypo"]  # a hypothetical amount stays white
+        e = _emph_index(plain)
+        emph = ch.index(plain[e]) if e is not None else None
         parts = []
-        money = {i: kinds.get(id(w)) for i, w in enumerate(ch) if kinds.get(id(w))}
+        money = {i: kinds.get(id(w)) for i, w in enumerate(ch) if kinds.get(id(w)) in ("gain", "loss")}
         for i, w in enumerate(ch):
             d = _display(w["w"])
             if i in money:

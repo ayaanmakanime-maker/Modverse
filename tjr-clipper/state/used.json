@@ -137,16 +137,17 @@
  },
  {
   "vod_id": "01a1caf1-ce18-7aba-9224-7629912d2e28",
-  "start": 3346.6,
-  "end": 3399.3,
+  "start": 3346.73,
+  "end": 3399.54,
   "text": "Why can't you? Dumping. Oh my fucking god. There's no way that there's no fucking way. There's no fucking way that you're going to do this to me, Nasdaq. There's no way that you're going to do this to me, Nasdaq. No. go down right now go down right now go down right now go down right now good go yes yes please I need you to just floor it right now now is the time it's already 10 0 6 10 a .m. reversal we already saw it moved up now what happens it's supposed to move the fuck down break structure break structure break structure please no are you joking right now are you actually trying to make a",
   "delivered": "2026-12-07",
-  "file": "01a1caf1-ce18-7aba-9224-762991_05_there-s-no-way-that-you-re-going.mp4",
+  "file": "01a1caf1-ce18-7aba-9224-762991_06_there-s-no-way-that-you-re-going.mp4",
   "reel": "2026-12-07_reel1_why-can-t-you-dumping-oh.mp4",
   "url": "https://kick.com/tjr/videos/01a1caf1-ce18-7aba-9224-7629912d2e28",
-  "headline": "“Are you trying to make a joke out of me, Nasdaq?”",
+  "headline": "TJR Begs the Nasdaq to Drop… Live",
   "mood": "tense",
-  "category": "funny"
+  "category": "funny",
+  "exact": true
  },
  {
   "vod_id": "01a22cce-0d18-7c1a-ad98-adccc806fe02",
@@ -164,15 +165,16 @@
  },
  {
   "vod_id": "01a22cce-0d18-7c1a-ad98-adccc806fe02",
-  "start": 3638.2,
-  "end": 3670.6,
-  "text": "If you longed right here, you would have gotten stopped out. If you longed again, right here on this break of structure, you would have gotten stopped out. Almost every single position today. Jeez bro, I hate to see this shit dumping. This literally could have been like a... If this shit goes all the way down here, that... I could have made like $300,000 from the shorts.",
+  "start": 3628.9,
+  "end": 3670.32,
+  "text": "If we shorted right here, we would have gotten stopped out. If we longed right here, would have gotten stopped out. If we shorted up here, we wouldn't have gotten stopped out yet. But almost every trade that you could have taken today, besides the one that we took, would have gotten stopped out. If you shorted right here, you would have gotten stopped out. If you longed right here, you would have gotten stopped out. If you longed again, right here on this break of structure, you would have gotten stopped out. Almost every single position today. Jeez bro, I hate to see this shit dumping. This l",
   "delivered": "2026-12-07",
-  "file": "01a22cce-0d18-7c1a-ad98-adccc8_14_if-you-shorted-right-here-you.mp4",
+  "file": "01a22cce-0d18-7c1a-ad98-adccc8_18_if-we-shorted-right-here-we.mp4",
   "reel": "2026-12-07_reel3_but-almost-every-trade-that.mp4",
   "url": "https://kick.com/tjr/videos/01a22cce-0d18-7c1a-ad98-adccc806fe02",
-  "headline": "“I could have made like $300,000 from the shorts”",
+  "headline": "Almost Every Trade Got Stopped Out… Then It Dumped",
   "mood": "tense",
-  "category": "financial_drama"
+  "category": "financial_drama",
+  "cold_open": false
  }
 ]
