@@ -38,6 +38,8 @@ def platform_of(url: str) -> str:
         return "instagram"
     if h.endswith("tiktok.com"):
         return "tiktok"
+    if h.endswith("twitch.tv"):
+        return "twitch"
     return "unknown"
 
 
@@ -100,6 +102,24 @@ def validate(url: str, cfg: dict, info: dict | None = None) -> dict:
             result["evidence"].append(f"URL names account '{first}', which is not an authorized TJR account")
         if info:
             uploader = (info.get("uploader_id") or info.get("uploader") or info.get("channel") or "").lower().lstrip("@")
+            result["evidence"].append(f"yt-dlp uploader={uploader}")
+            if uploader in names:
+                result.update(authorized=True, channel=uploader)
+            elif uploader:
+                result["authorized"] = False
+    elif plat == "twitch":
+        # twitch.tv/<login> names the channel; twitch.tv/videos/<id> doesn't, so the VOD's metadata decides
+        names = {n.lower() for n in allowed.get("twitch_logins") or []}
+        first = parts[0] if parts else ""
+        if first and first not in ("videos", "clip") and "clips.twitch.tv" not in url.lower():
+            if first in names:
+                result.update(authorized=True, channel=first)
+                result["evidence"].append(f"URL path names channel '{first}'")
+            else:
+                result["other_account"] = True
+                result["evidence"].append(f"URL names channel '{first}', which this campaign doesn't approve")
+        if info:
+            uploader = (info.get("uploader_id") or info.get("uploader") or "").lower()
             result["evidence"].append(f"yt-dlp uploader={uploader}")
             if uploader in names:
                 result.update(authorized=True, channel=uploader)

@@ -1,7 +1,45 @@
 {
   "_comment": "Publishing accounts (no secrets here: tokens live in the Keychain / ~/.tjr-vault). 'default' accounts use the connection you already made with ./vault.sh connect <platform>. Add more with ./vault.sh connect <platform> --account <key>. A clip goes only to an account whose campaigns list contains the clip's campaign, and only after the live token's account id equals expected_id.",
   "accounts": [
-    {"key": "default", "platform": "youtube", "campaigns": ["tjr"], "per_day": [3, 5], "enabled": true, "expected_id": null},
-    {"key": "default", "platform": "instagram", "campaigns": ["tjr"], "per_day": [3, 5], "enabled": true, "expected_id": null}
+    {
+      "key": "default",
+      "platform": "youtube",
+      "campaigns": [
+        "tjr"
+      ],
+      "per_day": [
+        3,
+        5
+      ],
+      "enabled": true,
+      "expected_id": null
+    },
+    {
+      "key": "default",
+      "platform": "instagram",
+      "campaigns": [
+        "tjr"
+      ],
+      "per_day": [
+        3,
+        5
+      ],
+      "enabled": true,
+      "expected_id": null
+    },
+    {
+      "key": "lauren",
+      "platform": "instagram",
+      "campaigns": [
+        "laurenhamden"
+      ],
+      "per_day": [
+        3,
+        5
+      ],
+      "expected_id": null,
+      "enabled": true,
+      "_note": "A NEW Instagram account dedicated to Lauren Hamden (campaign rule). Not connected yet."
+    }
   ]
 }

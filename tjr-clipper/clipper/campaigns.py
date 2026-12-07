@@ -35,6 +35,7 @@ REQUIRED = ("id", "name", "creator", "permission", "creator_eligibility", "sourc
 
 
 # per-campaign selection settings a campaign file may set (e.g. gameplay creators who are rarely on camera)
+AUDIO_KEYS = ("music_enabled", "sfx_enabled")
 HIGHLIGHT_KEYS = ("min_face_presence", "min_score", "max_overlap")
 
 
@@ -191,6 +192,8 @@ def overlay(cfg: dict, c: dict) -> dict:
                          "max_duration": c["duration"]["max"]}
     if c.get("edit"):  # e.g. {"no_face_layout": "motion_crop"} for gameplay creators
         out["edit"] = {**out["edit"], **c["edit"]}
+    if c.get("audio"):  # e.g. {"music_enabled": false} when the game audio is the moment
+        out["audio"] = {**out["audio"], **{k: v for k, v in c["audio"].items() if k in AUDIO_KEYS}}
     out["campaign"] = {k: v for k, v in c.items() if not k.startswith("_")}
     return out
 

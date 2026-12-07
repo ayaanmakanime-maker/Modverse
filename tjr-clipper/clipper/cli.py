@@ -151,8 +151,12 @@ def main(argv: list[str] | None = None) -> int:
     t0 = time.time()
 
     # 0. Campaign rules: re-read every run; assisted steps only while the campaign allows them
-    rules_url = (camp or {}).get("rules_url") or rules.RULES_URL
-    rules_now = rules.check(root, url=rules_url, key=campaigns.rules_key(camp) if camp else "_campaign_rules")
+    rules_url = camp.get("rules_url") if camp else rules.RULES_URL
+    if rules_url:
+        rules_now = rules.check(root, url=rules_url, key=campaigns.rules_key(camp) if camp else "_campaign_rules")
+    else:  # never read another campaign's page in its place
+        rules_now = {"fetched": False, "error": "no rules page link in the campaign file",
+                     "note": "Using the rules written in the campaign file."}
     if camp and not a.test_footage:
         elig = campaigns.eligibility(camp, rules_snapshot=rules_now)
         if not elig["process"]:
@@ -228,7 +232,8 @@ def main(argv: list[str] | None = None) -> int:
                 if not val["authorized"]:
                     sys.exit(f"Rejected after reading metadata: {'; '.join(val['evidence'])}")
             val["evidence"] += remote.permission_check()
-            val["evidence"].append("campaign authorizes clipping this account (reachclipping.com/TJR)")
+            val["evidence"].append(f"campaign {camp['id']} authorizes clipping this account ({camp.get('rules_url') or 'campaign page'})"
+                                   if camp else "campaign authorizes clipping this account (reachclipping.com/TJR)")
             meta = remote.meta()
             duration = float(meta.get("duration") or 0)
             log(f"Permitted: {'; '.join(val['evidence'])}")

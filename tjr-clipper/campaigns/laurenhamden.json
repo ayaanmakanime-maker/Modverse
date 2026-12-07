@@ -1,0 +1,54 @@
+{
+  "id": "laurenhamden",
+  "name": "$5,000 Lauren Hamden GTA 6 Clipping Campaign",
+  "enabled": true,
+  "creator": {"name": "Lauren Hamden", "credit": "@LaurenHamden", "credit_line": "Lauren Hamden (twitch.tv/laurenhamdenn)"},
+  "rules_url": null,
+  "_rules_note": "Rules taken from the campaign page screenshots you sent on 2026-12-07 (Reach / Content Rewards). Add the page link here when you have it so it's re-checked every run.",
+  "submit_url": null,
+  "permission": {
+    "confirmed": true,
+    "evidence": "Campaign page: 'Submitted videos must feature Lauren Hamden's livestream of the GTA 6 playthrough.' What to look for: 'Funny moments', 'Memorable quotes', 'Other reactions or memorable moments from Lauren Hamden's GTA 6 playthrough.'",
+    "checked_on": "2026-12-07"
+  },
+  "creator_eligibility": {
+    "countries": ["worldwide"],
+    "confirmed": true,
+    "evidence": "The rules you sent (2026-12-07) restrict the audience (50% US/CA/AU/UK/NZ) but name no creator-country restriction. The top of the page (payout rate) was not in the screenshots."
+  },
+  "sources": [
+    {"platform": "twitch", "login": "laurenhamdenn", "enabled": true, "media": "existing_downloader",
+     "note": "You approved downloading her VODs with the existing downloader (2026-12-07)."}
+  ],
+  "approved_sources": {
+    "youtube_handles": [], "kick_channels": [], "instagram_users": [], "tiktok_users": [],
+    "twitch_logins": ["laurenhamdenn"], "drive_folders": [], "direct_hosts": []
+  },
+  "publish_platforms": ["instagram"],
+  "payout": {"rate_per_1k_usd": null, "min_payout_usd": null, "max_payout_usd": null, "min_views": 10000},
+  "audience": {"eligible_countries": ["US", "CA", "AU", "GB", "NZ"], "min_share": 0.5, "worldwide": false},
+  "caption": {
+    "required_hashtags": ["#LaurenHamden"],
+    "credit": "@LaurenHamden",
+    "disclosure": "Paid clip: I'm compensated through a Lauren Hamden clipping campaign. #ad",
+    "banned": []
+  },
+  "watermark": null,
+  "logos_allowed": false,
+  "duration": {"min": 18, "max": 60},
+  "budget": {"total_usd": 5000, "remaining_usd": null, "as_of": "2026-12-07"},
+  "expires": null,
+  "submit_within_minutes": 30,
+  "edit": {"screen_layout": "split", "usual_screen": "auto", "no_face_layout": "motion_crop"},
+  "audio": {"music_enabled": false},
+  "_audio_note": "No added music: the game audio is part of the moment.",
+  "account_requirements": [
+    "Instagram Reels only",
+    "the account must be a dedicated, Lauren Hamden branded/themed account (a general or TJR account is rejected)",
+    "bio must include https://lozzahamden.click/",
+    "at least 50% of the audience from the US, Canada, Australia, the UK or New Zealand"
+  ],
+  "content_rules": ["must feature Lauren Hamden's GTA 6 livestream", "never portray Lauren Hamden in a negative light",
+                    "no logos of any kind", "no AI-generated videos", "no botting, reposts, collab posts or other manipulation",
+                    "caption uses #LaurenHamden and tags @LaurenHamden"]
+}
