@@ -33,6 +33,10 @@ REQUIRED = ("id", "name", "creator", "permission", "creator_eligibility", "sourc
             "payout", "audience", "caption", "duration")
 
 
+# per-campaign selection settings a campaign file may set (e.g. gameplay creators who are rarely on camera)
+HIGHLIGHT_KEYS = ("min_face_presence", "min_score", "max_overlap")
+
+
 class CampaignError(Exception):
     pass
 
@@ -181,7 +185,9 @@ def overlay(cfg: dict, c: dict) -> dict:
                       "disclosure": cap.get("disclosure") or out["caption"].get("disclosure"),
                       "required_hashtag": cap["required_hashtags"][0],
                       "extra_required_hashtags": cap["required_hashtags"][1:]}
-    out["highlights"] = {**out["highlights"], "min_duration": c["duration"]["min"], "max_duration": c["duration"]["max"]}
+    allowed = {k: v for k, v in (c.get("highlights") or {}).items() if k in HIGHLIGHT_KEYS}
+    out["highlights"] = {**out["highlights"], **allowed, "min_duration": c["duration"]["min"],
+                         "max_duration": c["duration"]["max"]}
     if c.get("edit"):  # e.g. {"no_face_layout": "motion_crop"} for gameplay creators
         out["edit"] = {**out["edit"], **c["edit"]}
     out["campaign"] = {k: v for k, v in c.items() if not k.startswith("_")}

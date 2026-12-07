@@ -23,6 +23,7 @@ from .base import AdapterError, Media, NeedsCredentials, SourceItem, http_json, 
 HELIX = "https://api.twitch.tv/helix"
 TOKEN_URL = "https://id.twitch.tv/oauth2/token"
 _app: dict = {}
+_ledger: list = [None]  # the hub's daily request counter while discover() runs
 
 
 def _creds() -> tuple[str, str]:
@@ -47,6 +48,8 @@ def app_token(opener=None) -> str:
 def _get(path: str, params: dict, opener=None, user: bool = False) -> dict:
     cid, _ = _creds()
     tok = env.get("TWITCH_USER_TOKEN") if user else app_token(opener)
+    if _ledger[0] is not None:
+        _ledger[0].spend("twitch", 1)
     j, _ = http_json(f"{HELIX}/{path}", params, headers={"Client-Id": cid, "Authorization": f"Bearer {tok}"}, opener=opener)
     return j
 
@@ -74,6 +77,17 @@ def clips(broadcaster_id: str, days: int = 7, opener=None, limit: int = 100) -> 
 
 
 def discover(campaign: dict, source: dict, ledger=None, limit: int = 20, opener=None) -> list[SourceItem]:
+    _ledger[0] = ledger
+    try:
+        return _discover(campaign, source, limit, opener)
+    finally:
+        _ledger[0] = None
+
+
+def _discover(campaign: dict, source: dict, limit: int, opener) -> list[SourceItem]:
+    login = source["channel"].lower()
+    if login not in [x.lower() for x in campaign["approved_sources"].get("twitch_logins") or []]:
+        raise AdapterError(f"twitch.tv/{login} is not in approved_sources.twitch_logins for {campaign['id']}")
     u = user_id(source["channel"], opener)
     vids = _get("videos", {"user_id": u["id"], "type": "archive", "first": min(100, limit)}, opener).get("data") or []
     cl = clips(u["id"], days=int(source.get("clip_days", 7)), opener=opener)

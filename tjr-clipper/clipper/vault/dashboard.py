@@ -21,7 +21,7 @@ import urllib.parse
 from pathlib import Path
 
 from ..util import TOOL_DIR, read_json
-from . import db as dbm, publisher, revenue, schedule, storage
+from . import acct, db as dbm, publisher, revenue, schedule, storage
 
 STATIC = Path(__file__).parent / "static"
 HOME = Path(os.environ.get("TJR_VAULT_HOME", Path.home() / ".tjr-vault"))
@@ -56,7 +56,19 @@ def overview(db, cfg, root) -> dict:
             "uploads_today": len(up_today), "queue": publisher.queue_health(db, cfg), "upcoming": upcoming,
             "total_views": views.get("t"), "estimated_usd": rev["estimated_gross_usd"], "confirmed_usd": rev["confirmed_usd"],
             "received_usd": rev["received_usd"], "last_tick": db.get("last_tick"),
-            "blocked": {pf: publisher.gates(db, cfg, root, pf, offline=True) for pf in publisher.PLATFORMS}}
+            "blocked": _blocked(db, cfg, root)}
+
+
+def _blocked(db, cfg, root) -> dict:
+    """Why live publishing is blocked, per account and campaign (offline: no network)."""
+    out = {}
+    for a in acct.registry():
+        if not a["enabled"]:
+            continue
+        for cid in a["campaigns"]:
+            label = f"{a['platform']}" + ("" if a["key"] == acct.DEFAULT else f":{a['key']}") + ("" if cid == "tjr" else f" ({cid})")
+            out[label] = publisher.gates(db, cfg, root, a["platform"], offline=True, account_key=a["key"], cid=cid)
+    return out
 
 
 def sources(db, cfg, root) -> dict:
@@ -75,9 +87,14 @@ def sources(db, cfg, root) -> dict:
             "channel": cfg["daily"]["channel"], "max_new_per_run": cfg["daily"]["max_new_vods_per_run"]}
 
 
-def clips(db, root, status: str | None) -> list[dict]:
+def clips(db, root, status: str | None, cfg: dict | None = None) -> list[dict]:
     out = []
+    suffix: dict[str, str] = {}
     for c in db.clips(status):
+        cid = publisher.campaign_of(c)
+        if cid not in suffix:
+            cc = publisher.cfg_for(cfg, cid)["caption"] if cfg else {"required_hashtag": "#TJR"}
+            suffix[cid] = " " + " ".join([cc["required_hashtag"]] + list(cc.get("extra_required_hashtags") or [])) + " #shorts"
         f = Path(c["file"])
         try:
             rel = f.resolve().relative_to(root.resolve()).as_posix()
@@ -89,12 +106,14 @@ def clips(db, root, status: str | None) -> list[dict]:
                                               "source_end", "source_url", "yt_title", "yt_description", "ig_caption",
                                               "text", "money", "style", "created_at", "note")},
                     "video": rel, "thumb": thumb.relative_to(root).as_posix() if c.get("thumbnail") and thumb.exists() else None,
-                    "posts": db.q("SELECT id, platform, state, url, scheduled_at FROM posts WHERE clip_id=?", c["id"])})
+                    "campaign_id": cid, "title_suffix": suffix[cid], "source_platform": c.get("source_platform"),
+                    "predicted": c.get("predicted"),
+                    "posts": db.q("SELECT id, platform, account_key, state, url, scheduled_at FROM posts WHERE clip_id=?", c["id"])})
     return out
 
 
 def queue(db) -> list[dict]:
-    rows = db.q("""SELECT p.*, c.headline, s.id sub_id, s.state sub_state, s.deadline_at, s.submitted_at, s.ref
+    rows = db.q("""SELECT p.*, c.headline, COALESCE(c.campaign_id,'tjr') campaign_id, s.id sub_id, s.state sub_state, s.deadline_at, s.submitted_at, s.ref
                    FROM posts p JOIN clips c ON c.id=p.clip_id LEFT JOIN submissions s ON s.post_id=p.id
                    ORDER BY p.scheduled_at DESC LIMIT 200""")
     for r in rows:
@@ -113,6 +132,140 @@ def accounts(db, cfg) -> dict:
     out["content_rewards"] = db.get("content_rewards")
     out["campaign"] = {k: v for k, v in (db.get("campaign") or {}).items() if k != "ai_sentences"}
     out["organizer_confirmed_ai_assist"] = bool(cfg.get("organizer_confirmed_ai_assist"))
+    out["registry"], out["slots"] = registry_panel(db, cfg)
+    return out
+
+
+def registry_panel(db, cfg) -> tuple[list[dict], dict]:
+    """Every publishing account: connection, test, campaigns, daily cap and what is planned (no tokens)."""
+    from datetime import datetime, timedelta, timezone
+    from . import secrets
+    v = cfg.get("vault") or {}
+    today = schedule.ist_day(dbm.now())
+    rows = []
+    try:
+        reg = acct.registry()
+    except acct.AccountError as e:
+        return [{"error": str(e)}], {}
+    for a in reg:
+        pf, k = a["platform"], a["key"]
+        b = db.get(acct.bound(pf, k)) or None
+        planned = db.q("SELECT p.id, p.scheduled_at, p.state, c.headline, COALESCE(c.campaign_id,'tjr') campaign_id "
+                       "FROM posts p JOIN clips c ON c.id=p.clip_id WHERE p.platform=? AND COALESCE(p.account_key,'default')=? "
+                       "AND p.state IN ('scheduled','held','uploading','processing') ORDER BY p.scheduled_at LIMIT 15", pf, k)
+        for r in planned:
+            r["when"] = schedule.ist(r["scheduled_at"])
+        today_n = sum(1 for r in db.q("SELECT scheduled_at FROM posts WHERE platform=? AND COALESCE(account_key,'default')=? "
+                                      "AND state!='cancelled'", pf, k) if schedule.ist_day(r["scheduled_at"]) == today)
+        tok = secrets.get(acct.secret(pf, k)) or {}
+        rows.append({**a, "bound": {x: b.get(x) for x in ("id", "name", "handle", "picture", "confirmed_at")} if b else None,
+                     "tested": db.get(acct.tested(pf, k)), "token_stored": bool(tok),
+                     "token_expires": tok.get("expires_at") if pf == "instagram" and isinstance(tok, dict) else None,
+                     "cap": acct.daily_cap(a, int(v.get("clips_per_day", 3))), "today": today_n, "planned": planned,
+                     "content_rewards": {cid: bool(db.get(acct.cr_setting(cid))) for cid in a["campaigns"]}})
+    windows = v.get("assisted_windows", [["18:00", "00:30"]])
+    nxt = schedule.slots_for(v, datetime.now(timezone.utc), windows, days=2)[:8]
+    return rows, {"mode": v.get("slot_mode", "ist"), "next": [schedule.ist(schedule.utc(t)) for t in nxt],
+                  "audience": v.get("audience_slots"), "windows": windows, "per_day": int(v.get("clips_per_day", 3))}
+
+
+# ------------------------------------------------------------------ campaigns, creators, platforms, discovery
+
+def _snap(db, cid: str) -> dict:
+    s = db.get("campaign" if cid == "tjr" else f"campaign:{cid}") or {}
+    return {"terms": s.get("terms"), "fetched": s.get("fetched"), "assisted_restricted": s.get("restricted")} if s else {}
+
+
+def campaigns_panel(db, cfg) -> dict:
+    from .. import campaigns as cm
+    try:
+        rows = cm.ranked(db.get("learned_campaigns") or {})
+    except cm.CampaignError as e:
+        return {"error": str(e), "campaigns": []}
+    by = revenue.summary(db, cfg)["by_campaign"]
+    try:
+        reg = acct.registry()
+    except acct.AccountError:
+        reg = []
+    out = []
+    for c in rows:
+        cid = c["id"]
+        e = cm.eligibility(c, rules_snapshot=_snap(db, cid) or None)
+        clips_ = {r["status"]: r["n"] for r in db.q("SELECT status, COUNT(*) n FROM clips WHERE COALESCE(campaign_id,'tjr')=? "
+                                                     "GROUP BY status", cid)}
+        items = {r["status"]: r["n"] for r in db.q("SELECT status, COUNT(*) n FROM source_items WHERE campaign_id=? "
+                                                    "GROUP BY status", cid)}
+        wm = c.get("watermark")
+        out.append({
+            "id": cid, "name": c["name"], "enabled": c.get("enabled", True), "creator": c["creator"],
+            "eligibility": e, "priority": c["_priority"], "rules_url": c.get("rules_url"), "submit_url": c.get("submit_url"),
+            "permission": c["permission"], "creator_eligibility": c["creator_eligibility"],
+            "sources": [{"platform": s_["platform"], "enabled": s_.get("enabled", True), "media": s_.get("media"),
+                         "pipeline": s_.get("pipeline"),
+                         "label": s_.get("channel") or s_.get("folder_id") or s_.get("path") or s_.get("manifest")
+                         or s_.get("feed") or (f"{len(s_.get('urls') or [])} URL(s)" if s_.get("urls") else "")}
+                        for s_ in c["sources"]],
+            "publish_platforms": c.get("publish_platforms"), "payout": c["payout"], "audience": c["audience"],
+            "required_hashtags": c["caption"]["required_hashtags"], "credit": c["caption"].get("credit"),
+            "watermark": (Path(wm["file"]).name if wm and wm.get("file") else None), "duration": c["duration"],
+            "budget": c.get("budget"), "expires": c.get("expires"), "clips": clips_, "items": items,
+            "earnings": by.get(cid), "accounts": [f"{a['platform']}:{a['key']}" for a in reg if a["enabled"] and cid in a["campaigns"]],
+            "content_rewards_confirmed": bool(db.get(acct.cr_setting(cid)))})
+    return {"campaigns": out}
+
+
+def creators_panel(db, cfg) -> list[dict]:
+    camps = campaigns_panel(db, cfg).get("campaigns", [])
+    by: dict[str, dict] = {}
+    for c in camps:
+        name = c["creator"].get("name") or c["id"]
+        r = by.setdefault(name, {"name": name, "credit": c["creator"].get("credit"), "campaigns": [], "platforms": set(),
+                                 "sources": [], "clips": 0, "published": 0})
+        r["campaigns"].append({"id": c["id"], "name": c["name"], "eligible": c["eligibility"]["process"]})
+        for s_ in c["sources"]:
+            r["platforms"].add(s_["platform"])
+            r["sources"].append(f"{s_['platform']}: {s_['label']}" + ("" if s_["enabled"] else " (off)"))
+        r["clips"] += sum(c["clips"].values())
+        r["published"] += c["clips"].get("published", 0)
+    return [{**r, "platforms": sorted(r["platforms"])} for r in by.values()]
+
+
+def platforms_panel(db, root) -> dict:
+    from .. import env
+    from ..adapters.base import Ledger
+    try:
+        creds = env.describe()
+        cred_err = None
+    except env.InsecureEnvFile as e:
+        creds, cred_err = {}, str(e)
+    counts: dict[str, dict] = {}
+    for r in db.q("SELECT platform, status, COUNT(*) n FROM source_items GROUP BY 1, 2"):
+        counts.setdefault(r["platform"], {})[r["status"]] = r["n"]
+    led = Ledger(root / "state_quota.json")
+    needs = {"youtube": ["YOUTUBE_API_KEY"], "twitch": ["TWITCH_CLIENT_ID", "TWITCH_CLIENT_SECRET"],
+             "gdrive": ["GOOGLE_DRIVE_API_KEY|GOOGLE_DRIVE_TOKEN"], "kick": [], "direct": [], "library": []}
+    def ready(req):
+        return all(any((creds.get(x) or {}).get("set") for x in r.split("|")) for r in req)
+    plats = [{"platform": pf, "discovery_ready": ready(req), "needs": req, "items": counts.get(pf, {})} for pf, req in needs.items()]
+    return {"sources": plats, "credentials": creds, "credentials_error": cred_err,
+            "quota_today": {k: led.used(k) for k in ("youtube", "twitch")},
+            "last_discover": db.get("hub_last_discover"),
+            "publishing": [{"platform": a["platform"], "key": a["key"], "connected": bool(db.get(acct.bound(a["platform"], a["key"]))),
+                            "tested": bool(db.get(acct.tested(a["platform"], a["key"]))), "enabled": a["enabled"]}
+                           for a in acct.registry()]}
+
+
+def items_panel(db, status: str | None) -> list[dict]:
+    from ..adapters.base import scrub
+    q = "SELECT * FROM source_items" + (" WHERE status=?" if status else "") + " ORDER BY COALESCE(published_at, discovered_at) DESC LIMIT 300"
+    out = []
+    for r in db.q(q, *([status] if status else [])):
+        hints = json.loads(r.get("hints") or "[]")
+        stats = json.loads(r.get("stats") or "{}")
+        out.append({k: r.get(k) for k in ("uid", "campaign_id", "platform", "title", "published_at", "duration", "kind",
+                                           "status", "note", "clips", "attempts", "processed_at")}
+                   | {"url": scrub(r.get("url") or ""), "last_error": scrub(r.get("last_error") or "") or None,
+                      "hints": len(hints), "views": stats.get("viewCount")})
     return out
 
 
@@ -240,12 +393,16 @@ def serve(root: Path, cfg: dict, port: int = 8765, config_path: str | None = Non
             api = {
                 "/api/overview": lambda: overview(db, cfg, root),
                 "/api/sources": lambda: sources(db, cfg, root),
-                "/api/clips": lambda: clips(db, root, q.get("status", [None])[0]),
+                "/api/clips": lambda: clips(db, root, q.get("status", [None])[0], cfg),
                 "/api/queue": lambda: queue(db),
                 "/api/accounts": lambda: accounts(db, cfg),
                 "/api/analytics": lambda: analytics(db),
                 "/api/revenue": lambda: {**revenue.summary(db, cfg), "payments": db.q("SELECT * FROM payments ORDER BY id DESC")},
                 "/api/system": lambda: system(db, cfg, root),
+                "/api/campaigns": lambda: campaigns_panel(db, cfg),
+                "/api/creators": lambda: creators_panel(db, cfg),
+                "/api/platforms": lambda: platforms_panel(db, root),
+                "/api/items": lambda: items_panel(db, q.get("status", [None])[0]),
             }.get(u.path)
             if not api:
                 return self._send(404, {"error": "not found"})
@@ -304,7 +461,7 @@ def serve(root: Path, cfg: dict, port: int = 8765, config_path: str | None = Non
             edits = {k: str(b[k])[:5000] for k in ("yt_title", "yt_description", "ig_caption") if k in b}
             if edits:
                 from . import metadata
-                issues = metadata.validate({**c, **edits}, cfg)
+                issues = metadata.validate({**c, **edits}, publisher.cfg_for(cfg, publisher.campaign_of(c)))
                 if issues:
                     raise ValueError("Not saved: " + "; ".join(issues))
                 db.update_clip(cid, **edits)
@@ -355,6 +512,21 @@ def serve(root: Path, cfg: dict, port: int = 8765, config_path: str | None = Non
             db.set_submission(sid, **kv)
             db.event("submission", f"Submission {sid}: {', '.join(f'{k}={v}' for k, v in kv.items())}")
             return {"ok": True}
+        m = re.match(r"^/api/item/(.+)$", path)
+        if m:
+            uid = urllib.parse.unquote(m.group(1))
+            r = db.one("SELECT status FROM source_items WHERE uid=?", uid)
+            if not r:
+                raise ValueError("no such item")
+            act = b.get("action")
+            if act == "retry" and r["status"] in ("failed", "skipped", "needs_media", "done"):
+                db.x("UPDATE source_items SET status='queued', attempts=0, last_error=NULL, updated_at=? WHERE uid=?", dbm.now(), uid)
+            elif act == "skip" and r["status"] in ("queued", "failed", "needs_media", "discovered"):
+                db.x("UPDATE source_items SET status='skipped', updated_at=? WHERE uid=?", dbm.now(), uid)
+            else:
+                raise ValueError("not allowed in this state")
+            db.event("hub", f"{act} {uid} (dashboard)")
+            return {"ok": True}
         if path == "/api/payment":
             amt = float(b["amount_usd"])
             if not 0 < amt < 1e6:
@@ -379,7 +551,7 @@ def serve(root: Path, cfg: dict, port: int = 8765, config_path: str | None = Non
                 if mode == "AUTOMATIC":
                     if not b.get("i_approve"):
                         raise ValueError("Confirm that you approve AUTOMATIC mode")
-                    why = sorted({w for pf in publisher.PLATFORMS for w in publisher.gates(db, cfg, root, pf, offline=True)
+                    why = sorted({w for k, ws in _blocked(db, cfg, root).items() for w in ws
                                   if "approved AUTOMATIC" not in w})
                     if why:
                         raise ValueError("Not switching: " + "; ".join(why))

@@ -26,9 +26,10 @@ def _key() -> str:
 
 
 def _get(path: str, params: dict, ledger: Ledger | None, opener=None) -> dict:
+    key = _key()  # missing credentials cost no quota
     if ledger:
         ledger.spend("youtube", 1)
-    j, _ = http_json(f"{API}/{path}", {**params, "key": _key()}, opener=opener)
+    j, _ = http_json(f"{API}/{path}", {**params, "key": key}, opener=opener)
     return j
 
 
@@ -47,6 +48,11 @@ def channel(handle_or_id: str, ledger: Ledger | None = None, opener=None) -> dic
 
 
 def discover(campaign: dict, source: dict, ledger: Ledger | None = None, limit: int = 25, opener=None) -> list[SourceItem]:
+    want = source["channel"].lower()
+    approved = [h.lower() for h in campaign["approved_sources"].get("youtube_handles") or []] + \
+        [c.lower() for c in campaign["approved_sources"].get("youtube_channel_ids") or []]
+    if want not in approved and ("@" + want.lstrip("@")) not in approved:
+        raise AdapterError(f"YouTube {source['channel']} is not in approved_sources.youtube_handles for {campaign['id']}")
     ch = channel(source["channel"], ledger, opener)
     pl = _get("playlistItems", {"part": "contentDetails", "playlistId": ch["uploads"], "maxResults": min(50, limit)},
               ledger, opener)

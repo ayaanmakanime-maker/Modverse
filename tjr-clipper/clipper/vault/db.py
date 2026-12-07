@@ -8,6 +8,7 @@ Tables
   payments     money actually received (entered by you; never estimated)
   events       activity log shown on the dashboard
   settings     mode, pause/emergency stop, bound account ids, campaign snapshot, approvals
+  source_items content the hub discovered on each campaign's sources, and how far it got
 
 The upload state machine never re-sends a video after an ambiguous failure without first checking
 the platform for it (see publisher.reconcile), so a network error can't create a duplicate post.
@@ -52,6 +53,12 @@ CREATE TABLE IF NOT EXISTS events(
   id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT, level TEXT, kind TEXT, message TEXT, data TEXT
 );
 CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT);
+CREATE TABLE IF NOT EXISTS source_items(
+  uid TEXT PRIMARY KEY, campaign_id TEXT NOT NULL, platform TEXT NOT NULL, source_key TEXT, item_id TEXT, title TEXT,
+  url TEXT, published_at TEXT, duration REAL, kind TEXT, stats TEXT, hints TEXT, media_status TEXT, note TEXT,
+  extra TEXT, status TEXT NOT NULL, media_ref TEXT, attempts INTEGER DEFAULT 0, last_error TEXT, clips INTEGER,
+  discovered_at TEXT, updated_at TEXT, processed_at TEXT
+);
 CREATE INDEX IF NOT EXISTS posts_due ON posts(state, scheduled_at);
 """
 
