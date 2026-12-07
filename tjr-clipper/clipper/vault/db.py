@@ -55,8 +55,22 @@ CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT);
 CREATE INDEX IF NOT EXISTS posts_due ON posts(state, scheduled_at);
 """
 
+MIGRATIONS = (
+    ("clips", "campaign_id", "TEXT DEFAULT 'tjr'"),
+    ("clips", "source_platform", "TEXT"),
+    ("clips", "item_uid", "TEXT"),
+    ("clips", "predicted", "REAL"),
+    ("posts", "account_key", "TEXT DEFAULT 'default'"),
+    ("submissions", "reviewed_at", "TEXT"),
+)
+INDEXES = """
+CREATE INDEX IF NOT EXISTS clips_campaign ON clips(campaign_id, status);
+CREATE INDEX IF NOT EXISTS posts_account ON posts(platform, account_key, scheduled_at);
+"""
+
 MODES = ("DRY_RUN", "MANUAL_APPROVAL", "AUTOMATIC")
 CLIP_STATES = ("pending_review", "approved", "rejected", "scheduled", "published", "failed", "archived")
+SUBMISSION_STATES = ("pending", "submitted", "approved", "rejected", "missed", "simulated")
 POST_STATES = ("scheduled", "uploading", "processing", "published", "failed", "cancelled", "simulated", "held")
 
 
@@ -87,6 +101,16 @@ class DB:
         self.c.execute("PRAGMA journal_mode=WAL")
         self.c.execute("PRAGMA busy_timeout=30000")
         self.c.executescript(SCHEMA)
+        self._migrate()
+
+    def _migrate(self) -> None:
+        """Columns added for multi-campaign, multi-account publishing (older vault.db files get them
+        on first open; existing rows read as the TJR campaign on the default accounts)."""
+        for table, col, decl in MIGRATIONS:
+            have = {r[1] for r in self.c.execute(f"PRAGMA table_info({table})")}
+            if col not in have:
+                self.c.execute(f"ALTER TABLE {table} ADD COLUMN {col} {decl}")
+        self.c.executescript(INDEXES)
 
     def close(self) -> None:
         try:
@@ -173,11 +197,13 @@ class DB:
     def post_for(self, cid: str, platform: str) -> dict | None:
         return self.one("SELECT * FROM posts WHERE clip_id=? AND platform=?", cid, platform)
 
-    def schedule(self, cid: str, platform: str, when: str, account_id: str | None) -> int | None:
-        """Create the (clip, platform) post once; UNIQUE(clip_id, platform) makes it idempotent."""
+    def schedule(self, cid: str, platform: str, when: str, account_id: str | None,
+                 account_key: str = "default") -> int | None:
+        """Create the (clip, platform) post once; UNIQUE(clip_id, platform) makes it idempotent, so a
+        clip can never be posted twice on one platform, whichever account it is routed to."""
         try:
-            return self.x("INSERT INTO posts(clip_id,platform,account_id,scheduled_at,state,updated_at) VALUES(?,?,?,?,?,?)",
-                          cid, platform, account_id, when, "scheduled", now())
+            return self.x("INSERT INTO posts(clip_id,platform,account_id,account_key,scheduled_at,state,updated_at) "
+                          "VALUES(?,?,?,?,?,?,?)", cid, platform, account_id, account_key, when, "scheduled", now())
         except sqlite3.IntegrityError:
             return None
 
@@ -205,7 +231,7 @@ class DB:
 CLIP_COLUMNS = {"id", "file", "sha256", "created_at", "status", "vod_id", "source_url", "source_title", "source_date",
                 "source_start", "source_end", "duration", "category", "score", "rubric", "qc_status", "qc_flags", "text",
                 "headline", "hooks", "money", "mood", "style", "thumbnail", "ig_caption", "yt_title", "yt_description",
-                "yt_tags", "approved_at", "note"}
+                "yt_tags", "approved_at", "note", "campaign_id", "source_platform", "item_uid", "predicted"}
 JSON_COLS = ("rubric", "qc_flags", "hooks", "money", "yt_tags")
 
 

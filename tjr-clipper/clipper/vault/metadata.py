@@ -102,7 +102,7 @@ def build_generic(clip: dict, cfg: dict, existing: list[dict]) -> dict:
     disclosure = cc.get("disclosure") or f"Paid clipping content: I'm compensated through a {who} clipping campaign. #ad"
     if "#ad" not in disclosure.lower():
         disclosure += " #ad"
-    pool = (c.get("caption") or {}).get("hashtags") or captions.GENERIC_TAGS
+    pool = list(dict.fromkeys(((c.get("caption") or {}).get("hashtags") or []) + captions.GENERIC_TAGS))
     extra = [t for t in pool if t.lower() not in {r.lower() for r in req}][:3]
     credit = cc.get("credit") or who
     description = "\n".join([head, "", *( [quote] if quote else []), src, "",

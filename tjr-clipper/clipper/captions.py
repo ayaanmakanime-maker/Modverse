@@ -115,7 +115,7 @@ def build(clip: dict, index: int, cfg: dict, llm_line: str | None = None, music_
     if tjr:
         tags = [c["required_hashtag"]] + TOPIC_TAGS.get(topic, TOPIC_TAGS["trading talk"])[:4]
     else:  # another creator: the campaign's own required + topical hashtags, never trading tags
-        pool = ((cfg.get("campaign") or {}).get("caption") or {}).get("hashtags") or GENERIC_TAGS
+        pool = list(dict.fromkeys((((cfg.get("campaign") or {}).get("caption") or {}).get("hashtags") or []) + GENERIC_TAGS))
         req = [c["required_hashtag"]] + list(c.get("extra_required_hashtags") or [])
         tags = req + [t for t in pool if t.lower() not in {r.lower() for r in req}][:4]
     music = f"\n\U0001F3B5 {music_credit}" if music_credit else ""

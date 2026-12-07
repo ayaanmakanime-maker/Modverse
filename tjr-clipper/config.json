@@ -188,6 +188,28 @@
       "05:30"
     ],
     "_slots_note": "IST. The 02:00 and 05:30 slots are used only when submissions can be completed then (submission_mode automated with permission), or if you add them to assisted_windows.",
+    "slot_mode": "audience",
+    "audience_slots": [
+      {
+        "zone": "America/New_York",
+        "times": [
+          "08:30",
+          "10:00",
+          "12:00",
+          "13:30"
+        ]
+      },
+      {
+        "zone": "Europe/London",
+        "times": [
+          "13:00",
+          "17:00",
+          "18:00"
+        ]
+      }
+    ],
+    "min_gap_minutes": 40,
+    "_audience_note": "slot_mode 'audience': posting times are set in US Eastern and UK local time and converted for each date, so they follow daylight saving (US and UK change on different weekends). Only times inside assisted_windows (IST) are used: about 4 a day, 6:00 PM to 12:30 AM IST. 'ist' uses the fixed 'slots' list instead. Each account's own per_day cap applies (campaigns/accounts.json).",
     "assisted_windows": [
       [
         "18:00",

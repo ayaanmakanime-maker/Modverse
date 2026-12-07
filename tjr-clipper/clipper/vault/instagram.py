@@ -20,7 +20,7 @@ import time
 import urllib.parse
 from pathlib import Path
 
-from . import net, secrets
+from . import acct, net, secrets
 
 VER = os.environ.get("TJR_IG_VER", "v21.0")
 GRAPH = os.environ.get("TJR_IG_GRAPH", "https://graph.instagram.com")
@@ -53,12 +53,12 @@ def exchange(app: dict, code: str, redirect: str) -> dict:
 
 def store(app: dict | None, access_token: str, expires_in: int = 5184000) -> dict:
     rec = {**(app or {}), "access_token": access_token, "expires_at": time.time() + int(expires_in)}
-    secrets.put(KEY, rec)
+    secrets.put(acct.secret("instagram"), rec)
     return rec
 
 
 def token() -> str:
-    rec = secrets.get(KEY)
+    rec = secrets.get(acct.secret("instagram"))
     if not rec:
         raise AuthError("Instagram is not connected. Run ./vault.sh connect instagram")
     left = rec.get("expires_at", 0) - time.time()
@@ -69,7 +69,7 @@ def token() -> str:
             r = net.get(f"{GRAPH}/refresh_access_token", params={"grant_type": "ig_refresh_token",
                                                                  "access_token": rec["access_token"]})
             rec.update(access_token=r["access_token"], expires_at=time.time() + int(r.get("expires_in", 5184000)))
-            secrets.put(KEY, rec)
+            secrets.put(acct.secret("instagram"), rec)
         except net.HTTPError:
             pass
     return rec["access_token"]

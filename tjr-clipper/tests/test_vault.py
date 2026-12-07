@@ -382,7 +382,7 @@ class VaultTests(unittest.TestCase):
         ist_now = datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)
         a, mid, b = ((ist_now + timedelta(hours=h)).strftime("%H:%M") for h in (2, 2.5, 3))
         cfg = {**self.cfg, "vault": {**self.cfg["vault"], "assisted_windows": [[a, b]],  # you're away right now
-                                     "slots": [mid]}}
+                                     "slots": [mid], "slot_mode": "ist"}}
         cid = add_clip(self.db, self.root, cfg)
         self.db.update_clip(cid, status="scheduled")
         an_hour_ago = (datetime.now(timezone.utc) - timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -435,7 +435,8 @@ class VaultTests(unittest.TestCase):
             cid = add_clip(self.db, self.root, self.cfg, f"c{k}")
             self.db.update_clip(cid, status="approved")
         at = datetime(2026, 12, 7, 6, 0, tzinfo=timezone.utc)  # 11:30 IST
-        publisher.plan(self.db, self.cfg, at)
+        cfg = {**self.cfg, "vault": {**self.cfg["vault"], "slot_mode": "ist"}}
+        publisher.plan(self.db, cfg, at)
         yt = self.db.q("SELECT scheduled_at FROM posts WHERE platform='youtube' ORDER BY scheduled_at")
         from clipper.vault import schedule
         days = [schedule.ist_day(r["scheduled_at"]) for r in yt]

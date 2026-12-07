@@ -7,9 +7,12 @@
   approve CLIP [--headline TEXT] / reject CLIP / edit CLIP --field yt_title --value "..."
   mode DRY_RUN|MANUAL_APPROVAL|AUTOMATIC [--i-approve]
   pause | resume | stop | unstop  (stop = emergency stop: nothing moves until `unstop`)
-  connect youtube --client-secret FILE | connect instagram [--token] | connect contentrewards
-  test youtube|instagram         private/unpublished integration test against your real account
+  connect youtube --client-secret FILE | connect instagram [--token]   [--account KEY]
+  connect contentrewards [--campaign ID]
+  test youtube|instagram [--account KEY]   private/unpublished integration test against your real account
+  accounts                       publishing accounts (campaigns/accounts.json) and their connection state
   submitted POST [--ref ID]      you submitted this post on Content Rewards
+  reviewed POST approved|rejected [--note TEXT]   what Content Rewards decided about the submission
   earnings SUBMISSION USD [--views N] | payment USD [--fees USD] [--note TEXT]
   cleanup [--dry]                free disk space (never touches queued clips)
   rehearse [--hours 30]          full DRY-RUN rehearsal of the next day (simulated clock)
@@ -25,7 +28,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from ..util import TOOL_DIR, load_config, log, output_root, read_json
-from . import accounts, db as dbm, publisher, revenue, schedule, storage
+from . import acct, accounts, db as dbm, publisher, revenue, schedule, storage
 
 
 def _root(cfg, out=None) -> Path:
@@ -35,21 +38,26 @@ def _root(cfg, out=None) -> Path:
 def cmd_status(db, cfg, root):
     h = publisher.queue_health(db, cfg)
     print(f"Mode: {db.mode()}   paused: {bool(db.get('paused'))}   emergency stop: {bool(db.get('emergency_stop'))}")
-    for pf in publisher.PLATFORMS:
-        b = db.get(f"bound_{pf}")
-        print(f"{pf:10s} {'bound to ' + b['name'] + ' (' + str(b['id']) + ')' if b else 'not connected'}"
-              f"{'' if db.get(f'tested_{pf}') else '   [integration test pending]'}")
-    print(f"Content Rewards: {'confirmed' if db.get('content_rewards') else 'not confirmed'}")
+    for a in acct.registry():
+        pf, k = a["platform"], a["key"]
+        b = db.get(acct.bound(pf, k))
+        print(f"{pf:10s} {k:10s} {'bound to ' + b['name'] + ' (' + str(b['id']) + ')' if b else 'not connected'}"
+              f"{'' if db.get(acct.tested(pf, k)) else '   [integration test pending]'}"
+              f"   campaigns: {', '.join(a['campaigns'])}{'' if a['enabled'] else '   [disabled]'}")
+    print(f"Content Rewards (tjr): {'confirmed' if db.get('content_rewards') else 'not confirmed'}")
     print(f"Queue: {h['pending_review']} awaiting review, {h['approved_or_scheduled']} approved/scheduled "
           f"({h['days_left']} days; target {h['target']})")
     for p in db.q("SELECT p.*, c.headline FROM posts p JOIN clips c ON c.id=p.clip_id "
                   "WHERE p.state NOT IN ('published','simulated','cancelled') ORDER BY scheduled_at LIMIT 12"):
         print(f"  #{p['id']:<4} {p['platform']:9s} {schedule.ist(p['scheduled_at'])}  {p['state']:10s} "
               f"{(p['headline'] or p['clip_id'])[:44]}  {('! ' + p['error'][:60]) if p['error'] else ''}")
-    for pf in publisher.PLATFORMS:
-        why = publisher.gates(db, cfg, root, pf, offline=True)
-        if db.mode() != "DRY_RUN" and why:
-            print(f"  {pf} live publishing blocked: {'; '.join(why)}")
+    for a in acct.registry():
+        if not a["enabled"]:
+            continue
+        for cid in a["campaigns"]:
+            why = publisher.gates(db, cfg, root, a["platform"], offline=True, account_key=a["key"], cid=cid)
+            if db.mode() != "DRY_RUN" and why:
+                print(f"  {a['platform']}:{a['key']} ({cid}) live publishing blocked: {'; '.join(why)}")
 
 
 def cmd_produce(db, cfg, root, count: int | None, config: str | None):
@@ -94,7 +102,12 @@ def cmd_ingest_used(db, cfg, root):
     log(f"{n} clip(s) added to the queue")
 
 
-def cmd_test(db, cfg, root, platform: str):
+def cmd_test(db, cfg, root, platform: str, account: str = acct.DEFAULT):
+    with acct.use(account):
+        return _cmd_test(db, cfg, root, platform, account)
+
+
+def _cmd_test(db, cfg, root, platform: str, account: str):
     """Real-account integration test that never publishes publicly: YouTube gets a 4-second test card
     uploaded UNLISTED (which also reveals whether your API project is audit-locked to private);
     Instagram gets a container uploaded and processed but never published."""
@@ -104,7 +117,9 @@ def cmd_test(db, cfg, root, platform: str):
                     "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-t", "4", "-vf",
                     "drawtext=text='TJR Vault connection test':fontcolor=white:fontsize=60:x=(w-tw)/2:y=(h-th)/2",
                     "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", str(card)], check=True)
-    live = publisher.verify_account(db, platform)
+    if not acct.get(platform, account):
+        sys.exit(f"No {platform} account '{account}' in campaigns/accounts.json")
+    live = publisher.verify_account(db, platform, account)
     print(f"Account check OK: {live.get('title') or live.get('username')} ({live['id']})")
     if platform == "youtube":
         uri = youtube.start_upload(card, {"title": "TJR Vault connection test (safe to delete)",
@@ -119,15 +134,15 @@ def cmd_test(db, cfg, root, platform: str):
             time.sleep(10)
         print(f"Uploaded test video {vid}: privacy={st.get('privacy')}, upload={st.get('upload')}")
         if st.get("privacy") == "private":
-            db.set("tested_youtube", None)
+            db.set(acct.tested("youtube"), None)
             print("RESULT: your Google API project is locked to PRIVATE uploads (not yet audited by YouTube).\n"
                   "Apply with the YouTube API Services audit form; until then YouTube publishing stays off.\n"
                   "Delete the test video in YouTube Studio.")
             return 1
-        db.set("tested_youtube", {"at": dbm.now(), "video": vid})
+        db.set(acct.tested("youtube"), {"at": dbm.now(), "video": vid})
         print("RESULT: OK. Uploads keep their privacy setting. Delete the unlisted test video in YouTube Studio.")
     else:
-        ig_id = (db.get("bound_instagram") or {})["id"]
+        ig_id = (db.get(acct.bound("instagram")) or {})["id"]
         lim = instagram.publishing_limit(ig_id)
         c = instagram.create_container(ig_id, "TJR Vault connection test (never published)")
         instagram.upload(c, card)
@@ -136,9 +151,9 @@ def cmd_test(db, cfg, root, platform: str):
         if st["code"] != "FINISHED":
             print("RESULT: Instagram did not process the test upload; check app permissions.")
             return 1
-        db.set("tested_instagram", {"at": dbm.now(), "container": c["id"]})
+        db.set(acct.tested("instagram"), {"at": dbm.now(), "container": c["id"]})
         print("RESULT: OK. Nothing was published (the unpublished container expires by itself in 24 h).")
-    db.event("test", f"{platform} integration test passed")
+    db.event("test", f"{platform} integration test passed (account '{account}')")
     return 0
 
 
@@ -182,6 +197,7 @@ def main(argv=None) -> int:
     ap.add_argument("--ref"); ap.add_argument("--views", type=int); ap.add_argument("--fees", type=float, default=0.0)
     ap.add_argument("--note"); ap.add_argument("--dry", action="store_true"); ap.add_argument("--offline", action="store_true")
     ap.add_argument("--hours", type=float, default=30); ap.add_argument("--port", type=int, default=8765)
+    ap.add_argument("--account", default=acct.DEFAULT); ap.add_argument("--campaign", default="tjr")
     a = ap.parse_args(argv)
     cfg = load_config(a.config)
     root = _root(cfg, a.out)
@@ -216,7 +232,8 @@ def main(argv=None) -> int:
             if not a.i_approve:
                 sys.exit("AUTOMATIC publishes pre-approved clips and opens submissions without asking. "
                          "Re-run with --i-approve to confirm it's your decision.")
-            why = [w for pf in publisher.PLATFORMS for w in publisher.gates(db, cfg, root, pf, offline=True)
+            why = [w for a in acct.registry() if a["enabled"] for cid in a["campaigns"]
+                   for w in publisher.gates(db, cfg, root, a["platform"], offline=True, account_key=a["key"], cid=cid)
                    if "approved AUTOMATIC" not in w]
             if why:
                 sys.exit("Not switching: " + "; ".join(sorted(set(why))))
@@ -240,15 +257,35 @@ def main(argv=None) -> int:
         if what == "youtube":
             if not a.client_secret:
                 sys.exit("Pass --client-secret PATH (the OAuth client JSON from Google Cloud, Desktop app type).")
-            accounts.connect_youtube(db, a.client_secret)
+            accounts.connect_youtube(db, a.client_secret, account=a.account)
         elif what == "instagram":
-            accounts.connect_instagram(db, token_mode=a.token)
+            accounts.connect_instagram(db, token_mode=a.token, account=a.account)
         elif what == "contentrewards":
-            accounts.connect_contentrewards(db, (cfg.get("vault") or {}).get("campaign_url") or publisher.CAMPAIGN_URL_DEFAULT)
+            url, _, name = publisher.submit_target(db, cfg, a.campaign)
+            if not publisher.load_campaign(a.campaign):
+                sys.exit(f"No valid campaign '{a.campaign}' in campaigns/")
+            accounts.connect_contentrewards(db, url, campaign_id=a.campaign, name=name)
         else:
             sys.exit("connect youtube | instagram | contentrewards")
     elif c == "test":
-        return cmd_test(db, cfg, root, a.args[0])
+        return cmd_test(db, cfg, root, a.args[0], a.account)
+    elif c == "accounts":
+        for r in acct.registry():
+            b = db.get(acct.bound(r["platform"], r["key"])) or {}
+            print(json.dumps({"platform": r["platform"], "key": r["key"], "enabled": r["enabled"],
+                              "campaigns": r["campaigns"], "per_day": r["per_day"], "expected_id": r["expected_id"],
+                              "bound": {k: b.get(k) for k in ("id", "name", "handle")} if b else None,
+                              "tested": bool(db.get(acct.tested(r["platform"], r["key"])))}))
+    elif c == "reviewed":
+        pid, verdict = int(a.args[0]), a.args[1].lower()
+        if verdict not in ("approved", "rejected"):
+            sys.exit("reviewed POST approved|rejected")
+        s = db.one("SELECT * FROM submissions WHERE post_id=?", pid)
+        if not s or s["state"] not in ("submitted", "approved", "rejected"):
+            sys.exit("That post has no submitted entry to review")
+        db.set_submission(s["id"], state=verdict, reviewed_at=dbm.now(), **({"note": a.note} if a.note else {}))
+        db.event("submission", f"Post {pid} submission {verdict} on Content Rewards")
+        print(f"marked {verdict}")
     elif c == "submitted":
         pid = int(a.args[0])
         s = db.one("SELECT * FROM submissions WHERE post_id=?", pid)

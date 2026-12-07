@@ -22,8 +22,10 @@ import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from .. import campaigns as campaigns_mod
 from .. import categories, rules
 from ..util import log
+from . import acct
 from . import db as dbm
 from . import instagram, metadata, notify, schedule, youtube
 from .db import now, parse
@@ -40,11 +42,53 @@ def vcfg(cfg: dict) -> dict:
     return cfg.get("vault") or {}
 
 
+def campaign_of(clip: dict | None) -> str:
+    return (clip or {}).get("campaign_id") or "tjr"
+
+
+def load_campaign(cid: str) -> dict | None:
+    try:
+        return campaigns_mod.get(cid)
+    except campaigns_mod.CampaignError:
+        return None
+
+
+def cfg_for(cfg: dict, cid: str | None) -> dict:
+    """The config a clip of campaign `cid` is captioned and checked with. TJR keeps the base config
+    unchanged; another campaign gets its creator, credit, disclosure and required hashtags."""
+    if (cid or "tjr") == "tjr":
+        return cfg
+    c = load_campaign(cid)
+    return campaigns_mod.overlay(cfg, c) if c else cfg
+
+
 # ------------------------------------------------------------------ ingest
+
+def duplicate_of(db: dbm.DB, source_url: str | None, item_uid: str | None, s: float | None, e: float | None) -> str | None:
+    """A queued clip cut from the same source moment (>= 50% overlap), even if re-rendered differently."""
+    if s is None or e is None or not (source_url or item_uid):
+        return None
+    rows = db.q("SELECT id, source_start, source_end FROM clips WHERE status!='rejected' AND "
+                "((item_uid IS NOT NULL AND item_uid=?) OR (source_url IS NOT NULL AND source_url=?))",
+                item_uid or "", source_url or "")
+    for r in rows:
+        if r["source_start"] is None or r["source_end"] is None:
+            continue
+        ov = min(e, r["source_end"]) - max(s, r["source_start"])
+        if ov > 0 and ov >= 0.5 * min(e - s, r["source_end"] - r["source_start"]):
+            return r["id"]
+    return None
+
 
 def ingest_clip(db: dbm.DB, cfg: dict, file: Path, clip: dict, src: dict) -> tuple[str, bool]:
     """Add one finished clip (from a run report) to the queue with fresh, unique metadata."""
     text = clip.get("text") or ""
+    cid_campaign = clip.get("campaign") or src.get("campaign") or "tjr"
+    dup = duplicate_of(db, clip.get("source_url") or src.get("url"), clip.get("item_uid") or src.get("item_uid"),
+                       clip.get("source_start"), clip.get("source_end"))
+    if dup and not db.one("SELECT id FROM clips WHERE sha256=?", dbm.sha256(Path(file))):
+        db.event("clip", f"Skipped a duplicate of clip {dup} (same source moment)", clip=dup)
+        return dup, False
     cat = clip.get("category") or categories.classify(text)["category"]
     opener = None
     cap = Path(str(file).replace(".mp4", "_caption.txt"))
@@ -58,11 +102,13 @@ def ingest_clip(db: dbm.DB, cfg: dict, file: Path, clip: dict, src: dict) -> tup
            "score": clip.get("score"), "rubric": clip.get("rubric"), "qc_status": clip["qc"]["status"],
            "qc_flags": clip["qc"]["flags"], "text": clip.get("text"), "headline": clip.get("headline"),
            "hooks": clip.get("hooks") or [], "money": clip.get("money") or [], "mood": clip.get("mood"),
-           "style": clip.get("style"), "thumbnail": clip.get("thumbnail")}
+           "style": clip.get("style"), "thumbnail": clip.get("thumbnail"), "campaign_id": cid_campaign,
+           "source_platform": src.get("platform") or clip.get("source_platform"),
+           "item_uid": clip.get("item_uid") or src.get("item_uid"), "predicted": clip.get("predicted")}
     cid, created = db.add_clip(rec)
     if created:
         c = db.clip(cid)
-        meta = metadata.build({**c, "opener": opener}, cfg, db.clips())
+        meta = metadata.build({**c, "opener": opener}, cfg_for(cfg, cid_campaign), db.clips())
         db.update_clip(cid, yt_title=meta["yt_title"], yt_description=meta["yt_description"],
                        yt_tags=meta["yt_tags"], ig_caption=meta["ig_caption"])
         db.event("clip", f"New clip in the queue: {c.get('headline') or cid} ({c['duration']:.0f}s, score {c['score']})",
@@ -83,36 +129,60 @@ def ingest_delivered(root: Path, cfg: dict, delivered: list[dict], day: str) -> 
 
 # ------------------------------------------------------------------ gates
 
-def campaign(db: dbm.DB, root: Path, max_age_h: float = 4) -> dict:
-    snap = db.get("campaign") or {}
+def campaign(db: dbm.DB, root: Path, max_age_h: float = 4, cid: str = "tjr") -> dict:
+    """The campaign's rules page, re-read at most every few hours (TJR's under its original key)."""
+    key = "campaign" if cid == "tjr" else f"campaign:{cid}"
+    snap = db.get(key) or {}
     if snap.get("checked") and time.time() - snap["checked"] < max_age_h * 3600:
         return snap
-    r = rules.check(root)
+    c = load_campaign(cid) if cid != "tjr" else None
+    if cid != "tjr" and not (c and c.get("rules_url")):
+        return {}  # no rules page configured: eligibility rests on the campaign file alone
+    r = rules.check(root) if cid == "tjr" else rules.check(root, url=c["rules_url"], key=campaigns_mod.rules_key(c))
     snap = {"checked": time.time(), "fetched": r.get("fetched"), "restricted": r.get("assisted_restricted"),
             "changed": r.get("changed"), "terms": r.get("terms") or snap.get("terms") or {},
             "ai_sentences": r.get("ai_sentences"), "error": r.get("error")}
-    db.set("campaign", snap)
+    db.set(key, snap)
     if r.get("changed"):
-        db.event("campaign", "The campaign rules page changed since the last check: re-read reachclipping.com/TJR",
+        db.event("campaign", f"The {cid} campaign rules page changed since the last check: re-read {r.get('url')}",
                  level="warn")
     return snap
 
 
-def gates(db: dbm.DB, cfg: dict, root: Path, platform: str, offline: bool = False) -> list[str]:
+def campaign_block(db: dbm.DB, root: Path, cid: str, offline: bool = False) -> list[str]:
+    """Reasons this campaign must not be published to now (its config + its rules page)."""
+    c = load_campaign(cid)
+    if not c:
+        return [f"campaign '{cid}' has no valid config in campaigns/"]
+    snap = (db.get("campaign" if cid == "tjr" else f"campaign:{cid}") or {}) if offline else campaign(db, root, cid=cid)
+    e = campaigns_mod.eligibility(c, rules_snapshot={"terms": snap.get("terms"), "fetched": snap.get("fetched"),
+                                                     "assisted_restricted": snap.get("restricted")} if snap else None)
+    return [f"{cid}: {r}" for r in e["reasons"]]
+
+
+def gates(db: dbm.DB, cfg: dict, root: Path, platform: str, offline: bool = False,
+          account_key: str = acct.DEFAULT, cid: str = "tjr") -> list[str]:
     """Reasons live publishing must not happen right now (empty = clear)."""
     v = vcfg(cfg)
     why = []
+    a = acct.get(platform, account_key)
+    if not a or not a["enabled"]:
+        why.append(f"{platform} account '{account_key}' is not enabled in campaigns/accounts.json")
+    elif cid not in a["campaigns"]:
+        why.append(f"{platform} account '{account_key}' does not post for campaign '{cid}'")
     if db.get("emergency_stop"):
         why.append("emergency stop is on")
     if db.get("paused"):
         why.append("publishing is paused")
     if not (v.get(platform) or {}).get("enabled", True):
         why.append(f"{platform} publishing is turned off in config")
-    if not db.get(f"bound_{platform}"):
-        why.append(f"no {platform} account connected and confirmed")
-    if not db.get(f"tested_{platform}"):
-        why.append(f"{platform} integration test not passed yet (./vault.sh test {platform})")
-    if not offline:
+    tag = "" if account_key == acct.DEFAULT else f" --account {account_key}"
+    if not db.get(acct.bound(platform, account_key)):
+        why.append(f"no {platform} account connected and confirmed{' for ' + account_key if tag else ''}")
+    if not db.get(acct.tested(platform, account_key)):
+        why.append(f"{platform} integration test not passed yet (./vault.sh test {platform}{tag})")
+    why += campaign_block(db, root, cid, offline)
+    if not offline and cid == "tjr":
         c = campaign(db, root)
         if not c.get("fetched") and not c.get("terms"):
             why.append("campaign rules could not be verified")
@@ -124,8 +194,9 @@ def gates(db: dbm.DB, cfg: dict, root: Path, platform: str, offline: bool = Fals
         name = {"youtube": "YouTube", "instagram": "Instagram"}[platform]
         if allowed and name not in allowed:
             why.append(f"{name} is not listed as an allowed platform on the campaign page")
-    if not db.get("content_rewards"):
-        why.append("Content Rewards account not confirmed (./vault.sh connect contentrewards)")
+    if not db.get(acct.cr_setting(cid)):
+        why.append(f"Content Rewards account not confirmed for {cid} (./vault.sh connect contentrewards"
+                   f"{'' if cid == 'tjr' else ' --campaign ' + cid})")
     if db.mode() == "AUTOMATIC":
         if not db.get("automatic_approved_at"):
             why.append("you have not approved AUTOMATIC mode")
@@ -134,16 +205,24 @@ def gates(db: dbm.DB, cfg: dict, root: Path, platform: str, offline: bool = Fals
     return why
 
 
-def verify_account(db: dbm.DB, platform: str) -> dict:
-    """Live account id must equal the one you confirmed. Any mismatch pauses everything."""
-    bound = db.get(f"bound_{platform}") or {}
+def verify_account(db: dbm.DB, platform: str, account_key: str | None = None) -> dict:
+    """Live account id must equal the one you confirmed (and accounts.json's expected_id, if set).
+    Any mismatch pauses everything. Runs with the account's own token."""
+    key = account_key or acct.active()
+    with acct.use(key):
+        return _verify_account(db, platform, key)
+
+
+def _verify_account(db: dbm.DB, platform: str, key: str) -> dict:
+    bound = db.get(acct.bound(platform, key)) or {}
     live = youtube.channel() if platform == "youtube" else instagram.account()
-    if str(live["id"]) != str(bound.get("id")):
+    expected = (acct.get(platform, key) or {}).get("expected_id")
+    if str(live["id"]) != str(bound.get("id")) or (expected and str(expected) != str(live["id"])):
         db.set("paused", True)
         notify.send(db, "Account mismatch: publishing paused",
                     f"{platform} token belongs to {live.get('title') or live.get('username')} ({live['id']}), "
                     f"not the confirmed {bound.get('name')} ({bound.get('id')}).", urgent=True)
-        raise Stop(f"{platform} account mismatch")
+        raise Stop(f"{platform} account '{key}' mismatch")
     return live
 
 
@@ -154,46 +233,94 @@ def auto_approve(db: dbm.DB, cfg: dict) -> int:
     n = 0
     for c in db.clips("pending_review"):
         if (c.get("score") or 0) >= bar and str(c.get("qc_status", "")).startswith("READY") and not c.get("qc_flags"):
-            if not metadata.validate(c, cfg):
+            if not metadata.validate(c, cfg_for(cfg, campaign_of(c))):
                 db.update_clip(c["id"], status="approved", approved_at=now(), note="auto-approved (quality bar)")
                 db.event("approve", f"Auto-approved {c.get('headline') or c['id']} (score {c['score']})", clip=c["id"])
                 n += 1
     return n
 
 
+def route(db: dbm.DB, cfg: dict, clip: dict, platform: str, slot: datetime, load: dict) -> dict | None:
+    """The account a clip goes to on `platform`: one that posts for the clip's campaign, is under its
+    daily cap that IST day and has that slot free; the least-loaded wins (ties: accounts.json order)."""
+    day = schedule.ist_day(schedule.utc(slot))
+    target = int(vcfg(cfg).get("clips_per_day", 3))
+    ok = []
+    for a in acct.for_campaign(platform, campaign_of(clip)):
+        k = (platform, a["key"])
+        n = load.get((k, day), 0)
+        if n < acct.daily_cap(a, target) and schedule.utc(slot) not in load.get((k, "slots"), set()):
+            ok.append((n, a))
+    return min(ok, key=lambda t: t[0])[1] if ok else None
+
+
+def _load(db: dbm.DB) -> dict:
+    """Posts already planned, per (platform, account) and IST day, plus the slots each account uses."""
+    load: dict = {}
+    for p in db.q("SELECT platform, COALESCE(account_key,'default') k, scheduled_at FROM posts WHERE state!='cancelled'"):
+        key = (p["platform"], p["k"])
+        if p["platform"] == "instagram":  # stored staggered; count it against the slot it was planned in
+            continue
+        d = schedule.ist_day(p["scheduled_at"])
+        load[(key, d)] = load.get((key, d), 0) + 1
+        load.setdefault((key, "slots"), set()).add(p["scheduled_at"])
+    for p in db.q("SELECT i.platform, COALESCE(i.account_key,'default') k, COALESCE(y.scheduled_at, i.scheduled_at) s "
+                  "FROM posts i LEFT JOIN posts y ON y.clip_id=i.clip_id AND y.platform='youtube' "
+                  "WHERE i.platform='instagram' AND i.state!='cancelled'"):
+        key = (p["platform"], p["k"])
+        d = schedule.ist_day(p["s"])
+        load[(key, d)] = load.get((key, d), 0) + 1
+        load.setdefault((key, "slots"), set()).add(p["s"])
+    return load
+
+
 def plan(db: dbm.DB, cfg: dict, at: datetime | None = None) -> int:
-    """Give approved clips the next free slots. Each clip goes to every enabled platform; the
-    Instagram post of a clip is offset from its YouTube post by `stagger_minutes`."""
+    """Give approved clips the next free slots, each platform on an account that posts for the
+    clip's campaign. Slots are US/UK audience hours (DST-aware) or fixed IST times (config
+    vault.slot_mode), inside the windows when you can submit. The Instagram post of a clip is
+    offset from its YouTube post by `stagger_minutes`. A clip whose campaign is blocked waits."""
     v = vcfg(cfg)
     at = at or datetime.now(timezone.utc)
-    per_day = int(v.get("clips_per_day", 3))
-    slots = v.get("slots", ["18:30", "21:00", "23:30", "02:00", "05:30"])
     windows = v.get("assisted_windows", [["18:00", "00:30"]])
     assisted = v.get("submission_mode", "assisted") != "automated" or not db.get("cr_automation_permitted")
-    taken = {p["scheduled_at"] for p in db.q("SELECT scheduled_at FROM posts WHERE platform='youtube'")}
-    per_day_count: dict[str, int] = {}
-    for p in db.q("SELECT DISTINCT clip_id, scheduled_at FROM posts WHERE platform='youtube' AND state!='cancelled'"):
-        d = schedule.ist_day(p["scheduled_at"])
-        per_day_count[d] = per_day_count.get(d, 0) + 1
+    upcoming = schedule.slots_for(v, at + timedelta(minutes=10), windows if assisted else None)
+    load = _load(db)
     made = 0
-    upcoming = [s for s in schedule.upcoming(slots, at + timedelta(minutes=10))
-                if not assisted or schedule.assisted_ok(s, windows)]
+    blocked: dict[str, list] = {}
     for c in sorted(db.clips("approved"), key=lambda c: (-(c.get("score") or 0), c["created_at"])):
-        slot = next((s for s in upcoming if schedule.utc(s) not in taken
-                     and per_day_count.get(schedule.ist_day(schedule.utc(s)), 0) < per_day), None)
-        if not slot:
-            break
+        cid = campaign_of(c)
+        if cid not in blocked:
+            blocked[cid] = campaign_block(db, Path(db.path).parent, cid, offline=True)
+        if blocked[cid]:
+            continue
+        pfs = [pf for pf in PLATFORMS if (v.get(pf) or {}).get("enabled", True)]
+        done = {p["platform"] for p in db.q("SELECT platform FROM posts WHERE clip_id=?", c["id"])}
+        pfs = [pf for pf in pfs if pf not in done]
+        if not pfs:
+            continue
+        chosen = None
+        for slot in upcoming:
+            picks = {pf: route(db, cfg, c, pf, slot, load) for pf in pfs}
+            picks = {pf: a for pf, a in picks.items() if a}
+            if picks:
+                chosen = (slot, picks)
+                break
+        if not chosen:
+            if not any(acct.for_campaign(pf, cid) for pf in pfs):
+                db.event("schedule", f"No account posts for campaign '{cid}' (campaigns/accounts.json); "
+                         f"{c.get('headline') or c['id']} waits", level="warn", clip=c["id"])
+            continue
+        slot, picks = chosen
         when = schedule.utc(slot)
-        for pf in PLATFORMS:
-            if not (v.get(pf) or {}).get("enabled", True):
-                continue
+        for pf, a in picks.items():
             t = slot + timedelta(minutes=int(v.get("stagger_minutes", 10)) if pf == "instagram" else 0)
-            db.schedule(c["id"], pf, schedule.utc(t), (db.get(f"bound_{pf}") or {}).get("id"))
-        taken.add(when)
-        d = schedule.ist_day(when)
-        per_day_count[d] = per_day_count.get(d, 0) + 1
+            db.schedule(c["id"], pf, schedule.utc(t), (db.get(acct.bound(pf, a["key"])) or {}).get("id"), a["key"])
+            k = ((pf, a["key"]), schedule.ist_day(when))
+            load[k] = load.get(k, 0) + 1
+            load.setdefault(((pf, a["key"]), "slots"), set()).add(when)
         db.update_clip(c["id"], status="scheduled")
-        db.event("schedule", f"Scheduled {c.get('headline') or c['id']} for {schedule.ist(when)}", clip=c["id"])
+        who = ", ".join(f"{pf}:{a['key']}" for pf, a in picks.items())
+        db.event("schedule", f"Scheduled {c.get('headline') or c['id']} for {schedule.ist(when)} ({who})", clip=c["id"])
         made += 1
     return made
 
@@ -201,7 +328,15 @@ def plan(db: dbm.DB, cfg: dict, at: datetime | None = None) -> int:
 # ------------------------------------------------------------------ one post, one step
 
 def step(db: dbm.DB, cfg: dict, root: Path, post: dict) -> None:
+    with acct.use(post.get("account_key") or acct.DEFAULT):
+        _step(db, cfg, root, post)
+
+
+def _step(db: dbm.DB, cfg: dict, root: Path, post: dict) -> None:
     clip = db.clip(post["clip_id"])
+    cid = campaign_of(clip)
+    cfg = cfg_for(cfg, cid)
+    key = post.get("account_key") or acct.DEFAULT
     mode = db.mode()
     if mode == "DRY_RUN":
         db.set_post(post["id"], state="simulated", url=f"dry-run://{post['platform']}/{clip['id']}",
@@ -213,7 +348,7 @@ def step(db: dbm.DB, cfg: dict, root: Path, post: dict) -> None:
     if mode == "MANUAL_APPROVAL" and clip["status"] not in ("scheduled", "approved", "published"):
         db.set_post(post["id"], state="held", error="clip is not approved")
         return
-    blocked = gates(db, cfg, root, post["platform"])
+    blocked = gates(db, cfg, root, post["platform"], account_key=key, cid=cid)
     if blocked:
         if post["state"] != "held" or post.get("error") != "; ".join(blocked):
             db.event("hold", f"Holding {post['platform']} post of {clip.get('headline') or clip['id']}: {'; '.join(blocked)}",
@@ -252,7 +387,7 @@ def step(db: dbm.DB, cfg: dict, root: Path, post: dict) -> None:
 def _youtube(db, cfg, post, clip, f: Path) -> None:
     pid = post["id"]
     if post["state"] in ("scheduled", "held", "uploading"):
-        verify_account(db, "youtube")
+        verify_account(db, "youtube", acct.active())
         quota = db.get("yt_quota") or {}
         today = datetime.now(timezone(timedelta(hours=-8))).date().isoformat()  # quota resets at Pacific midnight
         used = quota.get(today, 0)
@@ -309,9 +444,9 @@ def _youtube(db, cfg, post, clip, f: Path) -> None:
 
 def _instagram(db, cfg, post, clip, f: Path) -> None:
     pid = post["id"]
-    ig_id = (db.get("bound_instagram") or {}).get("id")
+    ig_id = (db.get(acct.bound("instagram")) or {}).get("id")
     if post["state"] in ("scheduled", "held", "uploading"):
-        verify_account(db, "instagram")
+        verify_account(db, "instagram", acct.active())
         lim = instagram.publishing_limit(ig_id)
         if lim.get("total") and (lim.get("used") or 0) >= lim["total"]:
             raise Stop("Instagram 24-hour publishing limit reached")
@@ -351,19 +486,27 @@ def _ig_done(db, cfg, pid, clip, media_id) -> None:
     _after_publish(db, cfg, pid)
 
 
+def submit_target(db, cfg, cid: str) -> tuple[str, int, str]:
+    """(campaign page to submit on, minutes allowed, campaign name) for a clip's campaign."""
+    c = load_campaign(cid) or {}
+    snap = db.get("campaign" if cid == "tjr" else f"campaign:{cid}") or {}
+    mins = int((snap.get("terms") or {}).get("submit_within_minutes") or c.get("submit_within_minutes") or 30)
+    url = (vcfg(cfg).get("campaign_url") if cid == "tjr" else None) or c.get("submit_url") or CAMPAIGN_URL_DEFAULT
+    return url, mins, (c.get("creator") or {}).get("name") or cid.upper()
+
+
 def _after_publish(db, cfg, pid: int, simulated: bool = False) -> None:
     post = db.post(pid)
-    terms = (db.get("campaign") or {}).get("terms") or {}
-    mins = int(terms.get("submit_within_minutes") or 30)
+    cid = campaign_of(db.clip(post["clip_id"]))
+    camp, mins, name = submit_target(db, cfg, cid)
     deadline = (parse(post["published_at"]) + timedelta(minutes=mins)).strftime("%Y-%m-%dT%H:%M:%SZ")
     sid = db.open_submission(pid, post["url"], deadline)
     if simulated:
         if sid:
             db.set_submission(sid, state="simulated", note="dry run")
         return
-    camp = vcfg(cfg).get("campaign_url") or CAMPAIGN_URL_DEFAULT
     notify.send(db, f"Submit now ({mins} min): {post['platform']}",
-                f"Your {post['platform']} post is live: {post['url']} (link copied). Submit it to the TJR campaign "
+                f"Your {post['platform']} post is live: {post['url']} (link copied). Submit it to the {name} campaign "
                 f"before {schedule.ist(deadline)}, then mark it submitted in the dashboard.",
                 urgent=True, cfg=cfg, open_url=camp, copy=post["url"])
 
@@ -394,11 +537,12 @@ def analytics(db, cfg, force: bool = False) -> int:
         if not due and not force:
             continue
         try:
-            if p["platform"] == "youtube":
-                start = parse(p["published_at"]).date().isoformat()
-                s = youtube.stats(p["remote_id"], start, datetime.now(timezone.utc).date().isoformat())
-            else:
-                s = instagram.stats(p["remote_id"])
+            with acct.use(p.get("account_key") or acct.DEFAULT):
+                if p["platform"] == "youtube":
+                    start = parse(p["published_at"]).date().isoformat()
+                    s = youtube.stats(p["remote_id"], start, datetime.now(timezone.utc).date().isoformat())
+                else:
+                    s = instagram.stats(p["remote_id"])
         except Exception as e:
             db.event("analytics", f"stats unavailable for post {p['id']}: {str(e)[:120]}", level="warn")
             continue
@@ -461,9 +605,15 @@ def tick(root: Path, cfg: dict, offline: bool = False, at: datetime | None = Non
         return out
     if not offline:  # the rules check runs in every mode (read-only), so the dashboard shows live terms
         try:
-            campaign(db, root)
-        except Exception as e:
-            db.event("campaign", f"rules check failed: {str(e)[:120]}", level="warn")
+            ids = ["tjr"] + [k for k, c in campaigns_mod.load_all().items() if k != "tjr" and c.get("enabled", True)]
+        except campaigns_mod.CampaignError as e:
+            ids = ["tjr"]
+            db.event("campaign", f"campaign config error: {str(e)[:160]}", level="error")
+        for cid in ids:
+            try:
+                campaign(db, root, cid=cid)
+            except Exception as e:
+                db.event("campaign", f"{cid} rules check failed: {str(e)[:120]}", level="warn")
     if db.mode() == "AUTOMATIC":
         out["auto_approved"] = auto_approve(db, cfg)
     out["scheduled"] = plan(db, cfg, at)

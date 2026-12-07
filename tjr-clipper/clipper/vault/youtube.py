@@ -19,7 +19,7 @@ import time
 import urllib.parse
 from pathlib import Path
 
-from . import net, secrets
+from . import acct, net, secrets
 
 AUTH = os.environ.get("TJR_YT_AUTH", "https://accounts.google.com/o/oauth2/v2/auth")
 TOKEN = os.environ.get("TJR_YT_TOKEN", "https://oauth2.googleapis.com/token")
@@ -59,12 +59,12 @@ def exchange(client: dict, code: str, redirect: str, verifier: str) -> dict:
     rec = {"client_id": client["client_id"], "client_secret": client["client_secret"],
            "refresh_token": tok["refresh_token"], "access_token": tok["access_token"],
            "expires_at": time.time() + int(tok.get("expires_in", 3600)) - 60, "scope": tok.get("scope", "")}
-    secrets.put(KEY, rec)
+    secrets.put(acct.secret("youtube"), rec)
     return rec
 
 
 def token() -> str:
-    rec = secrets.get(KEY)
+    rec = secrets.get(acct.secret("youtube"))
     if not rec:
         raise AuthError("YouTube is not connected. Run ./vault.sh connect youtube")
     if rec.get("access_token") and rec.get("expires_at", 0) > time.time():
@@ -75,7 +75,7 @@ def token() -> str:
     except net.HTTPError as e:
         raise AuthError(f"YouTube token refresh failed ({e.status}); reconnect with ./vault.sh connect youtube") from None
     rec.update(access_token=tok["access_token"], expires_at=time.time() + int(tok.get("expires_in", 3600)) - 60)
-    secrets.put(KEY, rec)
+    secrets.put(acct.secret("youtube"), rec)
     return rec["access_token"]
 
 
