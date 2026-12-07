@@ -6,6 +6,7 @@ misstate what the clip says.
 from __future__ import annotations
 
 import re
+from difflib import SequenceMatcher
 
 from . import safety
 from .util import JAPANESE_RE
@@ -42,9 +43,15 @@ BANNED = [r"guarantee", r"risk[- ]free", r"get rich", r"easy money", r"can'?t lo
           r"sure thing", r"passive income", r"financial advice", r"make \$?\d+ (a|per) day"]
 
 
-def _quote(text: str, words_hint: list[str]) -> str:
-    """Best quotable sentence (TJR's own words, no profanity/insults), trimmed at a word boundary."""
-    sents = [x.strip() for x in re.split(r"(?<=[.?!])\s+", text.strip()) if x.strip()]
+def _same(a: str, b: str) -> bool:
+    norm = lambda x: re.sub(r"[^\w$ ]", "", x.lower()).strip()
+    return bool(a and b) and SequenceMatcher(None, norm(a), norm(b)).ratio() > 0.8
+
+
+def _quote(text: str, words_hint: list[str], avoid: str = "") -> str:
+    """Best quotable sentence (TJR's own words, no profanity/insults), trimmed at a word boundary.
+    `avoid`: the headline, so the caption doesn't open with the same line twice."""
+    sents = [x.strip() for x in re.split(r"(?<=[.?!])\s+", text.strip()) if x.strip() and not _same(x, avoid)]
 
     def good(s):
         n = len(s.split())
@@ -78,7 +85,9 @@ def build(clip: dict, index: int, cfg: dict, llm_line: str | None = None, music_
     c = cfg["caption"]
     topic = clip["topic"]
     teaser = (clip.get("teaser_text") or "").strip().rstrip(",")
-    q = (teaser[0].upper() + teaser[1:]) if teaser and safety.clean_sentence(teaser) else _quote(clip["text"], [])
+    head = (clip.get("headline") or "").strip("\u201c\u201d\"")
+    q = (teaser[0].upper() + teaser[1:]) if teaser and safety.clean_sentence(teaser) and not _same(teaser, head) \
+        else _quote(clip["text"], [], avoid=head)
     opener = f"\u201c{q}\u201d" if q else "TJR, unfiltered."
     # Topic blurbs only when the clip clearly is about that topic; otherwise a neutral, factual line.
     strong = clip.get("topic_hits", 0) >= 3 and topic in TOPIC_LINES
