@@ -12,6 +12,7 @@ import re
 SLURS = [r"\bretard(ed|s)?\b", r"\bfag(got|s)?\b", r"\bn[i1]gg", r"\btrann(y|ies)\b", r"\bchink", r"\bspic\b",
          r"\bkike\b", r"\bpaki\b"]
 MOCKING = [r"\b(person|people|anyone|guy|guys|girl|girls|nobody|no one)\b[^.?!]{0,25}\b(named|called)\b",
+           r"\b(chinese|asian|indian|mexican|black|white) (cheeks|grip\w*|ass)\b",
            r"\b(smell|smells) like (shit|ass)\b", r"\bugly as\b"]
 INSULTS = [r"\bidiots?\b", r"\bdumbass(es)?\b", r"\bmorons?\b", r"\bnumb ?nuts\b", r"\blosers?\b", r"\bclowns?\b",
            r"\bbrain ?dead\b", r"\bstupid (people|ass)\b", r"\bpieces? of shit\b"]

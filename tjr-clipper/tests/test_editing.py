@@ -80,3 +80,23 @@ class Captions(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Gambling(unittest.TestCase):
+    def words(self, text, t0=0.0):
+        return [{"w": w, "s": t0 + k * 0.4, "e": t0 + k * 0.4 + 0.3} for k, w in enumerate(text.split())]
+
+    def test_slot_win_in_a_trading_stream_is_caught_by_context(self):
+        from clipper import daily
+        before = self.words("so we spin into the bonus and make zero dollars spin that again bro", 0)
+        moment = self.words("Thank you God we are up $40,000 that saved the day", 60)
+        self.assertTrue(daily.gambling_nearby(before + moment, 60, 65))
+
+    def test_trading_moment_with_one_stray_word_is_kept(self):
+        from clipper import daily
+        ws = self.words("my bonus target today is the London high, we are long Nasdaq and it's working", 0)
+        self.assertFalse(daily.gambling_nearby(ws, 2, 6))
+
+    def test_ethnic_sexual_slang_is_excluded(self):
+        from clipper import safety
+        self.assertTrue(safety.screen("he wanted to clap some Chinese cheeks bro", 20).get("exclude"))

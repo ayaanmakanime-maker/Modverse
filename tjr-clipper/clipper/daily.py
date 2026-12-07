@@ -33,7 +33,7 @@ import urllib.request
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-from . import acquire, categories, cli, highlights, rules, screen, sources, story
+from . import acquire, categories, cli, highlights, rules, safety, screen, sources, story
 from .audio import mood_of
 from .transcribe import normalize_words, transcribe
 from .util import TOOL_DIR, load_config, log, output_root, read_json, slugify, ts, write_json
@@ -173,6 +173,13 @@ def _similar(a: str, b: str) -> float:
     return highlights._similar(a, b)
 
 
+def gambling_nearby(words: list[dict], s: float, e: float, before: float = 120, after: float = 30) -> bool:
+    """True when the talk around a moment (2 min before, 30 s after) is gambling, e.g. a "$40,000"
+    that is really a slot win in a stream titled as trading. One stray word ("bonus") is allowed."""
+    ctx = " ".join(w["w"] for w in words if s - before <= w["s"] <= e + after).lower()
+    return sum(len(re.findall(p, ctx)) for p in safety.GAMBLING) >= 2
+
+
 def shortlist(vods: list[dict], cfg: dict, d: dict, today: date) -> list[dict]:
     used = _load("used.json", [])
     pool = []
@@ -189,6 +196,8 @@ def shortlist(vods: list[dict], cfg: dict, d: dict, today: date) -> list[dict]:
                 break
             if any(f.startswith(("gambling", "sponsor")) for f in c.get("safety_flags", [])):
                 continue  # never on the page: gambling (negative light) or third-party ads
+            if gambling_nearby(tr["words"], c["s"], c["e"]):
+                continue  # a "trading" stream that switched to slots around this moment
             odd = screen.unusual_fraction(v.get("screen_timeline"), c["s"], c["e"],
                                           setting=cfg["edit"].get("usual_screen", "light"))
             if odd is not None and odd > 0.15:
@@ -321,7 +330,8 @@ def deliver(results: list[dict], n: int, root: Path, day: str) -> list[dict]:
         (out_dir / f"{stem}_caption.txt").write_text(c["caption"] + "\n")
         r["delivered_as"] = f"{stem}.mp4"
         used.append({"vod_id": r["vod_id"], "start": r["start"], "end": r["end"], "text": r["text"][:600],
-                     "delivered": day, "file": c["filename"]})
+                     "delivered": day, "file": c["filename"], "reel": f"{stem}.mp4", "url": r.get("url"),
+                     "headline": c.get("headline"), "mood": c.get("mood"), "category": c.get("category")})
     _save("used.json", used)
     lines = [f"# TJR Vault: Reels for {day}", "",
              "Review each one, post manually, and submit it on Content Rewards within 30 minutes of posting.",
