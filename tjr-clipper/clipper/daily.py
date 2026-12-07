@@ -282,6 +282,8 @@ def render(picks: list[dict], cfg_path: str | None, root: Path, prepared: dict) 
                     row[key] = p[key]
             if p.get("cold_open") is False:
                 row["cold_open"] = False
+            if p.get("exact"):
+                row["exact"] = True  # the planner set the cut on a sentence end Whisper ran together
             rows.append(row)
         write_json(plan, rows)
         log(f"Rendering {len(rows)} moment(s) from “{ps[0].get('vod_title', url)}”")
@@ -332,6 +334,7 @@ def deliver(results: list[dict], n: int, root: Path, day: str) -> list[dict]:
         used.append({"vod_id": r["vod_id"], "start": r["start"], "end": r["end"], "text": r["text"][:600],
                      "delivered": day, "file": c["filename"], "reel": f"{stem}.mp4", "url": r.get("url"),
                      "headline": c.get("headline"), "mood": c.get("mood"), "category": c.get("category")})
+        used[-1].update({k: r[k] for k in ("exact", "cold_open") if r.get(k) is not None and r[k] in (True, False)})
     _save("used.json", used)
     lines = [f"# TJR Vault: Reels for {day}", "",
              "Review each one, post manually, and submit it on Content Rewards within 30 minutes of posting.",

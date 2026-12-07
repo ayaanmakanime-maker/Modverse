@@ -65,6 +65,14 @@ def plan_candidates(path: str, transcript: dict, cfg: dict) -> list[dict]:
         for k in ("headline", "mood", "cold_open", "plan_id", "category", "hooks"):
             if k in row:
                 c[k] = row[k]
+        if row.get("exact"):
+            # the planner checked the words: cut exactly at its start/end (e.g. where Whisper ran
+            # "...what it means Okay, let's see" together), still on whole words
+            ws = [w for k in idx for w in sents[k]["words"] if w["s"] >= a - 0.3 and w["e"] <= b + 0.3]
+            if ws:
+                c["s"], c["e"] = ws[0]["s"], ws[-1]["e"]
+                c["duration"] = c["e"] - c["s"]
+                c["text"] = " ".join(w["w"] for w in ws)
         out.append(c)
     return out
 
@@ -290,6 +298,8 @@ def main(argv: list[str] | None = None) -> int:
             teaser = None
             if c.get("cold_open") is not False and "i" in c:
                 teaser = story.cold_open(sents, c["i"], c["j"], c.get("hook_line", 1.0), cfg)
+                if teaser and not (c["s"] - 0.05 <= teaser["s"] and teaser["e"] <= c["e"] + 0.05):
+                    teaser = None  # only a line that is in the clip itself
             if teaser:
                 edit = story.apply_cold_open(edit, teaser, words, fps)
                 c["teaser_text"] = teaser["text"]
@@ -335,8 +345,9 @@ def main(argv: list[str] | None = None) -> int:
         if not c.get("hooks") and "i" in c and cfg.get("hooks", {}).get("enabled", True):
             c["hooks"] = hooks.headlines(c, sents, cfg)
         if not c.get("headline") and c.get("hooks") and cfg.get("hooks", {}).get("auto_headline", True):
-            best = c["hooks"][0]
-            if best["score"] >= cfg.get("hooks", {}).get("min_headline_score", 65):
+            # a written title, never a quote of his: a quoted line reads as a sentence cut midway
+            best = next((h for h in c["hooks"] if h.get("source") != "quote"), None)
+            if best and best["score"] >= cfg.get("hooks", {}).get("min_headline_score", 65):
                 c["headline"] = best["text"]
         if c.get("headline"):
             edit["headline"] = c["headline"]

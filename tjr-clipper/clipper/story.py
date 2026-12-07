@@ -15,6 +15,7 @@ from __future__ import annotations
 import re
 
 from . import safety
+from .categories import HYPO
 
 SETUP = [r"\bso (i|we|basically)\b", r"\bi was\b", r"\bwhen i\b", r"\bimagine\b", r"\bone (time|day)\b",
          r"\b(yesterday|this morning|last (week|night|year))\b", r"\bback (in|when|then)\b", r"\bi remember\b",
@@ -141,6 +142,28 @@ def clauses(sent: dict) -> list[dict]:
     return [{"s": c[0]["s"], "e": c[-1]["e"], "words": c, "text": " ".join(x["w"] for x in c)} for c in out]
 
 
+ELLIPSIS = re.compile(r"(\.\.\.|\u2026)['\"]?$")
+END = re.compile(r"[.?!]['\"]?$")
+
+
+def ends_sentence(word: dict) -> bool:
+    """A real sentence end: "means." or "me?", not a trail-off like "that..."."""
+    return bool(END.search(word["w"])) and not ELLIPSIS.search(word["w"])
+
+
+def is_whole(sents: list[dict], k: int, clause: dict) -> bool:
+    """True when `clause` is one of his sentences from its first word to its last: not the tail
+    of a sentence he trailed off ("that... I could have made like $300,000") and not the middle
+    of a run-on. Used for anything shown or quoted on its own (teaser, title, caption)."""
+    words = sents[k]["words"]
+    i0 = next((n for n, w in enumerate(words) if w is clause["words"][0]), 0)
+    prev = words[i0 - 1] if i0 > 0 else (sents[k - 1]["words"][-1] if k > 0 else None)
+    first = clause["words"][0]
+    starts = (prev is None or ends_sentence(prev)
+              or (first["s"] - prev["e"] > 1.0 and first["w"].lstrip("\"'(")[:1].isupper()))
+    return starts and ends_sentence(clause["words"][-1])
+
+
 def cold_open(sents: list[dict], i: int, j: int, opening_hook: float, cfg: dict) -> dict | None:
     """A complete, clean line from the later part of the moment that hooks harder than the
     opening line. Returns {s, e, text, score} or None (the moment already opens strong)."""
@@ -158,8 +181,10 @@ def cold_open(sents: list[dict], i: int, j: int, opening_hook: float, cfg: dict)
                 continue
             if first in CONNECTOR or first in {"it", "this", "that", "they", "he", "she", "um", "uh", "yeah"}:
                 continue
-            if not safety.clean_sentence(s["text"]):
-                continue
+            if not safety.clean_sentence(s["text"]) or not is_whole(sents, k, s):
+                continue  # never open on half of one of his sentences
+            if HYPO.search(s["text"]) and re.search(r"\$|\d", s["text"]):
+                continue  # "could have made $300,000" out of context reads like money he made
             probs = [w.get("p", 1) for w in words]
             if sum(probs) / len(probs) < 0.6 or min(probs) < 0.2:
                 continue  # don't open on words we're unsure we heard right

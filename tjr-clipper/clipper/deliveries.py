@@ -55,6 +55,7 @@ def _rerender(u: dict, root: Path) -> None:
     row = {"start": u["start"], "end": u["end"], "plan_id": f"{u['vod_id']}@{u['start']}",
            "why": "re-render for delivery"}
     row.update({k: u[k] for k in ("headline", "mood", "category") if u.get(k)})
+    row.update({k: u[k] for k in ("exact", "cold_open") if k in u})  # same cut, same opening
     plan.write_text(json.dumps([row]))
     url = u.get("url") or f"https://kick.com/tjr/videos/{u['vod_id']}"
     log(f"Re-rendering {u['reel']} (its file was not in this container)...")

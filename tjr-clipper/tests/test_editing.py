@@ -118,3 +118,59 @@ class HypotheticalMoney(unittest.TestCase):
         self.assertIsNone(subtitles.money_kind(ws, 5))
         ws = [W(x, i, i + .5) for i, x in enumerate("So I just lost $70,000.".split())]
         self.assertEqual(subtitles.money_kind(ws, 4), "loss")
+
+
+class WholeSentences(unittest.TestCase):
+    """Titles, teasers and caption quotes never use half of one of his sentences."""
+    cfg = json.loads((Path(__file__).resolve().parent.parent / "config.json").read_text())
+
+    def words(self, text, t0=0.0, step=0.4):
+        return [W(w, t0 + k * step, t0 + k * step + 0.3) for k, w in enumerate(text.split())]
+
+    def test_tail_after_a_trail_off_is_not_whole(self):
+        from clipper import highlights, story
+        ws = self.words("If this goes all the way down here, that... I could have made like $300,000 from the shorts.")
+        sents = highlights.sentences(ws)
+        tail = next(k for k, s in enumerate(sents) if s["text"].startswith("I could"))
+        self.assertFalse(story.is_whole(sents, tail, sents[tail]))
+        ok = highlights.sentences(self.words("Almost every trade got stopped out. Jeez bro I hate this."))
+        self.assertTrue(story.is_whole(ok, 1, ok[1]))
+
+    def test_no_teaser_from_half_a_sentence_or_a_hypothetical(self):
+        from clipper import highlights, story
+        text = ("We would have gotten stopped out here. You would have gotten stopped out there. "
+                "Almost every single position today got stopped. If this goes all the way down here, that... "
+                "I could have made like $300,000 from the shorts.")
+        sents = highlights.sentences(self.words(text))
+        t = story.cold_open(sents, 0, len(sents) - 1, 0.0, {"story": {"teaser_min_hook": 0, "teaser_margin": 0}})
+        self.assertTrue(t is None or "300,000" not in t["text"], t)
+
+    def test_caption_opens_with_the_title_and_quotes_whole_sentences(self):
+        from clipper import captions
+        clip = {"topic": "trading talk", "headline": "Almost Every Trade Got Stopped Out… Except His",
+                "text": "But almost every trade that you could have taken today, besides the one that we took, would "
+                        "have gotten stopped out. If this goes all the way down here, that... I could have made like "
+                        "$300,000 from the shorts."}
+        cap = captions.build(clip, 0, self.cfg, source_title="Trading live")["caption"]
+        self.assertTrue(cap.startswith("Almost Every Trade Got Stopped Out… Except His\n"))
+        self.assertNotIn("“I could have made", cap)
+        self.assertNotIn("...”", cap)
+
+    def test_vault_caption_leads_with_a_written_title(self):
+        clip = {"id": "x", "category": "funny", "headline": "TJR Begs the Nasdaq to Drop… Live",
+                "text": "There's no way that you're going to do this to me, Nasdaq. Dump this shit, please.",
+                "source_title": "Trading", "source_date": "2026-12-04"}
+        m = metadata.build(clip, self.cfg, [])
+        self.assertEqual(m["ig_caption"].split("\n", 1)[0], "TJR Begs the Nasdaq to Drop… Live")
+        self.assertTrue(m["yt_title"].startswith("TJR Begs the Nasdaq to Drop"))
+
+    def test_exact_plan_row_cuts_at_the_planned_word(self):
+        import tempfile
+        from clipper import cli
+        ws = self.words("Do people even know what a rug pull is? They don't even know what it means", 0, 0.4)
+        ws += self.words("Okay, let's see what happens.", ws[-1]["e"] + 0.8, 0.4)
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+            json.dump([{"start": 0, "end": ws[-6]["e"], "exact": True}], f)
+        c = cli.plan_candidates(f.name, {"words": ws}, self.cfg)[0]
+        self.assertTrue(c["text"].endswith("what it means"), c["text"])
+        self.assertAlmostEqual(c["e"], ws[-6]["e"])

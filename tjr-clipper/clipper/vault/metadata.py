@@ -56,7 +56,10 @@ def _sim(a: str, b: str) -> float:
 
 
 def _pick_headline(clip: dict, taken: list[str]) -> str:
-    opts = [h["text"] for h in (clip.get("hooks") or [])]
+    # written titles first; a quote of his is a title only when nothing else fits
+    hooks_ = clip.get("hooks") or []
+    opts = [h["text"] for h in hooks_ if h.get("source") != "quote"] + \
+        [h["text"] for h in hooks_ if h.get("source") == "quote"]
     if clip.get("headline"):
         opts.insert(0, clip["headline"])
     opts.append(f"TJR: {LABELS.get(clip.get('category') or '', 'live trading').lower()} moment")
@@ -74,7 +77,8 @@ def build(clip: dict, cfg: dict, existing: list[dict]) -> dict:
     taken_titles = [e.get("yt_title") or "" for e in others]
     taken_open = [(e.get("ig_caption") or "").split("\n", 1)[0] for e in others]
 
-    head = _pick_headline(clip, [t.replace(" #TJR #shorts", "") for t in taken_titles]).strip("“”\"")
+    raw_head = _pick_headline(clip, [t.replace(" #TJR #shorts", "") for t in taken_titles])
+    head = raw_head.strip("“”\"")
     title = f"{head} #TJR #shorts"
     if len(title) > 100:
         title = head[:100 - len(" #TJR #shorts") - 1].rsplit(" ", 1)[0] + " #TJR #shorts"
@@ -87,8 +91,12 @@ def build(clip: dict, cfg: dict, existing: list[dict]) -> dict:
     quotes += [q] if q else []
     opener = next((f"“{x.rstrip('.?!')}{'?' if x.endswith('?') else '.'}”" for x in quotes
                    if _sim(x, head) < 0.85 and all(_sim(x, t.strip("“”")) < 0.85 for t in taken_open)), None)
-    line2 = f"{head}. " if opener else ""  # never the same sentence twice
-    opener = opener or f"{head}."
+    if raw_head[:1] not in "\u201c\"":  # a written title leads; his whole sentence follows
+        line2 = f"{opener} " if opener else ""
+        opener = head  # a title, so no full stop
+    else:
+        line2 = f"{head}. " if opener else ""  # never the same sentence twice
+        opener = opener or f"{head}."
     stream = _stream(clip.get("source_title"), clip.get("source_date"))
     disclosure = "Unofficial fan page | Paid clipping content: I'm compensated through a TJR clipping campaign. #ad"
 

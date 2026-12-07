@@ -23,9 +23,16 @@ Everything lives in `tjr-clipper/` (see its README, section "Three Reels a day")
    - **Swap a pick only if it fails a check.** Replace it with a random quality moment from
      `shortlist.json` if it doesn't tell a clear story a non-trader can follow (hook, then tension,
      then payoff), or if it portrays TJR unfairly (mocking people, insulting viewers, gambling).
-   - **Add a `headline` to each:** short (max ~8 words) and factual, saying what happens or what he
-     says. Base it only on the transcript text; no invented quotes, profit or virality claims, or
-     Japanese.
+   - **Add a `headline` to each:** a compelling title written for viewers, max ~8 words, that makes
+     people want to watch and is true to what happens (e.g. "TJR Begs the Nasdaq to Drop… Live",
+     "Almost Every Trade Got Stopped Out… Except His"). Never a quote of his words and never one of
+     his sentences cut midway (the user asked for this). Base it only on the transcript; no invented
+     events, no money he didn't actually make or lose ("could have made $300K" is not a gain), no
+     virality claims, no Japanese.
+   - **Whole sentences only:** read the words at both cut points. Each Reel starts where one of his
+     sentences starts and ends where one ends. If Whisper ran two sentences together at the end,
+     set the exact `end` and `"exact": true` on that pick. Set `"cold_open": false` if the only
+     teaser line would be part of a sentence.
 
    Save the list as `picks.json` (same fields), then render:
    ```bash
@@ -58,7 +65,7 @@ Everything lives in `tjr-clipper/` (see its README, section "Three Reels a day")
   betting-app streams stay skipped.
 - **Original content only.** No AI-generated footage, voices, faces, dialogue or music, and no added
   logos or watermarks. Every caption has #TJR. Words on screen come only from his audio, or from a
-  factual headline.
+  title that is true to the clip.
 - **Assistance stops if the campaign restricts it.** Software-assisted steps run only while
   reachclipping.com/TJR doesn't restrict them (the pipeline re-checks every run).
 - **Never post or submit anything** for the user. Never say a clip will go viral or be approved.

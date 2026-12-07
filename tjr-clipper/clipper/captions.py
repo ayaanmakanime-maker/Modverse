@@ -1,7 +1,7 @@
 """Instagram caption per clip: accurate opener, short description, CTA, credit,
 paid disclosure, #TJR plus 3-5 relevant hashtags. Natural American English, no
-profit promises. The opener quotes TJR's own words from the clip, so it can't
-misstate what the clip says.
+profit promises. The opener is the clip's title (written to be compelling but true to the
+clip); any quote is one of TJR's whole sentences, verbatim, never a fragment of one.
 """
 from __future__ import annotations
 
@@ -49,9 +49,14 @@ def _same(a: str, b: str) -> bool:
 
 
 def _quote(text: str, words_hint: list[str], avoid: str = "") -> str:
-    """Best quotable sentence (TJR's own words, no profanity/insults), trimmed at a word boundary.
-    `avoid`: the headline, so the caption doesn't open with the same line twice."""
-    sents = [x.strip() for x in re.split(r"(?<=[.?!])\s+", text.strip()) if x.strip() and not _same(x, avoid)]
+    """Best quotable sentence (TJR's own words, no profanity/insults), always a whole sentence:
+    never cut short and never the tail of a line he trailed off ("that... I could have made").
+    `avoid`: the headline, so the caption doesn't say the same line twice."""
+    parts = [x.strip() for x in re.split(r"(?<=[.?!\u2026])\s+", text.strip()) if x.strip()]
+    sents = [x for n, x in enumerate(parts)
+             if re.search(r"[.?!]['\"]?$", x) and not re.search(r"(\.\.\.|\u2026)['\"]?$", x)
+             and not (n and re.search(r"(\.\.\.|\u2026)['\"]?$", parts[n - 1]))
+             and len(x) <= 140 and not _same(x, avoid)]
 
     def good(s):
         n = len(s.split())
@@ -62,8 +67,6 @@ def _quote(text: str, words_hint: list[str], avoid: str = "") -> str:
             or next((s for s in sents if ok(s) and len(s.split()) >= 4), None))
     if not pick:
         return ""
-    if len(pick) > 140:
-        pick = pick[:137].rsplit(" ", 1)[0] + "..."
     pick = pick.strip().strip('"')
     return pick[0].upper() + pick[1:] if pick else pick
 
@@ -84,18 +87,24 @@ def build(clip: dict, index: int, cfg: dict, llm_line: str | None = None, music_
           source_title: str | None = None) -> dict:
     c = cfg["caption"]
     topic = clip["topic"]
-    teaser = (clip.get("teaser_text") or "").strip().rstrip(",")
-    head = (clip.get("headline") or "").strip("\u201c\u201d\"")
-    q = (teaser[0].upper() + teaser[1:]) if teaser and safety.clean_sentence(teaser) and not _same(teaser, head) \
-        else _quote(clip["text"], [], avoid=head)
-    opener = f"\u201c{q}\u201d" if q else "TJR, unfiltered."
-    # Topic blurbs only when the clip clearly is about that topic; otherwise a neutral, factual line.
+    # The headline is a title written for viewers ("TJR Begs the Nasdaq to Drop... Live"), so it
+    # opens the caption; his own words follow only as a whole, verbatim sentence.
+    headline = (clip.get("headline") or "").strip()
+    head = headline.strip("\u201c\u201d\"")
+    q = _quote(clip["text"], [], avoid=head)
+    quoted = f"\u201c{q}\u201d" if q else ""
     strong = clip.get("topic_hits", 0) >= 3 and topic in TOPIC_LINES
     desc = llm_line or (TOPIC_LINES[topic] if strong else source_line(source_title))
-    if clip.get("headline"):
-        h = clip["headline"].rstrip(".")
+    if headline and headline[:1] not in "\u201c\"":
+        opener = headline
+        desc = (f"{quoted}\n" if quoted else "") + source_line(source_title)
+    elif headline:  # an older quote headline: show it once, with a different sentence as the opener
+        opener = quoted or "TJR, unfiltered."
+        h = headline.rstrip(".")
         end = "" if h.endswith(("?", "!", "\u201d", '"')) else "."
         desc = f"{h}{end}\n{source_line(source_title)}"
+    else:
+        opener = quoted or "TJR, unfiltered."
     cta = CTAS[index % len(CTAS)]
     tags = [c["required_hashtag"]] + TOPIC_TAGS.get(topic, TOPIC_TAGS["trading talk"])[:4]
     music = f"\n\U0001F3B5 {music_credit}" if music_credit else ""

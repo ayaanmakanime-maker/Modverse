@@ -73,8 +73,8 @@ def _quote_options(sents: list[dict], i: int, j: int) -> list[dict]:
     for k in range(i, j + 1):
         for cl in story.clauses(sents[k]):
             words = cl["words"]
-            if not 4 <= len(words) <= 9 or not re.search(r"[.?!]['\"]?$", words[-1]["w"]):
-                continue  # whole sentences only, never a fragment
+            if not 4 <= len(words) <= 9 or not story.is_whole(sents, k, cl):
+                continue  # whole sentences only, never a fragment or the tail of one
             probs = [w.get("p", 1) for w in words]
             if sum(probs) / len(probs) < 0.7 or min(probs) < 0.35:
                 continue
