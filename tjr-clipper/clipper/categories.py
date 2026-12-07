@@ -80,6 +80,10 @@ def fmt_amount(v: float) -> str:
     return f"${v:,.0f}"
 
 
+HYPO = re.compile(r"\b(could|would|should|might|may)(n't)? (have|'ve)\b|\b(could|would|should|might)'ve\b|"
+                  r"\bif (i|we|you|it|this|that)\b|\b(gonna|going to|will|i'll|we'll|i'd|we'd)\b|\bpotentially\b")
+
+
 def money_facts(text: str) -> list[dict]:
     """Dollar amounts he says, each with the verb next to it. Only amounts of $500+ with a clear
     gain/loss verb within 4 words before the amount count as a 'fact'."""
@@ -102,9 +106,13 @@ def money_facts(text: str) -> list[dict]:
         # "I lost $70,000" / "we're up 20 grand": he is talking about his own P&L (headline-safe)
         first_person = bool(re.search(r"\b(i|i'm|i've|i'd|we|we're|we've|my)\b(\s+\w+){0,2}\s*$", " ".join(before.split()[-5:]).lower())
                             ) and bool(re.search(r"\b(lost|lose|down|made|up|profit|won|banked|took|liquidated|blew)\s+(like\s+|about\s+|over\s+)?$", before.lower()))
+        # "I could have made $300,000" / "if we hit TP I'll be up 70k": not money he made or lost
+        hypothetical = bool(HYPO.search(" ".join(before.split()[-8:]).lower()))
+        first_person = first_person and not hypothetical
         out.append({"amount": v, "text": raw, "pretty": fmt_amount(v), "kind": kind, "verb": verb,
-                    "realised": verb in {"lost", "made", "won", "banked", "secured", "took", "liquidated", "blew",
-                                         "stopped out", "paid"},
+                    "realised": not hypothetical and verb in {"lost", "made", "won", "banked", "secured", "took",
+                                                              "liquidated", "blew", "stopped out", "paid"},
+                    "hypothetical": hypothetical,
                     "simulated": bool(SIM.search(around)), "first_person": first_person, "pos": m.start()})
     return out
 

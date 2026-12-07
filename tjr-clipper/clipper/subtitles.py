@@ -9,6 +9,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
+from .categories import HYPO
 from .util import hex_to_ass
 
 EMPHASIS = {
@@ -33,6 +34,9 @@ def money_kind(words: list[dict], k: int) -> str | None:
     if not (core.startswith("$") or (MONEY_RE.match(core) and k + 1 < len(words)
                                      and words[k + 1]["w"].lower().strip(".,!?") in {"k", "grand", "thousand", "dollars"})):
         return None
+    before = " ".join(x["w"] for x in words[max(0, k - 8):k]).lower()
+    if HYPO.search(before):
+        return None  # "could have made $300,000": not a gain or loss he had, so no green/red
     for j in range(k - 1, max(-1, k - 5), -1):
         w = re.sub(r"[^\w]", "", words[j]["w"].lower())
         if w in LOSS_W:

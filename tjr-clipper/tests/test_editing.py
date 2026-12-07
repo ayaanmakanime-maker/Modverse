@@ -100,3 +100,21 @@ class Gambling(unittest.TestCase):
     def test_ethnic_sexual_slang_is_excluded(self):
         from clipper import safety
         self.assertTrue(safety.screen("he wanted to clap some Chinese cheeks bro", 20).get("exclude"))
+
+
+class HypotheticalMoney(unittest.TestCase):
+    def test_could_have_is_not_money_he_made(self):
+        from clipper import categories
+        f = categories.money_facts("I could have made like $300,000 from the shorts.")[0]
+        self.assertFalse(f["realised"]); self.assertFalse(f["first_person"]); self.assertTrue(f["hypothetical"])
+        f = categories.money_facts("If take profit gets hit then I'll be up like $70,000 on the day")[0]
+        self.assertFalse(f["first_person"])
+        f = categories.money_facts("So I just lost $70,000 on that trade.")[0]
+        self.assertTrue(f["realised"]); self.assertTrue(f["first_person"])
+
+    def test_no_green_for_a_hypothetical_gain(self):
+        from clipper import subtitles
+        ws = [W(x, i, i + .5) for i, x in enumerate("I could have made like $300,000 from the shorts".split())]
+        self.assertIsNone(subtitles.money_kind(ws, 5))
+        ws = [W(x, i, i + .5) for i, x in enumerate("So I just lost $70,000.".split())]
+        self.assertEqual(subtitles.money_kind(ws, 4), "loss")
