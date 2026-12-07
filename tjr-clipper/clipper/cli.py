@@ -496,9 +496,10 @@ def main(argv: list[str] | None = None) -> int:
     run = {
         "video_id": vid, "source": {"url": a.url, "title": title, "meta": meta},
         "validation": val, "processed_at": time.strftime("%Y-%m-%d %H:%M"),
-        "rules_source": f"{rules.RULES_URL} (re-checked {rules_now['checked_at']}"
-                        + (", CHANGED since last run" if rules_now.get("changed") else "")
-                        + ("" if rules_now.get("fetched") else ", unreachable - last known rules used") + ")",
+        "rules_source": (f"{rules_url} (re-checked {rules_now.get('checked_at', '?')}"
+                         + (", CHANGED since last run" if rules_now.get("changed") else "")
+                         + ("" if rules_now.get("fetched") else ", unreachable - last known rules used") + ")")
+                        if rules_url else "campaign file (no rules page link to re-check)",
         "campaign_ai_rules": rules_now.get("ai_sentences", []),
         "assisted_features": feats, "organizer_confirmed_ai_assist": cfg.get("organizer_confirmed_ai_assist", False),
         "acquisition": acq, "test_footage": a.test_footage,

@@ -168,7 +168,12 @@ def score(h: dict, text: str) -> dict:
 def headlines(c: dict, sents: list[dict], cfg: dict, n: int = 5) -> list[dict]:
     text = c["text"]
     opts = _money_options(text) + _frame_options(text) + _quote_options(sents, c["i"], c["j"]) + _llm_options(text, cfg)
+    who = (((cfg.get("campaign") or {}).get("creator") or {}).get("name") or "TJR").strip()
     opts.append({"text": TOPIC_LINE.get(c.get("category") or "", "TJR live on stream"), "source": "topic", "accuracy": 0.85})
+    if who != "TJR":  # another creator: their name in place of TJR's, no he/his guesses, no trading-only lines
+        opts = [{**o, "text": re.sub(r"\bTJR\b", who, o["text"])} for o in opts
+                if o.get("source") != "frame" and not re.search(r"\b(he|his|him)\b", o["text"], re.I)]
+        opts = [o if o.get("source") != "topic" else {**o, "text": f"{who} reacts live on stream"} for o in opts]
     scored, seen = [], set()
     for o in opts:
         k = re.sub(r"\W+", " ", o["text"].lower()).strip()

@@ -111,7 +111,13 @@ def build(clip: dict, index: int, cfg: dict, llm_line: str | None = None, music_
         desc = f"{h}{end}\n{source_line(source_title, who)}"
     else:
         opener = quoted or f"{who}, unfiltered."
-    cta = CTAS[index % len(CTAS)]
+    ctas = CTAS if tjr else [
+        "Agree or disagree? Drop your take below.",
+        "Which part got you? Tell me below.",
+        f"Follow for more {who} clips.",
+        "Would you have done the same? Tell me below.",
+    ]
+    cta = ctas[index % len(ctas)]
     if tjr:
         tags = [c["required_hashtag"]] + TOPIC_TAGS.get(topic, TOPIC_TAGS["trading talk"])[:4]
     else:  # another creator: the campaign's own required + topical hashtags, never trading tags
