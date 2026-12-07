@@ -85,8 +85,8 @@ def render_clip(source: Path, edit: dict, work: Path, out_mp4: Path, thumb: Path
         y_track = 1350
     elif fb + 60 + half_box <= 1500:
         y_track = int(max(1180, fb + 60 + half_box))
-    elif ft is not None and ft - 60 - half_box >= 260:
-        y_track = int(ft - 60 - half_box)
+    elif ft is not None and ft - 60 - half_box >= (430 if edit.get("headline") else 260):
+        y_track = int(ft - 60 - half_box)  # above the face, but never up in the headline band
     else:
         y_track = 1450  # face fills the frame: lowest safe line
     fplan["subtitle_y"] = y_track
