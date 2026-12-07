@@ -84,7 +84,9 @@ def build(clip: dict, index: int, cfg: dict, llm_line: str | None = None, music_
     strong = clip.get("topic_hits", 0) >= 3 and topic in TOPIC_LINES
     desc = llm_line or (TOPIC_LINES[topic] if strong else source_line(source_title))
     if clip.get("headline"):
-        desc = f"{clip['headline'].rstrip('.')}.\n{source_line(source_title)}"
+        h = clip["headline"].rstrip(".")
+        end = "" if h.endswith(("?", "!", "\u201d", '"')) else "."
+        desc = f"{h}{end}\n{source_line(source_title)}"
     cta = CTAS[index % len(CTAS)]
     tags = [c["required_hashtag"]] + TOPIC_TAGS.get(topic, TOPIC_TAGS["trading talk"])[:4]
     music = f"\n\U0001F3B5 {music_credit}" if music_credit else ""
