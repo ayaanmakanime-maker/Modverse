@@ -78,7 +78,7 @@ def story_parts(sents: list[dict], i: int, j: int) -> dict:
     nxt = sents[j + 1] if j + 1 < len(sents) else None
     pause_after = (nxt["s"] - last["e"]) if nxt else 3.0
     nxt_first = re.sub(r"[^\w']", "", nxt["words"][0]["w"].lower()) if nxt else ""
-    continues = nxt is not None and pause_after < 0.6 and nxt_first in CONNECTOR
+    continues = bool(nxt is not None and float(pause_after) < 0.6 and nxt_first in CONNECTOR)
     ending = (0.3 * bool(re.search(r"[.?!]['\"]?$", last["text"].strip()))
               + 0.3 * min(1.0, pause_after / 0.9)
               + 0.2 * (not continues)
@@ -102,7 +102,7 @@ def story_parts(sents: list[dict], i: int, j: int) -> dict:
     if continues:
         reasons.append("story continues past the end")
     return {"arc": round(arc, 3), "ending": round(ending, 3), "coherence": round(coherence, 3),
-            "easy": round(easy, 3), "continues": continues, "reasons": reasons, "resolve": has_resolve,
+            "easy": round(easy, 3), "continues": continues, "reasons": reasons, "resolve": bool(has_resolve),
             "story": round(0.4 * arc + 0.35 * ending + 0.25 * coherence, 3)}
 
 

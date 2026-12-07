@@ -255,5 +255,12 @@
     "_comment": "Streaming acquisition for Twitch/Drive/direct/library sources: analysis audio is pulled in chunks, only chosen sections are fetched at full quality, temp files are deleted after each run.",
     "chunk_seconds": 600,
     "retries": 3
+  },
+  "hub": {
+    "_comment": "Multi-platform hub (./hub.sh). Discovery uses official APIs within these daily budgets; each processed item yields up to clips_per_item clips for your review.",
+    "clips_per_item": 3,
+    "max_attempts": 3,
+    "youtube_units_per_day": 2000,
+    "twitch_requests_per_day": 5000
   }
 }

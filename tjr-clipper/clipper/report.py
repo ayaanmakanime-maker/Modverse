@@ -17,10 +17,17 @@ REMINDERS = [
 ]
 
 
+def _plain(o):
+    """NumPy scalars (np.bool_, np.float32 ...) from the analysis steps, as plain JSON values."""
+    if hasattr(o, "item"):
+        return o.item()
+    raise TypeError(f"Object of type {type(o).__name__} is not JSON serializable")
+
+
 def write_run_report(root: Path, run: dict) -> Path:
     vid = run["video_id"]
     jpath = root / "reports" / f"{vid}.json"
-    jpath.write_text(json.dumps(run, indent=2, ensure_ascii=False))
+    jpath.write_text(json.dumps(run, indent=2, ensure_ascii=False, default=_plain))
     md = [f"# Compliance report: {run['source']['title']}", "",
           f"- Source URL: {run['source']['url']}",
           f"- Channel check: **{'AUTHORIZED' if run['validation']['authorized'] else 'NOT AUTHORIZED'}** "

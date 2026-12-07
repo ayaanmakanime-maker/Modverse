@@ -15,11 +15,13 @@ from __future__ import annotations
 import contextlib
 import contextvars
 import json
+import os
 from pathlib import Path
 
 from ..util import TOOL_DIR
 
-FILE = TOOL_DIR / "campaigns" / "accounts.json"
+FILE = (Path(os.environ["CLIPPER_CAMPAIGNS_DIR"]) if os.environ.get("CLIPPER_CAMPAIGNS_DIR")
+        else TOOL_DIR / "campaigns") / "accounts.json"
 DEFAULT = "default"
 PLATFORMS = ("youtube", "instagram")
 _active: contextvars.ContextVar[str] = contextvars.ContextVar("vault_account", default=DEFAULT)

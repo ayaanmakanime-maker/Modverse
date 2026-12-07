@@ -20,13 +20,14 @@ import argparse
 import copy
 import json
 import math
+import os
 import sys
 from datetime import date, datetime
 from pathlib import Path
 
 from .util import TOOL_DIR
 
-DIR = TOOL_DIR / "campaigns"
+DIR = Path(os.environ["CLIPPER_CAMPAIGNS_DIR"]) if os.environ.get("CLIPPER_CAMPAIGNS_DIR") else TOOL_DIR / "campaigns"
 MY_COUNTRY = "IN"
 PLATFORMS = ("kick", "youtube", "twitch", "gdrive", "direct", "library")
 REQUIRED = ("id", "name", "creator", "permission", "creator_eligibility", "sources", "approved_sources",

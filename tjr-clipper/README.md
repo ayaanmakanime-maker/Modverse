@@ -94,6 +94,14 @@ Tests: `.venv/bin/python -m unittest discover -s tests`. They run against fake Y
 Instagram servers and cover duplicates, account mismatch, crash recovery, the private-lock check,
 gates, scheduling, deadlines and learning.
 
+## Other creators, platforms and campaigns
+
+Campaigns are JSON files in `campaigns/` (TJR's is `campaigns/tjr.json`); add a creator by copying
+`campaigns/_example.json`. `./hub.sh discover` / `./hub.sh process` find new content on YouTube (Data API),
+Twitch (Helix), campaign Google Drive folders, approved URLs and footage libraries, stream only the parts
+they need through FFmpeg, and put the clips in the dashboard's review queue. Extra YouTube/Instagram
+accounts go in `campaigns/accounts.json`. Setup, credentials and limits: [docs/MULTI_PLATFORM.md](docs/MULTI_PLATFORM.md).
+
 ## Make clips from one video
 
 ```bash
