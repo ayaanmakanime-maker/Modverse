@@ -200,7 +200,9 @@ def ingest_report(root: Path, cfg: dict, rep: Path, it: SourceItem) -> int:
     db = dbm.open_db(root)
     n = 0
     for cl in run.get("clips") or []:
-        if cl.get("item_uid") != it.uid or not str((cl.get("qc") or {}).get("status", "")).startswith("READY"):
+        # READY and NEEDS ATTENTION both go to your review queue (flags shown there); AUTOMATIC mode only
+        # ever approves READY clips with no flags. Test-footage outputs never enter the queue.
+        if cl.get("item_uid") != it.uid or str((cl.get("qc") or {}).get("status", "")).upper().startswith("TEST"):
             continue
         f = root / "finished_clips" / cl["filename"]
         if not f.exists():
@@ -220,9 +222,9 @@ def process(root: Path, cfg: dict, only: str | None = None, limit: int = 2, dry:
     q = "SELECT * FROM source_items WHERE status='queued'" + (" AND uid=?" if uid else "")
     rows = db.q(q, *([uid] if uid else []))
     rows = [r for r in rows if (not only or r["campaign_id"] == only) and r["campaign_id"] in ranked]
-    # best campaign first, then the item's own popularity, newest first
-    rows.sort(key=lambda r: (order.index(r["campaign_id"]), -int((json.loads(r["stats"] or "{}")).get("viewCount") or 0),
-                             r["published_at"] or ""), reverse=False)
+    # best campaign first, then the item's own popularity; ties: newest first (two stable sorts)
+    rows.sort(key=lambda r: r["published_at"] or "", reverse=True)
+    rows.sort(key=lambda r: (order.index(r["campaign_id"]), -int((json.loads(r["stats"] or "{}")).get("viewCount") or 0)))
     out = {"processed": [], "would_process": [], "skipped": []}
     per_item = int((cfg.get("hub") or {}).get("clips_per_item", 3))
     for r in rows[:limit]:

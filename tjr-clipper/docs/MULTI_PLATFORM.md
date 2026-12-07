@@ -24,6 +24,9 @@ Nothing in this layer publishes, submits or connects accounts by itself. The vau
 python -m clipper.campaigns  # every campaign with ELIGIBLE/BLOCKED and the reasons
 ```
 
+To run discovery and clipping by itself on your Mac every 6 hours, re-run the background installer with the
+opt-in flag (it asks first): `./install_vault_mac.sh --with-hub`. Clips still only reach your review queue.
+
 ## Adding a creator or campaign
 
 1. Copy `campaigns/_example.json` to `campaigns/<id>.json` (the file name must equal `id`).
