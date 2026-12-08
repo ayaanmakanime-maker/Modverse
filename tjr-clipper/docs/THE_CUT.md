@@ -54,7 +54,7 @@ PYTHONPATH=.:tests .venv/bin/python -m unittest test_thecut
 
 ## Rules the runner enforces
 
-- Original edits use only the verified Finale Part 1 file (F1). The judges' inspection and their feedback to each builder (40:26-44:28) may close a story, which you asked for on 2026-12-08. Placings, the winner and the points (44:28 to the end) are never used.
+- Original edits use only the verified Finale Part 1 file (F1). Since 2026-12-08 you allow any part of it, judging and results included. Only the next-episode tease (45:29 to the end) stays out. Captions and titles never give the result away; the clip does.
 - Rough-cut placeholders ('Temp VO' at ~5:45 and ~12:15, the wheel graphic with a pending fix at ~1:30 and ~17:45) are never used.
 - Captions must have the Finale Part 1 reference, the Measure Twice YouTube CTA, @measuretwicechannel, #measuretwice, #thecut and the disclosure. They must say "The Home Depot" and name no competitor, give no spoilers or predictions, and not be near-copies of another caption.
 - Subtitles come from the episode audio only. Words Whisper is unsure of are dropped. A few are kept only when other evidence confirms them, and they're listed in the clip's report for you to check by ear.
@@ -77,3 +77,17 @@ Candidate fields:
 - `supersedes`: an older cut of the same story. That cut moves to `*/superseded/`, drops out of the queue and the duplicate check, and is recorded in `reports/superseded.json`.
 
 The queue posts the current picks first.
+
+## Daily Reels (11 AM IST)
+
+A scheduled task runs at 10:41 IST. It hands out the next 3 unsent stories scoring **90/100 or more**:
+
+```bash
+.venv/bin/python -m clipper.thecut daily --n 3        # JSON: id, score, title, file, caption
+.venv/bin/python -m clipper.thecut daily --mark c28,c29   # after sending
+```
+
+- **Nothing below 90 is padded in.** If the bank runs short, fewer Reels come and the run says why.
+- **What's sent** is recorded in `reports/daily_deliveries.json`.
+- **Full screen by default.** Close shots follow the face. Wide shots frame the people: the middle of every detected face, else where the movement is. A full-width graphic such as the scoreboard can use `segment_layouts: {"<segment index>": "fit"}`. A candidate with `layout: "auto"` brings back the old fitted panel.
+- **One episode is a limited supply.** Finale Part 1 holds only a handful of 90+ stories.

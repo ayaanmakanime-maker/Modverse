@@ -32,6 +32,7 @@ OW, OH = 1080, 1920
 SAFE = {"top": 230, "bottom": OH - 430, "left": 70, "right": OW - 150}
 FIT_TOP, FIT_H = 400, 1080         # fitted square panel for wide build shots
 LABEL_Y, HOOK_Y, FIT_CAP_Y = 290, 430, 1340
+FULL_CAP_Y = 1380                   # captions under a full-width 16:9 panel (panel spans ~656-1264)
 CHIP_Y = 346                        # context chip for first-time viewers, under the label
 HOOK_SECONDS = 3.6
 
@@ -195,6 +196,22 @@ def _fit_frame(frame: np.ndarray, cam_x: float, bg_cache: dict) -> np.ndarray:
     return bg
 
 
+def _full_frame(frame: np.ndarray) -> np.ndarray:
+    """A full-width graphic (e.g. the scoreboard): the whole 16:9 frame, uncropped, centred on the
+    same dimmed charcoal ground, so nothing on it is cut off."""
+    import cv2
+    H, W = frame.shape[:2]
+    ph = int(round(OW * H / W / 2) * 2)
+    panel = cv2.resize(frame, (OW, ph), interpolation=cv2.INTER_AREA)
+    small = cv2.resize(frame, (OW // 16, OH // 16), interpolation=cv2.INTER_AREA)
+    bg = cv2.resize(cv2.GaussianBlur(small, (0, 0), 2.5), (OW, OH), interpolation=cv2.INTER_LINEAR)
+    char = np.array([0x22, 0x1F, 0x1E], dtype=np.float32)
+    bg = (bg.astype(np.float32) * 0.28 + char * 0.72).astype(np.uint8)
+    y0 = (OH - ph) // 2
+    bg[y0:y0 + ph] = panel
+    return bg
+
+
 def choose_layouts(analysis: dict, frames: list, n: int, min_face: float = 0.12, min_run: int = 36) -> list[str]:
     """Per moment: the tracked 9:16 crop only while a clearly visible face sits inside that crop;
     otherwise the fitted wide panel. Smoothed so the layout never flickers (runs >= 1.5 s)."""
@@ -222,6 +239,36 @@ def choose_layouts(analysis: dict, frames: list, n: int, min_face: float = 0.12,
             lay[i:j] = [lay[i - 1]] * (j - i)
         i = j
     return lay
+
+
+def wide_targets(analysis: dict, n: int) -> np.ndarray:
+    """Per-frame crop centre for wide shots shown full screen: the middle of everyone the detector
+    sees (small faces included), else where the movement is, held steady within each shot."""
+    W = analysis["W"]
+    act = {a[0]: a for a in analysis.get("action", [])}
+    pts, xs = [], []
+    for fi, faces in analysis["samples"]:
+        if fi >= n:
+            break
+        if faces:
+            wts = np.array([f[3] for f in faces], dtype=float)
+            xs.append(float(np.sum([(f[0] + f[2] / 2) * w for f, w in zip(faces, wts)]) / wts.sum())); pts.append(fi)
+        elif fi in act and act[fi][2] > 1.5:
+            xs.append(act[fi][1]); pts.append(fi)
+    out = np.full(n, W / 2)
+    cuts = sorted(set(analysis["cuts"] + [n]))
+    for a, b in zip(cuts, cuts[1:]):
+        sel = [(p, x) for p, x in zip(pts, xs) if a <= p < b]
+        if not sel:
+            continue
+        tgt = np.interp(np.arange(a, b), [p for p, _ in sel], [x for _, x in sel])
+        c, path = tgt[0], np.empty(b - a)
+        for k, t in enumerate(tgt):  # dead zone + slow follow: a steady operator, not a jittery crop
+            if abs(t - c) > 0.05 * W:
+                c += (t - c - np.sign(t - c) * 0.05 * W) * 0.08
+            path[k] = c
+        out[a:b] = path
+    return out
 
 
 def cut_segments(source: Path, segments: list, out: Path, fps: str) -> None:
@@ -255,14 +302,27 @@ def render(source: Path, cand: dict, words: list[dict], out_mp4: Path, cover: Pa
     fplan = reframe.plan(analysis, [0], {"layout": "track", "punch_in_zoom": 1.0}, OW, OH)
     n = len(fplan["frames"])
     lay = choose_layouts(analysis, fplan["frames"], n)
-    if cand.get("layout") in ("fit", "track"):
-        lay = [cand["layout"]] * n
+    # Full screen by default (you asked for it on 2026-12-08): every shot fills the 9:16 frame, the
+    # crop following the people. "auto" brings back the fitted panel for wide shots; "fit" forces it.
+    layout = cand.get("layout", "track")
+    wide = None
+    if layout == "track":  # full screen: close shots follow the face, wide shots frame the people
+        wide = wide_targets(analysis, n)
+        lay = ["wide" if x == "fit" else "track" for x in lay]
+    elif layout == "fit":
+        lay = ["fit"] * n
+    # per-segment override, e.g. a full-width graphic such as the scoreboard: {"8": "fit"}
+    starts = np.cumsum([0] + [e - s for s, e in cand["segments"]]) * fnum
+    for k, v in (cand.get("segment_layouts") or {}).items():
+        a, b = int(starts[int(k)]), int(starts[int(k) + 1])
+        lay[a:min(b, n)] = [v] * (min(b, n) - a)
 
     fb = fplan["face_bottom_p90"]
     y_track = int(min(SAFE["bottom"] - 50, max(1220, (fb or 1150) + 110)))
 
     def y_for_time(tt: float) -> int:
-        return y_track if lay[min(n - 1, max(0, int(tt * fnum)))] == "track" else FIT_CAP_Y
+        k = lay[min(n - 1, max(0, int(tt * fnum)))]
+        return FIT_CAP_Y if k == "fit" else (FULL_CAP_Y if k == "full" else y_track)
 
     dur = n / fnum
     ass = work / (out_mp4.stem + ".ass")
@@ -293,6 +353,13 @@ def render(source: Path, cand: dict, words: list[dict], out_mp4: Path, cover: Pa
             ins = fplan["frames"][i]
             if lay[i] == "track":
                 out = reframe.compose(frame, ins, OW, OH)
+            elif lay[i] == "full":
+                out = _full_frame(frame)
+            elif lay[i] == "wide":
+                Hh, Ww = frame.shape[:2]
+                cw = Hh * OW / OH
+                x0 = float(np.clip(wide[i] - cw / 2, 0, Ww - cw))
+                out = reframe.compose(frame, ("center", (x0, 0.0, cw, float(Hh))), OW, OH)
             else:
                 x, _, w, _ = ins[1]
                 out = _fit_frame(frame, x + w / 2, bg_cache)
@@ -310,7 +377,7 @@ def render(source: Path, cand: dict, words: list[dict], out_mp4: Path, cover: Pa
         proc.wait()
     if proc.returncode != 0:
         raise RuntimeError("encode failed: " + err[-800:])
-    return {"frames": i, "duration_s": round(dur, 2), "layouts": {k: lay.count(k) for k in ("track", "fit")},
+    return {"frames": i, "duration_s": round(dur, 2), "layouts": {k: lay.count(k) for k in ("track", "wide", "fit", "full")},
             "subtitle_phrases": shown, "cover_frame": max(sharp)[1] if sharp else 0}
 
 
@@ -728,6 +795,35 @@ def cmd_queue(start: date, per_day: int = 3, root: Path = ROOT) -> dict:
     return q
 
 
+DAILY_MIN_SCORE = 90
+
+
+def daily_next(n: int = 3, root: Path = ROOT, min_score: int = DAILY_MIN_SCORE) -> list[dict]:
+    """The next unsent stories scoring >= min_score, best first. Nothing below the bar is ever
+    padded in: if the bank runs short, fewer come back (the run says so)."""
+    cd = _load(root / "candidates" / "candidates.json", {})
+    sent = {x["id"] for x in _load(root / "reports" / "daily_deliveries.json", [])}
+    bank = sorted((c for c in cd.get("candidates", []) if c.get("score", 0) >= min_score and not c.get("retired")
+                   and c["id"] not in sent and c.get("compliance_gate") != "FAIL"), key=lambda c: -c["score"])
+    out = []
+    for c in bank[:n]:
+        f = next(iter(sorted((root / "output" / "original").glob(f"the_cut_finale_part1_*_{c['slug']}.mp4"))), None)
+        name = f.stem if f else None
+        out.append({"id": c["id"], "score": c["score"], "title": c["hook"], "rendered": bool(f),
+                    "file": str(f) if f else None, "caption_file": str(root / "captions" / f"{name}.txt") if name else None,
+                    "caption": (root / "captions" / f"{name}.txt").read_text().strip() if name else None})
+    return out
+
+
+def daily_mark(ids: list[str], root: Path = ROOT) -> None:
+    p = root / "reports" / "daily_deliveries.json"
+    sent = _load(p, [])
+    for i in ids:
+        if i not in {x["id"] for x in sent}:
+            sent.append({"id": i, "sent_on": date.today().isoformat()})
+    p.write_text(json.dumps(sent, indent=1) + "\n")
+
+
 def main(argv=None) -> int:
     import argparse
     ap = argparse.ArgumentParser(prog="python -m clipper.thecut", description="The Cut FINALE PART 1 campaign runner (never posts)")
@@ -740,7 +836,17 @@ def main(argv=None) -> int:
     q = sp.add_parser("queue", help="build the approval queue, submission queue and analytics sheet")
     q.add_argument("--start", default=None, help="first posting day YYYY-MM-DD (default: tomorrow)")
     q.add_argument("--per-day", type=int, default=3, choices=(2, 3))
+    dl = sp.add_parser("daily", help="next unsent stories scoring >= 90 (JSON), or --mark ids once sent")
+    dl.add_argument("--n", type=int, default=3)
+    dl.add_argument("--mark", default=None, help="comma-separated candidate ids that were handed out")
     a = ap.parse_args(argv)
+    if a.cmd == "daily":
+        if a.mark:
+            daily_mark(a.mark.split(","))
+            print("marked sent:", a.mark)
+        else:
+            print(json.dumps(daily_next(a.n), indent=1, ensure_ascii=False))
+        return 0
     if a.cmd == "transcribe":
         files = [Path(f) for f in a.files] or sorted((ROOT / "assets" / "original").glob("*.mp4")) + sorted(
             f for f in (ROOT / "assets" / "provided").iterdir() if f.suffix.lower() in (".mp4", ".mov"))

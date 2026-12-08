@@ -1,0 +1,177 @@
+{
+ "overall": "PASS_WITH_UNVERIFIED",
+ "checks": {
+  "finale_part1_footage_only": {
+   "status": "PASS",
+   "note": "F1_Rough 03 verified as Ep. 5 / Finals Pt. 1 by content and runtime (rough cut: see report)"
+  },
+  "no_results_spoilers": {
+   "status": "PASS",
+   "note": "stays clear of the judging/scorecard zone 45:29 onward"
+  },
+  "rough_cut_marks": {
+   "status": "PASS",
+   "note": "no 'Temp VO' or editor placeholders in range"
+  },
+  "caption_rules": {
+   "status": "PASS",
+   "note": "tags, credit, CTA, disclosure, The Home Depot wording"
+  },
+  "hook_truthful_no_spoiler": {
+   "status": "PASS",
+   "note": "22:08 'it looked like all the screws were perfectly spaced'; 22:16 'All the screws are marked'; 12:01 'we own New Jersey Construction'; 44:05 verdict; 44:58 'the winner is Cory and David'; 36:48 'I love the pergola idea\u2026 But the seat looks kind of heavy'; 45:20 scoreboard"
+  },
+  "format_1080x1920_h264_aac": {
+   "status": "PASS",
+   "note": "1080x1920 h264/aac"
+  },
+  "duration": {
+   "status": "PASS",
+   "note": "71.8s (allowed 20-75)"
+  },
+  "no_added_logos_watermarks": {
+   "status": "PASS",
+   "note": "renderer adds only text (label, hook, captions)"
+  },
+  "no_ai_footage_voice_music": {
+   "status": "PASS",
+   "note": "original episode picture and audio only; no music or effects added"
+  },
+  "subtitles_match_audio": {
+   "status": "UNVERIFIED",
+   "note": "auto-transcribed (Whisper small.en, words under 30% confidence dropped, never replaced); needs your listen-through"
+  },
+  "duplicate_check": {
+   "status": "PASS",
+   "note": "hash, perceptual hash, overlap and transcript checked"
+  },
+  "tier1_audience_30pct": {
+   "status": "UNVERIFIED",
+   "note": "depends on the posting account's audience; Tier 1 definition not confirmed"
+  },
+  "account_mapping": {
+   "status": "UNVERIFIED",
+   "note": "no The Cut Instagram account connected yet"
+  }
+ },
+ "clip": "the_cut_finale_part1_011_screws_line_up_story",
+ "candidate": "c28",
+ "title": "They marked every screw: did it pay off? (with verdict and result)",
+ "score": 92,
+ "source_ranges": [
+  "22:07.4-22:13.1",
+  "22:13.8-22:20.4",
+  "22:27.7-22:29.9",
+  "36:48.0-36:55.7",
+  "36:56.6-36:59.3",
+  "44:04.8-44:28.4",
+  "44:33.6-44:34.8",
+  "44:53.3-45:05.7",
+  "45:16.4-45:26.1"
+ ],
+ "hook": "They Marked Every Screw\u2026 Did It Pay Off?",
+ "hook_evidence": "22:08 'it looked like all the screws were perfectly spaced'; 22:16 'All the screws are marked'; 12:01 'we own New Jersey Construction'; 44:05 verdict; 44:58 'the winner is Cory and David'; 36:48 'I love the pergola idea\u2026 But the seat looks kind of heavy'; 45:20 scoreboard",
+ "render": {
+  "frames": 1721,
+  "duration_s": 71.78,
+  "layouts": {
+   "track": 580,
+   "wide": 908,
+   "fit": 0,
+   "full": 233
+  },
+  "cover_frame": 888
+ },
+ "probe": {
+  "width": 1080,
+  "height": 1920,
+  "vcodec": "h264",
+  "acodec": "aac",
+  "duration": 71.780042,
+  "fps": "24000/1001",
+  "bytes": 63264889
+ },
+ "low_confidence_words_kept": [
+  "it @ 17.5s",
+  "The @ 32.8s",
+  "But @ 35.0s"
+ ],
+ "subtitle_phrases": [
+  "I had to come",
+  "over here from where",
+  "I was sitting across",
+  "the way it looked",
+  "like all the screws",
+  "were perfectly spaced",
+  "I had to come",
+  "see if you marked",
+  "the screw locations",
+  "All the screws are",
+  "marked",
+  "And you did",
+  "Yes",
+  "We perfectly did it",
+  "I can see it",
+  "from all the way",
+  "over there and it",
+  "makes a difference man",
+  "Cory and David",
+  "I love the pergola",
+  "idea",
+  "it looks light and",
+  "airy",
+  "Okay",
+  "But the seat looks",
+  "kind of heavy",
+  "So if you could",
+  "lighten up the seat",
+  "a little bit",
+  "just visually",
+  "All right",
+  "Cory and David",
+  "you guys did a",
+  "phenomenal job",
+  "I love how all",
+  "your screws line up",
+  "Everything is plumb",
+  "It looks clean",
+  "Excellent job on that",
+  "The presentation was",
+  "great",
+  "Thank you",
+  "But your swing itself",
+  "is the smallest of",
+  "all",
+  "It's a little tight",
+  "It is",
+  "it is",
+  "But you guys had",
+  "extra time and extra",
+  "money very early on",
+  "It was fun to",
+  "watch you guys build",
+  "and it was fun",
+  "to watch you use",
+  "your materials in a",
+  "familiar way",
+  "guys ready for the",
+  "results?",
+  "Now between Zach",
+  "and Cory and David",
+  "the winner is",
+  "Cory and David",
+  "Let's go",
+  "Cory and David take",
+  "the win today",
+  "putting them in the",
+  "lead overall",
+  "They start the",
+  "competition off with",
+  "30 points",
+  "Zach has 20",
+  "and Brittany and",
+  "Jordan have 10"
+ ],
+ "transcript": "I had to come over here from where I was sitting across the way it looked like all the screws were perfectly spaced. I had to come see if you marked the screw locations. All the screws are marked. And you did. Yes. We perfectly did it. I can see it from all the way over there and it makes a difference man Cory and David. I love the pergola idea. it looks light and airy. Okay. But the seat looks kind of heavy. So if you could lighten up the seat a little bit, just visually. All right, Cory and David, you guys did a phenomenal job. I love how all your screws line up. Everything is plumb. It looks clean. Excellent job on that. The presentation was great. Thank you. But your swing itself is the smallest of all. It's a little tight. It is, it is. But you guys had extra time and extra money very early on. It was fun to watch you guys build, and it was fun to watch you use your materials in a familiar way. guys ready for the results? Now between Zach and Cory and David, the winner is Cory and David. Let's go, Cory and David take the win today, putting them in the lead overall. They start the competition off with 30 points. Zach has 20, and Brittany and Jordan have 10.",
+ "estimated_earnings": "eligible views x $0.002 (no views yet; nothing estimated)"
+}

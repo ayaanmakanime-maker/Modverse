@@ -126,6 +126,18 @@ class FirstTimeViewer(unittest.TestCase):
         ws = thecut.clip_words(words, [[0.0, 0.6], [10.0, 10.3]])
         self.assertEqual([[w["w"] for w in c] for c in chunk(ws, 4, 22)], [["w1", "w2"], ["w3"]])
 
+    def test_daily_bank_only_90_plus_and_unsent(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            r = Path(d)
+            (r / "candidates").mkdir(); (r / "reports").mkdir(); (r / "output" / "original").mkdir(parents=True)
+            cands = [{"id": "a", "slug": "a", "score": 93, "hook": "A"}, {"id": "b", "slug": "b", "score": 89, "hook": "B"},
+                     {"id": "c", "slug": "c", "score": 91, "hook": "C"}]
+            (r / "candidates" / "candidates.json").write_text(json.dumps({"candidates": cands}))
+            self.assertEqual([x["id"] for x in thecut.daily_next(3, r)], ["a", "c"])
+            thecut.daily_mark(["a"], r)
+            self.assertEqual([x["id"] for x in thecut.daily_next(3, r)], ["c"])
+
     def test_split_words_rejoined(self):
         words = [{"w": "A", "s": 1.0, "e": 1.1, "p": 1}, {"w": "-frame", "s": 1.1, "e": 1.4, "p": 1}]
         self.assertEqual([w["w"] for w in thecut.clip_words(words, [[0.0, 2.0]])], ["A-frame"])

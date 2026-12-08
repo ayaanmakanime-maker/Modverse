@@ -1,0 +1,164 @@
+{
+ "overall": "FAIL",
+ "checks": {
+  "finale_part1_footage_only": {
+   "status": "PASS",
+   "note": "F1_Rough 03 verified as Ep. 5 / Finals Pt. 1 by content and runtime (rough cut: see report)"
+  },
+  "no_results_spoilers": {
+   "status": "PASS",
+   "note": "stays clear of the judging/scorecard zone 45:29 onward"
+  },
+  "rough_cut_marks": {
+   "status": "PASS",
+   "note": "no 'Temp VO' or editor placeholders in range"
+  },
+  "caption_rules": {
+   "status": "PASS",
+   "note": "tags, credit, CTA, disclosure, The Home Depot wording"
+  },
+  "hook_truthful_no_spoiler": {
+   "status": "PASS",
+   "note": "4:21 'if we're gonna want to use Unistrut'; 8:12 'Unistrut gives us an advantage'; 15:43 'we already spent $350'; 20:10 'the whole thing's upside down'; 43:08 'Love the wood and the metal'; 44:38 'In third place, Brittany and Jordan'"
+  },
+  "format_1080x1920_h264_aac": {
+   "status": "PASS",
+   "note": "1080x1920 h264/aac"
+  },
+  "duration": {
+   "status": "PASS",
+   "note": "67.9s (allowed 20-75)"
+  },
+  "no_added_logos_watermarks": {
+   "status": "PASS",
+   "note": "renderer adds only text (label, hook, captions)"
+  },
+  "no_ai_footage_voice_music": {
+   "status": "PASS",
+   "note": "original episode picture and audio only; no music or effects added"
+  },
+  "subtitles_match_audio": {
+   "status": "UNVERIFIED",
+   "note": "auto-transcribed (Whisper small.en, words under 30% confidence dropped, never replaced); needs your listen-through"
+  },
+  "duplicate_check": {
+   "status": "FAIL",
+   "note": "matches the_cut_finale_part1_008_upside_down_couple"
+  },
+  "tier1_audience_30pct": {
+   "status": "UNVERIFIED",
+   "note": "depends on the posting account's audience; Tier 1 definition not confirmed"
+  },
+  "account_mapping": {
+   "status": "UNVERIFIED",
+   "note": "no The Cut Instagram account connected yet"
+  }
+ },
+ "clip": "the_cut_finale_part1_013_metal_gamble_story",
+ "candidate": "c30",
+ "title": "Husband and wife bet on metal (with verdict and result)",
+ "score": 88,
+ "source_ranges": [
+  "4:20.3-4:31.2",
+  "8:12.5-8:22.3",
+  "15:23.3-15:28.7",
+  "15:43.7-15:53.5",
+  "20:09.6-20:11.2",
+  "20:31.4-20:33.6",
+  "42:57.5-43:09.2",
+  "43:09.8-43:14.5",
+  "44:33.6-44:34.8",
+  "44:38.4-44:43.3",
+  "44:43.7-44:49.3"
+ ],
+ "hook": "They Bet on Metal Instead of Wood\u2026 Did It Work?",
+ "hook_evidence": "4:21 'if we're gonna want to use Unistrut'; 8:12 'Unistrut gives us an advantage'; 15:43 'we already spent $350'; 20:10 'the whole thing's upside down'; 43:08 'Love the wood and the metal'; 44:38 'In third place, Brittany and Jordan'",
+ "render": {
+  "frames": 1629,
+  "duration_s": 67.94,
+  "layouts": {
+   "track": 1629,
+   "fit": 0
+  },
+  "cover_frame": 996
+ },
+ "probe": {
+  "width": 1080,
+  "height": 1920,
+  "vcodec": "h264",
+  "acodec": "aac",
+  "duration": 67.943,
+  "fps": "24000/1001",
+  "bytes": 76038332
+ },
+ "low_confidence_words_kept": [
+  "it @ 52.5s"
+ ],
+ "subtitle_phrases": [
+  "So the biggest",
+  "constraint we're gonna",
+  "have is I know",
+  "if we're gonna want",
+  "to use Unistrut that's",
+  "gonna be the most",
+  "expensive",
+  "I think our biggest",
+  "advantage is if the",
+  "Unistrut works out",
+  "We're gonna be way",
+  "ahead on time",
+  "I've used Unistrut in",
+  "solar installs and I'm",
+  "really familiar with",
+  "Unistrut and lumber",
+  "but I think Unistrut",
+  "gives us an advantage",
+  "Jordan we don't have",
+  "enough money",
+  "How are we gonna",
+  "have 50 bucks for",
+  "the bench?",
+  "because we already",
+  "spent $350",
+  "and we don't know",
+  "if it's going to",
+  "if we're gonna have",
+  "like enough money for",
+  "the bench",
+  "And the whole thing's",
+  "upside down",
+  "I guess for the",
+  "sake of time",
+  "let's just leave it",
+  "So Jordan and",
+  "Brittany when you",
+  "pulled up with the",
+  "Unistrut I was like",
+  "all right",
+  "now we've got a",
+  "team that's like",
+  "thinking outside the",
+  "box and this is",
+  "going to be really",
+  "really cool",
+  "and I was so",
+  "anxious to see what",
+  "you built",
+  "and that is awesome",
+  "Love the wood and",
+  "the metal",
+  "That is true",
+  "but guys",
+  "it doesn't swing like",
+  "we would hoped and",
+  "guys ready for the",
+  "results?",
+  "In third place",
+  "Brittany and Jordan",
+  "Okay pretty good",
+  "pretty good",
+  "Great job you guys"
+ ],
+ "transcript": "So the biggest constraint we're gonna have is I know if we're gonna want to use Unistrut that's gonna be the most expensive. I think our biggest advantage is if the Unistrut works out We're gonna be way ahead on time. I've used Unistrut in solar installs and I'm really familiar with Unistrut and lumber, but I think Unistrut gives us an advantage. Jordan, we don't have enough money How are we gonna have 50 bucks for the bench? because we already spent $350 and we don't know if it's going to, if we're gonna have like enough money for the bench. And the whole thing's upside down. I guess for the sake of time, let's just leave it. So, Jordan and Brittany, when you pulled up with the Unistrut, I was like, all right, now we've got a team that's like thinking outside the box, and this is going to be really, really cool, and I was so anxious to see what you built, and that is awesome. Love the wood and the metal. That is true, but guys, it doesn't swing like we would hoped and guys ready for the results? In third place, Brittany and Jordan. Okay, pretty good, pretty good. Great job you guys.",
+ "estimated_earnings": "eligible views x $0.002 (no views yet; nothing estimated)"
+}
