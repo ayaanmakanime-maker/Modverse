@@ -60,3 +60,20 @@ PYTHONPATH=.:tests .venv/bin/python -m unittest test_thecut
 - Subtitles come from the episode audio only. Words Whisper is unsure of are dropped. A few are kept only when other evidence confirms them, and they're listed in the clip's report for you to check by ear.
 - Provided clips are hard-linked, never re-encoded; the hash is checked. Second edits of the same story, and clips with out-of-date calls to action, are held for your decision.
 - Duplicate index (`reports/dedupe_index.json`): exact hash, 8-frame perceptual hash, source overlap and transcript similarity.
+
+## Edits for first-time viewers
+
+Most people who see a Reel have never watched The Cut, so each original edit tells a whole story by itself:
+
+- **Hook first.** A title written for viewers, held about 4 s. It's a question or a curiosity gap that the clip itself answers, never a result. Where it helps, the edit cold-opens on the moment's key line, which plays again later in context.
+- **Stakes.** A chip under the label stays up the whole clip: `3 FINALISTS · $400 · 6 HOURS · BUILD A SWING`. The host's challenge line or prize line is cut in early.
+- **Who's who.** Short cards appear in the title slot, for example `ZACH · BUILDING SOLO`, `JORDAN & BRITTANY · HUSBAND & WIFE` or `LAST HOUR · ADVICE FROM THE HOST`. Each card is backed by the episode audio, recorded in `hook_evidence`.
+- **Set-up → tension → payoff.** Segments run in story order, and each starts and ends on a whole sentence. Subtitles never run across a cut. No outcomes are shown from the judging zone.
+
+Candidate fields:
+- `context`: the chip.
+- `cards`: a list of `{at: source seconds, text, for}`.
+- `hook_seconds`: how long the title is held.
+- `supersedes`: an older cut of the same story. That cut moves to `*/superseded/`, drops out of the queue and the duplicate check, and is recorded in `reports/superseded.json`.
+
+The queue posts the current picks first.

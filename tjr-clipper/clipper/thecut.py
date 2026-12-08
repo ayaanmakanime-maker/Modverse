@@ -32,6 +32,7 @@ OW, OH = 1080, 1920
 SAFE = {"top": 230, "bottom": OH - 430, "left": 70, "right": OW - 150}
 FIT_TOP, FIT_H = 400, 1080         # fitted square panel for wide build shots
 LABEL_Y, HOOK_Y, FIT_CAP_Y = 290, 430, 1340
+CHIP_Y = 346                        # context chip for first-time viewers, under the label
 HOOK_SECONDS = 3.6
 
 RUBRIC = {"hook": 20, "curiosity": 15, "visual": 15, "story": 15, "retention": 15,
@@ -80,11 +81,12 @@ def clip_words(words: list[dict], segments: list, min_p: float = 0.3, keep: list
     start times of low-confidence words that other evidence confirms (e.g. an on-screen board)."""
     out, acc = [], 0.0
     kept = {round(k, 1) for k in keep}
-    for s, e in segments:
+    for k, (s, e) in enumerate(segments):
         for w in words:
             sure = w.get("p", 1) >= min_p or round(w["s"], 1) in kept
             if w["s"] >= s - 0.02 and w["e"] <= e + 0.05 and sure and w["w"].strip("-"):
-                out.append({**w, "s": round(max(0.0, w["s"] - s) + acc, 3), "e": round(min(e, w["e"]) - s + acc, 3)})
+                out.append({**w, "s": round(max(0.0, w["s"] - s) + acc, 3), "e": round(min(e, w["e"]) - s + acc, 3),
+                            "seg": k})  # a subtitle never runs across a cut
         acc += e - s
     return out
 
@@ -96,9 +98,22 @@ def _ass_color(hexs: str, alpha: int = 0) -> str:
     return f"&H{alpha:02X}{h[4:6]}{h[2:4]}{h[0:2]}".upper()
 
 
+def out_time(segments: list, t: float) -> float | None:
+    """Where source time `t` lands on the edited timeline (first segment that contains it)."""
+    acc = 0.0
+    for s, e in segments:
+        if s - 0.05 <= t <= e + 0.05:
+            return acc + max(0.0, t - s)
+        acc += e - s
+    return None
+
+
 def write_ass(words: list[dict], path: Path, duration: float, hook: str, y_for_time,
-              emphasis: set[str] | None = None, font: str = "Montserrat") -> list[str]:
-    """Captions (max 2 lines, 1 keyword in orange), the persistent label, and the hook."""
+              emphasis: set[str] | None = None, font: str = "Montserrat", context: str = "",
+              cards: list[tuple[float, float, str]] = (), hook_seconds: float = HOOK_SECONDS) -> list[str]:
+    """Captions (max 2 lines, 1 keyword in orange), the persistent label, and the hook.
+    For viewers who have never seen the show: an optional context chip under the label for the
+    whole clip (the stakes), and story cards (who is who, what just changed) in the hook slot."""
     from .subtitles import _display, chunk, wrap_headline
     W, C, O = _ass_color(WHITE), _ass_color(CHARCOAL), _ass_color(ORANGE)
     header = f"""[Script Info]
@@ -112,7 +127,9 @@ ScaledBorderAndShadow: yes
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Cap,{font},74,{W},{W},{C},&H50000000,-1,0,0,0,100,100,0,0,1,6,1.2,5,90,170,0,1
 Style: Label,{font},34,{W},{W},{_ass_color(CHARCOAL, 0x20)},{_ass_color(CHARCOAL, 0x20)},-1,0,0,0,100,100,2,0,3,12,0,5,60,60,0,1
-Style: Hook,{font},58,{W},{W},{_ass_color(CHARCOAL, 0x18)},{_ass_color(CHARCOAL, 0x18)},-1,0,0,0,100,100,0,0,3,18,0,5,90,170,0,1
+Style: Hook,{font},66,{W},{W},{_ass_color(CHARCOAL, 0x18)},{_ass_color(CHARCOAL, 0x18)},-1,0,0,0,100,100,0,0,3,18,0,5,90,170,0,1
+Style: Chip,{font},32,{W},{W},{_ass_color(ORANGE, 0x10)},{_ass_color(ORANGE, 0x10)},-1,0,0,0,100,100,1,0,3,10,0,5,60,60,0,1
+Style: Card,{font},42,{W},{W},{_ass_color(CHARCOAL, 0x18)},{_ass_color(CHARCOAL, 0x18)},-1,0,0,0,100,100,1,0,3,14,0,5,90,170,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -145,9 +162,16 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     # persistent label (whenever text is on screen = the whole clip), orange rule under it
     lines.insert(0, f"Dialogue: 2,{t(0)},{t(duration)},Label,,0,0,0,,{{\\an5\\pos({cx},{LABEL_Y})}}"
                     f"{{\\c{O}}}■{{\\c{W}}} {LABEL}")
+    hook_y = HOOK_Y + (60 if context else 0)
     if hook:
-        lines.insert(1, f"Dialogue: 2,{t(0)},{t(min(HOOK_SECONDS, duration))},Hook,,0,0,0,,"
-                        f"{{\\an5\\pos({cx},{HOOK_Y})\\fad(80,200)}}{wrap_headline(hook, width=24)}")
+        lines.insert(1, f"Dialogue: 2,{t(0)},{t(min(hook_seconds, duration))},Hook,,0,0,0,,"
+                        f"{{\\an5\\pos({cx},{hook_y})\\fad(80,200)}}{wrap_headline(hook, width=20)}")
+    if context:
+        lines.insert(1, f"Dialogue: 2,{t(0)},{t(duration)},Chip,,0,0,0,,{{\\an5\\pos({cx},{CHIP_Y})}}{context}")
+    for at, dur, text in cards:
+        if at < duration:
+            lines.append(f"Dialogue: 2,{t(at)},{t(min(at + dur, duration))},Card,,0,0,0,,"
+                         f"{{\\an5\\pos({cx},{hook_y})\\fad(120,160)}}{wrap_headline(text, width=30)}")
     path.write_text(header + "\n".join(lines) + "\n")
     return shown
 
@@ -238,7 +262,14 @@ def render(source: Path, cand: dict, words: list[dict], out_mp4: Path, cover: Pa
 
     dur = n / fnum
     ass = work / (out_mp4.stem + ".ass")
-    shown = write_ass(words, ass, dur, cand.get("hook", ""), y_for_time, set(cand.get("emphasis", [])))
+    cards = []
+    for c in cand.get("cards", []):
+        at = out_time(cand["segments"], c["at"])
+        if at is not None:
+            cards.append((at, c.get("for", 2.6), c["text"]))
+    shown = write_ass(words, ass, dur, cand.get("hook", ""), y_for_time, set(cand.get("emphasis", [])),
+                      context=cand.get("context", ""), cards=cards,
+                      hook_seconds=cand.get("hook_seconds", HOOK_SECONDS))
     fonts = TOOL_DIR / "assets"
     vgraph = f"[0:v]ass='{_esc(ass)}':fontsdir='{_esc(fonts)}',format=yuv420p[v]"
     agraph = f"[1:a]{_loudnorm_filter(inter, -14)},aresample=48000[a]"
@@ -426,7 +457,7 @@ class DupIndex:
 
     def check(self, entry: dict) -> dict:
         for o in self.items:
-            if o["id"] == entry["id"]:
+            if o["id"] == entry["id"] or o.get("superseded_by"):
                 continue
             why = []
             if o.get("sha256") and o["sha256"] == entry.get("sha256"):
@@ -447,6 +478,11 @@ class DupIndex:
         res = self.check(entry)
         self.items = [o for o in self.items if o["id"] != entry["id"]] + [{**entry, "dup": res}]
         return res
+
+    def supersede(self, old_id: str, new_id: str) -> None:
+        for o in self.items:
+            if o["id"] == old_id:
+                o["superseded_by"] = new_id
 
     def save(self):
         self.path.write_text(json.dumps({"items": self.items}, indent=1))
@@ -539,6 +575,17 @@ def cmd_transcribe(paths: list[Path], root: Path = ROOT) -> None:
         print(f"{vid}: {len(d['words'])} words", flush=True)
 
 
+def retire(root: Path, old: str, new: str) -> None:
+    """Move an older cut of the same story out of the queue folders into */superseded/."""
+    for sub, ext in (("output/original", ".mp4"), ("output/covers", ".jpg"), ("captions", ".txt")):
+        f = root / sub / f"{old}{ext}"
+        if f.exists():
+            (f.parent / "superseded").mkdir(exist_ok=True)
+            f.rename(f.parent / "superseded" / f.name)
+    (root / "reports" / "superseded.json").write_text(json.dumps(
+        {**_load(root / "reports" / "superseded.json", {}), old: new}, indent=1))
+
+
 def cmd_render(ids: list[str] | None, root: Path = ROOT) -> list[dict]:
     from . import campaigns
     camp = campaigns.get(CAMPAIGN_ID)
@@ -561,6 +608,9 @@ def cmd_render(ids: list[str] | None, root: Path = ROOT) -> list[dict]:
         else:
             n, nxt = nxt, nxt + 1
         name = f"the_cut_finale_part1_{n:03d}_{c['slug']}"
+        if c.get("supersedes"):  # a re-edit of the same story: retire the old cut (kept, never queued twice)
+            retire(root, c["supersedes"], name)
+            idx.supersede(c["supersedes"], name)
         mp4, cover = root / "output" / "original" / f"{name}.mp4", root / "output" / "covers" / f"{name}.jpg"
         ws = _rad_case(clip_words(words, c["segments"], keep=c.get("keep_low_conf", [])))
         print(f"[{cid}] rendering {name} ({c['duration_s']}s)", flush=True)
@@ -647,7 +697,11 @@ def cmd_provided(root: Path = ROOT) -> list[dict]:
 
 
 def cmd_queue(start: date, per_day: int = 3, root: Path = ROOT) -> dict:
-    origs = sorted((root / "output" / "original").glob("*.mp4"))
+    picked = {c["slug"] for c in _load(root / "candidates" / "candidates.json", {}).get("candidates", [])
+              if c["id"] in _load(root / "candidates" / "candidates.json", {}).get("picked", [])}
+    # the current picks (best stories) go out first, then the rest in order
+    origs = sorted((root / "output" / "original").glob("*.mp4"),
+                   key=lambda p: (p.stem.split("_", 5)[-1] not in picked, p.name))
     prov = _load(root / "reports" / "provided_compliance.json", [])
     o = [{"id": p.stem, "kind": "original", "file": str(p.relative_to(root)), "caption": f"captions/{p.stem}.txt",
           "cover": f"output/covers/{p.stem}.jpg"} for p in origs]

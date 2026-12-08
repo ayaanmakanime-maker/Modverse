@@ -112,5 +112,39 @@ class Config(unittest.TestCase):
                                             if "the_cut_finale" in a["campaigns"]]))
 
 
+class FirstTimeViewer(unittest.TestCase):
+    def test_out_time_maps_source_onto_edit(self):
+        segs = [[100.0, 104.0], [10.0, 20.0]]
+        self.assertAlmostEqual(thecut.out_time(segs, 101.0), 1.0)
+        self.assertAlmostEqual(thecut.out_time(segs, 12.0), 6.0)
+        self.assertIsNone(thecut.out_time(segs, 50.0))
+
+    def test_subtitles_never_cross_a_cut(self):
+        from clipper.subtitles import chunk
+        words = [{"w": "w1", "s": 0.0, "e": 0.2, "p": 1}, {"w": "w2", "s": 0.3, "e": 0.5, "p": 1},
+                 {"w": "w3", "s": 10.0, "e": 10.2, "p": 1}]
+        ws = thecut.clip_words(words, [[0.0, 0.6], [10.0, 10.3]])
+        self.assertEqual([[w["w"] for w in c] for c in chunk(ws, 4, 22)], [["w1", "w2"], ["w3"]])
+
+    def test_context_chip_and_cards_in_ass(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            ass = Path(d) / "x.ass"
+            thecut.write_ass([{"w": "Hi.", "s": 0.1, "e": 0.4}], ass, 10.0, "A Hook", lambda t: 1300,
+                             context="$400 · 6 HOURS", cards=[(5.0, 2.0, "MID-BUILD")])
+            t = ass.read_text()
+        self.assertIn(",Chip,", t)
+        self.assertIn("$400 · 6 HOURS", t)
+        self.assertIn("0:00:05.00,0:00:07.00,Card", t)
+
+    def test_superseded_cut_is_not_a_duplicate(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            idx = thecut.DupIndex(Path(d) / "i.json")
+            idx.add({"id": "old", "segments": [[0, 30]], "transcript": "a b c"})
+            idx.supersede("old", "new")
+            self.assertIsNone(idx.check({"id": "new", "segments": [[0, 30]], "transcript": "a b c"})["duplicate_of"])
+
+
 if __name__ == "__main__":
     unittest.main()

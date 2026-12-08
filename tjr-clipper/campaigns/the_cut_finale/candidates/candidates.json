@@ -55,7 +55,7 @@
    "stage": "shopping",
    "tension": "wasted effort / time pressure, comic payoff",
    "visual": "chain stretched arm to arm in the aisle; reveal of the kit; apology",
-   "hook": "He had the chain custom cut\u2026 then found this",
+   "hook": "He had the chain custom cut… then found this",
    "hook_evidence": "audio 13:53 'Zach, did you find this kit after you had her custom cut all those pieces?'; 13:37 'there's a porch swing chain set'",
    "marks": {
     "hook": 8,
@@ -68,7 +68,7 @@
     "shareability": 9
    },
    "risks": "none found; associate appears briefly (on-set crew/associate in the published episode)",
-   "caption_line": "He had the chain custom cut piece by piece\u2026 then spotted a porch swing chain kit on the shelf. We've all been there.",
+   "caption_line": "He had the chain custom cut piece by piece… then spotted a porch swing chain kit on the shelf. We've all been there.",
    "source": "F1",
    "score": 84,
    "duration_s": 51.8,
@@ -108,7 +108,7 @@
    "stage": "build",
    "tension": "ambition vs time, self-doubt",
    "visual": "talking head with the green rope, weaving the bench back",
-   "hook": "Learning to weave\u2026 with 3 hours left",
+   "hook": "Learning to weave… with 3 hours left",
    "hook_evidence": "audio 28:01 'I have to learn how to weave in three hours'",
    "marks": {
     "hook": 8,
@@ -1097,11 +1097,299 @@
    ],
    "compliance_gate": "PASS",
    "spoiler_risk": "none found"
+  },
+  {
+   "id": "c24",
+   "slug": "chain_kit_story",
+   "title": "He had the chain custom cut… then found the kit (first-time-viewer cut)",
+   "segments": [
+    [
+     833.0,
+     837.79
+    ],
+    [
+     33.1,
+     40.83
+    ],
+    [
+     602.2,
+     607.89
+    ],
+    [
+     761.1,
+     763.2
+    ],
+    [
+     765.6,
+     773.5
+    ],
+    [
+     805.1,
+     811.9
+    ],
+    [
+     812.9,
+     819.6
+    ],
+    [
+     826.0,
+     828.4
+    ],
+    [
+     833.0,
+     837.79
+    ],
+    [
+     845.3,
+     848.24
+    ],
+    [
+     853.9,
+     858.0
+    ]
+   ],
+   "keep_low_conf": [
+    34.2,
+    833.1,
+    837.0
+   ],
+   "keep_note": "'four' (0:34.2) matches the on-screen '$400' board; 'Zach,' (13:53) and 'I' (13:57) are low-confidence tokens the sentence needs: please confirm by ear",
+   "speakers": [
+    "Paul (host)",
+    "Zach",
+    "a The Home Depot associate"
+   ],
+   "stage": "challenge reveal + shopping",
+   "tension": "wasted effort under a 6-hour clock, comic payoff",
+   "visual": "kit box in hand; host with the $400 board; pro desk; chain held up in the aisle; the kit on the shelf",
+   "hook": "He Had the Chain Custom Cut… Then Found This",
+   "hook_seconds": 4.5,
+   "context": "3 FINALISTS · $400 · 6 HOURS · BUILD A SWING",
+   "cards": [
+    {
+     "at": 33.1,
+     "text": "THE CHALLENGE"
+    },
+    {
+     "at": 602.2,
+     "text": "ZACH · BUILDING SOLO"
+    }
+   ],
+   "hook_evidence": "audio 13:53 'did you find this kit after you had her custom cut all those pieces?'; 13:37 'there's a porch swing chain set'; 0:33 '$400 and six hours' (board reads Budget $400); 4:04 'I'm one person and they both have two people'",
+   "story": "cold open on the question -> the challenge ($400, 6 hours) -> Zach asks the pro desk to cut chain, never dealt with chain before -> still cutting more -> spots a porch swing chain set -> the question lands -> 'exactly what I needed all along'",
+   "marks": {
+    "hook": 9,
+    "curiosity": 9,
+    "visual": 8,
+    "story": 9,
+    "retention": 9,
+    "diy_appeal": 9,
+    "authenticity": 10,
+    "shareability": 9
+   },
+   "risks": "associate appears briefly; cold-open line repeats later in context (as edited, same audio)",
+   "caption_line": "Three finalists. $400. Six hours to build a swing. Zach had the chain custom cut piece by piece… then spotted a ready-made porch swing chain kit on the shelf. Would you have checked the aisle first?",
+   "supersedes": "the_cut_finale_part1_001_chain_kit_discovery",
+   "source": "F1",
+   "compliance_gate": "PASS",
+   "spoiler_risk": "none found: all before 40:31, no results or predictions",
+   "duration_s": 55.9,
+   "start": 33.1,
+   "end": 858.0,
+   "timestamps": [
+    "13:53.0-13:57.8",
+    "0:33.1-0:40.8",
+    "10:02.2-10:07.9",
+    "12:41.1-12:43.2",
+    "12:45.6-12:53.5",
+    "13:25.1-13:31.9",
+    "13:32.9-13:39.6",
+    "13:46.0-13:48.4",
+    "13:53.0-13:57.8",
+    "14:05.3-14:08.2",
+    "14:13.9-14:18.0"
+   ],
+   "score": 89
+  },
+  {
+   "id": "c25",
+   "slug": "upside_down_couple",
+   "title": "Husband-and-wife team builds it upside down (first-time-viewer cut)",
+   "segments": [
+    [
+     1209.6,
+     1211.0
+    ],
+    [
+     18.7,
+     26.11
+    ],
+    [
+     525.0,
+     528.19
+    ],
+    [
+     1200.8,
+     1234.0
+    ]
+   ],
+   "keep_low_conf": [],
+   "speakers": [
+    "Jordan",
+    "Brittany",
+    "Paul (host)"
+   ],
+   "stage": "stakes + build",
+   "tension": "mistake vs the clock",
+   "visual": "host in the parking lot; the couple at home; wide shot of the frame mid-build",
+   "hook": "They Built It Upside Down… Fix It or Leave It?",
+   "hook_seconds": 4.5,
+   "context": "3 FINALISTS · $400 · 6 HOURS · BUILD A SWING",
+   "cards": [
+    {
+     "at": 525.0,
+     "text": "JORDAN & BRITTANY · HUSBAND & WIFE"
+    },
+    {
+     "at": 1200.8,
+     "text": "MID-BUILD"
+    }
+   ],
+   "hook_evidence": "audio 20:10 'the whole thing's upside down'; 20:22 'We've got to drill them all over again'; 20:32 'for the sake of time, let's just leave it'; 8:45 'the husband and wife team behind Built by Us'",
+   "story": "cold open 'the whole thing's upside down' -> stakes ($14,000 and their own show) -> who they are -> what's wrong -> redrill or leave it -> they leave it",
+   "marks": {
+    "hook": 9,
+    "curiosity": 9,
+    "visual": 6,
+    "story": 8,
+    "retention": 8,
+    "diy_appeal": 8,
+    "authenticity": 10,
+    "shareability": 8
+   },
+   "risks": "wide shot, faces small (fitted panel)",
+   "caption_line": "Mid-build in a six-hour, $400 swing challenge, husband-and-wife team Jordan and Brittany realise the whole frame is upside down. Redrill everything or leave it? Tell me what you'd do.",
+   "supersedes": "the_cut_finale_part1_006_upside_down_frame",
+   "source": "F1",
+   "compliance_gate": "PASS",
+   "spoiler_risk": "none found: all before 40:31, no results or predictions",
+   "duration_s": 45.2,
+   "start": 18.7,
+   "end": 1234.0,
+   "timestamps": [
+    "20:09.6-20:11.0",
+    "0:18.7-0:26.1",
+    "8:45.0-8:48.2",
+    "20:00.8-20:34.0"
+   ],
+   "score": 82
+  },
+  {
+   "id": "c26",
+   "slug": "rope_weave_story",
+   "title": "Learning to weave with three hours left (first-time-viewer cut)",
+   "segments": [
+    [
+     1663.6,
+     1676.99
+    ],
+    [
+     1681.4,
+     1684.7
+    ],
+    [
+     1929.4,
+     1930.6
+    ],
+    [
+     1935.8,
+     1936.5
+    ],
+    [
+     1940.9,
+     1943.6
+    ],
+    [
+     1948.6,
+     1967.04
+    ],
+    [
+     2138.6,
+     2143.85
+    ],
+    [
+     2149.2,
+     2165.7
+    ]
+   ],
+   "keep_low_conf": [],
+   "speakers": [
+    "Zach",
+    "Paul (host)"
+   ],
+   "stage": "build -> last-hour advice",
+   "tension": "ambition vs the clock, then self-doubt",
+   "visual": "green rope in hand; rope run out in the aisle; weaving the bench back; host looks it over",
+   "hook": "He Tried Learning to Weave… With 3 Hours Left",
+   "hook_seconds": 3.8,
+   "context": "3 FINALISTS · $400 · 6 HOURS · BUILD A SWING",
+   "cards": [
+    {
+     "at": 1668.0,
+     "text": "ZACH · BUILDING SOLO"
+    },
+    {
+     "at": 1948.6,
+     "text": "WEAVING THE BENCH BACK"
+    },
+    {
+     "at": 2138.6,
+     "text": "LAST HOUR · ADVICE FROM THE HOST"
+    }
+   ],
+   "hook_evidence": "audio 28:01 'I have to learn how to weave in three hours'; 32:34 'I don't love the aesthetic of it'; 34:17 'down to your last hour'; 35:29 'They're all taking advice'",
+   "story": "the idea -> exactly 24 feet of rope -> over, under -> doubt -> host likes it -> 'does it look good?' (open question; no result shown)",
+   "marks": {
+    "hook": 8,
+    "curiosity": 8,
+    "visual": 8,
+    "story": 9,
+    "retention": 7,
+    "diy_appeal": 9,
+    "authenticity": 9,
+    "shareability": 7
+   },
+   "risks": "ends on his open question (no outcome shown, by design)",
+   "caption_line": "Three hours left in a six-hour, $400 swing build, and Zach decides to learn to weave the bench back out of rope. Then the doubt kicks in. Keep the rope, or switch to wood?",
+   "supersedes": "the_cut_finale_part1_002_rope_weave_idea",
+   "source": "F1",
+   "compliance_gate": "PASS",
+   "spoiler_risk": "none found: all before 40:31, no results or predictions",
+   "duration_s": 61.5,
+   "start": 1663.6,
+   "end": 2165.7,
+   "timestamps": [
+    "27:43.6-27:57.0",
+    "28:01.4-28:04.7",
+    "32:09.4-32:10.6",
+    "32:15.8-32:16.5",
+    "32:20.9-32:23.6",
+    "32:28.6-32:47.0",
+    "35:38.6-35:43.8",
+    "35:49.2-36:05.7"
+   ],
+   "score": 81
   }
  ],
  "picked": [
+  "c24",
+  "c25",
+  "c26"
+ ],
+ "picked_before": [
   "c05",
   "c14",
   "c22"
- ]
+ ],
+ "picked_note": "Re-judged as a first-time viewer (2026-12-08): each edit opens on a hook, states the stakes, says who is who, and runs set-up -> tension -> payoff. Supersedes 001, 002, 006."
 }

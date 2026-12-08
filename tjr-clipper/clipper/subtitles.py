@@ -54,6 +54,7 @@ def chunk(words: list[dict], max_words: int, max_chars: int) -> list[list[dict]]
             text_len = len(" ".join(x["w"] for x in cur + [w]))
             prev = cur[-1]
             brk = (len(cur) >= max_words or bool(w.get("teaser")) != bool(prev.get("teaser")) or text_len > max_chars or w["s"] - prev["e"] > 0.4
+                   or w.get("seg") != prev.get("seg")
                    or re.search(r"[.?!]$", prev["w"]) or (re.search(r"[,;:]$", prev["w"]) and len(cur) >= 2))
             if brk:
                 chunks.append(cur)
