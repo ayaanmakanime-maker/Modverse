@@ -14,7 +14,7 @@ It's a clipping page, not the show's official account. So don't use "official", 
 | Profile photo | Your own photo of a tool, a saw or plain wood grain, or a simple initials logo you make yourself. No frames from the show, and no The Cut or The Home Depot logo. |
 | Link | The full Finale Part 1 on the Measure Twice YouTube channel (copy the link from YouTube) |
 
-**Bio** (149 characters max; this one is 113):
+**Bio** (150 characters max; this one is 107):
 ```
 Best moments from DIY build competitions 🔨
 Clips from The Cut, presented by The Home Depot
