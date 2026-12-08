@@ -310,7 +310,7 @@
    "title": "Bad Rad: one battery for every tool",
    "segments": [
     [
-     1061.5,
+     1069.0,
      1076.2
     ],
     [
@@ -342,14 +342,14 @@
     "shareability": 8
    },
    "risks": "wheel graphic 17:44-17:48 has a pending editor fix: must be cut out",
-   "caption_line": "Bad Rad: one battery for every tool.",
+   "caption_line": "One battery. Every tool. For a whole hour. Anyone with cordless tools knows this pain.",
    "source": "F1",
    "score": 77,
-   "duration_s": 41.9,
-   "start": 1061.5,
+   "duration_s": 34.4,
+   "start": 1069.0,
    "end": 1115.0,
    "timestamps": [
-    "17:41.5-17:56.2",
+    "17:49.0-17:56.2",
     "18:03.4-18:17.4",
     "18:21.8-18:35.0"
    ],
@@ -386,7 +386,7 @@
     "shareability": 7
    },
    "risks": "wide shot; faces small",
-   "caption_line": "The whole thing's upside down.",
+   "caption_line": "Mid-build, they realise the whole frame is upside down. Fix it, or leave it?",
    "source": "F1",
    "score": 76,
    "duration_s": 33.8,

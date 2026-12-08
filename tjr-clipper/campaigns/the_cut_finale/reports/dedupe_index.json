@@ -397,6 +397,104 @@
     "duplicate_of": null,
     "why": []
    }
+  },
+  {
+   "id": "the_cut_finale_part1_004_400_dollars_6_hours",
+   "kind": "original",
+   "sha256": "2b6788ce44721cf0ea62bba4a0678b944e985dcdd19993b996ab6a925561d118",
+   "phash": [
+    "f29eeb2b091cccc8",
+    "b1b1eb0f0c0c8ca8",
+    "ed317171f8d896a3",
+    "1d38bcec7808448a",
+    "7bf0f09b38332f0f",
+    "b68fcdd37961674b",
+    "2018040f270b8b8c",
+    "e3d62c9ccf799def"
+   ],
+   "segments": [
+    [
+     33.1,
+     40.5
+    ],
+    [
+     46.8,
+     51.7
+    ],
+    [
+     54.7,
+     69.1
+    ],
+    [
+     71.1,
+     73.8
+    ]
+   ],
+   "transcript": "They're each going to get four hundred dollars and six hours to build something for me right here in the Home Depot parking We're going to build for me a freestanding bench But there's one little catch. I don't have any plans for you or design criteria. You have total freedom to make it your own. And here's how I'm gonna judge it. It has to stand on its own, obviously it has to swing, and it has to be I have never done something that moves like this before.",
+   "dup": {
+    "duplicate_of": null,
+    "why": []
+   }
+  },
+  {
+   "id": "the_cut_finale_part1_005_one_battery_hour",
+   "kind": "original",
+   "sha256": "2868df9332efff02c2427a2411d079e54279f8012ebfd3b703469d33df2701ef",
+   "phash": [
+    "f89e6ffbcb1b938c",
+    "20016064c2c64d4c",
+    "7c7eafcf4e4fbcbc",
+    "c084d2a12121c1a3",
+    "5e7edfcfc54f6eac",
+    "1f7d0e0707270703",
+    "c9ddcfcbc747c793",
+    "189c0f169e0f070b"
+   ],
+   "segments": [
+    [
+     1069.0,
+     1076.2
+    ],
+    [
+     1083.4,
+     1097.4
+    ],
+    [
+     1101.8,
+     1115.0
+    ]
+   ],
+   "transcript": "All right, it is time to spin the Rad wheel. Are you guys ready? Ready. I think This means you guys are all down to one battery. You have to switch it between your tools as you use it. That's like home. Just like home. Just like home. step back, let's go take their batteries. All right, let's do it. For one This one's almost dead. Take that one. Here you are. Fresh, new, beautiful Milwaukee Oh, I see one back here. It's kicking me while I'm down. We have like three different sizes and it's always the big one that's charged. Yeah. And we have the biggest battery on the smallest tool.",
+   "dup": {
+    "duplicate_of": null,
+    "why": []
+   }
+  },
+  {
+   "id": "the_cut_finale_part1_006_upside_down_frame",
+   "kind": "original",
+   "sha256": "11c163c2f14cd0867dd1786529106460278b10893da714dfed04c3e7caeeff05",
+   "phash": [
+    "b89f331f47379f11",
+    "ce1e5fefff7d1f1f",
+    "48166414e414c4e0",
+    "ce1e5fe77f3f1f1f",
+    "c8366414b608e4e0",
+    "c828e624e508e8e0",
+    "c828e4246508e8e0",
+    "c82aec2c4d08e0e0"
+   ],
+   "segments": [
+    [
+     1200.8,
+     1234.6
+    ]
+   ],
+   "transcript": "How come they loosened up so much? We never take them. We're higher up on that one, Britt. We are? Yeah. And the whole thing's upside down. What do you mean? So there's a couple things wrong. You got the short end on the other side. Oh, so this needs to be flipped? We've got to drill them all over again. Why is, can we not just leave it? I guess we could. I mean, it doesn't change it structurally. I guess for the sake of time, let's just leave it. Yeah.",
+   "dup": {
+    "duplicate_of": null,
+    "why": []
+   }
   }
  ]
 }

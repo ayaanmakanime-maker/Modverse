@@ -116,11 +116,11 @@
    "keep_up_until": "2027-01-07"
   },
   {
-   "id": "the_cut_finale_provided_007_justin_jess_fallen_tree",
-   "kind": "provided",
-   "file": "output/provided/the_cut_finale_provided_007_justin_jess_fallen_tree.mp4",
-   "caption": "captions/the_cut_finale_provided_007_justin_jess_fallen_tree.txt",
-   "cover": null,
+   "id": "the_cut_finale_part1_004_400_dollars_6_hours",
+   "kind": "original",
+   "file": "output/original/the_cut_finale_part1_004_400_dollars_6_hours.mp4",
+   "caption": "captions/the_cut_finale_part1_004_400_dollars_6_hours.txt",
+   "cover": "output/covers/the_cut_finale_part1_004_400_dollars_6_hours.jpg",
    "slot": {
     "utc": "2026-12-11T12:30Z",
     "anchor": "12:30 Europe/London",
@@ -135,10 +135,10 @@
    "keep_up_until": "2027-01-08"
   },
   {
-   "id": "the_cut_finale_provided_008_fifty_dollar_question",
+   "id": "the_cut_finale_provided_007_justin_jess_fallen_tree",
    "kind": "provided",
-   "file": "output/provided/the_cut_finale_provided_008_fifty_dollar_question.mp4",
-   "caption": "captions/the_cut_finale_provided_008_fifty_dollar_question.txt",
+   "file": "output/provided/the_cut_finale_provided_007_justin_jess_fallen_tree.mp4",
+   "caption": "captions/the_cut_finale_provided_007_justin_jess_fallen_tree.txt",
    "cover": null,
    "slot": {
     "utc": "2026-12-11T17:30Z",
@@ -154,11 +154,11 @@
    "keep_up_until": "2027-01-08"
   },
   {
-   "id": "the_cut_finale_provided_009_sound_diffuser_50",
-   "kind": "provided",
-   "file": "output/provided/the_cut_finale_provided_009_sound_diffuser_50.mp4",
-   "caption": "captions/the_cut_finale_provided_009_sound_diffuser_50.txt",
-   "cover": null,
+   "id": "the_cut_finale_part1_005_one_battery_hour",
+   "kind": "original",
+   "file": "output/original/the_cut_finale_part1_005_one_battery_hour.mp4",
+   "caption": "captions/the_cut_finale_part1_005_one_battery_hour.txt",
+   "cover": "output/covers/the_cut_finale_part1_005_one_battery_hour.jpg",
    "slot": {
     "utc": "2026-12-12T00:30Z",
     "anchor": "19:30 America/New_York",
@@ -173,10 +173,10 @@
    "keep_up_until": "2027-01-08"
   },
   {
-   "id": "the_cut_finale_provided_010_how_the_cut_works",
+   "id": "the_cut_finale_provided_008_fifty_dollar_question",
    "kind": "provided",
-   "file": "output/provided/the_cut_finale_provided_010_how_the_cut_works.mov",
-   "caption": "captions/the_cut_finale_provided_010_how_the_cut_works.txt",
+   "file": "output/provided/the_cut_finale_provided_008_fifty_dollar_question.mp4",
+   "caption": "captions/the_cut_finale_provided_008_fifty_dollar_question.txt",
    "cover": null,
    "slot": {
     "utc": "2026-12-12T12:30Z",
@@ -190,10 +190,67 @@
    "platform": "instagram_reels",
    "account": "thecut (not connected)",
    "keep_up_until": "2027-01-09"
+  },
+  {
+   "id": "the_cut_finale_part1_006_upside_down_frame",
+   "kind": "original",
+   "file": "output/original/the_cut_finale_part1_006_upside_down_frame.mp4",
+   "caption": "captions/the_cut_finale_part1_006_upside_down_frame.txt",
+   "cover": "output/covers/the_cut_finale_part1_006_upside_down_frame.jpg",
+   "slot": {
+    "utc": "2026-12-12T17:30Z",
+    "anchor": "12:30 America/New_York",
+    "why": "US lunch / UK evening",
+    "new_york": "Sat 12:30 EST",
+    "london": "Sat 17:30 GMT",
+    "you_ist": "Sat 12 Dec 23:00 IST"
+   },
+   "status": "awaiting_approval",
+   "platform": "instagram_reels",
+   "account": "thecut (not connected)",
+   "keep_up_until": "2027-01-09"
+  },
+  {
+   "id": "the_cut_finale_provided_009_sound_diffuser_50",
+   "kind": "provided",
+   "file": "output/provided/the_cut_finale_provided_009_sound_diffuser_50.mp4",
+   "caption": "captions/the_cut_finale_provided_009_sound_diffuser_50.txt",
+   "cover": null,
+   "slot": {
+    "utc": "2026-12-13T00:30Z",
+    "anchor": "19:30 America/New_York",
+    "why": "US evening",
+    "new_york": "Sat 19:30 EST",
+    "london": "Sun 00:30 GMT",
+    "you_ist": "Sun 13 Dec 06:00 IST"
+   },
+   "status": "awaiting_approval",
+   "platform": "instagram_reels",
+   "account": "thecut (not connected)",
+   "keep_up_until": "2027-01-09"
+  },
+  {
+   "id": "the_cut_finale_provided_010_how_the_cut_works",
+   "kind": "provided",
+   "file": "output/provided/the_cut_finale_provided_010_how_the_cut_works.mov",
+   "caption": "captions/the_cut_finale_provided_010_how_the_cut_works.txt",
+   "cover": null,
+   "slot": {
+    "utc": "2026-12-13T12:30Z",
+    "anchor": "12:30 Europe/London",
+    "why": "UK lunch / US East early morning",
+    "new_york": "Sun 07:30 EST",
+    "london": "Sun 12:30 GMT",
+    "you_ist": "Sun 13 Dec 18:00 IST"
+   },
+   "status": "awaiting_approval",
+   "platform": "instagram_reels",
+   "account": "thecut (not connected)",
+   "keep_up_until": "2027-01-10"
   }
  ],
- "provided_exhausted_after": "2026-12-12T12:30Z",
- "flag": "All provided clips are scheduled: after the last one, only new original edits can fill slots. Original edits run out after slot 5; the last 5 slots are provided clips back to back. Render more originals to keep the alternation.",
+ "provided_exhausted_after": "2026-12-13T12:30Z",
+ "flag": "All provided clips are scheduled: after the last one, only new original edits can fill slots. Original edits run out after slot 11; the last 2 slots are provided clips back to back. Render more originals to keep the alternation.",
  "held": [
   {
    "id": "the_cut_finale_provided_002_janet_jay_rental_alt",

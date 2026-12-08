@@ -1,0 +1,128 @@
+{
+ "overall": "PASS_WITH_UNVERIFIED",
+ "checks": {
+  "finale_part1_footage_only": {
+   "status": "PASS",
+   "note": "F1_Rough 03 verified as Ep. 5 / Finals Pt. 1 by content and runtime (rough cut: see report)"
+  },
+  "no_results_spoilers": {
+   "status": "PASS",
+   "note": "stays clear of the judging/scorecard zone 40:31 onward"
+  },
+  "rough_cut_marks": {
+   "status": "PASS",
+   "note": "no 'Temp VO' or editor placeholders in range"
+  },
+  "caption_rules": {
+   "status": "PASS",
+   "note": "tags, credit, CTA, disclosure, The Home Depot wording"
+  },
+  "hook_truthful_no_spoiler": {
+   "status": "PASS",
+   "note": "audio 18:03 'you guys are all down to one battery... For one hour'"
+  },
+  "format_1080x1920_h264_aac": {
+   "status": "PASS",
+   "note": "1080x1920 h264/aac"
+  },
+  "duration": {
+   "status": "PASS",
+   "note": "34.4s (allowed 20-75)"
+  },
+  "no_added_logos_watermarks": {
+   "status": "PASS",
+   "note": "renderer adds only text (label, hook, captions)"
+  },
+  "no_ai_footage_voice_music": {
+   "status": "PASS",
+   "note": "original episode picture and audio only; no music or effects added"
+  },
+  "subtitles_match_audio": {
+   "status": "UNVERIFIED",
+   "note": "auto-transcribed (Whisper small.en, words under 30% confidence dropped, never replaced); needs your listen-through"
+  },
+  "duplicate_check": {
+   "status": "PASS",
+   "note": "hash, perceptual hash, overlap and transcript checked"
+  },
+  "tier1_audience_30pct": {
+   "status": "UNVERIFIED",
+   "note": "depends on the posting account's audience; Tier 1 definition not confirmed"
+  },
+  "account_mapping": {
+   "status": "UNVERIFIED",
+   "note": "no The Cut Instagram account connected yet"
+  }
+ },
+ "clip": "the_cut_finale_part1_005_one_battery_hour",
+ "candidate": "c08",
+ "title": "Bad Rad: one battery for every tool",
+ "score": 77,
+ "source_ranges": [
+  "17:49.0-17:56.2",
+  "18:03.4-18:17.4",
+  "18:21.8-18:35.0"
+ ],
+ "hook": "Down to ONE battery for an hour",
+ "hook_evidence": "audio 18:03 'you guys are all down to one battery... For one hour'",
+ "render": {
+  "frames": 825,
+  "duration_s": 34.41,
+  "layouts": {
+   "track": 307,
+   "fit": 518
+  },
+  "cover_frame": 528
+ },
+ "probe": {
+  "width": 1080,
+  "height": 1920,
+  "vcodec": "h264",
+  "acodec": "aac",
+  "duration": 34.409375,
+  "fps": "24000/1001",
+  "bytes": 30617705
+ },
+ "low_confidence_words_kept": [],
+ "subtitle_phrases": [
+  "All right",
+  "it is time to",
+  "spin the Rad wheel",
+  "Are you guys ready?",
+  "Ready",
+  "I think This means",
+  "you guys are all",
+  "down to one battery",
+  "You have to switch",
+  "it between your tools",
+  "as you use it",
+  "That's like home",
+  "Just like home",
+  "Just like home",
+  "step back",
+  "let's go take their",
+  "batteries",
+  "All right",
+  "let's do it",
+  "For one This one's",
+  "almost dead",
+  "Take that one",
+  "Here you are",
+  "Fresh new",
+  "beautiful Milwaukee",
+  "Oh I see one",
+  "back here",
+  "It's kicking me while",
+  "I'm down",
+  "We have like three",
+  "different sizes and",
+  "it's always the big",
+  "one that's charged",
+  "Yeah",
+  "And we have the",
+  "biggest battery on the",
+  "smallest tool"
+ ],
+ "transcript": "All right, it is time to spin the Rad wheel. Are you guys ready? Ready. I think This means you guys are all down to one battery. You have to switch it between your tools as you use it. That's like home. Just like home. Just like home. step back, let's go take their batteries. All right, let's do it. For one This one's almost dead. Take that one. Here you are. Fresh, new, beautiful Milwaukee Oh, I see one back here. It's kicking me while I'm down. We have like three different sizes and it's always the big one that's charged. Yeah. And we have the biggest battery on the smallest tool.",
+ "estimated_earnings": "eligible views x $0.002 (no views yet; nothing estimated)"
+}

@@ -552,8 +552,14 @@ def cmd_render(ids: list[str] | None, root: Path = ROOT) -> list[dict]:
     idx = DupIndex(root / "reports" / "dedupe_index.json")
     caps = [p.read_text() for p in sorted((root / "captions").glob("*.txt"))]
     done = []
-    for n, cid in enumerate(ids, 1):
+    existing = {p.stem.split("_", 5)[-1]: int(p.stem.split("_")[4]) for p in (root / "output" / "original").glob("the_cut_finale_part1_*.mp4")}
+    nxt = max(existing.values(), default=0) + 1
+    for cid in ids:
         c = byid[cid]
+        if c["slug"] in existing:
+            n = existing[c["slug"]]
+        else:
+            n, nxt = nxt, nxt + 1
         name = f"the_cut_finale_part1_{n:03d}_{c['slug']}"
         mp4, cover = root / "output" / "original" / f"{name}.mp4", root / "output" / "covers" / f"{name}.jpg"
         ws = _rad_case(clip_words(words, c["segments"], keep=c.get("keep_low_conf", [])))

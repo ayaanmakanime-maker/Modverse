@@ -52,7 +52,23 @@
    "retention_ok_until": "2027-01-07"
   },
   {
+   "post": "the_cut_finale_part1_004_400_dollars_6_hours",
+   "views": null,
+   "eligible_views": null,
+   "tier1_share": null,
+   "estimated_usd": null,
+   "retention_ok_until": "2027-01-08"
+  },
+  {
    "post": "the_cut_finale_provided_007_justin_jess_fallen_tree",
+   "views": null,
+   "eligible_views": null,
+   "tier1_share": null,
+   "estimated_usd": null,
+   "retention_ok_until": "2027-01-08"
+  },
+  {
+   "post": "the_cut_finale_part1_005_one_battery_hour",
    "views": null,
    "eligible_views": null,
    "tier1_share": null,
@@ -65,7 +81,15 @@
    "eligible_views": null,
    "tier1_share": null,
    "estimated_usd": null,
-   "retention_ok_until": "2027-01-08"
+   "retention_ok_until": "2027-01-09"
+  },
+  {
+   "post": "the_cut_finale_part1_006_upside_down_frame",
+   "views": null,
+   "eligible_views": null,
+   "tier1_share": null,
+   "estimated_usd": null,
+   "retention_ok_until": "2027-01-09"
   },
   {
    "post": "the_cut_finale_provided_009_sound_diffuser_50",
@@ -73,7 +97,7 @@
    "eligible_views": null,
    "tier1_share": null,
    "estimated_usd": null,
-   "retention_ok_until": "2027-01-08"
+   "retention_ok_until": "2027-01-09"
   },
   {
    "post": "the_cut_finale_provided_010_how_the_cut_works",
@@ -81,7 +105,7 @@
    "eligible_views": null,
    "tier1_share": null,
    "estimated_usd": null,
-   "retention_ok_until": "2027-01-09"
+   "retention_ok_until": "2027-01-10"
   }
  ]
 }
