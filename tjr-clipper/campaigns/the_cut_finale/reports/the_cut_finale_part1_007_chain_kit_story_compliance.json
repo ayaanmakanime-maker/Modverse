@@ -7,7 +7,7 @@
   },
   "no_results_spoilers": {
    "status": "PASS",
-   "note": "stays clear of the judging/scorecard zone 40:31 onward"
+   "note": "stays clear of the judging/scorecard zone 44:28 onward"
   },
   "rough_cut_marks": {
    "status": "PASS",
@@ -19,7 +19,7 @@
   },
   "hook_truthful_no_spoiler": {
    "status": "PASS",
-   "note": "audio 13:53 'did you find this kit after you had her custom cut all those pieces?'; 13:37 'there's a porch swing chain set'; 0:33 '$400 and six hours' (board reads Budget $400); 4:04 'I'm one person and they both have two people'"
+   "note": "audio 13:53 'did you find this kit after you had her custom cut all those pieces?'; 13:37 'there's a porch swing chain set'; 0:33 '$400 and six hours' (board reads Budget $400); 4:04 'I'm one person and they both have two people'; 41:04 'He was the first one to have a swing hanging'; 43:39-43:59 verdict to Zach"
   },
   "format_1080x1920_h264_aac": {
    "status": "PASS",
@@ -27,7 +27,7 @@
   },
   "duration": {
    "status": "PASS",
-   "note": "55.8s (allowed 20-75)"
+   "note": "71.8s (allowed 20-75)"
   },
   "no_added_logos_watermarks": {
    "status": "PASS",
@@ -62,41 +62,39 @@
   "13:53.0-13:57.8",
   "0:33.1-0:40.8",
   "10:02.2-10:07.9",
-  "12:41.1-12:43.2",
   "12:45.6-12:53.5",
   "13:25.1-13:31.9",
   "13:32.9-13:39.6",
   "13:46.0-13:48.4",
-  "13:53.0-13:57.8",
   "14:05.3-14:08.2",
-  "14:13.9-14:18.0"
+  "14:13.9-14:18.0",
+  "41:04.8-41:07.2",
+  "43:39.2-43:59.7"
  ],
  "hook": "He Had the Chain Custom Cut\u2026 Then Found This",
- "hook_evidence": "audio 13:53 'did you find this kit after you had her custom cut all those pieces?'; 13:37 'there's a porch swing chain set'; 0:33 '$400 and six hours' (board reads Budget $400); 4:04 'I'm one person and they both have two people'",
+ "hook_evidence": "audio 13:53 'did you find this kit after you had her custom cut all those pieces?'; 13:37 'there's a porch swing chain set'; 0:33 '$400 and six hours' (board reads Budget $400); 4:04 'I'm one person and they both have two people'; 41:04 'He was the first one to have a swing hanging'; 43:39-43:59 verdict to Zach",
  "render": {
-  "frames": 1339,
-  "duration_s": 55.85,
+  "frames": 1722,
+  "duration_s": 71.82,
   "layouts": {
-   "track": 754,
-   "fit": 585
+   "track": 657,
+   "fit": 1065
   },
-  "cover_frame": 504
+  "cover_frame": 972
  },
  "probe": {
   "width": 1080,
   "height": 1920,
   "vcodec": "h264",
   "acodec": "aac",
-  "duration": 55.847458,
+  "duration": 71.822,
   "fps": "24000/1001",
-  "bytes": 73750153
+  "bytes": 85326077
  },
  "low_confidence_words_kept": [
   "Zach, @ 0.1s",
   "I @ 4.0s",
-  "four @ 5.9s",
-  "Zach, @ 44.2s",
-  "I @ 48.1s"
+  "four @ 5.9s"
  ],
  "subtitle_phrases": [
   "Zach did you find",
@@ -119,9 +117,6 @@
   "get some help with",
   "cutting the chain if",
   "possible",
-  "Yeah let's cut it",
-  "right there on that",
-  "link",
   "I was getting the",
   "rope but my wife",
   "told me",
@@ -144,11 +139,6 @@
   "Okay okay",
   "should I just do",
   "this?",
-  "Zach did you find",
-  "this kit after you",
-  "had her custom cut",
-  "those pieces?",
-  "I am so sorry",
   "Oh yeah",
   "this is of course",
   "exactly what I needed",
@@ -157,8 +147,30 @@
   "I am so sorry",
   "Wow that's gonna make",
   "my life so much",
-  "easier"
+  "easier",
+  "He was the first",
+  "one to have a",
+  "swing hanging",
+  "Yeah great job Zach",
+  "but one of the",
+  "criterias was the most",
+  "interesting the most",
+  "different and",
+  "unfortunately yours is",
+  "the most simple but",
+  "that's not necessarily",
+  "a bad thing Zach",
+  "because when you think",
+  "of an A-frame DIY",
+  "swing that's what you",
+  "think of so it's",
+  "classic it's relatable",
+  "and when you're",
+  "creating content",
+  "relatable can be good",
+  "so we applaud you",
+  "for that"
  ],
- "transcript": "Zach, did you find this kit after you had her custom cut those pieces? I am so sorry. They're each going to get four hundred dollars and six hours to build something for me right here in the Home Depot parking lot. I just had a question. I just had to cut some chain I was just hoping to get some help with cutting the chain if possible. Yeah, let's cut it right there on that link. I was getting the rope, but my wife told me, no rope, go chain. So I was like, alright, yes. I've literally never dealt with chain before. Okay, so I think if we can just cut two of these ones, that's fine. It's just more cutting, I'm sorry. Wait, there's a porch swing chain set. Okay, okay, should I just do this? Zach, did you find this kit after you had her custom cut those pieces? I am so sorry. Oh yeah, this is of course exactly what I needed all along. Thank you so much, I am so sorry. Wow, that's gonna make my life so much easier.",
+ "transcript": "Zach, did you find this kit after you had her custom cut those pieces? I am so sorry. They're each going to get four hundred dollars and six hours to build something for me right here in the Home Depot parking lot. I just had a question. I just had to cut some chain I was just hoping to get some help with cutting the chain if possible. I was getting the rope, but my wife told me, no rope, go chain. So I was like, alright, yes. I've literally never dealt with chain before. Okay, so I think if we can just cut two of these ones, that's fine. It's just more cutting, I'm sorry. Wait, there's a porch swing chain set. Okay, okay, should I just do this? Oh yeah, this is of course exactly what I needed all along. Thank you so much, I am so sorry. Wow, that's gonna make my life so much easier. He was the first one to have a swing hanging. Yeah great job Zach but one of the criterias was the most interesting the most different and unfortunately yours is the most simple but that's not necessarily a bad thing Zach because when you think of an A-frame DIY swing that's what you think of so it's classic it's relatable and when you're creating content relatable can be good so we applaud you for that.",
  "estimated_earnings": "eligible views x $0.002 (no views yet; nothing estimated)"
 }

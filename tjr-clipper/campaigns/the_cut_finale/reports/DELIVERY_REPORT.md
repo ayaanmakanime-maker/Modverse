@@ -52,7 +52,7 @@ Every staged copy in `output/provided/` is a hard link to the original, and its 
 
 - 23 candidates with marks, evidence and risks are in `candidates/candidates.json`.
 - Rubric weights: hook 20, curiosity 15, visual 15, story 15, retention 15, US/UK DIY 10, authenticity 5, shareability 5. Compliance is a separate pass/fail gate.
-- The spoiler zone runs from 40:31 to the end (judging, placings, points) and is never used.
+- The spoiler zone covers the placings, winner and points (44:28 to the end) and is never used. Since 2026-12-08, at your request, the judges' feedback to each builder (40:26-44:28) may close a story.
 - Two candidates fail compliance:
   - c17: the host says the solo builder is "ahead", which reads as a prediction.
   - c02: the wheel graphic with a pending fix.

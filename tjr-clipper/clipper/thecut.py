@@ -84,6 +84,10 @@ def clip_words(words: list[dict], segments: list, min_p: float = 0.3, keep: list
     for k, (s, e) in enumerate(segments):
         for w in words:
             sure = w.get("p", 1) >= min_p or round(w["s"], 1) in kept
+            if (w["s"] >= s - 0.02 and w["e"] <= e + 0.05 and sure and len(w["w"]) > 1 and w["w"][0] in "-,"
+                    and out and out[-1].get("seg") == k):  # Whisper splits "A-frame", "$80,000": rejoin
+                out[-1] = {**out[-1], "w": out[-1]["w"] + w["w"], "e": round(min(e, w["e"]) - s + acc, 3)}
+                continue
             if w["s"] >= s - 0.02 and w["e"] <= e + 0.05 and sure and w["w"].strip("-"):
                 out.append({**w, "s": round(max(0.0, w["s"] - s) + acc, 3), "e": round(min(e, w["e"]) - s + acc, 3),
                             "seg": k})  # a subtitle never runs across a cut

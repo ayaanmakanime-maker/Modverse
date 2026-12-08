@@ -7,7 +7,7 @@
   },
   "no_results_spoilers": {
    "status": "PASS",
-   "note": "stays clear of the judging/scorecard zone 40:31 onward"
+   "note": "stays clear of the judging/scorecard zone 44:28 onward"
   },
   "rough_cut_marks": {
    "status": "PASS",
@@ -19,7 +19,7 @@
   },
   "hook_truthful_no_spoiler": {
    "status": "PASS",
-   "note": "audio 20:10 'the whole thing's upside down'; 20:22 'We've got to drill them all over again'; 20:32 'for the sake of time, let's just leave it'; 8:45 'the husband and wife team behind Built by Us'"
+   "note": "audio 20:10 'the whole thing's upside down'; 20:22 'We've got to drill them all over again'; 20:32 'for the sake of time, let's just leave it'; 8:45 'the husband and wife team behind Built by Us'; 42:57-43:27 verdict to Jordan and Brittany"
   },
   "format_1080x1920_h264_aac": {
    "status": "PASS",
@@ -27,7 +27,7 @@
   },
   "duration": {
    "status": "PASS",
-   "note": "45.2s (allowed 20-75)"
+   "note": "71.2s (allowed 20-75)"
   },
   "no_added_logos_watermarks": {
    "status": "PASS",
@@ -62,29 +62,32 @@
   "20:09.6-20:11.0",
   "0:18.7-0:26.1",
   "8:45.0-8:48.2",
-  "20:00.8-20:34.0"
+  "20:04.4-20:34.0",
+  "42:57.6-43:27.2"
  ],
  "hook": "They Built It Upside Down\u2026 Fix It or Leave It?",
- "hook_evidence": "audio 20:10 'the whole thing's upside down'; 20:22 'We've got to drill them all over again'; 20:32 'for the sake of time, let's just leave it'; 8:45 'the husband and wife team behind Built by Us'",
+ "hook_evidence": "audio 20:10 'the whole thing's upside down'; 20:22 'We've got to drill them all over again'; 20:32 'for the sake of time, let's just leave it'; 8:45 'the husband and wife team behind Built by Us'; 42:57-43:27 verdict to Jordan and Brittany",
  "render": {
-  "frames": 1084,
-  "duration_s": 45.21,
+  "frames": 1708,
+  "duration_s": 71.24,
   "layouts": {
-   "track": 155,
-   "fit": 929
+   "track": 670,
+   "fit": 1038
   },
-  "cover_frame": 180
+  "cover_frame": 336
  },
  "probe": {
   "width": 1080,
   "height": 1920,
   "vcodec": "h264",
   "acodec": "aac",
-  "duration": 45.212,
+  "duration": 71.238,
   "fps": "24000/1001",
-  "bytes": 27701753
+  "bytes": 54748319
  },
- "low_confidence_words_kept": [],
+ "low_confidence_words_kept": [
+  "it @ 54.9s"
+ ],
  "subtitle_phrases": [
   "And the whole thing's",
   "upside down",
@@ -98,9 +101,6 @@
   "Brittany the husband",
   "and wife team behind",
   "Built by Us",
-  "How come they loosened",
-  "up so much?",
-  "We never take them",
   "We're higher up on",
   "that one",
   "Britt",
@@ -128,8 +128,42 @@
   "I guess for the",
   "sake of time",
   "let's just leave it",
-  "Yeah"
+  "Yeah",
+  "So Jordan and",
+  "Brittany when you",
+  "pulled up with the",
+  "Unistrut I was like",
+  "all right",
+  "now we've got a",
+  "team that's like",
+  "thinking outside the",
+  "box and this is",
+  "going to be really",
+  "really cool",
+  "and I was so",
+  "anxious to see what",
+  "you built",
+  "and that is awesome",
+  "Love the wood and",
+  "the metal",
+  "Thank you",
+  "That is true",
+  "but guys",
+  "it doesn't swing like",
+  "we would hoped and",
+  "I can see that",
+  "yeah I can see",
+  "that it swings like",
+  "laterally it does it",
+  "swings laterally which",
+  "is outside the box",
+  "and it fits a",
+  "lot of people and",
+  "we love that it",
+  "is the widest swing",
+  "so great job on",
+  "that you guys"
  ],
- "transcript": "And the whole thing's upside down. Behind me are three finalists competing for $14,000 and a chance for their own show right here on this channel. We're Jordan and Brittany, the husband and wife team behind Built by Us. How come they loosened up so much? We never take them. We're higher up on that one, Britt. We are? Yeah. And the whole thing's upside down. What do you mean? So there's a couple things wrong. You got the short end on the other side. Oh, so this needs to be flipped? We've got to drill them all over again. Why is, can we not just leave it? I guess we could. I mean, it doesn't change it structurally. I guess for the sake of time, let's just leave it. Yeah.",
+ "transcript": "And the whole thing's upside down. Behind me are three finalists competing for $14,000 and a chance for their own show right here on this channel. We're Jordan and Brittany, the husband and wife team behind Built by Us. We're higher up on that one, Britt. We are? Yeah. And the whole thing's upside down. What do you mean? So there's a couple things wrong. You got the short end on the other side. Oh, so this needs to be flipped? We've got to drill them all over again. Why is, can we not just leave it? I guess we could. I mean, it doesn't change it structurally. I guess for the sake of time, let's just leave it. Yeah. So, Jordan and Brittany, when you pulled up with the Unistrut, I was like, all right, now we've got a team that's like thinking outside the box, and this is going to be really, really cool, and I was so anxious to see what you built, and that is awesome. Love the wood and the metal. Thank you. That is true, but guys, it doesn't swing like we would hoped and I can see that yeah I can see that it swings like laterally it does it swings laterally which is outside the box and it fits a lot of people and we love that it is the widest swing so great job on that you guys",
  "estimated_earnings": "eligible views x $0.002 (no views yet; nothing estimated)"
 }

@@ -500,84 +500,18 @@
    "superseded_by": "the_cut_finale_part1_008_upside_down_couple"
   },
   {
-   "id": "the_cut_finale_part1_007_chain_kit_story",
-   "kind": "original",
-   "sha256": "b40ba7885282fcc9c9fa35d13f263d38daaa45fbf96e0be46a40188ed890d6c3",
-   "phash": [
-    "ba3daf995dd58f9d",
-    "b1d1eb0f0c0c8c88",
-    "cae1f96c8cde91a6",
-    "78f8a80c3cac4ce9",
-    "6ee4659cbefc397b",
-    "dcb1e39d9d0b1f3a",
-    "bd9d8d9c5e758f9f",
-    "b373d31b46ce4dca"
-   ],
-   "segments": [
-    [
-     833.0,
-     837.79
-    ],
-    [
-     33.1,
-     40.83
-    ],
-    [
-     602.2,
-     607.89
-    ],
-    [
-     761.1,
-     763.2
-    ],
-    [
-     765.6,
-     773.5
-    ],
-    [
-     805.1,
-     811.9
-    ],
-    [
-     812.9,
-     819.6
-    ],
-    [
-     826.0,
-     828.4
-    ],
-    [
-     833.0,
-     837.79
-    ],
-    [
-     845.3,
-     848.24
-    ],
-    [
-     853.9,
-     858.0
-    ]
-   ],
-   "transcript": "Zach, did you find this kit after you had her custom cut those pieces? I am so sorry. They're each going to get four hundred dollars and six hours to build something for me right here in the Home Depot parking lot. I just had a question. I just had to cut some chain I was just hoping to get some help with cutting the chain if possible. Yeah, let's cut it right there on that link. I was getting the rope, but my wife told me, no rope, go chain. So I was like, alright, yes. I've literally never dealt with chain before. Okay, so I think if we can just cut two of these ones, that's fine. It's just more cutting, I'm sorry. Wait, there's a porch swing chain set. Okay, okay, should I just do this? Zach, did you find this kit after you had her custom cut those pieces? I am so sorry. Oh yeah, this is of course exactly what I needed all along. Thank you so much, I am so sorry. Wow, that's gonna make my life so much easier.",
-   "dup": {
-    "duplicate_of": null,
-    "why": []
-   }
-  },
-  {
    "id": "the_cut_finale_part1_008_upside_down_couple",
    "kind": "original",
-   "sha256": "0b218f9c8c865aea1e31fc2f217f23648174a8ed01c04804ce02873ba1938b85",
+   "sha256": "88cc8d6595ae6d158e8f41da9eaed868d8221220462d79740294e3e88a93d8fb",
    "phash": [
-    "d69d9fcb4d1d8520",
-    "4440b8928c942505",
-    "b89f331f47379f11",
-    "4850ec94a410c4e0",
-    "6f692665c10e2222",
-    "c8706414b608e4e0",
-    "c8c8e424e508e8e0",
-    "c8c8e4246508e0e0"
+    "d6cd9fc9491d8720",
+    "cec8c52ec7031f1f",
+    "6f682265c10e2222",
+    "c8d1292c7ffcf0e0",
+    "c8d1296c7ffcf0e0",
+    "e6583219bc9e171e",
+    "8852301259cd8e9e",
+    "0cc913318cc46e6a"
    ],
    "segments": [
     [
@@ -593,11 +527,15 @@
      528.19
     ],
     [
-     1200.8,
+     1204.4,
      1234.0
+    ],
+    [
+     2577.6,
+     2607.2
     ]
    ],
-   "transcript": "And the whole thing's upside down. Behind me are three finalists competing for $14,000 and a chance for their own show right here on this channel. We're Jordan and Brittany, the husband and wife team behind Built by Us. How come they loosened up so much? We never take them. We're higher up on that one, Britt. We are? Yeah. And the whole thing's upside down. What do you mean? So there's a couple things wrong. You got the short end on the other side. Oh, so this needs to be flipped? We've got to drill them all over again. Why is, can we not just leave it? I guess we could. I mean, it doesn't change it structurally. I guess for the sake of time, let's just leave it. Yeah.",
+   "transcript": "And the whole thing's upside down. Behind me are three finalists competing for $14,000 and a chance for their own show right here on this channel. We're Jordan and Brittany, the husband and wife team behind Built by Us. We're higher up on that one, Britt. We are? Yeah. And the whole thing's upside down. What do you mean? So there's a couple things wrong. You got the short end on the other side. Oh, so this needs to be flipped? We've got to drill them all over again. Why is, can we not just leave it? I guess we could. I mean, it doesn't change it structurally. I guess for the sake of time, let's just leave it. Yeah. So, Jordan and Brittany, when you pulled up with the Unistrut, I was like, all right, now we've got a team that's like thinking outside the box, and this is going to be really, really cool, and I was so anxious to see what you built, and that is awesome. Love the wood and the metal. Thank you. That is true, but guys, it doesn't swing like we would hoped and I can see that yeah I can see that it swings like laterally it does it swings laterally which is outside the box and it fits a lot of people and we love that it is the widest swing so great job on that you guys",
    "dup": {
     "duplicate_of": null,
     "why": []
@@ -606,16 +544,16 @@
   {
    "id": "the_cut_finale_part1_009_rope_weave_story",
    "kind": "original",
-   "sha256": "5e1544fb4a599e3ecca06cd0f2ba56b5ea031a7924db3e915c0a81c4fbbe8019",
+   "sha256": "ba63ad66d81f28b5508f6ac4752ee5bc1d64821248277ca792be00bd096eb12c",
    "phash": [
-    "72653332a30380c0",
-    "fcff669df7fefce7",
-    "636953ba0f2cba1f",
-    "008c2c3ccd18181a",
-    "4ec5237909b064c2",
-    "49d9cc797131e1f3",
-    "4ed18de6a6423202",
-    "d0f9798cccefb7be"
+    "bddf4f5c382a0683",
+    "8c8764618f8f2926",
+    "5d5668a462183273",
+    "8080d084372b2303",
+    "009427671a304346",
+    "68f9f0367b7b7a7c",
+    "f3c5dd0c2fcf7f77",
+    "4ec251cc8ca93642"
    ],
    "segments": [
     [
@@ -643,15 +581,85 @@
      1967.04
     ],
     [
-     2138.6,
-     2143.85
-    ],
-    [
      2149.2,
      2165.7
+    ],
+    [
+     2494.9,
+     2499.15
+    ],
+    [
+     2611.35,
+     2618.85
     ]
    ],
-   "transcript": "I just had a brilliant idea. I got this green rope for a stud pack, obviously, and I think I can weave the back of the bench in rope. I have to learn how to weave in three hours, but I feel like I could do that. This is the last little bit of rope. That's 24 feet. That was meant to be, that was exactly to the foot. Over, under, over, under, over, over, over. That. Honestly, I'm looking at this rope. I think it's a really sick idea but I don't love the aesthetic of it I'm not gonna lie. It's cool and it's comfortable but it's there's something there's something not quite right yet. It looks awesome, dude. You like it? I love the way you did the wood and the chain and you incorporated rope. The only thing is like, does it look good? I feel like the rope looks maybe a little unfinished right now, like should I move the rope to like a little accent and do wood on the back?",
+   "transcript": "I just had a brilliant idea. I got this green rope for a stud pack, obviously, and I think I can weave the back of the bench in rope. I have to learn how to weave in three hours, but I feel like I could do that. This is the last little bit of rope. That's 24 feet. That was meant to be, that was exactly to the foot. Over, under, over, under, over, over, over. That. Honestly, I'm looking at this rope. I think it's a really sick idea but I don't love the aesthetic of it I'm not gonna lie. It's cool and it's comfortable but it's there's something there's something not quite right yet. The only thing is like, does it look good? I feel like the rope looks maybe a little unfinished right now, like should I move the rope to like a little accent and do wood on the back? What do you guys think about the rope? I like the rope. Yeah. The rope's good. Zach Zach I love the stud pack green rope on the back that seat is definitely the most comfortable of all three on my back.",
+   "dup": {
+    "duplicate_of": null,
+    "why": []
+   }
+  },
+  {
+   "id": "the_cut_finale_part1_007_chain_kit_story",
+   "kind": "original",
+   "sha256": "5bfe1536a49ca5c3810b34d0bbd6f89d286619054bf984db8877387c032602ff",
+   "phash": [
+    "bbad9bbd3f8f8fd9",
+    "e1c184c405848ccc",
+    "78f8a80c7c2c1ce9",
+    "ce3c6c2e3a1cdcfd",
+    "c3e1e273e8e0e4cc",
+    "23153c17355d0b31",
+    "0ec93737cccc4e2a",
+    "5f57c773177e72f4"
+   ],
+   "segments": [
+    [
+     833.0,
+     837.79
+    ],
+    [
+     33.1,
+     40.83
+    ],
+    [
+     602.2,
+     607.89
+    ],
+    [
+     765.6,
+     773.5
+    ],
+    [
+     805.1,
+     811.9
+    ],
+    [
+     812.9,
+     819.6
+    ],
+    [
+     826.0,
+     828.4
+    ],
+    [
+     845.3,
+     848.24
+    ],
+    [
+     853.9,
+     858.0
+    ],
+    [
+     2464.75,
+     2467.15
+    ],
+    [
+     2619.2,
+     2639.7
+    ]
+   ],
+   "transcript": "Zach, did you find this kit after you had her custom cut those pieces? I am so sorry. They're each going to get four hundred dollars and six hours to build something for me right here in the Home Depot parking lot. I just had a question. I just had to cut some chain I was just hoping to get some help with cutting the chain if possible. I was getting the rope, but my wife told me, no rope, go chain. So I was like, alright, yes. I've literally never dealt with chain before. Okay, so I think if we can just cut two of these ones, that's fine. It's just more cutting, I'm sorry. Wait, there's a porch swing chain set. Okay, okay, should I just do this? Oh yeah, this is of course exactly what I needed all along. Thank you so much, I am so sorry. Wow, that's gonna make my life so much easier. He was the first one to have a swing hanging. Yeah great job Zach but one of the criterias was the most interesting the most different and unfortunately yours is the most simple but that's not necessarily a bad thing Zach because when you think of an A-frame DIY swing that's what you think of so it's classic it's relatable and when you're creating content relatable can be good so we applaud you for that.",
    "dup": {
     "duplicate_of": null,
     "why": []

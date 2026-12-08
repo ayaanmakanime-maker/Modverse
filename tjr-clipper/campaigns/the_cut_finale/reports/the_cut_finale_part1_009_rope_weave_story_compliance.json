@@ -7,7 +7,7 @@
   },
   "no_results_spoilers": {
    "status": "PASS",
-   "note": "stays clear of the judging/scorecard zone 40:31 onward"
+   "note": "stays clear of the judging/scorecard zone 44:28 onward"
   },
   "rough_cut_marks": {
    "status": "PASS",
@@ -19,7 +19,7 @@
   },
   "hook_truthful_no_spoiler": {
    "status": "PASS",
-   "note": "audio 28:01 'I have to learn how to weave in three hours'; 32:34 'I don't love the aesthetic of it'; 34:17 'down to your last hour'; 35:29 'They're all taking advice'"
+   "note": "audio 28:01 'I have to learn how to weave in three hours'; 32:34 'I don't love the aesthetic of it'; 34:17 'down to your last hour'; 35:29 'They're all taking advice'; 41:35 'I like the rope'; 43:32 'I love the stud pack green rope on the back, that seat is definitely the most comfortable of all three'"
   },
   "format_1080x1920_h264_aac": {
    "status": "PASS",
@@ -27,7 +27,7 @@
   },
   "duration": {
    "status": "PASS",
-   "note": "61.5s (allowed 20-75)"
+   "note": "68.0s (allowed 20-75)"
   },
   "no_added_logos_watermarks": {
    "status": "PASS",
@@ -65,17 +65,18 @@
   "32:15.8-32:16.5",
   "32:20.9-32:23.6",
   "32:28.6-32:47.0",
-  "35:38.6-35:43.8",
-  "35:49.2-36:05.7"
+  "35:49.2-36:05.7",
+  "41:34.9-41:39.2",
+  "43:31.3-43:38.8"
  ],
  "hook": "He Tried Learning to Weave\u2026 With 3 Hours Left",
- "hook_evidence": "audio 28:01 'I have to learn how to weave in three hours'; 32:34 'I don't love the aesthetic of it'; 34:17 'down to your last hour'; 35:29 'They're all taking advice'",
+ "hook_evidence": "audio 28:01 'I have to learn how to weave in three hours'; 32:34 'I don't love the aesthetic of it'; 34:17 'down to your last hour'; 35:29 'They're all taking advice'; 41:35 'I like the rope'; 43:32 'I love the stud pack green rope on the back, that seat is definitely the most comfortable of all three'",
  "render": {
-  "frames": 1475,
-  "duration_s": 61.52,
+  "frames": 1631,
+  "duration_s": 68.03,
   "layouts": {
-   "track": 717,
-   "fit": 758
+   "track": 756,
+   "fit": 875
   },
   "cover_frame": 492
  },
@@ -84,9 +85,9 @@
   "height": 1920,
   "vcodec": "h264",
   "acodec": "aac",
-  "duration": 61.52,
+  "duration": 68.026292,
   "fps": "24000/1001",
-  "bytes": 57561342
+  "bytes": 64635122
  },
  "low_confidence_words_kept": [],
  "subtitle_phrases": [
@@ -127,13 +128,6 @@
   "there's something",
   "there's something not",
   "quite right yet",
-  "It looks awesome",
-  "dude",
-  "You like it?",
-  "I love the way",
-  "you did the wood",
-  "and the chain and",
-  "you incorporated rope",
   "The only thing is",
   "like",
   "does it look good?",
@@ -145,8 +139,20 @@
   "the rope to like",
   "a little accent and",
   "do wood on the",
-  "back?"
+  "back?",
+  "What do you guys",
+  "think about the rope?",
+  "I like the rope",
+  "Yeah",
+  "The rope's good",
+  "Zach Zach I love",
+  "the stud pack green",
+  "rope on the back",
+  "that seat is",
+  "definitely the most",
+  "comfortable of all",
+  "three on my back"
  ],
- "transcript": "I just had a brilliant idea. I got this green rope for a stud pack, obviously, and I think I can weave the back of the bench in rope. I have to learn how to weave in three hours, but I feel like I could do that. This is the last little bit of rope. That's 24 feet. That was meant to be, that was exactly to the foot. Over, under, over, under, over, over, over. That. Honestly, I'm looking at this rope. I think it's a really sick idea but I don't love the aesthetic of it I'm not gonna lie. It's cool and it's comfortable but it's there's something there's something not quite right yet. It looks awesome, dude. You like it? I love the way you did the wood and the chain and you incorporated rope. The only thing is like, does it look good? I feel like the rope looks maybe a little unfinished right now, like should I move the rope to like a little accent and do wood on the back?",
+ "transcript": "I just had a brilliant idea. I got this green rope for a stud pack, obviously, and I think I can weave the back of the bench in rope. I have to learn how to weave in three hours, but I feel like I could do that. This is the last little bit of rope. That's 24 feet. That was meant to be, that was exactly to the foot. Over, under, over, under, over, over, over. That. Honestly, I'm looking at this rope. I think it's a really sick idea but I don't love the aesthetic of it I'm not gonna lie. It's cool and it's comfortable but it's there's something there's something not quite right yet. The only thing is like, does it look good? I feel like the rope looks maybe a little unfinished right now, like should I move the rope to like a little accent and do wood on the back? What do you guys think about the rope? I like the rope. Yeah. The rope's good. Zach Zach I love the stud pack green rope on the back that seat is definitely the most comfortable of all three on my back.",
  "estimated_earnings": "eligible views x $0.002 (no views yet; nothing estimated)"
 }

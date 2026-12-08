@@ -55,8 +55,8 @@
   "submit_within_minutes": null,
   "audio": {"music_enabled": false, "sfx_enabled": false},
   "_audio_note": "Documentary style: the original episode audio carries the moment. No added music or effects.",
-  "spoiler_zone_s": [2431, 2776],
-  "_spoiler_note": "From the judging (40:31) to the end is results and the scorecard. Original edits never use it.",
+  "spoiler_zone_s": [2668, 2776],
+  "_spoiler_note": "Placings, the winner and the points scoreboard run from 44:28 ('You guys ready for the results?') to the end, and original edits never use them. The judges' inspection and their feedback to each builder (40:26-44:28) may be used as a story's payoff; you asked for this on 2026-12-08. Captions and titles still never reveal or predict placings.",
   "rough_cut_flags": ["'Temp VO' burned in at ~5:45 and ~12:15: rough-cut placeholders, never used"],
   "account_requirements": [
     "Instagram Reels only",

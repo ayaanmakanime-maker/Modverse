@@ -54,7 +54,7 @@ PYTHONPATH=.:tests .venv/bin/python -m unittest test_thecut
 
 ## Rules the runner enforces
 
-- Original edits use only the verified Finale Part 1 file (F1) and stay out of the spoiler zone (40:31 to the end: judging, placings, points).
+- Original edits use only the verified Finale Part 1 file (F1). The judges' inspection and their feedback to each builder (40:26-44:28) may close a story, which you asked for on 2026-12-08. Placings, the winner and the points (44:28 to the end) are never used.
 - Rough-cut placeholders ('Temp VO' at ~5:45 and ~12:15, the wheel graphic with a pending fix at ~1:30 and ~17:45) are never used.
 - Captions must have the Finale Part 1 reference, the Measure Twice YouTube CTA, @measuretwicechannel, #measuretwice, #thecut and the disclosure. They must say "The Home Depot" and name no competitor, give no spoilers or predictions, and not be near-copies of another caption.
 - Subtitles come from the episode audio only. Words Whisper is unsure of are dropped. A few are kept only when other evidence confirms them, and they're listed in the clip's report for you to check by ear.
@@ -68,7 +68,7 @@ Most people who see a Reel have never watched The Cut, so each original edit tel
 - **Hook first.** A title written for viewers, held about 4 s. It's a question or a curiosity gap that the clip itself answers, never a result. Where it helps, the edit cold-opens on the moment's key line, which plays again later in context.
 - **Stakes.** A chip under the label stays up the whole clip: `3 FINALISTS · $400 · 6 HOURS · BUILD A SWING`. The host's challenge line or prize line is cut in early.
 - **Who's who.** Short cards appear in the title slot, for example `ZACH · BUILDING SOLO`, `JORDAN & BRITTANY · HUSBAND & WIFE` or `LAST HOUR · ADVICE FROM THE HOST`. Each card is backed by the episode audio, recorded in `hook_evidence`.
-- **Set-up → tension → payoff.** Segments run in story order, and each starts and ends on a whole sentence. Subtitles never run across a cut. No outcomes are shown from the judging zone.
+- **Set-up → tension → payoff → verdict.** Segments run in story order, and each starts and ends on a whole sentence. Subtitles never run across a cut. Each story ends on what the judges told that builder (card: THE JUDGES' VERDICT), never on the placings.
 
 Candidate fields:
 - `context`: the chip.

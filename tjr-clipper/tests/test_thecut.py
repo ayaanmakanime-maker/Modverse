@@ -126,6 +126,10 @@ class FirstTimeViewer(unittest.TestCase):
         ws = thecut.clip_words(words, [[0.0, 0.6], [10.0, 10.3]])
         self.assertEqual([[w["w"] for w in c] for c in chunk(ws, 4, 22)], [["w1", "w2"], ["w3"]])
 
+    def test_split_words_rejoined(self):
+        words = [{"w": "A", "s": 1.0, "e": 1.1, "p": 1}, {"w": "-frame", "s": 1.1, "e": 1.4, "p": 1}]
+        self.assertEqual([w["w"] for w in thecut.clip_words(words, [[0.0, 2.0]])], ["A-frame"])
+
     def test_context_chip_and_cards_in_ass(self):
         import tempfile
         with tempfile.TemporaryDirectory() as d:
