@@ -1,0 +1,70 @@
+{
+  "id": "the_cut_finale",
+  "name": "The Cut FINALE PART 1 - Standard Clipping (creatorXchange / Measure Twice, presented by The Home Depot)",
+  "enabled": true,
+  "creator": {"name": "Measure Twice", "credit": "@measuretwicechannel",
+              "credit_line": "The Cut, presented by The Home Depot - Measure Twice (youtube.com/@Measuretwicechannel)"},
+  "rules_url": null,
+  "_rules_note": "Terms come from your master prompt of 2026-12-08. The 'attached campaign guidelines and screenshot' it mentions did not arrive, so nothing here is checked against the live Content Rewards page. Add the page link when you have it.",
+  "submit_url": null,
+  "permission": {
+    "confirmed": true,
+    "evidence": "Your brief (2026-12-08): the campaign supplies the episode on Frame.io (downloads enabled by the uploader) and a Drive folder of ready-made short clips to post as delivered. Only verified Finale Part 1 footage is used for original edits.",
+    "checked_on": "2026-12-08"
+  },
+  "creator_eligibility": {
+    "countries": ["worldwide"],
+    "confirmed": true,
+    "evidence": "Your brief names no creator-country restriction; it only says TikTok is disabled for you (India). UNVERIFIED against the live campaign page because the guidelines attachment was missing."
+  },
+  "sources": [
+    {"platform": "direct", "host": "next.frame.io", "enabled": true, "pipeline": "campaign_runner", "media": "frameio_share_download",
+     "asset": "F1_Rough 03_261019.mp4 (46:15)", "note": "Verified as The Cut Ep. 5 / The Finals Pt. 1 by its content ($400 budget, 6 hours, swing build). Signed download links are never stored in the repo."},
+    {"platform": "gdrive", "folder": "1SQHrsyxwl3k37-r1sVjKtirnvoDBDMUX", "enabled": true, "pipeline": "campaign_runner", "media": "provided_clips",
+     "note": "Ready-made clips, posted unmodified."}
+  ],
+  "excluded_sources": [
+    {"asset": "F2 Rough 01 (f.io/q3CaHW3V, 48:25)", "why": "matches Finals Pt. 2 (YouTube 48:35), not Part 1"},
+    {"asset": "F3 Rough 02 - YouTube 4K (f.io/CgdIbHwq, 38:11)", "why": "matches Finals Pt. 3 (YouTube 38:12), not Part 1"}
+  ],
+  "approved_sources": {
+    "youtube_handles": [], "kick_channels": [], "instagram_users": [], "tiktok_users": [], "twitch_logins": [],
+    "drive_folders": ["1SQHrsyxwl3k37-r1sVjKtirnvoDBDMUX"], "direct_hosts": ["next.frame.io", "f.io"]
+  },
+  "publish_platforms": ["instagram"],
+  "platforms_disabled": {"youtube_shorts": "disabled by the campaign", "tiktok": "disabled by default (you are in India)"},
+  "payout": {"rate_per_1k_usd": 2.0, "min_payout_usd": null, "max_payout_usd": null, "min_views": null},
+  "audience": {"eligible_countries": ["US", "GB", "CA", "AU", "NZ"], "min_share": 0.3, "target_share": 0.4, "worldwide": false,
+               "_note": "Tier 1 = US, UK, Canada, Australia, New Zealand is the usual Content Rewards definition but is UNVERIFIED for this campaign."},
+  "retention_days": 28,
+  "caption": {
+    "required_hashtags": ["#measuretwice", "#thecut"],
+    "credit": "@measuretwicechannel",
+    "required_phrases": ["The Cut", "Finale Part 1", "Measure Twice"],
+    "cta": "Watch the full Finale Part 1 on the Measure Twice YouTube channel.",
+    "sponsor_name": "The Home Depot",
+    "disclosure": "Paid clip: I'm compensated through The Cut clipping campaign. #ad",
+    "banned": ["Lowe's", "Lowes", "Menards", "Ace Hardware", "Harbor Freight", "Amazon"],
+    "banned_patterns": ["(?<!The )Home Depot"]
+  },
+  "watermark": null,
+  "logos_allowed": false,
+  "duration": {"min": 20, "max": 75},
+  "budget": {"total_usd": null, "remaining_usd": null, "as_of": "2026-12-08"},
+  "expires": null,
+  "submit_within_minutes": null,
+  "audio": {"music_enabled": false, "sfx_enabled": false},
+  "_audio_note": "Documentary style: the original episode audio carries the moment. No added music or effects.",
+  "spoiler_zone_s": [2431, 2776],
+  "_spoiler_note": "From the judging (40:31) to the end is results and the scorecard. Original edits never use it.",
+  "rough_cut_flags": ["'Temp VO' burned in at ~5:45 and ~12:15: rough-cut placeholders, never used"],
+  "account_requirements": [
+    "Instagram Reels only",
+    "a dedicated DIY / woodworking / The Cut account - never the TJR, gaming or Lauren Hamden accounts",
+    "Tier 1 audience at least 30% (internal target 40%)",
+    "posts stay up at least 28 days"
+  ],
+  "content_rules": ["only verified Finale Part 1 footage in original edits", "provided clips posted exactly as delivered",
+                    "say 'The Home Depot', never 'Home Depot' alone", "no competitor retailers", "no winner predictions or results spoilers",
+                    "no added logos or watermarks", "no AI-generated footage, voices or dialogue", "no engagement manipulation or collab posts"]
+}

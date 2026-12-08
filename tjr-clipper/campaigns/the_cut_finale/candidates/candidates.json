@@ -1,0 +1,1107 @@
+{
+ "source": "F1_Rough 03_261019 (verified Finale Part 1)",
+ "rubric": {
+  "hook": 20,
+  "curiosity": 15,
+  "visual": 15,
+  "story": 15,
+  "retention": 15,
+  "diy_appeal": 10,
+  "authenticity": 5,
+  "shareability": 5
+ },
+ "min_pick_score": 82,
+ "spoiler_zone_s": [
+  2431,
+  2776
+ ],
+ "candidates": [
+  {
+   "id": "c05",
+   "slug": "chain_kit_discovery",
+   "title": "He had the chain custom cut. Then he found the kit.",
+   "segments": [
+    [
+     765.6,
+     773.5
+    ],
+    [
+     805.1,
+     811.9
+    ],
+    [
+     812.9,
+     819.6
+    ],
+    [
+     826.0,
+     829.4
+    ],
+    [
+     831.0,
+     858.0
+    ]
+   ],
+   "keep_low_conf": [
+    833.1,
+    837.0
+   ],
+   "keep_note": "'Zach,' (13:53) and 'I' (13:57) are Whisper's own low-confidence tokens, kept because the sentence needs them; please confirm by ear",
+   "speakers": [
+    "Zach",
+    "Paul",
+    "a The Home Depot associate"
+   ],
+   "stage": "shopping",
+   "tension": "wasted effort / time pressure, comic payoff",
+   "visual": "chain stretched arm to arm in the aisle; reveal of the kit; apology",
+   "hook": "He had the chain custom cut\u2026 then found this",
+   "hook_evidence": "audio 13:53 'Zach, did you find this kit after you had her custom cut all those pieces?'; 13:37 'there's a porch swing chain set'",
+   "marks": {
+    "hook": 8,
+    "curiosity": 8,
+    "visual": 8,
+    "story": 9,
+    "retention": 8,
+    "diy_appeal": 9,
+    "authenticity": 10,
+    "shareability": 9
+   },
+   "risks": "none found; associate appears briefly (on-set crew/associate in the published episode)",
+   "caption_line": "He had the chain custom cut piece by piece\u2026 then spotted a porch swing chain kit on the shelf. We've all been there.",
+   "source": "F1",
+   "score": 84,
+   "duration_s": 51.8,
+   "start": 765.6,
+   "end": 858.0,
+   "timestamps": [
+    "12:45.6-12:53.5",
+    "13:25.1-13:31.9",
+    "13:32.9-13:39.6",
+    "13:46.0-13:49.4",
+    "13:51.0-14:18.0"
+   ],
+   "compliance_gate": "PASS",
+   "spoiler_risk": "none found"
+  },
+  {
+   "id": "c14",
+   "slug": "rope_weave_idea",
+   "title": "Learning to weave rope with three hours left",
+   "segments": [
+    [
+     1662.4,
+     1685.0
+    ],
+    [
+     1929.4,
+     1943.5
+    ],
+    [
+     1948.6,
+     1967.0
+    ]
+   ],
+   "speakers": [
+    "Zach"
+   ],
+   "stage": "build",
+   "tension": "ambition vs time, self-doubt",
+   "visual": "talking head with the green rope, weaving the bench back",
+   "hook": "Learning to weave\u2026 with 3 hours left",
+   "hook_evidence": "audio 28:01 'I have to learn how to weave in three hours'",
+   "marks": {
+    "hook": 8,
+    "curiosity": 8,
+    "visual": 8,
+    "story": 9,
+    "retention": 8,
+    "diy_appeal": 9,
+    "authenticity": 9,
+    "shareability": 7
+   },
+   "risks": "32:09-32:22 includes a black-and-white flashback (edited as in the episode)",
+   "caption_line": "Three hours left on a bench swing build, and he decides to learn rope weaving. Bold move or big mistake?",
+   "source": "F1",
+   "score": 82,
+   "duration_s": 55.1,
+   "start": 1662.4,
+   "end": 1967.0,
+   "timestamps": [
+    "27:42.4-28:05.0",
+    "32:09.4-32:23.5",
+    "32:28.6-32:47.0"
+   ],
+   "compliance_gate": "PASS",
+   "spoiler_risk": "none found"
+  },
+  {
+   "id": "c22",
+   "slug": "time_money_or_advice",
+   "title": "Last hour: time, money, or advice?",
+   "segments": [
+    [
+     2063.6,
+     2113.8
+    ],
+    [
+     2114.4,
+     2121.6
+    ],
+    [
+     2126.1,
+     2136.4
+    ]
+   ],
+   "keep_low_conf": [
+    2084.0
+   ],
+   "keep_note": "'going' (34:44) is Whisper's own low-confidence token, kept because the sentence needs it; please confirm by ear",
+   "speakers": [
+    "Paul",
+    "Jordan (host)",
+    "Zach",
+    "Cory",
+    "David",
+    "Brittany"
+   ],
+   "stage": "wheel spin 4 (last hour)",
+   "tension": "decision under pressure",
+   "visual": "hosts with the wheel, graphic, each team decides",
+   "hook": "Last hour: time, money or advice?",
+   "hook_evidence": "audio 34:44 'choose between time, money, or advice'; 35:08 'Is advice from dad worth $50?'",
+   "marks": {
+    "hook": 9,
+    "curiosity": 9,
+    "visual": 7,
+    "story": 8,
+    "retention": 8,
+    "diy_appeal": 8,
+    "authenticity": 9,
+    "shareability": 8
+   },
+   "risks": "'increase your chances of winning' is spoken (no result given)",
+   "caption_line": "Last hour of a six-hour build: extra time, $50, or advice from the host? What would you pick?",
+   "source": "F1",
+   "score": 82,
+   "duration_s": 67.7,
+   "start": 2063.6,
+   "end": 2136.4,
+   "timestamps": [
+    "34:23.6-35:13.8",
+    "35:14.4-35:21.6",
+    "35:26.1-35:36.4"
+   ],
+   "compliance_gate": "PASS",
+   "spoiler_risk": "none found"
+  },
+  {
+   "id": "c01",
+   "slug": "400_dollars_6_hours",
+   "title": "$400, six hours, no plans: the finals challenge reveal",
+   "segments": [
+    [
+     33.1,
+     40.5
+    ],
+    [
+     46.8,
+     51.7
+    ],
+    [
+     54.7,
+     69.1
+    ],
+    [
+     71.1,
+     73.8
+    ]
+   ],
+   "speakers": [
+    "Paul (host)",
+    "Zach"
+   ],
+   "stage": "challenge reveal",
+   "tension": "stakes + no design criteria",
+   "visual": "host to camera, $400 / 6 Hours board, drone of the store, finalists react",
+   "hook": "$400. 6 hours. No plans.",
+   "hook_evidence": "audio 0:33-0:41 '$400 and six hours'; board at 0:30 reads 'Budget $400 / 6 Hours'; 0:56 'I don't have any plans for you'",
+   "keep_low_conf": [
+    34.2
+   ],
+   "keep_note": "'four' (0:34.2) is low-confidence but matches the on-screen '$400' board",
+   "marks": {
+    "hook": 9,
+    "curiosity": 8,
+    "visual": 7,
+    "story": 8,
+    "retention": 7,
+    "diy_appeal": 9,
+    "authenticity": 9,
+    "shareability": 7
+   },
+   "risks": "exposition-heavy; map graphic at 0:30 shows contest states (not a result)",
+   "caption_line": "Three finalists. $400 each. Six hours. No plans. Build a bench swing that stands on its own.",
+   "source": "F1",
+   "score": 80,
+   "duration_s": 29.4,
+   "start": 33.1,
+   "end": 73.8,
+   "timestamps": [
+    "0:33.1-0:40.5",
+    "0:46.8-0:51.7",
+    "0:54.7-1:09.1",
+    "1:11.1-1:13.8"
+   ],
+   "compliance_gate": "PASS",
+   "spoiler_risk": "none found"
+  },
+  {
+   "id": "c20",
+   "slug": "not_gonna_swing",
+   "title": "It has to swing. 'It's not gonna swing at all.'",
+   "segments": [
+    [
+     63.9,
+     67.6
+    ],
+    [
+     1905.8,
+     1928.9
+    ]
+   ],
+   "speakers": [
+    "Paul",
+    "Jordan",
+    "Brittany"
+   ],
+   "stage": "build",
+   "tension": "rule vs design",
+   "visual": "wide, backs to camera",
+   "hook": "Rule #2: it has to swing",
+   "hook_evidence": "audio 1:04 'obviously it has to swing'; 31:51 'It's not gonna swing at all'",
+   "marks": {
+    "hook": 9,
+    "curiosity": 9,
+    "visual": 6,
+    "story": 8,
+    "retention": 8,
+    "diy_appeal": 8,
+    "authenticity": 9,
+    "shareability": 7
+   },
+   "risks": "points toward the judges' later criticism (spoiler-adjacent)",
+   "caption_line": "Rule number two: it has to swing. Then this conversation happened mid-build.",
+   "source": "F1",
+   "score": 80,
+   "duration_s": 26.8,
+   "start": 63.9,
+   "end": 1928.9,
+   "timestamps": [
+    "1:03.9-1:07.6",
+    "31:45.8-32:08.9"
+   ],
+   "compliance_gate": "PASS",
+   "spoiler_risk": "spoiler-adjacent"
+  },
+  {
+   "id": "c08",
+   "slug": "one_battery_hour",
+   "title": "Bad Rad: one battery for every tool",
+   "segments": [
+    [
+     1061.5,
+     1076.2
+    ],
+    [
+     1083.4,
+     1097.4
+    ],
+    [
+     1101.8,
+     1115.0
+    ]
+   ],
+   "speakers": [
+    "Paul",
+    "all finalists"
+   ],
+   "stage": "wheel spin 1",
+   "tension": "handicap",
+   "visual": "reaction (hands on head), battery hand-over",
+   "hook": "Down to ONE battery for an hour",
+   "hook_evidence": "audio 18:03 'you guys are all down to one battery... For one hour'",
+   "marks": {
+    "hook": 8,
+    "curiosity": 7,
+    "visual": 7,
+    "story": 7,
+    "retention": 8,
+    "diy_appeal": 9,
+    "authenticity": 9,
+    "shareability": 8
+   },
+   "risks": "wheel graphic 17:44-17:48 has a pending editor fix: must be cut out",
+   "caption_line": "Bad Rad: one battery for every tool.",
+   "source": "F1",
+   "score": 77,
+   "duration_s": 41.9,
+   "start": 1061.5,
+   "end": 1115.0,
+   "timestamps": [
+    "17:41.5-17:56.2",
+    "18:03.4-18:17.4",
+    "18:21.8-18:35.0"
+   ],
+   "compliance_gate": "PASS",
+   "spoiler_risk": "none found"
+  },
+  {
+   "id": "c09",
+   "slug": "upside_down_frame",
+   "title": "The whole thing's upside down",
+   "segments": [
+    [
+     1200.8,
+     1234.6
+    ]
+   ],
+   "speakers": [
+    "Jordan",
+    "Brittany"
+   ],
+   "stage": "build",
+   "tension": "mistake vs time",
+   "visual": "wide, small figures",
+   "hook": "Built it upside down. Leave it?",
+   "hook_evidence": "audio 20:10 'the whole thing's upside down'; 20:32 'for the sake of time, let's just leave it'",
+   "marks": {
+    "hook": 8,
+    "curiosity": 8,
+    "visual": 6,
+    "story": 7,
+    "retention": 8,
+    "diy_appeal": 8,
+    "authenticity": 10,
+    "shareability": 7
+   },
+   "risks": "wide shot; faces small",
+   "caption_line": "The whole thing's upside down.",
+   "source": "F1",
+   "score": 76,
+   "duration_s": 33.8,
+   "start": 1200.8,
+   "end": 1234.6,
+   "timestamps": [
+    "20:00.8-20:34.6"
+   ],
+   "compliance_gate": "PASS",
+   "spoiler_risk": "none found"
+  },
+  {
+   "id": "c06",
+   "slug": "budget_panic",
+   "title": "$350 gone before the bench",
+   "segments": [
+    [
+     918.7,
+     931.9
+    ],
+    [
+     933.5,
+     956.2
+    ]
+   ],
+   "speakers": [
+    "Brittany",
+    "Jordan"
+   ],
+   "stage": "checkout",
+   "tension": "budget running out",
+   "visual": "cart, parking lot",
+   "hook": "$350 spent. No bench yet.",
+   "hook_evidence": "audio 15:43 'we already spent $350'",
+   "marks": {
+    "hook": 8,
+    "curiosity": 7,
+    "visual": 5,
+    "story": 7,
+    "retention": 7,
+    "diy_appeal": 8,
+    "authenticity": 9,
+    "shareability": 6
+   },
+   "risks": "'good rap' mis-hearing of 'Glad Rad' at 15:30 must be cut",
+   "caption_line": "$350 gone before the bench.",
+   "source": "F1",
+   "score": 70,
+   "duration_s": 35.9,
+   "start": 918.7,
+   "end": 956.2,
+   "timestamps": [
+    "15:18.7-15:31.9",
+    "15:33.5-15:56.2"
+   ],
+   "compliance_gate": "PASS",
+   "spoiler_risk": "none found"
+  },
+  {
+   "id": "c18",
+   "slug": "tool_steal",
+   "title": "Bad Rad: steal one vital tool",
+   "segments": [
+    [
+     1773.9,
+     1810.0
+    ]
+   ],
+   "speakers": [
+    "Paul",
+    "Cory",
+    "David"
+   ],
+   "stage": "wheel spin 3",
+   "tension": "sabotage",
+   "visual": "wheel, tool taken",
+   "hook": "They lose a vital tool for an hour",
+   "hook_evidence": "audio 29:43 'A vital tool for the next hour'",
+   "marks": {
+    "hook": 7,
+    "curiosity": 7,
+    "visual": 6,
+    "story": 6,
+    "retention": 7,
+    "diy_appeal": 8,
+    "authenticity": 9,
+    "shareability": 7
+   },
+   "risks": "Whisper heard 'Who eats loose?' at 29:43 (garbled; must be dropped)",
+   "caption_line": "Bad Rad: steal one vital tool.",
+   "source": "F1",
+   "score": 69,
+   "duration_s": 36.1,
+   "start": 1773.9,
+   "end": 1810.0,
+   "timestamps": [
+    "29:33.9-30:10.0"
+   ],
+   "compliance_gate": "PASS",
+   "spoiler_risk": "none found"
+  },
+  {
+   "id": "c04",
+   "slug": "unistrut_gamble",
+   "title": "The Unistrut gamble",
+   "segments": [
+    [
+     257.7,
+     274.1
+    ],
+    [
+     362.3,
+     378.0
+    ],
+    [
+     492.7,
+     502.0
+    ]
+   ],
+   "speakers": [
+    "Jordan",
+    "Brittany"
+   ],
+   "stage": "planning/shopping",
+   "tension": "unusual material, cost",
+   "visual": "store aisles, talking",
+   "hook": "Metal framing for a swing?",
+   "hook_evidence": "audio 4:21 'we're gonna want to use Unistrut'; 8:17 'Unistrut gives us an advantage'",
+   "marks": {
+    "hook": 7,
+    "curiosity": 7,
+    "visual": 6,
+    "story": 7,
+    "retention": 6,
+    "diy_appeal": 8,
+    "authenticity": 9,
+    "shareability": 5
+   },
+   "risks": "jargon for non-builders",
+   "caption_line": "The Unistrut gamble.",
+   "source": "F1",
+   "score": 68,
+   "duration_s": 41.4,
+   "start": 257.7,
+   "end": 502.0,
+   "timestamps": [
+    "4:17.7-4:34.1",
+    "6:02.3-6:18.0",
+    "8:12.7-8:22.0"
+   ],
+   "compliance_gate": "PASS",
+   "spoiler_risk": "none found"
+  },
+  {
+   "id": "c16",
+   "slug": "what_if_it_falls",
+   "title": "First sit test: what if it falls?",
+   "segments": [
+    [
+     1726.9,
+     1744.3
+    ]
+   ],
+   "speakers": [
+    "Brittany",
+    "Jordan"
+   ],
+   "stage": "test",
+   "tension": "safety moment",
+   "visual": "sitting on the swing",
+   "hook": "First sit. What if it falls?",
+   "hook_evidence": "audio 28:49 'What if it falls? That would be so embarrassing.'",
+   "marks": {
+    "hook": 8,
+    "curiosity": 7,
+    "visual": 6,
+    "story": 5,
+    "retention": 7,
+    "diy_appeal": 7,
+    "authenticity": 9,
+    "shareability": 7
+   },
+   "risks": "very short (~17 s)",
+   "caption_line": "First sit test: what if it falls?.",
+   "source": "F1",
+   "score": 68,
+   "duration_s": 17.4,
+   "start": 1726.9,
+   "end": 1744.3,
+   "timestamps": [
+    "28:46.9-29:04.3"
+   ],
+   "compliance_gate": "PASS",
+   "spoiler_risk": "none found"
+  },
+  {
+   "id": "c07",
+   "slug": "zach_still_shopping",
+   "title": "Still in the store while the others build",
+   "segments": [
+    [
+     957.0,
+     981.6
+    ]
+   ],
+   "speakers": [
+    "narrator",
+    "Zach"
+   ],
+   "stage": "shopping",
+   "tension": "time pressure",
+   "visual": "store, checkout",
+   "hook": "Everyone's building. He's still shopping.",
+   "hook_evidence": "audio 15:57 'Zach is still planning out his frame inside the Home Depot. Wasting vital time.'",
+   "marks": {
+    "hook": 7,
+    "curiosity": 7,
+    "visual": 6,
+    "story": 6,
+    "retention": 7,
+    "diy_appeal": 7,
+    "authenticity": 8,
+    "shareability": 6
+   },
+   "risks": "runs into the Pro Desk sponsor read at 16:21",
+   "caption_line": "Still in the store while the others build.",
+   "source": "F1",
+   "score": 67,
+   "duration_s": 24.6,
+   "start": 957.0,
+   "end": 981.6,
+   "timestamps": [
+    "15:57.0-16:21.6"
+   ],
+   "compliance_gate": "PASS",
+   "spoiler_risk": "none found"
+  },
+  {
+   "id": "c19",
+   "slug": "knot_skills",
+   "title": "My knot skills are embarrassingly bad",
+   "segments": [
+    [
+     1846.5,
+     1892.5
+    ]
+   ],
+   "speakers": [
+    "Zach"
+   ],
+   "stage": "build",
+   "tension": "comic struggle",
+   "visual": "tying knots",
+   "hook": "When your knot skills fail you",
+   "hook_evidence": "audio 31:26 'my knot skills are embarrassingly bad'",
+   "marks": {
+    "hook": 7,
+    "curiosity": 6,
+    "visual": 7,
+    "story": 6,
+    "retention": 6,
+    "diy_appeal": 7,
+    "authenticity": 10,
+    "shareability": 7
+   },
+   "risks": "long pauses",
+   "caption_line": "My knot skills are embarrassingly bad.",
+   "source": "F1",
+   "score": 67,
+   "duration_s": 46.0,
+   "start": 1846.5,
+   "end": 1892.5,
+   "timestamps": [
+    "30:46.5-31:32.5"
+   ],
+   "compliance_gate": "PASS",
+   "spoiler_risk": "none found"
+  },
+  {
+   "id": "c03",
+   "slug": "never_built_a_swing",
+   "title": "Never built a bench swing. Does it matter?",
+   "segments": [
+    [
+     168.1,
+     177.4
+    ],
+    [
+     235.2,
+     250.6
+    ]
+   ],
+   "speakers": [
+    "Zach"
+   ],
+   "stage": "planning",
+   "tension": "solo builder vs two teams",
+   "visual": "talking head",
+   "hook": "Solo builder vs two teams",
+   "hook_evidence": "audio 3:55-4:10 'I'm one person and they both have two people'",
+   "marks": {
+    "hook": 7,
+    "curiosity": 7,
+    "visual": 5,
+    "story": 6,
+    "retention": 7,
+    "diy_appeal": 7,
+    "authenticity": 9,
+    "shareability": 6
+   },
+   "risks": "short; mostly talking head",
+   "caption_line": "Never built a bench swing. Does it matter?.",
+   "source": "F1",
+   "score": 66,
+   "duration_s": 24.7,
+   "start": 168.1,
+   "end": 250.6,
+   "timestamps": [
+    "2:48.1-2:57.4",
+    "3:55.2-4:10.6"
+   ],
+   "compliance_gate": "PASS",
+   "spoiler_risk": "none found"
+  },
+  {
+   "id": "c10",
+   "slug": "screws_line_up",
+   "title": "Every screw marked and lined up",
+   "segments": [
+    [
+     1328.5,
+     1351.5
+    ]
+   ],
+   "speakers": [
+    "Paul",
+    "Cory",
+    "David"
+   ],
+   "stage": "build",
+   "tension": "craftsmanship detail",
+   "visual": "close shots of screw lines",
+   "hook": "Marked every screw location",
+   "hook_evidence": "audio 22:13 'All the screws are marked'",
+   "marks": {
+    "hook": 6,
+    "curiosity": 6,
+    "visual": 7,
+    "story": 6,
+    "retention": 6,
+    "diy_appeal": 9,
+    "authenticity": 9,
+    "shareability": 6
+   },
+   "risks": "praise could read as a hint of results",
+   "caption_line": "Every screw marked and lined up.",
+   "source": "F1",
+   "score": 66,
+   "duration_s": 23.0,
+   "start": 1328.5,
+   "end": 1351.5,
+   "timestamps": [
+    "22:08.5-22:31.5"
+   ],
+   "compliance_gate": "PASS",
+   "spoiler_risk": "none found"
+  },
+  {
+   "id": "c12",
+   "slug": "fifty_dollar_spin",
+   "title": "Glad Rad: a $50 gift card",
+   "segments": [
+    [
+     1449.6,
+     1477.5
+    ]
+   ],
+   "speakers": [
+    "Paul",
+    "Jordan",
+    "Brittany"
+   ],
+   "stage": "wheel spin 2",
+   "tension": "reward, who gets it",
+   "visual": "wheel, card hand-over",
+   "hook": "The wheel gave them $50",
+   "hook_evidence": "audio 24:20 '$50 gift card back into Home Depot'",
+   "marks": {
+    "hook": 7,
+    "curiosity": 7,
+    "visual": 6,
+    "story": 6,
+    "retention": 6,
+    "diy_appeal": 7,
+    "authenticity": 9,
+    "shareability": 6
+   },
+   "risks": "captions say 'Home Depot' as spoken; caption text must say The Home Depot",
+   "caption_line": "Glad Rad: a $50 gift card.",
+   "source": "F1",
+   "score": 66,
+   "duration_s": 27.9,
+   "start": 1449.6,
+   "end": 1477.5,
+   "timestamps": [
+    "24:09.6-24:37.5"
+   ],
+   "compliance_gate": "PASS",
+   "spoiler_risk": "none found"
+  },
+  {
+   "id": "c17",
+   "slug": "solo_builder_ahead",
+   "title": "The solo builder might be ahead",
+   "segments": [
+    [
+     1746.8,
+     1773.4
+    ]
+   ],
+   "speakers": [
+    "Paul"
+   ],
+   "stage": "host commentary",
+   "tension": "progress comparison",
+   "visual": "wide of the three stations",
+   "hook": "One builder, working alone, is ahead",
+   "hook_evidence": "audio 29:21 'in my opinion, ahead of the other two'",
+   "marks": {
+    "hook": 7,
+    "curiosity": 7,
+    "visual": 5,
+    "story": 6,
+    "retention": 6,
+    "diy_appeal": 6,
+    "authenticity": 9,
+    "shareability": 6
+   },
+   "risks": "reads like a winner prediction - compliance FAIL",
+   "compliance_gate": "FAIL",
+   "caption_line": "The solo builder might be ahead.",
+   "source": "F1",
+   "score": 64,
+   "duration_s": 26.6,
+   "start": 1746.8,
+   "end": 1773.4,
+   "timestamps": [
+    "29:06.8-29:33.4"
+   ],
+   "spoiler_risk": "spoiler-adjacent"
+  },
+  {
+   "id": "c02",
+   "slug": "wheel_of_fate_rules",
+   "title": "The Glad Rad / Bad Rad wheel of fate",
+   "segments": [
+    [
+     90.8,
+     121.0
+    ]
+   ],
+   "speakers": [
+    "Paul"
+   ],
+   "stage": "rules",
+   "tension": "hourly random twist",
+   "visual": "wheel graphic (editor note says it is still being cleaned up)",
+   "hook": "Every hour, a wheel decides their fate",
+   "hook_evidence": "audio 1:36 'Every hour, we're going to spin the glad rad, bad rad wheel of fate'",
+   "marks": {
+    "hook": 7,
+    "curiosity": 8,
+    "visual": 5,
+    "story": 5,
+    "retention": 6,
+    "diy_appeal": 6,
+    "authenticity": 8,
+    "shareability": 6
+   },
+   "risks": "rough-cut graphic with a pending fix (Frame.io comment) - avoid",
+   "rough_marks": true,
+   "caption_line": "The Glad Rad / Bad Rad wheel of fate.",
+   "source": "F1",
+   "score": 63,
+   "duration_s": 30.2,
+   "start": 90.8,
+   "end": 121.0,
+   "timestamps": [
+    "1:30.8-2:01.0"
+   ],
+   "compliance_gate": "FAIL",
+   "spoiler_risk": "none found"
+  },
+  {
+   "id": "c15",
+   "slug": "armrest_third_try",
+   "title": "Third time's a charm on the armrest",
+   "segments": [
+    [
+     1686.2,
+     1714.9
+    ]
+   ],
+   "speakers": [
+    "Paul",
+    "Zach"
+   ],
+   "stage": "build",
+   "tension": "rework",
+   "visual": "host + builder",
+   "hook": "Taking screws out with hours left",
+   "hook_evidence": "audio 28:07 'I see you taking screws out'",
+   "marks": {
+    "hook": 6,
+    "curiosity": 6,
+    "visual": 6,
+    "story": 6,
+    "retention": 6,
+    "diy_appeal": 8,
+    "authenticity": 9,
+    "shareability": 5
+   },
+   "risks": "none",
+   "caption_line": "Third time's a charm on the armrest.",
+   "source": "F1",
+   "score": 63,
+   "duration_s": 28.7,
+   "start": 1686.2,
+   "end": 1714.9,
+   "timestamps": [
+    "28:06.2-28:34.9"
+   ],
+   "compliance_gate": "PASS",
+   "spoiler_risk": "none found"
+  },
+  {
+   "id": "c23",
+   "slug": "tools_down",
+   "title": "Five, four, three, two, one: tools down",
+   "segments": [
+    [
+     2383.3,
+     2395.1
+    ],
+    [
+     2408.1,
+     2428.4
+    ]
+   ],
+   "speakers": [
+    "Brittany",
+    "Jordan",
+    "Paul",
+    "Cory",
+    "David"
+   ],
+   "stage": "deadline",
+   "tension": "countdown",
+   "visual": "sitting on swings, countdown",
+   "hook": "The final countdown",
+   "hook_evidence": "audio 40:08 'time to put your tools down. Five, four...'",
+   "marks": {
+    "hook": 6,
+    "curiosity": 6,
+    "visual": 7,
+    "story": 6,
+    "retention": 6,
+    "diy_appeal": 6,
+    "authenticity": 9,
+    "shareability": 6
+   },
+   "risks": "ends right before the judging zone",
+   "caption_line": "Five, four, three, two, one: tools down.",
+   "source": "F1",
+   "score": 63,
+   "duration_s": 32.1,
+   "start": 2383.3,
+   "end": 2428.4,
+   "timestamps": [
+    "39:43.3-39:55.1",
+    "40:08.1-40:28.4"
+   ],
+   "compliance_gate": "PASS",
+   "spoiler_risk": "none found"
+  },
+  {
+   "id": "c11",
+   "slug": "pull_ups_on_the_frame",
+   "title": "Two hours in and you can already swing on it",
+   "segments": [
+    [
+     1390.0,
+     1417.5
+    ]
+   ],
+   "speakers": [
+    "Cory",
+    "David",
+    "Paul"
+   ],
+   "stage": "build",
+   "tension": "progress",
+   "visual": "frame stands up",
+   "hook": "Two hours in. Already swinging.",
+   "hook_evidence": "audio 23:25 'You can already swing on it'; 23:34 'here in two hours'",
+   "marks": {
+    "hook": 6,
+    "curiosity": 6,
+    "visual": 7,
+    "story": 5,
+    "retention": 6,
+    "diy_appeal": 7,
+    "authenticity": 9,
+    "shareability": 6
+   },
+   "risks": "low stakes",
+   "caption_line": "Two hours in and you can already swing on it.",
+   "source": "F1",
+   "score": 62,
+   "duration_s": 27.5,
+   "start": 1390.0,
+   "end": 1417.5,
+   "timestamps": [
+    "23:10.0-23:37.5"
+   ],
+   "compliance_gate": "PASS",
+   "spoiler_risk": "none found"
+  },
+  {
+   "id": "c13",
+   "slug": "six_hours_stress",
+   "title": "Why six hours is brutal",
+   "segments": [
+    [
+     1494.3,
+     1519.6
+    ]
+   ],
+   "speakers": [
+    "Jordan (host)",
+    "Paul"
+   ],
+   "stage": "commentary",
+   "tension": "pressure",
+   "visual": "two hosts talking",
+   "hook": "Once you commit, you can't change it",
+   "hook_evidence": "audio 25:14 'once you make a decision and send it you really can't change it'",
+   "marks": {
+    "hook": 6,
+    "curiosity": 6,
+    "visual": 5,
+    "story": 6,
+    "retention": 6,
+    "diy_appeal": 8,
+    "authenticity": 9,
+    "shareability": 6
+   },
+   "risks": "talky",
+   "caption_line": "Why six hours is brutal.",
+   "source": "F1",
+   "score": 62,
+   "duration_s": 25.3,
+   "start": 1494.3,
+   "end": 1519.6,
+   "timestamps": [
+    "24:54.3-25:19.6"
+   ],
+   "compliance_gate": "PASS",
+   "spoiler_risk": "none found"
+  },
+  {
+   "id": "c21",
+   "slug": "dream_swing",
+   "title": "The host's dream swing: TV, LEDs, recline",
+   "segments": [
+    [
+     2003.0,
+     2061.0
+    ]
+   ],
+   "speakers": [
+    "Jordan (host)"
+   ],
+   "stage": "commentary",
+   "tension": "none",
+   "visual": "talking head",
+   "hook": "His dream bench swing has a TV",
+   "hook_evidence": "audio 33:57 'TV mounted right up there'",
+   "marks": {
+    "hook": 6,
+    "curiosity": 6,
+    "visual": 5,
+    "story": 5,
+    "retention": 5,
+    "diy_appeal": 7,
+    "authenticity": 8,
+    "shareability": 6
+   },
+   "risks": "long monologue",
+   "caption_line": "The host's dream swing: TV, LEDs, recline.",
+   "source": "F1",
+   "score": 58,
+   "duration_s": 58.0,
+   "start": 2003.0,
+   "end": 2061.0,
+   "timestamps": [
+    "33:23.0-34:21.0"
+   ],
+   "compliance_gate": "PASS",
+   "spoiler_risk": "none found"
+  }
+ ],
+ "picked": [
+  "c05",
+  "c14",
+  "c22"
+ ]
+}

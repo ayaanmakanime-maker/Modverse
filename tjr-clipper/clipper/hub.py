@@ -109,6 +109,9 @@ def discover(root: Path, cfg: dict, only: str | None = None, dry: bool = False, 
             if s["platform"] == "kick" and s.get("pipeline", "daily") == "daily" and not include_daily:
                 entry["sources"].append({"source": label, "items": 0, "note": "handled by ./daily.sh"})
                 continue
+            if s.get("pipeline") == "campaign_runner":  # e.g. The Cut: its own verified-asset runner
+                entry["sources"].append({"source": label, "items": 0, "note": "handled by the campaign's own runner"})
+                continue
             try:
                 items = adapters.discover(c, s, ledger, limit)
             except NeedsCredentials as ex:

@@ -1,0 +1,148 @@
+{
+ "source": "F1_Rough 03_261019_original.mp4",
+ "duration": "46:15.6",
+ "identity": {
+  "verdict": "The Cut Ep. 5 - The Finals Pt. 1 (rough cut, 54 s longer than the published 45:21)",
+  "evidence": [
+   "audio 0:18 'three finalists competing for $14,000'",
+   "audio 0:33 '$400 and six hours ... in the Home Depot parking lot'",
+   "audio 0:47 'freestanding bench swing'",
+   "board at 0:30: 'Budget $400 / 6 Hours'",
+   "Episode title on YouTube: 'Whoever Makes the Craziest Swing in 6 Hours Wins | The Cut: Ep. 5, The Finals Pt. 1'",
+   "Frame.io name F1 = Finals part 1; F2 (48:25) and F3 (38:11) match the published Pt. 2 (48:35) and Pt. 3 (38:12)"
+  ],
+  "not_checked": "YouTube auto-captions of the published episode could not be fetched from this cloud machine (YouTube bot check); moments are not cross-checked against the final cut"
+ },
+ "speakers": {
+  "Paul": "host / judge (Stud Pack)",
+  "Jordan (host)": "co-host (Stud Pack)",
+  "Rad": "judge / wheel",
+  "Zach": "finalist (solo)",
+  "Cory & David": "finalists (New Jersey)",
+  "Jordan & Brittany": "finalists (Built by Us)"
+ },
+ "tools_seen": [
+  "miter saw",
+  "circular saw",
+  "table saw",
+  "impact driver",
+  "drill",
+  "Unistrut + metal blade",
+  "chain / porch swing chain kit",
+  "rope",
+  "GRK screws",
+  "4x4 and 2x6 lumber"
+ ],
+ "timeline": [
+  {
+   "range": "0:00-0:18",
+   "what": "cold open (teasers from later in the episode)",
+   "spoiler": "no"
+  },
+  {
+   "range": "0:18-1:30",
+   "what": "host reveal: 3 finalists, $14,000 prize, $400 + 6 hours, freestanding bench swing, no plans; judged on: stands on its own, swings, creative",
+   "spoiler": "no"
+  },
+  {
+   "range": "1:30-2:16",
+   "what": "Glad Rad / Bad Rad wheel of fate explained (graphic has a pending editor fix)",
+   "spoiler": "no"
+  },
+  {
+   "range": "2:16-5:35",
+   "what": "clock starts; teams plan (Cory & David functional design, Zach solo A-frame 'make it huge', Jordan & Brittany Unistrut)",
+   "spoiler": "no"
+  },
+  {
+   "range": "5:35-5:55",
+   "what": "Zach intro package ('Temp VO' burned in: rough-cut placeholder)",
+   "spoiler": "no"
+  },
+  {
+   "range": "5:55-12:00",
+   "what": "shopping at The Home Depot: posts, rope vs chain, Unistrut, GRK screws, Pro Desk chain cutting",
+   "spoiler": "no"
+  },
+  {
+   "range": "8:42-9:20",
+   "what": "Jordan & Brittany intro package",
+   "spoiler": "no"
+  },
+  {
+   "range": "12:00-12:30",
+   "what": "Cory & David intro package ('Temp VO' burned in)",
+   "spoiler": "no"
+  },
+  {
+   "range": "12:30-15:00",
+   "what": "Zach's chain custom-cut, then the porch swing chain kit",
+   "spoiler": "no"
+  },
+  {
+   "range": "15:00-16:21",
+   "what": "checkout; Jordan & Brittany at $350 spent; Zach still in the store",
+   "spoiler": "no"
+  },
+  {
+   "range": "16:21-17:00",
+   "what": "The Home Depot Pro Desk sponsor segment",
+   "spoiler": "no"
+  },
+  {
+   "range": "17:00-23:40",
+   "what": "build; wheel spin 1: one battery for an hour; upside-down frame; screw lines; frame stands, 'already swing on it'",
+   "spoiler": "no"
+  },
+  {
+   "range": "23:40-24:45",
+   "what": "batteries back; wheel spin 2: $50 gift card to Jordan & Brittany",
+   "spoiler": "no"
+  },
+  {
+   "range": "24:45-29:30",
+   "what": "host commentary on time pressure; bench builds; Zach's rope-weave idea; armrest rework; first sit test",
+   "spoiler": "no"
+  },
+  {
+   "range": "29:30-30:15",
+   "what": "wheel spin 3: Cory & David take a vital tool (circular saw) from a team for an hour",
+   "spoiler": "no"
+  },
+  {
+   "range": "30:15-33:30",
+   "what": "decor plans; Zach's knots; 'not gonna swing at all'; rope weaving and doubt; tools returned",
+   "spoiler": "no"
+  },
+  {
+   "range": "33:30-34:21",
+   "what": "host's dream-swing monologue",
+   "spoiler": "no"
+  },
+  {
+   "range": "34:21-38:52",
+   "what": "wheel spin 4 (last hour): time, money or advice; Paul's advice rounds",
+   "spoiler": "no"
+  },
+  {
+   "range": "38:52-40:28",
+   "what": "final push, sit tests, countdown, tools down",
+   "spoiler": "no"
+  },
+  {
+   "range": "40:28-42:45",
+   "what": "judges inspect and deliberate",
+   "spoiler": "SPOILER ZONE (judging)"
+  },
+  {
+   "range": "42:45-45:30",
+   "what": "feedback, placings, points scorecard",
+   "spoiler": "SPOILER ZONE (results)"
+  },
+  {
+   "range": "45:30-46:15",
+   "what": "next-episode tease (Georgia) and end card",
+   "spoiler": "SPOILER ZONE (end card)"
+  }
+ ]
+}

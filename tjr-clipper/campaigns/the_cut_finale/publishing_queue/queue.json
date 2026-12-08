@@ -1,0 +1,234 @@
+{
+ "mode": "PREVIEW / MANUAL_APPROVAL",
+ "rows": [
+  {
+   "id": "the_cut_finale_part1_001_chain_kit_discovery",
+   "kind": "original",
+   "file": "output/original/the_cut_finale_part1_001_chain_kit_discovery.mp4",
+   "caption": "captions/the_cut_finale_part1_001_chain_kit_discovery.txt",
+   "cover": "output/covers/the_cut_finale_part1_001_chain_kit_discovery.jpg",
+   "slot": {
+    "utc": "2026-12-09T12:30Z",
+    "anchor": "12:30 Europe/London",
+    "why": "UK lunch / US East early morning",
+    "new_york": "Wed 07:30 EST",
+    "london": "Wed 12:30 GMT",
+    "you_ist": "Wed 09 Dec 18:00 IST"
+   },
+   "status": "awaiting_approval",
+   "platform": "instagram_reels",
+   "account": "thecut (not connected)",
+   "keep_up_until": "2027-01-06"
+  },
+  {
+   "id": "the_cut_finale_provided_001_janet_jay_rental",
+   "kind": "provided",
+   "file": "output/provided/the_cut_finale_provided_001_janet_jay_rental.mp4",
+   "caption": "captions/the_cut_finale_provided_001_janet_jay_rental.txt",
+   "cover": null,
+   "slot": {
+    "utc": "2026-12-09T17:30Z",
+    "anchor": "12:30 America/New_York",
+    "why": "US lunch / UK evening",
+    "new_york": "Wed 12:30 EST",
+    "london": "Wed 17:30 GMT",
+    "you_ist": "Wed 09 Dec 23:00 IST"
+   },
+   "status": "awaiting_approval",
+   "platform": "instagram_reels",
+   "account": "thecut (not connected)",
+   "keep_up_until": "2027-01-06"
+  },
+  {
+   "id": "the_cut_finale_part1_002_rope_weave_idea",
+   "kind": "original",
+   "file": "output/original/the_cut_finale_part1_002_rope_weave_idea.mp4",
+   "caption": "captions/the_cut_finale_part1_002_rope_weave_idea.txt",
+   "cover": "output/covers/the_cut_finale_part1_002_rope_weave_idea.jpg",
+   "slot": {
+    "utc": "2026-12-10T00:30Z",
+    "anchor": "19:30 America/New_York",
+    "why": "US evening",
+    "new_york": "Wed 19:30 EST",
+    "london": "Thu 00:30 GMT",
+    "you_ist": "Thu 10 Dec 06:00 IST"
+   },
+   "status": "awaiting_approval",
+   "platform": "instagram_reels",
+   "account": "thecut (not connected)",
+   "keep_up_until": "2027-01-06"
+  },
+  {
+   "id": "the_cut_finale_provided_003_johnathon_dresser_shelf",
+   "kind": "provided",
+   "file": "output/provided/the_cut_finale_provided_003_johnathon_dresser_shelf.mp4",
+   "caption": "captions/the_cut_finale_provided_003_johnathon_dresser_shelf.txt",
+   "cover": null,
+   "slot": {
+    "utc": "2026-12-10T12:30Z",
+    "anchor": "12:30 Europe/London",
+    "why": "UK lunch / US East early morning",
+    "new_york": "Thu 07:30 EST",
+    "london": "Thu 12:30 GMT",
+    "you_ist": "Thu 10 Dec 18:00 IST"
+   },
+   "status": "awaiting_approval",
+   "platform": "instagram_reels",
+   "account": "thecut (not connected)",
+   "keep_up_until": "2027-01-07"
+  },
+  {
+   "id": "the_cut_finale_part1_003_time_money_or_advice",
+   "kind": "original",
+   "file": "output/original/the_cut_finale_part1_003_time_money_or_advice.mp4",
+   "caption": "captions/the_cut_finale_part1_003_time_money_or_advice.txt",
+   "cover": "output/covers/the_cut_finale_part1_003_time_money_or_advice.jpg",
+   "slot": {
+    "utc": "2026-12-10T17:30Z",
+    "anchor": "12:30 America/New_York",
+    "why": "US lunch / UK evening",
+    "new_york": "Thu 12:30 EST",
+    "london": "Thu 17:30 GMT",
+    "you_ist": "Thu 10 Dec 23:00 IST"
+   },
+   "status": "awaiting_approval",
+   "platform": "instagram_reels",
+   "account": "thecut (not connected)",
+   "keep_up_until": "2027-01-07"
+  },
+  {
+   "id": "the_cut_finale_provided_005_justin_jess_50_budget",
+   "kind": "provided",
+   "file": "output/provided/the_cut_finale_provided_005_justin_jess_50_budget.mp4",
+   "caption": "captions/the_cut_finale_provided_005_justin_jess_50_budget.txt",
+   "cover": null,
+   "slot": {
+    "utc": "2026-12-11T00:30Z",
+    "anchor": "19:30 America/New_York",
+    "why": "US evening",
+    "new_york": "Thu 19:30 EST",
+    "london": "Fri 00:30 GMT",
+    "you_ist": "Fri 11 Dec 06:00 IST"
+   },
+   "status": "awaiting_approval",
+   "platform": "instagram_reels",
+   "account": "thecut (not connected)",
+   "keep_up_until": "2027-01-07"
+  },
+  {
+   "id": "the_cut_finale_provided_007_justin_jess_fallen_tree",
+   "kind": "provided",
+   "file": "output/provided/the_cut_finale_provided_007_justin_jess_fallen_tree.mp4",
+   "caption": "captions/the_cut_finale_provided_007_justin_jess_fallen_tree.txt",
+   "cover": null,
+   "slot": {
+    "utc": "2026-12-11T12:30Z",
+    "anchor": "12:30 Europe/London",
+    "why": "UK lunch / US East early morning",
+    "new_york": "Fri 07:30 EST",
+    "london": "Fri 12:30 GMT",
+    "you_ist": "Fri 11 Dec 18:00 IST"
+   },
+   "status": "awaiting_approval",
+   "platform": "instagram_reels",
+   "account": "thecut (not connected)",
+   "keep_up_until": "2027-01-08"
+  },
+  {
+   "id": "the_cut_finale_provided_008_fifty_dollar_question",
+   "kind": "provided",
+   "file": "output/provided/the_cut_finale_provided_008_fifty_dollar_question.mp4",
+   "caption": "captions/the_cut_finale_provided_008_fifty_dollar_question.txt",
+   "cover": null,
+   "slot": {
+    "utc": "2026-12-11T17:30Z",
+    "anchor": "12:30 America/New_York",
+    "why": "US lunch / UK evening",
+    "new_york": "Fri 12:30 EST",
+    "london": "Fri 17:30 GMT",
+    "you_ist": "Fri 11 Dec 23:00 IST"
+   },
+   "status": "awaiting_approval",
+   "platform": "instagram_reels",
+   "account": "thecut (not connected)",
+   "keep_up_until": "2027-01-08"
+  },
+  {
+   "id": "the_cut_finale_provided_009_sound_diffuser_50",
+   "kind": "provided",
+   "file": "output/provided/the_cut_finale_provided_009_sound_diffuser_50.mp4",
+   "caption": "captions/the_cut_finale_provided_009_sound_diffuser_50.txt",
+   "cover": null,
+   "slot": {
+    "utc": "2026-12-12T00:30Z",
+    "anchor": "19:30 America/New_York",
+    "why": "US evening",
+    "new_york": "Fri 19:30 EST",
+    "london": "Sat 00:30 GMT",
+    "you_ist": "Sat 12 Dec 06:00 IST"
+   },
+   "status": "awaiting_approval",
+   "platform": "instagram_reels",
+   "account": "thecut (not connected)",
+   "keep_up_until": "2027-01-08"
+  },
+  {
+   "id": "the_cut_finale_provided_010_how_the_cut_works",
+   "kind": "provided",
+   "file": "output/provided/the_cut_finale_provided_010_how_the_cut_works.mov",
+   "caption": "captions/the_cut_finale_provided_010_how_the_cut_works.txt",
+   "cover": null,
+   "slot": {
+    "utc": "2026-12-12T12:30Z",
+    "anchor": "12:30 Europe/London",
+    "why": "UK lunch / US East early morning",
+    "new_york": "Sat 07:30 EST",
+    "london": "Sat 12:30 GMT",
+    "you_ist": "Sat 12 Dec 18:00 IST"
+   },
+   "status": "awaiting_approval",
+   "platform": "instagram_reels",
+   "account": "thecut (not connected)",
+   "keep_up_until": "2027-01-09"
+  }
+ ],
+ "provided_exhausted_after": "2026-12-12T12:30Z",
+ "flag": "All provided clips are scheduled: after the last one, only new original edits can fill slots. Original edits run out after slot 5; the last 5 slots are provided clips back to back. Render more originals to keep the alternation.",
+ "held": [
+  {
+   "id": "the_cut_finale_provided_002_janet_jay_rental_alt",
+   "status": "hold_duplicate",
+   "why": "Same story as 'Erik_Janet Jay THD Rental Short.mp4' (a second edit). Posting both from one account risks a duplicate/repost rejection."
+  },
+  {
+   "id": "the_cut_finale_provided_004_johnathon_dresser_shelf_alt",
+   "status": "hold_duplicate",
+   "why": "Same story as 'Erik_Johnathon McP Shopping Short.mp4' (a second edit). Posting both from one account risks a duplicate/repost rejection."
+  },
+  {
+   "id": "the_cut_finale_provided_006_justin_jess_50_budget_alt",
+   "status": "hold_duplicate",
+   "why": "Same story as 'Erik_Justin Jess Budget Short.mp4' (a second edit). Posting both from one account risks a duplicate/repost rejection."
+  },
+  {
+   "id": "the_cut_finale_provided_011_finals_houston_on_set",
+   "status": "hold_confirm",
+   "why": "Its spoken call to action is out of date ('the first episode just dropped' / 'Episode 2 goes live Sunday' / 'goes live next week'). It's held until you or the campaign confirm it still counts."
+  },
+  {
+   "id": "the_cut_finale_provided_012_episode_1_promo",
+   "status": "hold_confirm",
+   "why": "Its spoken call to action is out of date ('the first episode just dropped' / 'Episode 2 goes live Sunday' / 'goes live next week'). It's held until you or the campaign confirm it still counts."
+  },
+  {
+   "id": "the_cut_finale_provided_013_episode_1_live_promo",
+   "status": "hold_confirm",
+   "why": "Its spoken call to action is out of date ('the first episode just dropped' / 'Episode 2 goes live Sunday' / 'goes live next week'). It's held until you or the campaign confirm it still counts."
+  },
+  {
+   "id": "the_cut_finale_provided_014_episode_2_live_promo",
+   "status": "hold_confirm",
+   "why": "Its spoken call to action is out of date ('the first episode just dropped' / 'Episode 2 goes live Sunday' / 'goes live next week'). It's held until you or the campaign confirm it still counts."
+  }
+ ]
+}

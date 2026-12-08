@@ -1,0 +1,164 @@
+{
+ "overall": "PASS_WITH_UNVERIFIED",
+ "checks": {
+  "finale_part1_footage_only": {
+   "status": "PASS",
+   "note": "F1_Rough 03 verified as Ep. 5 / Finals Pt. 1 by content and runtime (rough cut: see report)"
+  },
+  "no_results_spoilers": {
+   "status": "PASS",
+   "note": "stays clear of the judging/scorecard zone 40:31 onward"
+  },
+  "rough_cut_marks": {
+   "status": "PASS",
+   "note": "no 'Temp VO' or editor placeholders in range"
+  },
+  "caption_rules": {
+   "status": "PASS",
+   "note": "tags, credit, CTA, disclosure, The Home Depot wording"
+  },
+  "hook_truthful_no_spoiler": {
+   "status": "PASS",
+   "note": "audio 34:44 'choose between time, money, or advice'; 35:08 'Is advice from dad worth $50?'"
+  },
+  "format_1080x1920_h264_aac": {
+   "status": "PASS",
+   "note": "1080x1920 h264/aac"
+  },
+  "duration": {
+   "status": "PASS",
+   "note": "67.7s (allowed 20-75)"
+  },
+  "no_added_logos_watermarks": {
+   "status": "PASS",
+   "note": "renderer adds only text (label, hook, captions)"
+  },
+  "no_ai_footage_voice_music": {
+   "status": "PASS",
+   "note": "original episode picture and audio only; no music or effects added"
+  },
+  "subtitles_match_audio": {
+   "status": "UNVERIFIED",
+   "note": "auto-transcribed (Whisper small.en, words under 30% confidence dropped, never replaced); needs your listen-through"
+  },
+  "duplicate_check": {
+   "status": "PASS",
+   "note": "hash, perceptual hash, overlap and transcript checked"
+  },
+  "tier1_audience_30pct": {
+   "status": "UNVERIFIED",
+   "note": "depends on the posting account's audience; Tier 1 definition not confirmed"
+  },
+  "account_mapping": {
+   "status": "UNVERIFIED",
+   "note": "no The Cut Instagram account connected yet"
+  }
+ },
+ "clip": "the_cut_finale_part1_003_time_money_or_advice",
+ "candidate": "c22",
+ "title": "Last hour: time, money, or advice?",
+ "score": 82,
+ "source_ranges": [
+  "34:23.6-35:13.8",
+  "35:14.4-35:21.6",
+  "35:26.1-35:36.4"
+ ],
+ "hook": "Last hour: time, money or advice?",
+ "hook_evidence": "audio 34:44 'choose between time, money, or advice'; 35:08 'Is advice from dad worth $50?'",
+ "render": {
+  "frames": 1624,
+  "duration_s": 67.73,
+  "layouts": {
+   "track": 1001,
+   "fit": 623
+  },
+  "cover_frame": 612
+ },
+ "probe": {
+  "width": 1080,
+  "height": 1920,
+  "vcodec": "h264",
+  "acodec": "aac",
+  "duration": 67.734333,
+  "fps": "24000/1001",
+  "bytes": 61368252
+ },
+ "low_confidence_words_kept": [
+  "going @ 20.4s"
+ ],
+ "subtitle_phrases": [
+  "All right",
+  "everybody you're down",
+  "to your last hour",
+  "Good job",
+  "Which means one more",
+  "spin",
+  "Are you ready?",
+  "Better be good",
+  "Let's go",
+  "I'm tired of being",
+  "Bad Rad",
+  "We're gonna choose",
+  "Glad Rad on this",
+  "one",
+  "Yeah",
+  "What are we doing",
+  "Jordan?",
+  "All right",
+  "guys so we decided",
+  "for your last hour",
+  "you're going to be",
+  "able to make a",
+  "choice",
+  "Okay you're going to",
+  "be able to choose",
+  "between time",
+  "money or advice",
+  "So for the time",
+  "you can ask any",
+  "one of us to",
+  "run in to Home",
+  "Depot and get anything",
+  "you need to save",
+  "you on your last",
+  "hour",
+  "You can ask for",
+  "money",
+  "50 bucks",
+  "Or advice",
+  "You can ask dad",
+  "what you need to",
+  "do for your project",
+  "to increase your",
+  "chances of winning",
+  "this competition",
+  "Is advice from dad",
+  "worth $50?",
+  "It's up to you",
+  "Choose wisely",
+  "Choose wisely",
+  "Wow okay",
+  "I'm doing good on",
+  "time we're doing good",
+  "on money",
+  "I think advice is",
+  "the right play",
+  "I just need to",
+  "know about the rope",
+  "Yeah I feel like",
+  "I can run the",
+  "Home Depot really",
+  "quick",
+  "I'm a runner",
+  "it's gonna be fine",
+  "We'll take the advice",
+  "Yeah yeah",
+  "definitely the advice",
+  "We always get advice",
+  "from dad",
+  "They're all taking",
+  "advice"
+ ],
+ "transcript": "All right, everybody, you're down to your last hour. Good job. Which means one more spin. Are you ready? Better be good. Let's go. I'm tired of being Bad Rad. We're gonna choose Glad Rad on this one. Yeah. What are we doing, Jordan? All right, guys, so we decided for your last hour, you're going to be able to make a choice. Okay, you're going to be able to choose between time, money, or advice. So for the time, you can ask any one of us to run in to Home Depot and get anything you need to save you on your last hour. You can ask for money, 50 bucks. Or advice. You can ask dad what you need to do for your project to increase your chances of winning this competition. Is advice from dad worth $50? It's up to you. Choose wisely. Choose wisely. Wow, okay. I'm doing good on time, we're doing good on money. I think advice is the right play. I just need to know about the rope. Yeah, I feel like I can run the Home Depot really quick. I'm a runner, it's gonna be fine. We'll take the advice. Yeah, yeah, definitely the advice. We always get advice from dad. They're all taking advice.",
+ "estimated_earnings": "eligible views x $0.002 (no views yet; nothing estimated)"
+}

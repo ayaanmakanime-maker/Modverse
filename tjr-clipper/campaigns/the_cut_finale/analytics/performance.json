@@ -1,0 +1,87 @@
+{
+ "note": "Fill in from Instagram Insights / Content Rewards only. Nothing here is estimated or invented.",
+ "cpm_usd": 2.0,
+ "formula": "estimated_usd = eligible_views * 0.002",
+ "rows": [
+  {
+   "post": "the_cut_finale_part1_001_chain_kit_discovery",
+   "views": null,
+   "eligible_views": null,
+   "tier1_share": null,
+   "estimated_usd": null,
+   "retention_ok_until": "2027-01-06"
+  },
+  {
+   "post": "the_cut_finale_provided_001_janet_jay_rental",
+   "views": null,
+   "eligible_views": null,
+   "tier1_share": null,
+   "estimated_usd": null,
+   "retention_ok_until": "2027-01-06"
+  },
+  {
+   "post": "the_cut_finale_part1_002_rope_weave_idea",
+   "views": null,
+   "eligible_views": null,
+   "tier1_share": null,
+   "estimated_usd": null,
+   "retention_ok_until": "2027-01-06"
+  },
+  {
+   "post": "the_cut_finale_provided_003_johnathon_dresser_shelf",
+   "views": null,
+   "eligible_views": null,
+   "tier1_share": null,
+   "estimated_usd": null,
+   "retention_ok_until": "2027-01-07"
+  },
+  {
+   "post": "the_cut_finale_part1_003_time_money_or_advice",
+   "views": null,
+   "eligible_views": null,
+   "tier1_share": null,
+   "estimated_usd": null,
+   "retention_ok_until": "2027-01-07"
+  },
+  {
+   "post": "the_cut_finale_provided_005_justin_jess_50_budget",
+   "views": null,
+   "eligible_views": null,
+   "tier1_share": null,
+   "estimated_usd": null,
+   "retention_ok_until": "2027-01-07"
+  },
+  {
+   "post": "the_cut_finale_provided_007_justin_jess_fallen_tree",
+   "views": null,
+   "eligible_views": null,
+   "tier1_share": null,
+   "estimated_usd": null,
+   "retention_ok_until": "2027-01-08"
+  },
+  {
+   "post": "the_cut_finale_provided_008_fifty_dollar_question",
+   "views": null,
+   "eligible_views": null,
+   "tier1_share": null,
+   "estimated_usd": null,
+   "retention_ok_until": "2027-01-08"
+  },
+  {
+   "post": "the_cut_finale_provided_009_sound_diffuser_50",
+   "views": null,
+   "eligible_views": null,
+   "tier1_share": null,
+   "estimated_usd": null,
+   "retention_ok_until": "2027-01-08"
+  },
+  {
+   "post": "the_cut_finale_provided_010_how_the_cut_works",
+   "views": null,
+   "eligible_views": null,
+   "tier1_share": null,
+   "estimated_usd": null,
+   "retention_ok_until": "2027-01-09"
+  }
+ ]
+}

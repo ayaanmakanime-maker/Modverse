@@ -40,6 +40,20 @@
       "expected_id": null,
       "enabled": true,
       "_note": "A NEW Instagram account dedicated to Lauren Hamden (campaign rule). Not connected yet."
+    },
+    {
+      "key": "thecut",
+      "platform": "instagram",
+      "campaigns": [
+        "the_cut_finale"
+      ],
+      "per_day": [
+        2,
+        3
+      ],
+      "expected_id": null,
+      "enabled": true,
+      "_note": "A separate DIY / woodworking Instagram account for The Cut. Never the TJR, gaming or Lauren Hamden accounts. Not connected yet: connect it on your Mac with ./vault.sh connect instagram --account thecut, then set expected_id."
     }
   ]
 }
