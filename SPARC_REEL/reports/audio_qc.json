@@ -1,0 +1,15 @@
+{
+ "integrated_lufs": -14.0,
+ "lra_lu": 3.2,
+ "true_peak_dbtp": -1.5,
+ "target_lufs": -14.0,
+ "target_true_peak": -1.0,
+ "pass_loudness": true,
+ "pass_true_peak": true,
+ "duration_s": 74.53333333333333,
+ "sample_rate": 48000,
+ "channels": 2,
+ "duck_db": 8.0,
+ "music_gain_db": -1.5,
+ "n_sfx_cues": 99
+}

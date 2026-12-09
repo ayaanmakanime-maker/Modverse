@@ -1,0 +1,60 @@
+# Scene cuts and sync marks, expressed as anchors on the recorded narration.
+# Anchor syntax: seconds | word:<w>[#n][@end][+/-offset] | end
+scenes:
+  - { id: S1, name: "Hook — circuit macro, motion sensor",         start: 0,                    end: "word:room-0.30" }
+  - { id: S2, name: "Smart-room automation demo",                  start: "word:room-0.30",     end: "word:Now-0.15" }
+  - { id: S3, name: "The power of automation",                     start: "word:Now-0.15",      end: "word:And-0.10" }
+  - { id: S4, name: "SPARC introduction — brain, chip, infinity",  start: "word:And-0.10",      end: "word:Here-0.25" }
+  - { id: S5, name: "What we do",                                  start: "word:Here-0.25",     end: "word:But-0.15" }
+  - { id: S6, name: "Why join — benefits, people",                 start: "word:But-0.15",      end: "word:future#2-0.20" }
+  - { id: S7, name: "Climax + call to action",                     start: "word:future#2-0.20", end: "end" }
+marks:
+  s1_headline: 0.30
+  s1_sensor: 1.75
+  s2_walk_in: "word:room-0.45"
+  s2_detect: "word:where-0.05"
+  s2_signal: "word:lights-0.10"
+  s2_lights_on: "word:on"
+  s2_thermo: "word:temperature"
+  s2_comfort: "word:comfort"
+  s2_leave: "word:everything-0.10"
+  s2_lights_off: "word:leave@end+0.05"
+  s3_chip: "word:intelligence-0.15"
+  s3_factory: "word:powering"
+  s3_vehicle: "word:autonomous-0.10"
+  s3_robots: "word:robots-0.12"
+  s3_detect: "word:That's"
+  s3_decide: "word:automation+0.30"
+  s3_execute: "word:automation@end+0.30"
+  s4_brain: "word:And-0.10"
+  s4_chip: "word:explore-0.05"
+  s4_trail: "word:build-0.05"
+  s4_logo: "word:SPARC#2-0.10"
+  s4_name: "word:Smart"
+  s4_nmims: "word:MPSTME"
+  s5_explore: "word:Here-0.25"
+  s5_ideas: "word:ideas"
+  s5_experiment: "word:robotics"
+  s5_ai: "word:artificial"
+  s5_automate: "word:smart"
+  s5_build: "word:hands-on"
+  s5_workshops: "word:workshops"
+  s5_solve: "word:solve"
+  s6_question: "word:But"
+  s6_b1: "word:practical-0.10"
+  s6_b2: "word:technical#2-0.05"
+  s6_b3: "word:problem-solving-0.05"
+  s6_b4: "word:collaborate-0.05"
+  s6_b5: "word:innovators-0.05"
+  s6_b6: "word:leadership-0.05"
+  s6_coder: "word:coding"
+  s6_engineer: "word:engineer-0.20"
+  s6_curious: "word:curious-0.10"
+  s6_place: "word:place-0.15"
+  s7_future: "word:future#2-0.20"
+  s7_create: "word:create"
+  s7_logo: "word:SPARC#4-0.12"
+  s7_innovate: "word:Innovate"
+  s7_automate: "word:Automate"
+  s7_elevate: "word:Elevate"
+  s7_cta: "word:Elevate@end+0.35"

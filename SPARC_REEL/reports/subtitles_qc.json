@@ -1,0 +1,41 @@
+{
+ "cues_total": 30,
+ "cues_burned": 24,
+ "skipped_in_burn_in": [
+  {
+   "cue": 25,
+   "beat": "b11",
+   "text": "The future isn't something / we wait for."
+  },
+  {
+   "cue": 26,
+   "beat": "b11",
+   "text": "It's something we create."
+  },
+  {
+   "cue": 27,
+   "beat": "b12",
+   "text": "SPARC."
+  },
+  {
+   "cue": 28,
+   "beat": "b12",
+   "text": "Innovate."
+  },
+  {
+   "cue": 29,
+   "beat": "b12",
+   "text": "Automate."
+  },
+  {
+   "cue": 30,
+   "beat": "b12",
+   "text": "Elevate."
+  }
+ ],
+ "max_lines": 2,
+ "max_chars_per_line": 30,
+ "min_duration_s": 0.8,
+ "max_cps": 22.9,
+ "overlaps": 0
+}

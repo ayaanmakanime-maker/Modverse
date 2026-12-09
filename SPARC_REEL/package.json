@@ -1,0 +1,29 @@
+{
+  "name": "sparc-reel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SPARC — Engineer the Future. Instagram reel (1080x1920, 30 fps). Remotion scenes + OpenFilm assembly.",
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio scenes/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.3.0",
+    "@remotion/bundler": "4.0.548",
+    "@remotion/cli": "4.0.548",
+    "@remotion/renderer": "4.0.548",
+    "@remotion/three": "4.0.548",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.548",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.10",
+    "@types/react-dom": "19.1",
+    "@types/three": "0.180.0",
+    "tsx": "4.20.5",
+    "typescript": "5.9.2"
+  }
+}

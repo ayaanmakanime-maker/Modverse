@@ -1,0 +1,93 @@
+# SPARC — Engineer the Future · central production configuration
+# Every stage script reads this file. Change values here and re-run `scripts/run_pipeline.sh`.
+
+project:
+  title: "SPARC — Engineer the Future"
+  slug: sparc-reel
+  organisation: "Smart Process Automation & Research Club (SPARC), NMIMS MPSTME"
+  language: en
+
+video:
+  width: 1080
+  height: 1920
+  fps: 30
+  codec: h264
+  pix_fmt: yuv420p
+  crf: 16
+  audio_codec: aac
+  audio_bitrate: 320k
+  target_duration_s: [60, 75]
+
+palette:
+  void: "#080514"        # background base
+  deep: "#170D45"        # deep indigo
+  royal: "#30106B"       # royal purple
+  violet: "#7028D9"      # electric violet (primary accent)
+  neon: "#B44CFF"        # neon lilac (highlights, signals)
+  magenta: "#F21B60"     # selective accent only (impacts, key words)
+  white: "#F5F3FF"       # text / logo plate
+
+typography:
+  display: "Space Grotesk"   # headlines (SIL OFL)
+  body: "Manrope"            # supers, subtitles (SIL OFL)
+  mono: "JetBrains Mono"     # HUD / code (SIL OFL)
+
+branding:
+  original: assets/branding/SPARC_LOGO_ORIGINAL.jpg
+  full: assets/branding/SPARC_LOGO_TRANSPARENT.png
+  mark: assets/branding/SPARC_LOGO_MARK.png
+  symbol: assets/branding/SPARC_LOGO_SYMBOL.png
+  watermark:
+    source: assets/branding/SPARC_LOGO_MARK.png
+    x: 64              # px from left (inside Instagram's safe area)
+    y: 232             # px from top (below the reel's top UI band)
+    width: 136         # logo width in px (~12.6% of frame width)
+    plate: true        # soft #F5F3FF plate: the logo's navy needs a light ground on dark purple
+    plate_pad: 14
+    plate_radius: 18
+    plate_opacity: 0.92
+
+voice:
+  engine: moneyprinterturbo-edge   # repositories/MoneyPrinterTurbo app.services.voice (Edge TTS)
+  voice: en-US-AndrewMultilingualNeural-Male
+  rate: 1.10                        # measured 147 wpm: a natural, unhurried conversational pace
+  fallback: { engine: kokoro, blend: "am_michael:0.6,am_fenrir:0.4", speed: 1.0 }
+  sample_rate: 48000
+  # `say` is what the TTS reads; `text` is the exact script line (subtitles use it).
+  # gap_after = silence (s) after the beat before the next one starts.
+  beats:
+    - { id: b01, scene: S2, text: "Imagine walking into a room where the lights turn on automatically, the temperature adjusts to your comfort, and everything switches off when you leave.", gap_after: 0.7 }
+    - { id: b02, scene: S3, text: "Now imagine that same intelligence powering entire factories, autonomous vehicles and robots.", gap_after: 0.35 }
+    - { id: b03, scene: S3, text: "That's automation.", gap_after: 0.55 }
+    - { id: b04, scene: S3, text: "And at SPARC, we don't just explore the future. We build it.", say: "And at Spark, we don't just explore the future. We build it.", gap_after: 0.6 }
+    - { id: b05, scene: S4, text: "Welcome to SPARC — the Smart Process Automation and Research Club of MPSTME.", say: "Welcome to Spark, the Smart Process Automation and Research Club of M P S T M E.", gap_after: 0.65 }
+    - { id: b06, scene: S5, text: "Here, curiosity meets technology and ideas turn into reality.", gap_after: 0.35 }
+    - { id: b07, scene: S5, text: "From robotics and artificial intelligence to smart systems, hands-on projects and technical workshops, we explore how technology can solve real-world problems.", gap_after: 0.6 }
+    - { id: b08, scene: S6, text: "But what does joining SPARC mean for you?", say: "But what does joining Spark mean for you?", gap_after: 0.4 }
+    - { id: b09, scene: S6, text: "It's an opportunity to gain practical technical skills, develop stronger problem-solving abilities, collaborate with like-minded innovators and explore leadership opportunities.", gap_after: 0.45 }
+    - { id: b10, scene: S6, text: "Whether you're a coding enthusiast, an aspiring engineer or simply curious about technology, there's a place for you here.", gap_after: 0.75 }
+    - { id: b11, scene: S7, text: "The future isn't something we wait for. It's something we create.", rate: 1.02, gap_after: 0.85 }
+    - { id: b12, scene: S7, text: "SPARC. Innovate. Automate. Elevate.", say: "Spark. Innovate. Automate. Elevate.", rate: 0.98, gap_after: 0.0 }
+  lead_in_s: 2.8        # hook plays before the first word (J-cut into the room)
+  tail_s: 3.3           # logo hold after the last word, ends on an impact
+
+audio:
+  target_lufs: -14.0
+  true_peak_dbtp: -1.0
+  music_gain_db: -1.5
+  duck_db: 8.0           # music dip under the voice
+  sfx_gain_db: 0.0
+
+subtitles:
+  font: "Manrope"
+  size: 50
+  max_lines: 2
+  max_chars_per_line: 30
+  band_center_y: 1390    # above Instagram's caption/UI zone (bottom ~ 420 px), below demos
+  highlight: "#B44CFF"
+  accent: "#F21B60"
+
+repositories:
+  OpenFilm: { url: "https://github.com/openfilm/OpenFilm", license: MIT, role: "final compositing timeline (film.html), watermark track, render" }
+  OpenMontage: { url: "https://github.com/OpenMontageInc/OpenMontage", license: AGPL-3.0, role: "free stock-source adapters (corpus search), slideshow-risk + pacing QA" }
+  MoneyPrinterTurbo: { url: "https://github.com/harry0703/MoneyPrinterTurbo", license: MIT, role: "voice-over (Edge TTS service) and word boundaries / SRT" }

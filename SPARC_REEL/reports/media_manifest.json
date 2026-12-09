@@ -1,0 +1,995 @@
+{
+ "used": [
+  {
+   "asset": "Official SPARC logo",
+   "file": "assets/branding/SPARC_LOGO_ORIGINAL.jpg (IMG_1671.jpeg as supplied)",
+   "origin": "Supplied by the user (official club artwork)",
+   "licence": "Club's own mark - used with the club's supply; not recoloured, redrawn or regenerated",
+   "derived": "SPARC_LOGO_TRANSPARENT / _MARK / _SYMBOL / _TIGHT / _REVEAL_CARD: denoise + 2x Lanczos + background matte only (scripts/stage04_logo.py, reports/logo/)"
+  },
+  {
+   "asset": "All picture (S1-S7)",
+   "file": "scenes/sparc/*.tsx -> cache/render/SPARC_picture.mp4",
+   "origin": "Original procedural 3D + motion graphics written for this film (Remotion + three.js)",
+   "licence": "Original work, no third-party footage"
+  },
+  {
+   "asset": "Narration",
+   "file": "output/SPARC_VOICEOVER.wav",
+   "origin": "Microsoft Edge online neural TTS (voice en-US-AndrewMultilingualNeural) called through MoneyPrinterTurbo's voice service",
+   "licence": "Synthetic voice, no real person imitated. Microsoft's terms for the free Edge read-aloud endpoint are not a published commercial licence - see limitations; Kokoro (Apache-2.0) is the configured fallback"
+  },
+  {
+   "asset": "Music score",
+   "file": "assets/music/SPARC_SCORE.wav (+ stems)",
+   "origin": "Original, synthesised in code (scripts/stage10_music.py) - no samples, no loops",
+   "licence": "Original work"
+  },
+  {
+   "asset": "Sound effects",
+   "file": "assets/sound_effects/SPARC_SFX_BUS.wav",
+   "origin": "Original, synthesised in code (scripts/audio/sfx.py, sfx_sparc.py; cue sheet reports/sfx_cues.json)",
+   "licence": "Original work"
+  },
+  {
+   "asset": "Space Grotesk",
+   "file": "assets/fonts/SpaceGrotesk-VF.ttf",
+   "origin": "Florian Karsten",
+   "licence": "SIL Open Font License 1.1 (assets/fonts/OFL-*.txt)"
+  },
+  {
+   "asset": "Manrope",
+   "file": "assets/fonts/Manrope-VF.ttf (+ static instances for subtitles)",
+   "origin": "Mikhail Sharanda",
+   "licence": "SIL Open Font License 1.1"
+  },
+  {
+   "asset": "Inter",
+   "file": "assets/fonts/Inter-VF.ttf",
+   "origin": "Rasmus Andersson",
+   "licence": "SIL Open Font License 1.1"
+  },
+  {
+   "asset": "JetBrains Mono",
+   "file": "assets/fonts/JetBrainsMono-VF.ttf",
+   "origin": "JetBrains",
+   "licence": "SIL Open Font License 1.1"
+  }
+ ],
+ "footage_search": {
+  "tool": "OpenMontage source adapters via scripts/adapters/om_footage_search.py",
+  "sources": {
+   "pexels": "unavailable (needs key or dependency)",
+   "pixabay_video": "unavailable (needs key or dependency)",
+   "coverr": "available",
+   "unsplash": "unavailable (needs key or dependency)",
+   "mixkit": "unavailable (needs key or dependency)",
+   "archive_org": "available",
+   "openverse": "available",
+   "videvo": "unavailable (needs key or dependency)",
+   "wikimedia": "available",
+   "nasa": "available",
+   "nara": "unavailable (needs key or dependency)",
+   "pond5_pd": "unavailable (needs key or dependency)",
+   "loc": "available",
+   "esa": "unavailable (needs key or dependency)",
+   "noaa": "unavailable (needs key or dependency)",
+   "dareful": "unavailable (needs key or dependency)",
+   "jaxa": "unavailable (needs key or dependency)"
+  },
+  "candidates_found": 78,
+  "by_source": {
+   "archive_org": 26,
+   "nasa": 24,
+   "wikimedia": 28
+  },
+  "by_slot": {
+   "S1_circuit": 2,
+   "S3_robot_arm": 2,
+   "S3_manufacturing": 5,
+   "S3_vehicle": 27,
+   "S3_vision": 1,
+   "S3_chip": 12,
+   "S5_build": 24,
+   "S5_code": 5
+  },
+  "probed": [
+   {
+    "item": "AMD_K5_CPU_Delid",
+    "source_licence": "Wikimedia Commons, CC BY 3.0, EvilmonkeyzDesignz",
+    "decision": "rejected",
+    "reason": "Shows a third-party trademark (AMD) on the die/IHS; amateur bench lighting cannot be matched to the dark-purple grade"
+   },
+   {
+    "item": "Hand-made_robotic_arm_with_Arduino",
+    "source_licence": "Wikimedia Commons, CC BY-SA 4.0, Giacomo Alessandroni",
+    "decision": "rejected",
+    "reason": "Share-alike licence would bind the whole reel; amateur framing; would read as SPARC's own project, which it is not"
+   },
+   {
+    "item": "Parking-Sensor-with-Arduino",
+    "source_licence": "Wikimedia Commons, CC BY-SA 4.0, Giacomo Alessandroni",
+    "decision": "rejected",
+    "reason": "Share-alike; low resolution; same risk of implying club work"
+   },
+   {
+    "item": "So_werden_Mikrochips_hergestellt",
+    "source_licence": "Wikimedia Commons, CC BY 4.0, ZDF/Terra X",
+    "decision": "rejected",
+    "reason": "Carries a broadcaster logo bug; would need attribution on screen; documentary grade clashes"
+   },
+   {
+    "item": "Zoom_Into_a_Microchip",
+    "source_licence": "Wikimedia Commons, CC BY 3.0, NISENet",
+    "decision": "rejected",
+    "reason": "Not frame-probed (probe batch error); not used - the S3 microprocessor shot is original 3D"
+   }
+  ],
+  "archive_org_items": "rejected as a class: licence field is uploader-claimed ('Public Domain / CC - verify per item'); many are YouTube re-uploads with unverifiable rights",
+  "wikimedia_unprobed": "the other 23 Wikimedia items were screened on metadata only (not viewed): 15 are share-alike or GPL, which would bind the whole reel; the 8 CC BY items are 16:9 landscape, so a 9:16 crop of a 1080p frame is 608x1080 upscaled ~1.8x (soft next to native 1080x1920 renders) and each would need on-screen attribution",
+  "nasa_items": "rejected: space/aeronautics subjects do not match any storyboard slot (smart room, factory, vehicle, lab bench)",
+  "keyed_sources": "Pexels, Pixabay, Unsplash, Mixkit, Videvo, Coverr need API keys; per the brief no keys were requested and no paid service was used",
+  "official_footage": "No official SPARC or MPSTME footage was supplied, so none is shown and no generic footage is presented as club or campus footage",
+  "result": "No stock footage used. Every shot is original procedural 3D / motion graphics (priority 4-5 in the brief's order)."
+ },
+ "candidates": [
+  {
+   "source": "archive_org",
+   "source_id": "yt_fiAunuURH-M",
+   "source_url": "https://archive.org/details/yt_fiAunuURH-M",
+   "creator": "USCSB",
+   "license": "Public Domain / CC (archive.org \u2014 verify per item)",
+   "slot": "S1_circuit",
+   "width": 1280,
+   "height": 720,
+   "duration": 138.56
+  },
+  {
+   "source": "archive_org",
+   "source_id": "what-is-an-appellate-attorney-1440p",
+   "source_url": "https://archive.org/details/what-is-an-appellate-attorney-1440p",
+   "creator": "Attorney Niles Illich",
+   "license": "Public Domain / CC (archive.org \u2014 verify per item)",
+   "slot": "S1_circuit",
+   "width": 2560,
+   "height": 1440,
+   "duration": 47.55
+  },
+  {
+   "source": "archive_org",
+   "source_id": "the-esab-demobus-bringing-the-latest-welding-and-cutting-equipment-to-you",
+   "source_url": "https://archive.org/details/the-esab-demobus-bringing-the-latest-welding-and-cutting-equipment-to-you",
+   "creator": "",
+   "license": "Public Domain / CC (archive.org \u2014 verify per item)",
+   "slot": "S3_robot_arm",
+   "width": 1280,
+   "height": 720,
+   "duration": 44.19
+  },
+  {
+   "source": "archive_org",
+   "source_id": "tryscript_video_12787-inside-fremont-s-new-humanoid-robot-factory",
+   "source_url": "https://archive.org/details/tryscript_video_12787-inside-fremont-s-new-humanoid-robot-factory",
+   "creator": "",
+   "license": "Public Domain / CC (archive.org \u2014 verify per item)",
+   "slot": "S3_robot_arm",
+   "width": 1280,
+   "height": 720,
+   "duration": 115.8
+  },
+  {
+   "source": "archive_org",
+   "source_id": "victora-auto-top-consumer-electronics-components-supplier",
+   "source_url": "https://archive.org/details/victora-auto-top-consumer-electronics-components-supplier",
+   "creator": "",
+   "license": "Public Domain / CC (archive.org \u2014 verify per item)",
+   "slot": "S3_manufacturing",
+   "width": 1280,
+   "height": 720,
+   "duration": 29.2
+  },
+  {
+   "source": "archive_org",
+   "source_id": "the-machine-that-packages-everything",
+   "source_url": "https://archive.org/details/the-machine-that-packages-everything",
+   "creator": "",
+   "license": "Public Domain / CC (archive.org \u2014 verify per item)",
+   "slot": "S3_manufacturing",
+   "width": 1280,
+   "height": 720,
+   "duration": 117.03
+  },
+  {
+   "source": "nasa",
+   "source_id": "MAF_20250425_CS3_LOX_Area6toCellN_Broll",
+   "source_url": "https://images.nasa.gov/details/MAF_20250425_CS3_LOX_Area6toCellN_Broll",
+   "creator": "Eric Bordelon",
+   "license": "NASA Media Usage Guidelines (public domain with caveats)",
+   "slot": "S3_manufacturing",
+   "width": 0,
+   "height": 0,
+   "duration": 0.0
+  },
+  {
+   "source": "nasa",
+   "source_id": "MAF_20260529_CS4_IT_lift_to_CellG_v3",
+   "source_url": "https://images.nasa.gov/details/MAF_20260529_CS4_IT_lift_to_CellG_v3",
+   "creator": "NASA/Michael DeMocker, Evan Deroche",
+   "license": "NASA Media Usage Guidelines (public domain with caveats)",
+   "slot": "S3_manufacturing",
+   "width": 0,
+   "height": 0,
+   "duration": 0.0
+  },
+  {
+   "source": "nasa",
+   "source_id": "KSC-20220405-MH-CMS01_0001-CMS01-GRMO_Vacuum_Chamber_Work-3299042_1",
+   "source_url": "https://images.nasa.gov/details/KSC-20220405-MH-CMS01_0001-CMS01-GRMO_Vacuum_Chamber_Work-3299042_1",
+   "creator": "NASA/Chris Swanson",
+   "license": "NASA Media Usage Guidelines (public domain with caveats)",
+   "slot": "S3_manufacturing",
+   "width": 0,
+   "height": 0,
+   "duration": 0.0
+  },
+  {
+   "source": "archive_org",
+   "source_id": "beers-historic-drives-2026-08-24",
+   "source_url": "https://archive.org/details/beers-historic-drives-2026-08-24",
+   "creator": "Robert Lee Beers III",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "slot": "S3_vehicle",
+   "width": 1920,
+   "height": 1080,
+   "duration": 30.03
+  },
+  {
+   "source": "archive_org",
+   "source_id": "beers-historic-drives-2026-11-10",
+   "source_url": "https://archive.org/details/beers-historic-drives-2026-11-10",
+   "creator": "Robert Lee Beers III",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "slot": "S3_vehicle",
+   "width": 1920,
+   "height": 1080,
+   "duration": 30.0
+  },
+  {
+   "source": "archive_org",
+   "source_id": "beers-historic-drives-2026-08-28",
+   "source_url": "https://archive.org/details/beers-historic-drives-2026-08-28",
+   "creator": "Robert Lee Beers III",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "slot": "S3_vehicle",
+   "width": 1920,
+   "height": 1080,
+   "duration": 30.0
+  },
+  {
+   "source": "archive_org",
+   "source_id": "beers-historic-drives-2026-11-14",
+   "source_url": "https://archive.org/details/beers-historic-drives-2026-11-14",
+   "creator": "Robert Lee Beers III",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "slot": "S3_vehicle",
+   "width": 1920,
+   "height": 1080,
+   "duration": 30.03
+  },
+  {
+   "source": "archive_org",
+   "source_id": "beers-historic-drives-2026-11-12",
+   "source_url": "https://archive.org/details/beers-historic-drives-2026-11-12",
+   "creator": "Robert Lee Beers III",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "slot": "S3_vehicle",
+   "width": 1920,
+   "height": 1080,
+   "duration": 30.03
+  },
+  {
+   "source": "archive_org",
+   "source_id": "beers-historic-drives-2026-10-24",
+   "source_url": "https://archive.org/details/beers-historic-drives-2026-10-24",
+   "creator": "Robert Lee Beers III",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "slot": "S3_vehicle",
+   "width": 1920,
+   "height": 1080,
+   "duration": 30.03
+  },
+  {
+   "source": "archive_org",
+   "source_id": "beers-historic-drives-2026-11-03",
+   "source_url": "https://archive.org/details/beers-historic-drives-2026-11-03",
+   "creator": "Robert Lee Beers III",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "slot": "S3_vehicle",
+   "width": 1920,
+   "height": 1080,
+   "duration": 30.03
+  },
+  {
+   "source": "nasa",
+   "source_id": "KSC-20260814-VP-FMX01-001-Max-Power-Announcement-News-Conference-Program-4K-M26014",
+   "source_url": "https://images.nasa.gov/details/KSC-20260814-VP-FMX01-001-Max-Power-Announcement-News-Conference-Program-4K-M26014",
+   "creator": "NASA/Frank Michaux",
+   "license": "NASA Media Usage Guidelines (public domain with caveats)",
+   "slot": "S3_vehicle",
+   "width": 0,
+   "height": 0,
+   "duration": 0.0
+  },
+  {
+   "source": "nasa",
+   "source_id": "DOCUMENTARY_OUR_ALIEN_EARTH_-_UNDERSEA_VOLCANOES_OF_SANTORINI_HD",
+   "source_url": "https://images.nasa.gov/details/DOCUMENTARY%20OUR%20ALIEN%20EARTH%20-%20UNDERSEA%20VOLCANOES%20OF%20SANTORINI_HD",
+   "creator": "Mike Toillion",
+   "license": "NASA Media Usage Guidelines (public domain with caveats)",
+   "slot": "S3_vehicle",
+   "width": 0,
+   "height": 0,
+   "duration": 0.0
+  },
+  {
+   "source": "nasa",
+   "source_id": "ksc_092204_desertrats",
+   "source_url": "https://images.nasa.gov/details/ksc_092204_desertrats",
+   "creator": "NASA or National Aeronautics and Space Administration",
+   "license": "NASA Media Usage Guidelines (public domain with caveats)",
+   "slot": "S3_vehicle",
+   "width": 0,
+   "height": 0,
+   "duration": 0.0
+  },
+  {
+   "source": "nasa",
+   "source_id": "JPL-20201006-M2020f-0001-Twin_Rover_Gets_to_Work",
+   "source_url": "https://images.nasa.gov/details/JPL-20201006-M2020f-0001-Twin%20Rover%20Gets%20to%20Work",
+   "creator": "JPL",
+   "license": "NASA Media Usage Guidelines (public domain with caveats)",
+   "slot": "S3_vehicle",
+   "width": 0,
+   "height": 0,
+   "duration": 0.0
+  },
+  {
+   "source": "nasa",
+   "source_id": "ksc_100504_dart_tech",
+   "source_url": "https://images.nasa.gov/details/ksc_100504_dart_tech",
+   "creator": "NASA or National Aeronautics and Space Administration",
+   "license": "NASA Media Usage Guidelines (public domain with caveats)",
+   "slot": "S3_vehicle",
+   "width": 0,
+   "height": 0,
+   "duration": 0.0
+  },
+  {
+   "source": "nasa",
+   "source_id": "ARC-20191219-AAV3243-NiSV-S2E7-Drones-NASAWeb",
+   "source_url": "https://images.nasa.gov/details/ARC-20191219-AAV3243-NiSV-S2E7-Drones-NASAWeb",
+   "creator": "NASA Ames Research Center",
+   "license": "NASA Media Usage Guidelines (public domain with caveats)",
+   "slot": "S3_vehicle",
+   "width": 0,
+   "height": 0,
+   "duration": 0.0
+  },
+  {
+   "source": "nasa",
+   "source_id": "ksc_041505_dart_harding1",
+   "source_url": "https://images.nasa.gov/details/ksc_041505_dart_harding1",
+   "creator": "NASA or National Aeronautics and Space Administration",
+   "license": "NASA Media Usage Guidelines (public domain with caveats)",
+   "slot": "S3_vehicle",
+   "width": 0,
+   "height": 0,
+   "duration": 0.0
+  },
+  {
+   "source": "nasa",
+   "source_id": "ksc_041505_dart_harding",
+   "source_url": "https://images.nasa.gov/details/ksc_041505_dart_harding",
+   "creator": "NASA or National Aeronautics and Space Administration",
+   "license": "NASA Media Usage Guidelines (public domain with caveats)",
+   "slot": "S3_vehicle",
+   "width": 0,
+   "height": 0,
+   "duration": 0.0
+  },
+  {
+   "source": "nasa",
+   "source_id": "iss064m260950959_Expedition_64_Crew_Dragon_Resilience_Port_Relocation_210405",
+   "source_url": "https://images.nasa.gov/details/iss064m260950959_Expedition_64_Crew_Dragon_Resilience_Port_Relocation_210405",
+   "creator": "JSC",
+   "license": "NASA Media Usage Guidelines (public domain with caveats)",
+   "slot": "S3_vehicle",
+   "width": 0,
+   "height": 0,
+   "duration": 0.0
+  },
+  {
+   "source": "nasa",
+   "source_id": "Underwater_Robots_for_Space_Exploration_-_videographer_of_the_year",
+   "source_url": "https://images.nasa.gov/details/Underwater%20Robots%20for%20Space%20Exploration%20-%20videographer%20of%20the%20year",
+   "creator": "Josh Krohn",
+   "license": "NASA Media Usage Guidelines (public domain with caveats)",
+   "slot": "S3_vehicle",
+   "width": 0,
+   "height": 0,
+   "duration": 0.0
+  },
+  {
+   "source": "nasa",
+   "source_id": "ksc_070204_erebus",
+   "source_url": "https://images.nasa.gov/details/ksc_070204_erebus",
+   "creator": "NASA or National Aeronautics and Space Administration",
+   "license": "NASA Media Usage Guidelines (public domain with caveats)",
+   "slot": "S3_vehicle",
+   "width": 0,
+   "height": 0,
+   "duration": 0.0
+  },
+  {
+   "source": "nasa",
+   "source_id": "JPL-20241119-TECHf-0001-Underwater_Robots_for_Space_Exploration",
+   "source_url": "https://images.nasa.gov/details/JPL-20241119-TECHf-0001-Underwater_Robots_for_Space_Exploration",
+   "creator": "NASA's Jet Propulsion Laboratory",
+   "license": "NASA Media Usage Guidelines (public domain with caveats)",
+   "slot": "S3_vehicle",
+   "width": 0,
+   "height": 0,
+   "duration": 0.0
+  },
+  {
+   "source": "archive_org",
+   "source_id": "anti-sb-525-25-min-wage-health-4-6-23",
+   "source_url": "https://archive.org/details/anti-sb-525-25-min-wage-health-4-6-23",
+   "creator": "Daniel J.B. Mitchell",
+   "license": "Public Domain / CC (archive.org \u2014 verify per item)",
+   "slot": "S3_vehicle",
+   "width": 1920,
+   "height": 1080,
+   "duration": 120.96
+  },
+  {
+   "source": "wikimedia",
+   "source_id": "150324952",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Baidu_self-driving_car_in_Wuhan,_China.webm",
+   "creator": "Kiraclyne",
+   "license": "CC BY-SA 4.0",
+   "slot": "S3_vehicle",
+   "width": 1920,
+   "height": 1080,
+   "duration": 1032.707
+  },
+  {
+   "source": "wikimedia",
+   "source_id": "126742766",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Car_Driving_Animation.ogg",
+   "creator": "Rick Erickson",
+   "license": "CC BY-SA 4.0",
+   "slot": "S3_vehicle",
+   "width": 1920,
+   "height": 1080,
+   "duration": 10.36734693877551
+  },
+  {
+   "source": "wikimedia",
+   "source_id": "59948165",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Self_driving_cars_-_EU2016NL.webm",
+   "creator": "EU2016NL",
+   "license": "CC BY 3.0",
+   "slot": "S3_vehicle",
+   "width": 1920,
+   "height": 1080,
+   "duration": 120.05
+  },
+  {
+   "source": "wikimedia",
+   "source_id": "59817682",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Travis_Kalanick_on_why_we_need_self-driving_cars.webm",
+   "creator": "World Economic Forum",
+   "license": "CC BY 3.0",
+   "slot": "S3_vehicle",
+   "width": 1280,
+   "height": 720,
+   "duration": 51.419000000000004
+  },
+  {
+   "source": "wikimedia",
+   "source_id": "70102723",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Our_City-_Flipped_Smart_Car_Beat_by_Chased_Punks,_Vancouver_2011_Riot_Fight.webm",
+   "creator": "TheDigitalLearner",
+   "license": "CC BY 3.0",
+   "slot": "S3_vehicle",
+   "width": 1280,
+   "height": 720,
+   "duration": 74.794
+  },
+  {
+   "source": "wikimedia",
+   "source_id": "111352030",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Voice_Controlled_Robot_Car.webm",
+   "creator": "AnasBHX",
+   "license": "CC BY-SA 4.0",
+   "slot": "S3_vehicle",
+   "width": 1280,
+   "height": 720,
+   "duration": 54.173
+  },
+  {
+   "source": "wikimedia",
+   "source_id": "150260270",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Autoscooter_(bumper_cars)_-_P%C3%BCtzchens_Markt_2016.webm",
+   "creator": "HendrixHammer",
+   "license": "CC BY-SA 4.0",
+   "slot": "S3_vehicle",
+   "width": 1920,
+   "height": 1080,
+   "duration": 74.68
+  },
+  {
+   "source": "archive_org",
+   "source_id": "this-guy-moaned-at-least-this-loud-has-bsod",
+   "source_url": "https://archive.org/details/this-guy-moaned-at-least-this-loud-has-bsod",
+   "creator": "to your computer Archive",
+   "license": "Public Domain / CC (archive.org \u2014 verify per item)",
+   "slot": "S3_vision",
+   "width": 1920,
+   "height": 1080,
+   "duration": 10.3
+  },
+  {
+   "source": "archive_org",
+   "source_id": "world-economic-forum_202303",
+   "source_url": "https://archive.org/details/world-economic-forum_202303",
+   "creator": "",
+   "license": "Public Domain / CC (archive.org \u2014 verify per item)",
+   "slot": "S3_chip",
+   "width": 1280,
+   "height": 720,
+   "duration": 123.09
+  },
+  {
+   "source": "archive_org",
+   "source_id": "implanted-microchip-klau-video-indirelim.com",
+   "source_url": "https://archive.org/details/implanted-microchip-klau-video-indirelim.com",
+   "creator": "",
+   "license": "Public Domain / CC (archive.org \u2014 verify per item)",
+   "slot": "S3_chip",
+   "width": 1280,
+   "height": 720,
+   "duration": 145.12
+  },
+  {
+   "source": "wikimedia",
+   "source_id": "70746837",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Zoom_Into_a_Microchip.webm",
+   "creator": "NISENet",
+   "license": "CC BY 3.0",
+   "slot": "S3_chip",
+   "width": 1920,
+   "height": 1080,
+   "duration": 220.012
+  },
+  {
+   "source": "wikimedia",
+   "source_id": "148189536",
+   "source_url": "https://commons.wikimedia.org/wiki/File:AMD_K5_CPU_Delid_%E2%80%93_Exposing_the_Integrated_Circuit_within.webm",
+   "creator": "EvilmonkeyzDesignz",
+   "license": "CC BY 3.0",
+   "slot": "S3_chip",
+   "width": 1920,
+   "height": 1080,
+   "duration": 690.833
+  },
+  {
+   "source": "wikimedia",
+   "source_id": "66815569",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Ouderen_maken_chips_bij_NXP.webm",
+   "creator": "RN7",
+   "license": "CC BY 3.0",
+   "slot": "S3_chip",
+   "width": 1920,
+   "height": 1080,
+   "duration": 30.258
+  },
+  {
+   "source": "wikimedia",
+   "source_id": "146917357",
+   "source_url": "https://commons.wikimedia.org/wiki/File:The_future_of_computer_chips_is_being_made_in_Albany,_NY.webm",
+   "creator": "IBM Research",
+   "license": "CC BY 3.0",
+   "slot": "S3_chip",
+   "width": 3840,
+   "height": 2160,
+   "duration": 501.901
+  },
+  {
+   "source": "wikimedia",
+   "source_id": "116260860",
+   "source_url": "https://commons.wikimedia.org/wiki/File:So_werden_Mikrochips_hergestellt.webm",
+   "creator": "ZDF/TerraXpress/GO!Film/Florian Fiedler/Nathan Niedermeier/Jochen Schmidt",
+   "license": "CC BY 4.0",
+   "slot": "S3_chip",
+   "width": 1920,
+   "height": 1080,
+   "duration": 79.461
+  },
+  {
+   "source": "wikimedia",
+   "source_id": "199585094",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Star-forming_region_IC_348_(NIRCam_image)_(weic2619a).webm",
+   "creator": "ESA/Webb, NASA, CSA, K. Luhman, C. Alves De Oliveira, M. Zamani (ESA/Webb)",
+   "license": "CC BY 4.0",
+   "slot": "S3_chip",
+   "width": 3840,
+   "height": 2160,
+   "duration": 99.57000000000001
+  },
+  {
+   "source": "wikimedia",
+   "source_id": "158945021",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Euclid%27s_first_images-_spiral_galaxy_IC_342_ESA484309.webm",
+   "creator": "European Space Agency",
+   "license": "CC BY-SA 3.0 igo",
+   "slot": "S3_chip",
+   "width": 3840,
+   "height": 2160,
+   "duration": 34.781
+  },
+  {
+   "source": "wikimedia",
+   "source_id": "146218248",
+   "source_url": "https://commons.wikimedia.org/wiki/File:How_a_Computer_Works_-_from_silicon_to_apps.webm",
+   "creator": "Improbable Matter",
+   "license": "CC BY 3.0",
+   "slot": "S3_chip",
+   "width": 1920,
+   "height": 1080,
+   "duration": 2552.041
+  },
+  {
+   "source": "nasa",
+   "source_id": "ksc_101005_bacteria",
+   "source_url": "https://images.nasa.gov/details/ksc_101005_bacteria",
+   "creator": "NASA or National Aeronautics and Space Administration",
+   "license": "NASA Media Usage Guidelines (public domain with caveats)",
+   "slot": "S3_chip",
+   "width": 0,
+   "height": 0,
+   "duration": 0.0
+  },
+  {
+   "source": "nasa",
+   "source_id": "JPL-20240311-CLIPPRf-0001-NASA_Unveils_Design_for_Message_Heading_to_Jupiters_Moon_Europa",
+   "source_url": "https://images.nasa.gov/details/JPL-20240311-CLIPPRf-0001-NASA%20Unveils%20Design%20for%20Message%20Heading%20to%20Jupiters%20Moon%20Europa",
+   "creator": "JPL",
+   "license": "NASA Media Usage Guidelines (public domain with caveats)",
+   "slot": "S3_chip",
+   "width": 0,
+   "height": 0,
+   "duration": 0.0
+  },
+  {
+   "source": "archive_org",
+   "source_id": "laser-soldering-machine-in-chennai-for-precision-and-high-quality-soldering",
+   "source_url": "https://archive.org/details/laser-soldering-machine-in-chennai-for-precision-and-high-quality-soldering",
+   "creator": "",
+   "license": "Public Domain / CC (archive.org \u2014 verify per item)",
+   "slot": "S5_build",
+   "width": 1920,
+   "height": 1080,
+   "duration": 10.69
+  },
+  {
+   "source": "archive_org",
+   "source_id": "spnoled",
+   "source_url": "https://archive.org/details/spnoled",
+   "creator": "",
+   "license": "Public Domain / CC (archive.org \u2014 verify per item)",
+   "slot": "S5_build",
+   "width": 3840,
+   "height": 2160,
+   "duration": 19.22
+  },
+  {
+   "source": "archive_org",
+   "source_id": "desktop-2024.11.29-22.40.35.04",
+   "source_url": "https://archive.org/details/desktop-2024.11.29-22.40.35.04",
+   "creator": "",
+   "license": "Public Domain / CC (archive.org \u2014 verify per item)",
+   "slot": "S5_build",
+   "width": 2304,
+   "height": 1440,
+   "duration": 12.33
+  },
+  {
+   "source": "archive_org",
+   "source_id": "VID20180106182016",
+   "source_url": "https://archive.org/details/VID20180106182016",
+   "creator": "Robert J. Tomsons",
+   "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+   "slot": "S5_build",
+   "width": 1920,
+   "height": 1088,
+   "duration": 54.0
+  },
+  {
+   "source": "archive_org",
+   "source_id": "capture_20180218_1831",
+   "source_url": "https://archive.org/details/capture_20180218_1831",
+   "creator": "",
+   "license": "Public Domain / CC (archive.org \u2014 verify per item)",
+   "slot": "S5_build",
+   "width": 1600,
+   "height": 900,
+   "duration": 32.84
+  },
+  {
+   "source": "archive_org",
+   "source_id": "serial-buttons-test",
+   "source_url": "https://archive.org/details/serial-buttons-test",
+   "creator": "Mat\u00edas S. \u00c1valos",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "slot": "S5_build",
+   "width": 1920,
+   "height": 1080,
+   "duration": 38.17
+  },
+  {
+   "source": "wikimedia",
+   "source_id": "113384212",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Gas_sensor_with_Arduino.webm",
+   "creator": "Giacomo Alessandroni",
+   "license": "CC BY-SA 4.0",
+   "slot": "S5_build",
+   "width": 1920,
+   "height": 1080,
+   "duration": 7.322
+  },
+  {
+   "source": "wikimedia",
+   "source_id": "136437663",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Parking-Sensor-with-Arduino.webm",
+   "creator": "Giacomo Alessandroni",
+   "license": "CC BY-SA 4.0",
+   "slot": "S5_build",
+   "width": 1920,
+   "height": 1080,
+   "duration": 39.538000000000004
+  },
+  {
+   "source": "wikimedia",
+   "source_id": "113386725",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Hand-made_robotic_arm_with_Arduino.webm",
+   "creator": "Giacomo Alessandroni",
+   "license": "CC BY-SA 4.0",
+   "slot": "S5_build",
+   "width": 1920,
+   "height": 1080,
+   "duration": 22.386
+  },
+  {
+   "source": "wikimedia",
+   "source_id": "118502303",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Gestione_di_un_telepass_con_Arduino.webm",
+   "creator": "Giacomo Candiotti",
+   "license": "CC BY-SA 4.0",
+   "slot": "S5_build",
+   "width": 1920,
+   "height": 1080,
+   "duration": 26.824
+  },
+  {
+   "source": "wikimedia",
+   "source_id": "139394719",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Arduino_RFID_lock.webm",
+   "creator": "LKorhonen",
+   "license": "CC BY-SA 4.0",
+   "slot": "S5_build",
+   "width": 3840,
+   "height": 2160,
+   "duration": 28.37
+  },
+  {
+   "source": "wikimedia",
+   "source_id": "77729770",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Arduino_semaforo.ogv",
+   "creator": "Matteog2002",
+   "license": "CC BY-SA 4.0",
+   "slot": "S5_build",
+   "width": 1920,
+   "height": 1080,
+   "duration": 15.866666666666667
+  },
+  {
+   "source": "wikimedia",
+   "source_id": "119399766",
+   "source_url": "https://commons.wikimedia.org/wiki/File:H-bridge_with_Arduino.webm",
+   "creator": "Giacomo Alessandroni",
+   "license": "CC BY-SA 4.0",
+   "slot": "S5_build",
+   "width": 1920,
+   "height": 1080,
+   "duration": 15.069
+  },
+  {
+   "source": "wikimedia",
+   "source_id": "155623675",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Arduino,_say_hello.webm",
+   "creator": "Giacomo Alessandroni",
+   "license": "CC BY-SA 4.0",
+   "slot": "S5_build",
+   "width": 1920,
+   "height": 1080,
+   "duration": 5.573
+  },
+  {
+   "source": "archive_org",
+   "source_id": "klaskycsupoprototype.mp4",
+   "source_url": "https://archive.org/details/klaskycsupoprototype.mp4",
+   "creator": "Klasky Csupo Inc.",
+   "license": "Public Domain / CC (archive.org \u2014 verify per item)",
+   "slot": "S5_build",
+   "width": 1440,
+   "height": 1080,
+   "duration": 6.0
+  },
+  {
+   "source": "nasa",
+   "source_id": "ksc_092204_desertrats",
+   "source_url": "https://images.nasa.gov/details/ksc_092204_desertrats",
+   "creator": "NASA or National Aeronautics and Space Administration",
+   "license": "NASA Media Usage Guidelines (public domain with caveats)",
+   "slot": "S5_build",
+   "width": 0,
+   "height": 0,
+   "duration": 0.0
+  },
+  {
+   "source": "nasa",
+   "source_id": "JPL-20240508-EELSf-0002-Testing_Out_JPLs_New_Snake_Robot",
+   "source_url": "https://images.nasa.gov/details/JPL-20240508-EELSf-0002-Testing%20Out%20JPLs%20New%20Snake%20Robot",
+   "creator": "JPL",
+   "license": "NASA Media Usage Guidelines (public domain with caveats)",
+   "slot": "S5_build",
+   "width": 0,
+   "height": 0,
+   "duration": 0.0
+  },
+  {
+   "source": "nasa",
+   "source_id": "Underwater_Robots_for_Space_Exploration_-_videographer_of_the_year",
+   "source_url": "https://images.nasa.gov/details/Underwater%20Robots%20for%20Space%20Exploration%20-%20videographer%20of%20the%20year",
+   "creator": "Josh Krohn",
+   "license": "NASA Media Usage Guidelines (public domain with caveats)",
+   "slot": "S5_build",
+   "width": 0,
+   "height": 0,
+   "duration": 0.0
+  },
+  {
+   "source": "nasa",
+   "source_id": "JPL-20241119-TECHf-0001-Underwater_Robots_for_Space_Exploration",
+   "source_url": "https://images.nasa.gov/details/JPL-20241119-TECHf-0001-Underwater_Robots_for_Space_Exploration",
+   "creator": "NASA's Jet Propulsion Laboratory",
+   "license": "NASA Media Usage Guidelines (public domain with caveats)",
+   "slot": "S5_build",
+   "width": 0,
+   "height": 0,
+   "duration": 0.0
+  },
+  {
+   "source": "nasa",
+   "source_id": "JPL-20240508-EELSf-0001-EELS_Media_Reel",
+   "source_url": "https://images.nasa.gov/details/JPL-20240508-EELSf-0001-EELS%20Media%20Reel",
+   "creator": "JPL",
+   "license": "NASA Media Usage Guidelines (public domain with caveats)",
+   "slot": "S5_build",
+   "width": 0,
+   "height": 0,
+   "duration": 0.0
+  },
+  {
+   "source": "nasa",
+   "source_id": "JPL-20221117-MSRf-0001-MSR_Animation_Trailer",
+   "source_url": "https://images.nasa.gov/details/JPL-20221117-MSRf-0001-MSR%20Animation%20Trailer",
+   "creator": "JPL",
+   "license": "NASA Media Usage Guidelines (public domain with caveats)",
+   "slot": "S5_build",
+   "width": 0,
+   "height": 0,
+   "duration": 0.0
+  },
+  {
+   "source": "nasa",
+   "source_id": "JPL-20211210-MSRf-0001-Testing_Mars_Sample_Return",
+   "source_url": "https://images.nasa.gov/details/JPL-20211210-MSRf-0001-Testing_Mars_Sample_Return",
+   "creator": "NASA/JPL-Caltech",
+   "license": "NASA Media Usage Guidelines (public domain with caveats)",
+   "slot": "S5_build",
+   "width": 0,
+   "height": 0,
+   "duration": 0.0
+  },
+  {
+   "source": "archive_org",
+   "source_id": "wto-video-ad-5-1920x-1080",
+   "source_url": "https://archive.org/details/wto-video-ad-5-1920x-1080",
+   "creator": "",
+   "license": "Public Domain / CC (archive.org \u2014 verify per item)",
+   "slot": "S5_build",
+   "width": 1920,
+   "height": 1080,
+   "duration": 26.7
+  },
+  {
+   "source": "archive_org",
+   "source_id": "robotic-summer-camp-2026-vlog-showcase",
+   "source_url": "https://archive.org/details/robotic-summer-camp-2026-vlog-showcase",
+   "creator": "",
+   "license": "Public Domain / CC (archive.org \u2014 verify per item)",
+   "slot": "S5_build",
+   "width": 3840,
+   "height": 2160,
+   "duration": 52.5
+  },
+  {
+   "source": "wikimedia",
+   "source_id": "177421357",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Example_JWB_screen_recording.webm",
+   "creator": "EF5",
+   "license": "GPLv2",
+   "slot": "S5_code",
+   "width": 1852,
+   "height": 908,
+   "duration": 46.536
+  },
+  {
+   "source": "wikimedia",
+   "source_id": "52273748",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Stealing_some_of_Wikimedia%27s_Principles_to_Democratize_Programming.webm",
+   "creator": "Berkeley Institute for Data Science (BIDS)",
+   "license": "CC BY 3.0",
+   "slot": "S5_code",
+   "width": 1920,
+   "height": 1080,
+   "duration": 3281.656
+  },
+  {
+   "source": "wikimedia",
+   "source_id": "163014620",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Firefox_136_on_Fedora_41,_browsing_the_English_Wikipedia_site.webm",
+   "creator": "Paowee",
+   "license": "CC BY-SA 4.0",
+   "slot": "S5_code",
+   "width": 1920,
+   "height": 1080,
+   "duration": 46.856
+  },
+  {
+   "source": "wikimedia",
+   "source_id": "17504222",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Plasma_Active_Qt_components_tablet.ogv",
+   "creator": "Marco Martin",
+   "license": "CC BY-SA 2.0",
+   "slot": "S5_code",
+   "width": 1280,
+   "height": 720,
+   "duration": 127.63333333333334
+  },
+  {
+   "source": "wikimedia",
+   "source_id": "202206160",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Incubator_app_walkthrough_(English).webm",
+   "creator": "HakanIST",
+   "license": "CC BY-SA 4.0",
+   "slot": "S5_code",
+   "width": 1920,
+   "height": 1080,
+   "duration": 103.43900000000001
+  }
+ ]
+}

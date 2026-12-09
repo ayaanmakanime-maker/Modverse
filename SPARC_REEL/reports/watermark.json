@@ -1,0 +1,20 @@
+{
+ "left": 44,
+ "top": 212,
+ "width": 176,
+ "height": 130,
+ "plate_box": [
+  50,
+  218,
+  164,
+  118
+ ],
+ "logo_box": [
+  64,
+  232,
+  136,
+  90
+ ],
+ "logo_width_pct_of_frame": 12.6,
+ "plate_width_pct_of_frame": 15.2
+}

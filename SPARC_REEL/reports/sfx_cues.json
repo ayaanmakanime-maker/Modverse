@@ -1,0 +1,1146 @@
+[
+ {
+  "t": 0.0,
+  "sound": "impact",
+  "kw": {
+   "sub_hz": [
+    60,
+    32
+   ],
+   "bright": 0.4,
+   "verb": 0.35,
+   "seed": 1
+  },
+  "gain_db": -8,
+  "align": "start",
+  "note": "cold open sub hit"
+ },
+ {
+  "t": 0.05,
+  "sound": "data_stream",
+  "kw": {
+   "dur": 1.6,
+   "f_lo": 600,
+   "f_hi": 2400,
+   "rate": 18,
+   "seed": 2
+  },
+  "gain_db": -20,
+  "align": "start",
+  "note": "current along the PCB traces"
+ },
+ {
+  "t": 0.3,
+  "sound": "swish",
+  "kw": {
+   "seed": 3
+  },
+  "gain_db": -16,
+  "align": "start",
+  "note": "headline rise"
+ },
+ {
+  "t": 1.733,
+  "sound": "riser",
+  "kw": {
+   "dur": 0.8,
+   "seed": 4
+  },
+  "gain_db": -14,
+  "align": "end",
+  "note": "into match cut"
+ },
+ {
+  "t": 1.733,
+  "sound": "whoosh",
+  "kw": {
+   "dur": 0.6,
+   "seed": 5
+  },
+  "gain_db": -12,
+  "align": "start",
+  "note": "match cut PCB -> sensor"
+ },
+ {
+  "t": 1.833,
+  "sound": "zap",
+  "kw": {
+   "dur": 0.25,
+   "seed": 6
+  },
+  "gain_db": -20,
+  "align": "start",
+  "note": ""
+ },
+ {
+  "t": 3.45,
+  "sound": "steps",
+  "kw": {
+   "n": 4,
+   "interval": 0.48,
+   "seed": 7,
+   "p0": -0.5,
+   "p1": -0.1
+  },
+  "gain_db": -18,
+  "align": "start",
+  "note": "person walks in"
+ },
+ {
+  "t": 4.033,
+  "sound": "beep",
+  "kw": {
+   "f": 1975,
+   "dur": 0.07,
+   "n_beeps": 2,
+   "gap": 0.05,
+   "pan_pos": -0.35
+  },
+  "gain_db": -14,
+  "align": "start",
+  "note": "motion sensor detects"
+ },
+ {
+  "t": 4.033,
+  "sound": "ping",
+  "kw": {
+   "f": 1975,
+   "pan_pos": -0.35
+  },
+  "gain_db": -20,
+  "align": "start",
+  "note": ""
+ },
+ {
+  "t": 4.133,
+  "sound": "data_stream",
+  "kw": {
+   "dur": 1.0,
+   "f_lo": 900,
+   "f_hi": 2800,
+   "rate": 30,
+   "pan0": -0.4,
+   "pan1": 0.4,
+   "seed": 8
+  },
+  "gain_db": -16,
+  "align": "start",
+  "note": "signal sensor->controller->lights"
+ },
+ {
+  "t": 5.103,
+  "sound": "relay",
+  "kw": {
+   "seed": 9
+  },
+  "gain_db": -10,
+  "align": "start",
+  "note": "lights switch on"
+ },
+ {
+  "t": 5.133,
+  "sound": "hum",
+  "kw": {
+   "dur": 2.0,
+   "mode": "on"
+  },
+  "gain_db": -22,
+  "align": "start",
+  "note": "lights power up"
+ },
+ {
+  "t": 5.133,
+  "sound": "shimmer",
+  "kw": {
+   "dur": 1.6,
+   "root_hz": 1174.7,
+   "seed": 10
+  },
+  "gain_db": -22,
+  "align": "start",
+  "note": ""
+ },
+ {
+  "t": 6.433,
+  "sound": "click",
+  "kw": {
+   "seed": 11
+  },
+  "gain_db": -16,
+  "align": "start",
+  "note": "thermostat engages"
+ },
+ {
+  "t": 6.783,
+  "sound": "beep",
+  "kw": {
+   "f": 2637,
+   "dur": 0.04,
+   "pan_pos": 0.35
+  },
+  "gain_db": -22,
+  "align": "start",
+  "note": "26 -> 22"
+ },
+ {
+  "t": 7.046,
+  "sound": "beep",
+  "kw": {
+   "f": 2517,
+   "dur": 0.04,
+   "pan_pos": 0.35
+  },
+  "gain_db": -22,
+  "align": "start",
+  "note": "26 -> 22"
+ },
+ {
+  "t": 7.308,
+  "sound": "beep",
+  "kw": {
+   "f": 2397,
+   "dur": 0.04,
+   "pan_pos": 0.35
+  },
+  "gain_db": -22,
+  "align": "start",
+  "note": "26 -> 22"
+ },
+ {
+  "t": 7.571,
+  "sound": "beep",
+  "kw": {
+   "f": 2277,
+   "dur": 0.04,
+   "pan_pos": 0.35
+  },
+  "gain_db": -22,
+  "align": "start",
+  "note": "26 -> 22"
+ },
+ {
+  "t": 7.933,
+  "sound": "chime",
+  "kw": {
+   "notes": [
+    1174.7,
+    1760.0
+   ],
+   "pan_pos": 0.3,
+   "seed": 12
+  },
+  "gain_db": -18,
+  "align": "start",
+  "note": "comfort reached"
+ },
+ {
+  "t": 8.633,
+  "sound": "steps",
+  "kw": {
+   "n": 3,
+   "interval": 0.4,
+   "seed": 13,
+   "p0": -0.1,
+   "p1": -0.5
+  },
+  "gain_db": -19,
+  "align": "start",
+  "note": "person leaves"
+ },
+ {
+  "t": 10.27,
+  "sound": "relay",
+  "kw": {
+   "seed": 14
+  },
+  "gain_db": -11,
+  "align": "start",
+  "note": "everything switches off"
+ },
+ {
+  "t": 10.3,
+  "sound": "hum",
+  "kw": {
+   "dur": 0.9,
+   "mode": "off"
+  },
+  "gain_db": -20,
+  "align": "start",
+  "note": ""
+ },
+ {
+  "t": 10.892,
+  "sound": "whoosh",
+  "kw": {
+   "dur": 0.7,
+   "seed": 15
+  },
+  "gain_db": -11,
+  "align": "start",
+  "note": "cut to chip"
+ },
+ {
+  "t": 12.033,
+  "sound": "zap",
+  "kw": {
+   "dur": 0.4,
+   "seed": 16
+  },
+  "gain_db": -15,
+  "align": "start",
+  "note": "processor wakes"
+ },
+ {
+  "t": 12.133,
+  "sound": "data_stream",
+  "kw": {
+   "dur": 0.7,
+   "seed": 17
+  },
+  "gain_db": -19,
+  "align": "start",
+  "note": ""
+ },
+ {
+  "t": 12.867,
+  "sound": "swish",
+  "kw": {
+   "seed": 18
+  },
+  "gain_db": -13,
+  "align": "start",
+  "note": "cut to factory"
+ },
+ {
+  "t": 13.117,
+  "sound": "servo",
+  "kw": {
+   "dur": 0.45,
+   "f0": 150,
+   "f1": 240,
+   "seed": 19,
+   "pan_pos": -0.4
+  },
+  "gain_db": -17,
+  "align": "start",
+  "note": "pick-and-place arms"
+ },
+ {
+  "t": 13.717,
+  "sound": "servo",
+  "kw": {
+   "dur": 0.45,
+   "f0": 175,
+   "f1": 265,
+   "seed": 20,
+   "pan_pos": 0.4
+  },
+  "gain_db": -17,
+  "align": "start",
+  "note": "pick-and-place arms"
+ },
+ {
+  "t": 14.317,
+  "sound": "servo",
+  "kw": {
+   "dur": 0.45,
+   "f0": 200,
+   "f1": 290,
+   "seed": 21,
+   "pan_pos": 0
+  },
+  "gain_db": -17,
+  "align": "start",
+  "note": "pick-and-place arms"
+ },
+ {
+  "t": 14.8,
+  "sound": "whoosh",
+  "kw": {
+   "dur": 0.8,
+   "f0": 200,
+   "f1": 1800,
+   "f2": 300,
+   "seed": 22
+  },
+  "gain_db": -10,
+  "align": "start",
+  "note": "vehicle pass"
+ },
+ {
+  "t": 15.05,
+  "sound": "ping",
+  "kw": {
+   "f": 1320
+  },
+  "gain_db": -18,
+  "align": "start",
+  "note": "lidar"
+ },
+ {
+  "t": 15.7,
+  "sound": "ping",
+  "kw": {
+   "f": 1320,
+   "pan_pos": 0.3
+  },
+  "gain_db": -21,
+  "align": "start",
+  "note": ""
+ },
+ {
+  "t": 16.033,
+  "sound": "servo",
+  "kw": {
+   "dur": 0.7,
+   "f0": 140,
+   "f1": 300,
+   "seed": 23
+  },
+  "gain_db": -13,
+  "align": "start",
+  "note": "hero arm move"
+ },
+ {
+  "t": 16.783,
+  "sound": "clunk",
+  "kw": {
+   "seed": 24
+  },
+  "gain_db": -15,
+  "align": "start",
+  "note": "gripper closes"
+ },
+ {
+  "t": 17.3,
+  "sound": "beep",
+  "kw": {
+   "f": 1760,
+   "dur": 0.06
+  },
+  "gain_db": -16,
+  "align": "start",
+  "note": "DETECT."
+ },
+ {
+  "t": 17.3,
+  "sound": "swish",
+  "kw": {
+   "seed": 25
+  },
+  "gain_db": -15,
+  "align": "start",
+  "note": ""
+ },
+ {
+  "t": 17.767,
+  "sound": "data_stream",
+  "kw": {
+   "dur": 0.35,
+   "rate": 50,
+   "seed": 26
+  },
+  "gain_db": -17,
+  "align": "start",
+  "note": "DECIDE."
+ },
+ {
+  "t": 17.767,
+  "sound": "swish",
+  "kw": {
+   "seed": 27,
+   "direction": -1
+  },
+  "gain_db": -15,
+  "align": "start",
+  "note": ""
+ },
+ {
+  "t": 18.4,
+  "sound": "impact",
+  "kw": {
+   "sub_hz": [
+    80,
+    38
+   ],
+   "seed": 28
+  },
+  "gain_db": -7,
+  "align": "start",
+  "note": "EXECUTE. flash"
+ },
+ {
+  "t": 18.4,
+  "sound": "clunk",
+  "kw": {
+   "seed": 29
+  },
+  "gain_db": -14,
+  "align": "start",
+  "note": ""
+ },
+ {
+  "t": 18.7,
+  "sound": "suck",
+  "kw": {
+   "dur": 0.6,
+   "seed": 30
+  },
+  "gain_db": -14,
+  "align": "end",
+  "note": "into the brain"
+ },
+ {
+  "t": 18.7,
+  "sound": "ticks",
+  "kw": {
+   "n": 22,
+   "dur": 1.2,
+   "seed": 31
+  },
+  "gain_db": -18,
+  "align": "start",
+  "note": "neurons fire"
+ },
+ {
+  "t": 20.2,
+  "sound": "zap",
+  "kw": {
+   "dur": 0.3,
+   "seed": 32
+  },
+  "gain_db": -16,
+  "align": "start",
+  "note": "chip appears"
+ },
+ {
+  "t": 20.2,
+  "sound": "pop",
+  "kw": {
+   "pitch": 880
+  },
+  "gain_db": -16,
+  "align": "start",
+  "note": ""
+ },
+ {
+  "t": 21.867,
+  "sound": "whoosh",
+  "kw": {
+   "dur": 1.4,
+   "f0": 300,
+   "f1": 3200,
+   "f2": 900,
+   "peak": 0.5,
+   "width": 0.9,
+   "seed": 33
+  },
+  "gain_db": -12,
+  "align": "start",
+  "note": "infinity trail draws"
+ },
+ {
+  "t": 22.067,
+  "sound": "data_stream",
+  "kw": {
+   "dur": 1.1,
+   "f_lo": 800,
+   "f_hi": 3200,
+   "rate": 26,
+   "seed": 34
+  },
+  "gain_db": -20,
+  "align": "start",
+  "note": ""
+ },
+ {
+  "t": 23.333,
+  "sound": "riser",
+  "kw": {
+   "dur": 1.1,
+   "seed": 35
+  },
+  "gain_db": -11,
+  "align": "end",
+  "note": "into logo reveal"
+ },
+ {
+  "t": 23.333,
+  "sound": "impact",
+  "kw": {
+   "sub_hz": [
+    70,
+    34
+   ],
+   "seed": 36,
+   "verb": 0.38
+  },
+  "gain_db": -6,
+  "align": "start",
+  "note": "LOGO REVEAL"
+ },
+ {
+  "t": 23.333,
+  "sound": "shimmer",
+  "kw": {
+   "dur": 2.4,
+   "seed": 37
+  },
+  "gain_db": -14,
+  "align": "start",
+  "note": ""
+ },
+ {
+  "t": 24.267,
+  "sound": "swish",
+  "kw": {
+   "seed": 38
+  },
+  "gain_db": -18,
+  "align": "start",
+  "note": "name line"
+ },
+ {
+  "t": 27.0,
+  "sound": "toggle",
+  "kw": {
+   "seed": 39
+  },
+  "gain_db": -16,
+  "align": "start",
+  "note": "NMIMS | MPSTME"
+ },
+ {
+  "t": 28.967,
+  "sound": "whoosh",
+  "kw": {
+   "dur": 0.7,
+   "seed": 40
+  },
+  "gain_db": -12,
+  "align": "start",
+  "note": "EXPLORE. / cut to lab"
+ },
+ {
+  "t": 29.267,
+  "sound": "typing",
+  "kw": {
+   "dur": 1.8,
+   "seed": 41,
+   "pan_pos": -0.2
+  },
+  "gain_db": -21,
+  "align": "start",
+  "note": "laptop code"
+ },
+ {
+  "t": 32.033,
+  "sound": "swish",
+  "kw": {
+   "seed": 42
+  },
+  "gain_db": -16,
+  "align": "start",
+  "note": ""
+ },
+ {
+  "t": 34.467,
+  "sound": "pop",
+  "kw": {
+   "pitch": 740
+  },
+  "gain_db": -13,
+  "align": "start",
+  "note": "EXPERIMENT."
+ },
+ {
+  "t": 34.467,
+  "sound": "swish",
+  "kw": {
+   "seed": 43,
+   "direction": -1
+  },
+  "gain_db": -15,
+  "align": "start",
+  "note": ""
+ },
+ {
+  "t": 35.367,
+  "sound": "beep",
+  "kw": {
+   "f": 2093,
+   "dur": 0.05,
+   "n_beeps": 3,
+   "gap": 0.04
+  },
+  "gain_db": -20,
+  "align": "start",
+  "note": "AI camera boxes"
+ },
+ {
+  "t": 36.8,
+  "sound": "pop",
+  "kw": {
+   "pitch": 880
+  },
+  "gain_db": -13,
+  "align": "start",
+  "note": "AUTOMATE."
+ },
+ {
+  "t": 36.9,
+  "sound": "servo",
+  "kw": {
+   "dur": 0.5,
+   "seed": 44
+  },
+  "gain_db": -17,
+  "align": "start",
+  "note": "mini arm"
+ },
+ {
+  "t": 38.1,
+  "sound": "pop",
+  "kw": {
+   "pitch": 1046
+  },
+  "gain_db": -13,
+  "align": "start",
+  "note": "BUILD."
+ },
+ {
+  "t": 38.3,
+  "sound": "sizzle",
+  "kw": {
+   "dur": 1.5,
+   "seed": 45
+  },
+  "gain_db": -20,
+  "align": "start",
+  "note": "soldering"
+ },
+ {
+  "t": 39.667,
+  "sound": "whoosh",
+  "kw": {
+   "dur": 0.9,
+   "seed": 46
+  },
+  "gain_db": -14,
+  "align": "start",
+  "note": "pull-back to workshop"
+ },
+ {
+  "t": 42.233,
+  "sound": "chime",
+  "kw": {
+   "notes": [
+    1174.7,
+    1568.0
+   ],
+   "seed": 47
+  },
+  "gain_db": -19,
+  "align": "start",
+  "note": ""
+ },
+ {
+  "t": 44.467,
+  "sound": "whoosh",
+  "kw": {
+   "dur": 0.8,
+   "seed": 48
+  },
+  "gain_db": -11,
+  "align": "start",
+  "note": "WHAT DOES SPARC MEAN FOR YOU?"
+ },
+ {
+  "t": 44.567,
+  "sound": "swell",
+  "kw": {
+   "dur": 2.6,
+   "seed": 49
+  },
+  "gain_db": -14,
+  "align": "start",
+  "note": ""
+ },
+ {
+  "t": 47.667,
+  "sound": "pop",
+  "kw": {
+   "pitch": 587.3,
+   "pan_pos": -0.3
+  },
+  "gain_db": -14,
+  "align": "start",
+  "note": "benefit 1"
+ },
+ {
+  "t": 47.667,
+  "sound": "tick",
+  "kw": {
+   "pitch": 6000
+  },
+  "gain_db": -22,
+  "align": "start",
+  "note": ""
+ },
+ {
+  "t": 48.167,
+  "sound": "pop",
+  "kw": {
+   "pitch": 659.2219609720947,
+   "pan_pos": -0.3
+  },
+  "gain_db": -14,
+  "align": "start",
+  "note": "benefit 2"
+ },
+ {
+  "t": 48.167,
+  "sound": "tick",
+  "kw": {
+   "pitch": 6000
+  },
+  "gain_db": -22,
+  "align": "start",
+  "note": ""
+ },
+ {
+  "t": 50.133,
+  "sound": "pop",
+  "kw": {
+   "pitch": 739.951632603259,
+   "pan_pos": -0.3
+  },
+  "gain_db": -14,
+  "align": "start",
+  "note": "benefit 3"
+ },
+ {
+  "t": 50.133,
+  "sound": "tick",
+  "kw": {
+   "pitch": 6000
+  },
+  "gain_db": -22,
+  "align": "start",
+  "note": ""
+ },
+ {
+  "t": 51.633,
+  "sound": "pop",
+  "kw": {
+   "pitch": 830.5676251817188,
+   "pan_pos": -0.3
+  },
+  "gain_db": -14,
+  "align": "start",
+  "note": "benefit 4"
+ },
+ {
+  "t": 51.633,
+  "sound": "tick",
+  "kw": {
+   "pitch": 6000
+  },
+  "gain_db": -22,
+  "align": "start",
+  "note": ""
+ },
+ {
+  "t": 53.233,
+  "sound": "pop",
+  "kw": {
+   "pitch": 932.2806378209234,
+   "pan_pos": -0.3
+  },
+  "gain_db": -14,
+  "align": "start",
+  "note": "benefit 5"
+ },
+ {
+  "t": 53.233,
+  "sound": "tick",
+  "kw": {
+   "pitch": 6000
+  },
+  "gain_db": -22,
+  "align": "start",
+  "note": ""
+ },
+ {
+  "t": 54.667,
+  "sound": "pop",
+  "kw": {
+   "pitch": 1046.4496343276423,
+   "pan_pos": -0.3
+  },
+  "gain_db": -14,
+  "align": "start",
+  "note": "benefit 6"
+ },
+ {
+  "t": 54.667,
+  "sound": "tick",
+  "kw": {
+   "pitch": 6000
+  },
+  "gain_db": -22,
+  "align": "start",
+  "note": ""
+ },
+ {
+  "t": 56.767,
+  "sound": "swish",
+  "kw": {
+   "seed": 50
+  },
+  "gain_db": -15,
+  "align": "start",
+  "note": "persona: coder"
+ },
+ {
+  "t": 56.917,
+  "sound": "typing",
+  "kw": {
+   "dur": 1.4,
+   "seed": 51
+  },
+  "gain_db": -20,
+  "align": "start",
+  "note": ""
+ },
+ {
+  "t": 58.833,
+  "sound": "swish",
+  "kw": {
+   "seed": 52,
+   "direction": -1
+  },
+  "gain_db": -15,
+  "align": "start",
+  "note": "persona: engineer"
+ },
+ {
+  "t": 58.983,
+  "sound": "servo",
+  "kw": {
+   "dur": 0.55,
+   "seed": 53
+  },
+  "gain_db": -17,
+  "align": "start",
+  "note": ""
+ },
+ {
+  "t": 60.2,
+  "sound": "swish",
+  "kw": {
+   "seed": 54
+  },
+  "gain_db": -15,
+  "align": "start",
+  "note": "persona: curious"
+ },
+ {
+  "t": 60.4,
+  "sound": "zap",
+  "kw": {
+   "dur": 0.3,
+   "seed": 55
+  },
+  "gain_db": -21,
+  "align": "start",
+  "note": "sparks"
+ },
+ {
+  "t": 61.833,
+  "sound": "shimmer",
+  "kw": {
+   "dur": 2.2,
+   "root_hz": 880.0,
+   "seed": 56
+  },
+  "gain_db": -15,
+  "align": "start",
+  "note": "THERE'S A PLACE FOR YOU"
+ },
+ {
+  "t": 61.833,
+  "sound": "swell",
+  "kw": {
+   "dur": 2.2,
+   "root_hz": 87.31,
+   "seed": 57
+  },
+  "gain_db": -16,
+  "align": "start",
+  "note": ""
+ },
+ {
+  "t": 63.567,
+  "sound": "whoosh",
+  "kw": {
+   "dur": 0.8,
+   "seed": 58
+  },
+  "gain_db": -12,
+  "align": "start",
+  "note": "THE FUTURE ISN'T..."
+ },
+ {
+  "t": 66.533,
+  "sound": "riser",
+  "kw": {
+   "dur": 1.2,
+   "seed": 59
+  },
+  "gain_db": -12,
+  "align": "end",
+  "note": ""
+ },
+ {
+  "t": 66.533,
+  "sound": "impact",
+  "kw": {
+   "sub_hz": [
+    74,
+    36
+   ],
+   "seed": 60
+  },
+  "gain_db": -8,
+  "align": "start",
+  "note": "WE CREATE. flash"
+ },
+ {
+  "t": 67.8,
+  "sound": "suck",
+  "kw": {
+   "dur": 0.7,
+   "seed": 61
+  },
+  "gain_db": -14,
+  "align": "end",
+  "note": ""
+ },
+ {
+  "t": 67.8,
+  "sound": "impact",
+  "kw": {
+   "sub_hz": [
+    66,
+    32
+   ],
+   "seed": 62,
+   "verb": 0.4
+  },
+  "gain_db": -5,
+  "align": "start",
+  "note": "FINAL LOGO DROP"
+ },
+ {
+  "t": 67.8,
+  "sound": "shimmer",
+  "kw": {
+   "dur": 2.6,
+   "seed": 63
+  },
+  "gain_db": -13,
+  "align": "start",
+  "note": ""
+ },
+ {
+  "t": 68.8,
+  "sound": "pop",
+  "kw": {
+   "pitch": 587.3,
+   "pan_pos": -0.3
+  },
+  "gain_db": -12,
+  "align": "start",
+  "note": "s7_innovate"
+ },
+ {
+  "t": 68.8,
+  "sound": "swish",
+  "kw": {
+   "seed": 64
+  },
+  "gain_db": -19,
+  "align": "start",
+  "note": ""
+ },
+ {
+  "t": 69.667,
+  "sound": "pop",
+  "kw": {
+   "pitch": 740.0,
+   "pan_pos": 0
+  },
+  "gain_db": -12,
+  "align": "start",
+  "note": "s7_automate"
+ },
+ {
+  "t": 69.667,
+  "sound": "swish",
+  "kw": {
+   "seed": 65
+  },
+  "gain_db": -19,
+  "align": "start",
+  "note": ""
+ },
+ {
+  "t": 70.567,
+  "sound": "pop",
+  "kw": {
+   "pitch": 880.0,
+   "pan_pos": 0.3
+  },
+  "gain_db": -12,
+  "align": "start",
+  "note": "s7_elevate"
+ },
+ {
+  "t": 70.567,
+  "sound": "swish",
+  "kw": {
+   "seed": 66
+  },
+  "gain_db": -19,
+  "align": "start",
+  "note": ""
+ },
+ {
+  "t": 71.4,
+  "sound": "impact",
+  "kw": {
+   "sub_hz": [
+    58,
+    30
+   ],
+   "seed": 67,
+   "verb": 0.5
+  },
+  "gain_db": -5,
+  "align": "start",
+  "note": "BE PART OF WHAT'S NEXT. final impact"
+ },
+ {
+  "t": 71.4,
+  "sound": "shimmer",
+  "kw": {
+   "dur": 3.2,
+   "root_hz": 698.5,
+   "seed": 68
+  },
+  "gain_db": -16,
+  "align": "start",
+  "note": ""
+ }
+]

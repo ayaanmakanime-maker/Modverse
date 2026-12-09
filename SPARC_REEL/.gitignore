@@ -1,0 +1,20 @@
+# third-party repositories are cloned by run_pipeline.sh stage 01 (pinned commits), never vendored
+repositories/
+# toolchains and caches (recreated by the pipeline)
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+cache/
+project_files/remotion/out/
+project_files/remotion/.remotion/
+project_files/openfilm/.openfilm/
+project_files/openfilm/*.mp4
+voiceover/takes/
+assets/footage/raw/
+# regenerable intermediates (stage 10 / 11 / 06 recreate them)
+assets/music/stems/
+assets/music/SPARC_MUSIC_DUCKED.wav
+voiceover/auditions/
+project_files/openfilm/assets/picture.mp4
+project_files/openfilm/assets/mix.wav

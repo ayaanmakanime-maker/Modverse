@@ -1,0 +1,95 @@
+{
+  "source": "assets/branding/SPARC_LOGO_ORIGINAL.jpg",
+  "source_size": [
+    1320,
+    1179
+  ],
+  "scale": 2,
+  "matte_ramp": [
+    8.0,
+    56.0
+  ],
+  "bands_px_2x": [
+    [
+      453,
+      1436
+    ],
+    [
+      1540,
+      1910
+    ],
+    [
+      1992,
+      2091
+    ]
+  ],
+  "bbox_2x": [
+    41,
+    444,
+    2612,
+    2096
+  ],
+  "files": {
+    "SPARC_LOGO_TRANSPARENT.png": {
+      "size": [
+        2640,
+        1748
+      ],
+      "note": "full official logo, white removed, 2x, padded"
+    },
+    "SPARC_LOGO_TIGHT.png": {
+      "size": [
+        2571,
+        1652
+      ],
+      "note": "full official logo, tight crop"
+    },
+    "SPARC_LOGO_SYMBOL.png": {
+      "size": [
+        2304,
+        1049
+      ],
+      "note": "infinity symbol only (brain + chip), cropped from the original"
+    },
+    "SPARC_LOGO_MARK.png": {
+      "size": [
+        2304,
+        1521
+      ],
+      "note": "symbol + SPARC wordmark (watermark source; full-name line is illegible at watermark size)"
+    },
+    "reveal_layer_symbol.png": {
+      "size": [
+        2640,
+        1748
+      ],
+      "note": "reveal layer: symbol"
+    },
+    "reveal_layer_wordmark.png": {
+      "size": [
+        2640,
+        1748
+      ],
+      "note": "reveal layer: wordmark"
+    },
+    "reveal_layer_fullname.png": {
+      "size": [
+        2640,
+        1748
+      ],
+      "note": "reveal layer: fullname"
+    },
+    "SPARC_LOGO_REVEAL_CARD.png": {
+      "size": [
+        2640,
+        1748
+      ],
+      "note": "full logo on its own white ground (no recolouring), for high-contrast reveals"
+    }
+  },
+  "fidelity_over_white": {
+    "mean_abs_error": 0.902,
+    "p99_abs_error": 5.276,
+    "max_abs_error": 19.0
+  }
+}
