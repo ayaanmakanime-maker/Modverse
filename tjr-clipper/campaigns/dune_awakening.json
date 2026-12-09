@@ -1,0 +1,64 @@
+{
+  "id": "dune_awakening",
+  "name": "Dune: Awakening - Blood and Ice (Funcom) - Game Clipping",
+  "enabled": true,
+  "creator": {"name": "Funcom / Dune: Awakening", "credit": "@duneawakening",
+              "credit_line": "Dune: Awakening by Funcom (@duneawakening on TikTok and Instagram, @Funcom on YouTube)"},
+  "rules_url": null,
+  "_rules_note": "Terms come from the brief screenshot you shared on 2026-12-09. Payout rate, budget, end date, platforms and footage links were not in it: add them from the Content Rewards page.",
+  "submit_url": null,
+  "permission": {
+    "confirmed": true,
+    "evidence": "Brief (2026-12-09): 'Game clips and Game trailer ONLY' and 'NO DUNE MOVIE FOOTAGE'.",
+    "checked_on": "2026-12-09"
+  },
+  "creator_eligibility": {
+    "countries": [],
+    "confirmed": false,
+    "evidence": "The brief screenshot names no creator-country rule. Check the campaign page before posting from India."
+  },
+  "sources": [
+    {"platform": "library", "path": "campaigns/dune_awakening/assets/original", "enabled": false, "media": "campaign_footage",
+     "note": "Official Dune: Awakening gameplay or trailer files only (from the campaign's asset link, or official Funcom / Dune: Awakening uploads once you confirm they're allowed). Enabled once real files are in place. Never Dune movie footage."}
+  ],
+  "approved_sources": {
+    "youtube_handles": [], "kick_channels": [], "instagram_users": [], "tiktok_users": [], "twitch_logins": [],
+    "drive_folders": [], "direct_hosts": []
+  },
+  "publish_platforms": ["instagram", "youtube"],
+  "platforms_disabled": {"tiktok": "disabled by default (you are in India)"},
+  "payout": {"rate_per_1k_usd": null, "min_payout_usd": null, "max_payout_usd": null, "min_views": null},
+  "audience": {"eligible_countries": ["US", "GB", "CA", "AU"], "min_share": 0.5, "target_share": 0.6, "worldwide": false,
+               "_note": "Brief: '50%+ T1 AUDIENCE (US,UK,CA,AUS)'. New Zealand is NOT listed for this campaign."},
+  "retention_days": null,
+  "caption": {
+    "required_text": "Now up to 50% off. Blood and Ice expansion free.",
+    "required_hashtags": ["#DunePartner", "#DuneAwakening", "#BloodAndIce"],
+    "credit": "@duneawakening",
+    "credit_by_platform": {"instagram": "@duneawakening", "tiktok": "@duneawakening", "youtube": "@Funcom"},
+    "disclosure": "#DunePartner",
+    "banned": []
+  },
+  "watermark": null,
+  "logos_allowed": false,
+  "edit": {"no_face_layout": "motion_crop"},
+  "highlights": {"min_face_presence": 0.0},
+  "duration": {"min": 15, "max": 60},
+  "budget": {"total_usd": null, "remaining_usd": null, "as_of": "2026-12-09"},
+  "expires": null,
+  "submit_within_minutes": null,
+  "audio": {"music_enabled": false, "sfx_enabled": false},
+  "_audio_note": "The game's own audio carries the clip. No added music or effects unless you choose otherwise.",
+  "account_requirements": [
+    "a gaming account - never the TJR Vault, The Cut or Lauren Hamden accounts",
+    "Tier 1 audience (US, UK, CA, AU) at least 50%"
+  ],
+  "content_rules": [
+    "game clips and official game trailer footage ONLY",
+    "NO Dune movie footage (no film scenes, actors or film trailers)",
+    "caption carries the exact line 'Now up to 50% off. Blood and Ice expansion free.'",
+    "caption has #DunePartner #DuneAwakening #BloodAndIce",
+    "tag @duneawakening on TikTok and Instagram; @Funcom on YouTube",
+    "no added logos or watermarks; no AI-generated footage, voices or music; no engagement manipulation"
+  ]
+}
