@@ -20,7 +20,7 @@ logo or key art, or a game or streamer's name as the handle.
 | Profile photo | A simple initials or controller logo you make yourself (e.g. white letters on a dark background). No game art, no streamer faces. |
 | Link | Leave empty for now (campaign captions can't carry links anyway) |
 
-**Bio** (150 characters max; this one is 113):
+**Bio** (150 characters max; this one is 110):
 ```
 The best moments from gaming streams 🎮
 Big plays, close calls, first reactions
