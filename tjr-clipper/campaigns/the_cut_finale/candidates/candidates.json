@@ -1871,6 +1871,139 @@
     "44:43.7-44:49.3"
    ],
    "retired": "scored 88 (below the 90 bar) and repeats most of 008's verdict; not delivered"
+  },
+  {
+   "id": "c31",
+   "slug": "judges_test_all_three",
+   "title": "The judges test all 3 swings, disagree on comfort, then pick a winner (with result)",
+   "segments": [
+    [
+     2408.05,
+     2418.1
+    ],
+    [
+     2431.55,
+     2434.95
+    ],
+    [
+     2441.5,
+     2447.8
+    ],
+    [
+     2482.85,
+     2484.3
+    ],
+    [
+     2499.16,
+     2501.65
+    ],
+    [
+     2512.2,
+     2514.8
+    ],
+    [
+     2526.15,
+     2527.75
+    ],
+    [
+     2532.01,
+     2534.95
+    ],
+    [
+     2557.8,
+     2562.5
+    ],
+    [
+     2673.55,
+     2674.82
+    ],
+    [
+     2678.45,
+     2683.2
+    ],
+    [
+     2693.4,
+     2708.6
+    ]
+   ],
+   "keep_low_conf": [
+    2414.7
+   ],
+   "keep_note": "'two' (40:14.7) is under the confidence bar but sits in a spoken countdown (five, four, three, two, one) with the on-screen timer running down",
+   "cards": [
+    {
+     "at": 2431.6,
+     "text": "THE JUDGES TEST ALL 3",
+     "for": 2.6
+    },
+    {
+     "at": 2441.5,
+     "text": "SWING 1 · BRITTANY & JORDAN",
+     "for": 2.8
+    },
+    {
+     "at": 2482.85,
+     "text": "SWING 2 · ZACH, BUILDING SOLO",
+     "for": 2.8
+    },
+    {
+     "at": 2512.2,
+     "text": "SWING 3 · CORY & DAVID",
+     "for": 2.6
+    },
+    {
+     "at": 2557.8,
+     "text": "DECISION TIME",
+     "for": 2.4
+    },
+    {
+     "at": 2678.45,
+     "text": "THE RESULT",
+     "for": 2.4
+    }
+   ],
+   "hook": "3 Swings. Only One Comes Out on Top",
+   "hook_seconds": 4.0,
+   "hook_evidence": "40:08 'builders, it's time to put your tools down' + countdown; 40:31 'All three of these bench swings are incredibly impressive'; 40:41 'it does this? … a little uneasy' (metal swing); 41:23 'super relatable', 41:39 'the most comfortable of all the swings on my back' (Zach's rope swing); 41:52 'for me, it's the most comfortable' / 'It's the most comfortable?' (Cory & David's swing, frames checked); 42:37 'are we all in agreement'; 44:38 third place; 44:53 'the winner is Cory and David'",
+   "story": "tools down -> judges inspect each swing alone -> swing 1 wobbles sideways -> swing 2 relatable, comfiest on one judge's back -> swing 3: another judge says it's the comfiest -> 'are we all in agreement?' -> third place -> winner -> celebration",
+   "marks": {
+    "hook": 10,
+    "curiosity": 10,
+    "visual": 8,
+    "story": 10,
+    "retention": 9,
+    "diy_appeal": 9,
+    "authenticity": 10,
+    "shareability": 9
+   },
+   "caption_line": "Six hours, $400, three bench swings. Then the judges sat on every one and couldn't even agree which was the most comfortable. Which one would you have picked?",
+   "source": "F1",
+   "context": "3 FINALISTS · $400 · 6 HOURS · BUILD A SWING",
+   "layout": "track",
+   "compliance_gate": "PASS",
+   "risks": "shows the episode's judging and result (allowed by you on 2026-12-08); about 15 s of the result overlaps c28/c29/c30",
+   "spoiler_risk": "reveals this episode's result (you allowed any part on 2026-12-08); nothing from later episodes; the title and caption don't give it away",
+   "score": 94,
+   "duration_s": 56.7,
+   "start": 2408.05,
+   "end": 2708.6,
+   "timestamps": [
+    "40:08.1-40:18.1",
+    "40:31.6-40:34.9",
+    "40:41.5-40:47.8",
+    "41:22.8-41:24.3",
+    "41:39.2-41:41.7",
+    "41:52.2-41:54.8",
+    "42:06.2-42:07.8",
+    "42:12.0-42:14.9",
+    "42:37.8-42:42.5",
+    "44:33.6-44:34.8",
+    "44:38.4-44:43.2",
+    "44:53.4-45:08.6"
+   ],
+   "segment_layouts": {
+    "0": "full"
+   }
   }
  ],
  "picked": [
