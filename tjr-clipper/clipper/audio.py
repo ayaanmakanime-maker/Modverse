@@ -46,7 +46,9 @@ def _tracks(folder: Path) -> list[Path]:
 
 def track_info(path: Path) -> dict:
     """Per-track notes from assets/music/tracks.json (licence, credit, where the music starts)."""
-    manifest = path.parent.parent / "tracks.json" if path.parent.name in MOODS else path.parent / "tracks.json"
+    manifest = path.parent / "tracks.json"
+    if not manifest.exists():  # assets/music/<mood>/track.m4a, incl. campaign-only folders such as dune/
+        manifest = path.parent.parent / "tracks.json"
     if manifest.exists():
         for t in json.loads(manifest.read_text()).get("tracks", []):
             if t.get("file") == path.name:

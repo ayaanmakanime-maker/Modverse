@@ -1,5 +1,5 @@
 {
- "_note": "Segments and word times are VOD seconds. 'source' is a local 1080p60 range of the VOD (not in the repo) that starts at VOD time 'offset'. Webcam boxes are in 1920x1080 source pixels. cam_box gives the face-crop size (w, h); the crop follows the face inside cam_area.",
+ "_note": "Segments and word times are VOD seconds. 'source' is a local 1080p60 range of the VOD (not in the repo) that starts at VOD time 'offset'. One face cam: the stream's own webcam box stays in the game picture. Set \"cam_panel\": true to add a larger face panel under the game (cam_box = crop size, following the face inside cam_area). 'music' is a CC0 track from assets/music/tracks.json, ducked under the voices.",
  "clips": [
   {
    "id": "dune01_jill_worm",
@@ -80,7 +80,10 @@
     512,
     528
    ],
-   "cam_whole": true
+   "music": {
+    "track": "dune/desert-theme.m4a",
+    "level_lufs": -25
+   }
   },
   {
    "id": "dune02_tag_600m",
@@ -155,7 +158,11 @@
     540,
     700,
     540
-   ]
+   ],
+   "music": {
+    "track": "dune/dramatic-boss-encounter.m4a",
+    "level_lufs": -25
+   }
   },
   {
    "id": "dune03_ziz_storm",
@@ -240,7 +247,11 @@
     783,
     527,
     297
-   ]
+   ],
+   "music": {
+    "track": "dune/dark-castle-part-i.m4a",
+    "level_lufs": -25
+   }
   }
  ],
  "_keep": "'keep' = start times of words under the confidence bar that two separate re-transcriptions (small.en and base.en, short windows) both heard."

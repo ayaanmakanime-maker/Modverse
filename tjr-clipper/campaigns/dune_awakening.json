@@ -119,7 +119,8 @@
   "edit": {
     "no_face_layout": "motion_crop",
     "screen_layout": "full",
-    "hide_cam_overlay": false
+    "hide_cam_overlay": false,
+    "face_panel": false
   },
   "highlights": {
     "min_face_presence": 0.0
@@ -136,10 +137,10 @@
   "expires": "2026-12-10",
   "submit_within_minutes": null,
   "audio": {
-    "music_enabled": false,
+    "music_enabled": true,
     "sfx_enabled": false
   },
-  "_audio_note": "The game's own audio carries the clip. No added music or effects unless you choose otherwise.",
+  "_audio_note": "CC0 background music per clip (assets/music/dune/, listed in tracks.json), ducked under the voices; you asked for it on 2026-12-09. No sound effects. Never AI-generated music.",
   "account_requirements": [
     "an ESTABLISHED page that already posts gaming content: the brief says NO FRESH PAGES",
     "Instagram Reels / YouTube Shorts (TikTok is listed but not available to you)",

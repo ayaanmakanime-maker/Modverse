@@ -186,6 +186,45 @@
    "sha256": "d07b4c1489cf29ef4de8fb1c3e827b627c6fa739a756673c6e6ded73f5ea1446",
    "start": 0.0,
    "duration": 84.8
+  },
+  {
+   "file": "desert-theme.m4a",
+   "mood": "dune",
+   "title": "Desert Theme",
+   "author": "yd",
+   "license": "CC0 1.0 (public domain dedication)",
+   "source": "https://opengameart.org/content/desert-theme",
+   "download": "https://opengameart.org/sites/default/files/caravan.ogg.ogg",
+   "sha256": "086f52dc18e1db9a51831708295ae6e758f2f5edf79a0241b390d72bfb858c01",
+   "start": 0.0,
+   "duration": 98.4,
+   "fits": "calm, minimal desert exploring"
+  },
+  {
+   "file": "dramatic-boss-encounter.m4a",
+   "mood": "dune",
+   "title": "Dramatic Boss Encounter",
+   "author": "cynicmusic",
+   "license": "CC0 1.0 (public domain dedication)",
+   "source": "https://opengameart.org/content/dramatic-boss-encounter",
+   "download": "https://opengameart.org/sites/default/files/Heavy%20Concept%20A%20Bass%20Master.mp3",
+   "sha256": "ad6910fc5fd24b869d47208499ff1fec1731d55cb7e7b80e821a357b4f0d71e5",
+   "start": 0.0,
+   "duration": 40.0,
+   "fits": "drums and strings: a big creature, a dare"
+  },
+  {
+   "file": "dark-castle-part-i.m4a",
+   "mood": "dune",
+   "title": "Dark Castle - Part I",
+   "author": "umplix",
+   "license": "CC0 1.0 (public domain dedication)",
+   "source": "https://opengameart.org/content/dark-castle-part-i",
+   "download": "https://opengameart.org/sites/default/files/dark_castle_-_part1.wav",
+   "sha256": "6cb350c5816e3d382bbf28ff3313f4138baa41f35081f976b42acf9a979ed442",
+   "start": 0.0,
+   "duration": 96.0,
+   "fits": "slow and ominous: a storm closing in"
   }
  ]
 }

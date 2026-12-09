@@ -61,17 +61,19 @@ def check_caption(text: str, platform: str, camp: dict | None = None) -> list[st
 
 
 # ------------------------------------------------------------------ stream clip render
-# 1080x1920: the whole game screen, uncropped, full width; the streamer's face from their webcam
-# below it; captions in the band between the two (never over a face or the game); hook, label and
-# a one-line "what's at stake" chip above. The stream's own small webcam box inside the game is
-# softened, because the face is already shown large below.
+# 1080x1920. Default ("game"): the whole game screen, uncropped and full width, centred, with the
+# stream's own webcam box left where the streamer put it (one face cam, nothing blurred); the label,
+# a one-line "what's at stake" chip and the hook above; subtitles below. Optional ("cam_panel": true):
+# the game higher up and a second, larger face panel underneath.
 OW, OH = 1080, 1920
-LABEL_Y, CHIP_Y, HOOK_Y = 196, 250, 372
-GAME_TOP = 470
 GAME_H = OW * 9 // 16                     # 607 -> 608 after rounding to even
 GAME_H += GAME_H % 2
-CAP_Y = GAME_TOP + GAME_H + 58             # caption band between the game and the face
-CAM_TOP = GAME_TOP + GAME_H + 116
+LAYOUTS = {
+    "game": {"label_y": 300, "chip_y": 354, "hook_y": 478, "game_top": 600, "cap_y": 600 + GAME_H + 84},
+    "cam_panel": {"label_y": 196, "chip_y": 250, "hook_y": 372, "game_top": 470, "cap_y": 470 + GAME_H + 58,
+                  "cam_top": 470 + GAME_H + 116},
+}
+GAME_TOP, CAP_Y, CAM_TOP = (LAYOUTS["cam_panel"][k] for k in ("game_top", "cap_y", "cam_top"))
 
 
 def _bg(frame: np.ndarray) -> np.ndarray:
@@ -82,8 +84,11 @@ def _bg(frame: np.ndarray) -> np.ndarray:
     return (bg.astype(np.float32) * 0.32 + dark * 0.68).astype(np.uint8)
 
 
-def stream_frame(frame: np.ndarray, cam_box, cam_h: int, soften: list[int] | None) -> np.ndarray:
+def stream_frame(frame: np.ndarray, cam_box=None, cam_h: int = 0, soften: list[int] | None = None,
+                 layout: str = "cam_panel") -> np.ndarray:
     import cv2
+    L = LAYOUTS[layout]
+    gt = L["game_top"]
     out = _bg(frame)
     game = frame
     if soften:
@@ -94,15 +99,17 @@ def stream_frame(frame: np.ndarray, cam_box, cam_h: int, soften: list[int] | Non
         k = cv2.resize(cv2.resize(roi, (3, 3), interpolation=cv2.INTER_AREA), (w, h), interpolation=cv2.INTER_LINEAR)
         k = cv2.GaussianBlur(k, (0, 0), 25).astype(np.float32) * 0.55
         game[y:y + h, x:x + w] = k.astype(np.uint8)
-    out[GAME_TOP:GAME_TOP + GAME_H] = cv2.resize(game, (OW, GAME_H), interpolation=cv2.INTER_AREA)
+    out[gt:gt + GAME_H] = cv2.resize(game, (OW, GAME_H), interpolation=cv2.INTER_AREA)
+    out[gt - 3:gt] = out[gt + GAME_H:gt + GAME_H + 3] = 10   # thin dark rules frame the picture
+    if layout != "cam_panel" or cam_box is None:
+        return out
+    ct = L["cam_top"]
     x, y, w, h = (int(round(v)) for v in cam_box)
     pw = min(OW, int(round(cam_h * w / h / 2)) * 2)  # whole webcam box: keep its shape, centred
     x0 = (OW - pw) // 2
-    out[CAM_TOP:CAM_TOP + cam_h, x0:x0 + pw] = cv2.resize(frame[y:y + h, x:x + w], (pw, cam_h),
-                                                          interpolation=cv2.INTER_CUBIC)
-    # thin dark rules so the two panels read as separate pictures
-    out[GAME_TOP - 3:GAME_TOP] = out[GAME_TOP + GAME_H:GAME_TOP + GAME_H + 3] = 10
-    out[CAM_TOP - 3:CAM_TOP, x0:x0 + pw] = out[CAM_TOP + cam_h:CAM_TOP + cam_h + 3, x0:x0 + pw] = 10
+    out[ct:ct + cam_h, x0:x0 + pw] = cv2.resize(frame[y:y + h, x:x + w], (pw, cam_h),
+                                                interpolation=cv2.INTER_CUBIC)
+    out[ct - 3:ct, x0:x0 + pw] = out[ct + cam_h:ct + cam_h + 3, x0:x0 + pw] = 10
     return out
 
 
@@ -168,24 +175,35 @@ def render_stream(clip: dict, out_mp4: Path, cover: Path, work: Path) -> dict:
         at = thecut.out_time(segs, c["at"])
         if at is not None:
             cards.append((at, c.get("for", 2.4), c["text"]))
+    layout = "cam_panel" if clip.get("cam_panel") else "game"
+    L = LAYOUTS[layout]
     ass = work / (out_mp4.stem + ".ass")
-    shown = thecut.write_ass(cw, ass, dur, clip["hook"], lambda t: CAP_Y, set(clip.get("emphasis", [])),
+    shown = thecut.write_ass(cw, ass, dur, clip["hook"], lambda t: L["cap_y"], set(clip.get("emphasis", [])),
                              context=clip.get("context", ""), cards=cards,
                              hook_seconds=clip.get("hook_seconds", 3.2), label="DUNE: AWAKENING",
-                             label_y=LABEL_Y, chip_y=CHIP_Y, hook_y=HOOK_Y, cap_size=62, max_words=3, max_chars=18)
+                             label_y=L["label_y"], chip_y=L["chip_y"], hook_y=L["hook_y"], cap_size=62, max_words=3, max_chars=18)
     fonts = ROOT / "assets"
     vgraph = f"[0:v]ass='{_esc(ass)}':fontsdir='{_esc(fonts)}',format=yuv420p[v]"
-    agraph = f"[1:a]{_loudnorm_filter(inter, -14)},aresample=48000[a]"
+    extra, agraph, music = [], f"[1:a]{_loudnorm_filter(inter, -14)},aresample=48000[a]", None
+    if clip.get("music"):  # CC0 track under the voices, ducked while anyone speaks (see assets/music/)
+        from . import audio
+        m = clip["music"]
+        acfg = {"audio": {"music_enabled": True, "music_folder": "assets/music", "music_track": m["track"],
+                          "music_level_lufs": m.get("level_lufs", -25), "music_duck": True, "sfx_enabled": False}}
+        extra, agraph, info = audio.mix_graph(acfg, _loudnorm_filter(inter, -14), dur, [], 0, first_input=2)
+        music = info["music"]
+        if not music:
+            raise RuntimeError(f"music track missing: {m['track']} (run assets/music/fetch_music.py)")
     cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{OW}x{OH}", "-r", "30",
-           "-i", "-", "-i", str(inter), "-filter_complex", f"{vgraph};{agraph}", "-map", "[v]", "-map", "[a]",
+           "-i", "-", "-i", str(inter), *extra, "-filter_complex", f"{vgraph};{agraph}", "-map", "[v]", "-map", "[a]",
            "-t", f"{dur:.3f}", "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-profile:v", "high",
            "-level", "4.1", "-r", "30", "-g", "60", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
            "-movflags", "+faststart", "-map_metadata", "-1", str(out_mp4)]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.PIPE)
     cap = cv2.VideoCapture(str(inter))
-    cw_, ch_ = clip["cam_box"][2:]
-    if clip.get("cam_whole"):  # show the streamer's entire webcam box, uncropped
-        track = np.tile(clip["cam_box"][:2], (n, 1)).astype(float)
+    cw_, ch_ = clip["cam_box"][2:] if layout == "cam_panel" else (0, 0)
+    if layout != "cam_panel" or clip.get("cam_whole"):  # fixed box (or no face panel at all)
+        track = np.tile(clip["cam_box"][:2] if layout == "cam_panel" else [0, 0], (n, 1)).astype(float)
     else:
         track = track_cam(inter, clip.get("cam_area", clip["cam_box"]), (cw_, ch_), n)
     cover_at = thecut.out_time(segs, clip.get("cover_at", segs[0][0] + 1)) or 1.0
@@ -196,7 +214,7 @@ def render_stream(clip: dict, out_mp4: Path, cover: Path, work: Path) -> dict:
             if not ok:
                 break
             tx, ty = track[min(i, len(track) - 1)]
-            out = stream_frame(frame, (tx, ty, cw_, ch_), clip["cam_h"], clip.get("soften"))
+            out = stream_frame(frame, (tx, ty, cw_, ch_), clip.get("cam_h", 0), clip.get("soften"), layout)
             if i == int(cover_at * 30):
                 cv2.imwrite(str(cover), out, [cv2.IMWRITE_JPEG_QUALITY, 92])
             proc.stdin.write(out.tobytes())
@@ -208,7 +226,7 @@ def render_stream(clip: dict, out_mp4: Path, cover: Path, work: Path) -> dict:
         proc.wait()
     if proc.returncode != 0:
         raise RuntimeError("encode failed: " + err[-800:])
-    return {"frames": i, "duration_s": round(dur, 2), "subtitle_phrases": shown}
+    return {"frames": i, "duration_s": round(dur, 2), "subtitle_phrases": shown, "layout": layout, "music": music}
 
 
 def main(argv=None) -> int:

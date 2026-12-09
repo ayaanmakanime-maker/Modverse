@@ -40,19 +40,29 @@ class DuneCaptions(unittest.TestCase):
         import numpy as np
         frame = np.zeros((1080, 1920, 3), np.uint8)
         frame[:, :, 1] = 200                       # green game
-        frame[200:400, 1500:1800] = (0, 0, 255)   # red "face"
-        out = dune.stream_frame(frame, (1500, 200, 300, 200), 440, None)
+        frame[200:400, 1500:1800] = (0, 0, 255)   # red "face" (the stream's own webcam box)
+        L = dune.LAYOUTS["game"]
+        out = dune.stream_frame(frame, layout="game")
         self.assertEqual(out.shape, (1920, 1080, 3))
-        game = out[dune.GAME_TOP + 5:dune.GAME_TOP + dune.GAME_H - 5]
-        self.assertTrue((game[:, :, 1] > 150).mean() > 0.7)        # game panel is the full frame, scaled
-        cam = out[dune.CAM_TOP + 5:dune.CAM_TOP + 435]
+        game = out[L["game_top"]:L["game_top"] + dune.GAME_H]
+        self.assertTrue((game[:, :, 2] > 200).any())               # the one face cam stays, unblurred
+        below = out[L["game_top"] + dune.GAME_H + 5:]
+        self.assertFalse((below[:, :, 2] > 200).any())             # no second face panel
+        P = dune.LAYOUTS["cam_panel"]
+        out = dune.stream_frame(frame, (1500, 200, 300, 200), 440, None, "cam_panel")
+        cam = out[P["cam_top"] + 5:P["cam_top"] + 435]
         pw = 660                                                  # 300x200 box at 440 px tall keeps its shape
         x0 = (1080 - pw) // 2
-        self.assertTrue((cam[:, x0 + 5:x0 + pw - 5, 2] > 200).mean() > 0.95)  # whole webcam box, uncropped
-        self.assertTrue((cam[:, :x0 - 5, 2] > 200).mean() < 0.05)            # blurred background beside it
-        soft = dune.stream_frame(frame, (1500, 200, 300, 200), 440, [1500, 200, 300, 200])
-        g = soft[dune.GAME_TOP:dune.GAME_TOP + dune.GAME_H]
-        self.assertFalse((g[:, :, 2] > 200).any())                # softened in-game webcam is unreadable
+        self.assertTrue((cam[:, x0 + 5:x0 + pw - 5, 2] > 200).mean() > 0.95)
+        self.assertTrue((cam[:, :x0 - 5, 2] > 200).mean() < 0.05)
+
+    def test_dune_music_is_registered_cc0(self):
+        import json
+        from pathlib import Path
+        tracks = {t["file"]: t for t in json.loads((dune.ROOT / "assets/music/tracks.json").read_text())["tracks"]}
+        for clip in json.loads((dune.CLIP_DIR / "clips.json").read_text())["clips"]:
+            t = tracks[Path(clip["music"]["track"]).name]
+            self.assertTrue(t["license"].startswith("CC0"), t)
 
     def test_subtitles_mask_swearing_without_changing_other_words(self):
         self.assertEqual(dune._clean("shit."), "sh*t.")
