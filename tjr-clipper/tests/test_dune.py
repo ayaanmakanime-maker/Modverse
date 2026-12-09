@@ -36,6 +36,25 @@ class DuneCaptions(unittest.TestCase):
         self.assertEqual(c["audience"]["min_share"], 0.5)
         self.assertEqual(c["retention_days"], 30)
 
+    def test_stream_layout_keeps_whole_game_and_face_panel(self):
+        import numpy as np
+        frame = np.zeros((1080, 1920, 3), np.uint8)
+        frame[:, :, 1] = 200                       # green game
+        frame[200:400, 1500:1800] = (0, 0, 255)   # red "face"
+        out = dune.stream_frame(frame, (1500, 200, 300, 200), 440, None)
+        self.assertEqual(out.shape, (1920, 1080, 3))
+        game = out[dune.GAME_TOP + 5:dune.GAME_TOP + dune.GAME_H - 5]
+        self.assertTrue((game[:, :, 1] > 150).mean() > 0.7)        # game panel is the full frame, scaled
+        cam = out[dune.CAM_TOP + 5:dune.CAM_TOP + 435]
+        self.assertTrue((cam[:, :, 2] > 200).mean() > 0.95)       # face panel shows the webcam crop
+        soft = dune.stream_frame(frame, (1500, 200, 300, 200), 440, [1500, 200, 300, 200])
+        g = soft[dune.GAME_TOP:dune.GAME_TOP + dune.GAME_H]
+        self.assertFalse((g[:, :, 2] > 200).any())                # softened in-game webcam is unreadable
+
+    def test_subtitles_mask_swearing_without_changing_other_words(self):
+        self.assertEqual(dune._clean("shit."), "sh*t.")
+        self.assertEqual(dune._clean("worm"), "worm")
+
 
 if __name__ == "__main__":
     unittest.main()

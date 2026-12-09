@@ -115,7 +115,9 @@ def out_time(segments: list, t: float) -> float | None:
 
 def write_ass(words: list[dict], path: Path, duration: float, hook: str, y_for_time,
               emphasis: set[str] | None = None, font: str = "Montserrat", context: str = "",
-              cards: list[tuple[float, float, str]] = (), hook_seconds: float = HOOK_SECONDS) -> list[str]:
+              cards: list[tuple[float, float, str]] = (), hook_seconds: float = HOOK_SECONDS,
+              label: str | None = None, label_y: int = LABEL_Y, chip_y: int = CHIP_Y, hook_y: int | None = None,
+              cap_size: int = 74, max_words: int = 4, max_chars: int = 22) -> list[str]:
     """Captions (max 2 lines, 1 keyword in orange), the persistent label, and the hook.
     For viewers who have never seen the show: an optional context chip under the label for the
     whole clip (the stakes), and story cards (who is who, what just changed) in the hook slot."""
@@ -130,7 +132,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,{font},74,{W},{W},{C},&H50000000,-1,0,0,0,100,100,0,0,1,6,1.2,5,90,170,0,1
+Style: Cap,{font},{cap_size},{W},{W},{C},&H50000000,-1,0,0,0,100,100,0,0,1,6,1.2,5,90,170,0,1
 Style: Label,{font},34,{W},{W},{_ass_color(CHARCOAL, 0x20)},{_ass_color(CHARCOAL, 0x20)},-1,0,0,0,100,100,2,0,3,12,0,5,60,60,0,1
 Style: Hook,{font},66,{W},{W},{_ass_color(CHARCOAL, 0x18)},{_ass_color(CHARCOAL, 0x18)},-1,0,0,0,100,100,0,0,3,18,0,5,90,170,0,1
 Style: Chip,{font},32,{W},{W},{_ass_color(ORANGE, 0x10)},{_ass_color(ORANGE, 0x10)},-1,0,0,0,100,100,1,0,3,10,0,5,60,60,0,1
@@ -148,7 +150,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
     emphasis = {e.lower() for e in (emphasis or set())}
     lines, shown = [], []
-    chunks = chunk(words, 4, 22)  # 4 words / 22 chars -> never more than 2 lines at 74 px
+    chunks = chunk(words, max_words, max_chars)  # 4 words / 22 chars -> never more than 2 lines at 74 px
     cx = (SAFE["left"] + SAFE["right"]) // 2
     for k, ch in enumerate(chunks):
         start = ch[0]["s"]
@@ -165,14 +167,14 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                      f"\\fad(60,0)\\fscx94\\fscy94\\t(0,90,\\fscx100\\fscy100)}}{' '.join(parts)}")
         shown.append(" ".join(_display(w["w"]) for w in ch))
     # persistent label (whenever text is on screen = the whole clip), orange rule under it
-    lines.insert(0, f"Dialogue: 2,{t(0)},{t(duration)},Label,,0,0,0,,{{\\an5\\pos({cx},{LABEL_Y})}}"
-                    f"{{\\c{O}}}■{{\\c{W}}} {LABEL}")
-    hook_y = HOOK_Y + (60 if context else 0)
+    lines.insert(0, f"Dialogue: 2,{t(0)},{t(duration)},Label,,0,0,0,,{{\\an5\\pos({cx},{label_y})}}"
+                    f"{{\\c{O}}}■{{\\c{W}}} {LABEL if label is None else label}")
+    hook_y = hook_y if hook_y is not None else HOOK_Y + (60 if context else 0)
     if hook:
         lines.insert(1, f"Dialogue: 2,{t(0)},{t(min(hook_seconds, duration))},Hook,,0,0,0,,"
                         f"{{\\an5\\pos({cx},{hook_y})\\fad(80,200)}}{wrap_headline(hook, width=20)}")
     if context:
-        lines.insert(1, f"Dialogue: 2,{t(0)},{t(duration)},Chip,,0,0,0,,{{\\an5\\pos({cx},{CHIP_Y})}}{context}")
+        lines.insert(1, f"Dialogue: 2,{t(0)},{t(duration)},Chip,,0,0,0,,{{\\an5\\pos({cx},{chip_y})}}{context}")
     for at, dur, text in cards:
         if at < duration:
             lines.append(f"Dialogue: 2,{t(at)},{t(min(at + dur, duration))},Card,,0,0,0,,"

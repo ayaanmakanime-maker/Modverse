@@ -1,0 +1,12 @@
+# Campaign media never goes in the repo (large, and source rights belong to the campaign)
+assets/original/*
+assets/provided/*
+output/**/*.mp4
+output/**/*.mov
+output/**/*.jpg
+output/**/*.png
+scene_analysis/frames/
+*.part
+# Signed download links are credentials-like
+*url*.txt
+work/

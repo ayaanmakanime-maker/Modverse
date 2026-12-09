@@ -1,0 +1,252 @@
+{
+ "_note": "Segments and word times are VOD seconds. 'source' is a local 1080p60 range of the VOD (not in the repo) that starts at VOD time 'offset'. Webcam boxes are in 1920x1080 source pixels. cam_box gives the face-crop size (w, h); the crop follows the face inside cam_area.",
+ "clips": [
+  {
+   "id": "dune01_jill_worm",
+   "streamer": "Jill",
+   "vod": "https://www.twitch.tv/videos/2950446653",
+   "source": "/tmp/claude-0/s/317762102182/scratchpad/dune/src/jill.mp4",
+   "offset": 6960,
+   "words": "campaigns/dune_awakening/transcripts/jill_words.json",
+   "hook": "She Went Looking for the Sandworm…",
+   "context": "SAND MAKES NOISE. NOISE CALLS THE WORM.",
+   "segments": [
+    [
+     7133.0,
+     7139.0
+    ],
+    [
+     6981.6,
+     6988.6
+    ],
+    [
+     6989.3,
+     6996.0
+    ],
+    [
+     7000.0,
+     7004.4
+    ],
+    [
+     7033.1,
+     7035.3
+    ],
+    [
+     7126.5,
+     7140.0
+    ],
+    [
+     7144.2,
+     7149.3
+    ],
+    [
+     7158.5,
+     7171.4
+    ]
+   ],
+   "cards": [
+    {
+     "at": 6981.6,
+     "text": "2 MINUTES EARLIER",
+     "for": 2.0
+    },
+    {
+     "at": 7033.1,
+     "text": "SHE STASHES ALL HER GEAR FIRST",
+     "for": 2.2
+    },
+    {
+     "at": 7130.0,
+     "text": "THEN SHE WALKS OUT ONTO THE SAND",
+     "for": 2.6
+    }
+   ],
+   "emphasis": [
+    "worm",
+    "worm.",
+    "god."
+   ],
+   "cam_box": [
+    1408,
+    180,
+    512,
+    209
+   ],
+   "cam_h": 440,
+   "soften": [
+    1404,
+    154,
+    516,
+    572
+   ],
+   "cover_at": 7166.0,
+   "cam_area": [
+    1408,
+    158,
+    512,
+    528
+   ]
+  },
+  {
+   "id": "dune02_tag_600m",
+   "streamer": "TotallyAverageGamer",
+   "vod": "https://www.twitch.tv/videos/2949922283",
+   "source": "/tmp/claude-0/s/317762102182/scratchpad/dune/src/tag.mp4",
+   "offset": 18650,
+   "words": "campaigns/dune_awakening/transcripts/tag_words.json",
+   "hook": "He Said the Sandworm Couldn't Touch Him…",
+   "context": "OPEN SAND = SANDWORM TERRITORY",
+   "segments": [
+    [
+     18776.6,
+     18782.8
+    ],
+    [
+     18684.3,
+     18693.55
+    ],
+    [
+     18721.45,
+     18722.15
+    ],
+    [
+     18734.0,
+     18736.15
+    ],
+    [
+     18739.2,
+     18744.4
+    ],
+    [
+     18749.4,
+     18751.9
+    ],
+    [
+     18775.1,
+     18792.0
+    ]
+   ],
+   "cards": [
+    {
+     "at": 18684.3,
+     "text": "90 SECONDS EARLIER",
+     "for": 2.0
+    },
+    {
+     "at": 18739.2,
+     "text": "THE WORM CAN HEAR EVERY STEP",
+     "for": 2.4
+    }
+   ],
+   "emphasis": [
+    "worm",
+    "worm.",
+    "worms",
+    "600"
+   ],
+   "cam_box": [
+    1220,
+    685,
+    700,
+    285
+   ],
+   "cam_h": 440,
+   "cover_at": 18782.0,
+   "keep": [
+    18775.74
+   ],
+   "cam_area": [
+    1220,
+    540,
+    700,
+    540
+   ]
+  },
+  {
+   "id": "dune03_ziz_storm",
+   "streamer": "Zizaran",
+   "vod": "https://www.twitch.tv/videos/2951029406",
+   "source": "/tmp/claude-0/s/317762102182/scratchpad/dune/src/ziz.mp4",
+   "offset": 29480,
+   "words": "campaigns/dune_awakening/transcripts/ziz_words.json",
+   "hook": "Is That Storm Coming Straight for Him?",
+   "context": "CAUGHT IN A STORM = LOSE EVERYTHING",
+   "segments": [
+    [
+     29506.2,
+     29512.8
+    ],
+    [
+     29515.7,
+     29520.4
+    ],
+    [
+     29523.9,
+     29526.0
+    ],
+    [
+     29528.7,
+     29530.4
+    ],
+    [
+     29531.2,
+     29532.9
+    ],
+    [
+     29543.4,
+     29545.2
+    ],
+    [
+     29556.5,
+     29563.7
+    ],
+    [
+     29590.8,
+     29592.6
+    ],
+    [
+     29610.0,
+     29611.7
+    ]
+   ],
+   "cards": [
+    {
+     "at": 29556.5,
+     "text": "IT'S ON HIS MAP. IT'S REAL.",
+     "for": 2.4
+    },
+    {
+     "at": 29590.8,
+     "text": "HE HIDES UNDER THE ROCKS",
+     "for": 2.0
+    }
+   ],
+   "emphasis": [
+    "storm?",
+    "storm",
+    "sandstorm",
+    "sheltered."
+   ],
+   "cam_box": [
+    1393,
+    846,
+    527,
+    214
+   ],
+   "cam_h": 440,
+   "cover_at": 29519.0,
+   "keep": [
+    29506.36,
+    29515.9,
+    29524.86
+   ],
+   "cam_area": [
+    1393,
+    783,
+    527,
+    297
+   ]
+  }
+ ],
+ "_keep": "'keep' = start times of words under the confidence bar that two separate re-transcriptions (small.en and base.en, short windows) both heard."
+}
