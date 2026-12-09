@@ -46,7 +46,10 @@ class DuneCaptions(unittest.TestCase):
         game = out[dune.GAME_TOP + 5:dune.GAME_TOP + dune.GAME_H - 5]
         self.assertTrue((game[:, :, 1] > 150).mean() > 0.7)        # game panel is the full frame, scaled
         cam = out[dune.CAM_TOP + 5:dune.CAM_TOP + 435]
-        self.assertTrue((cam[:, :, 2] > 200).mean() > 0.95)       # face panel shows the webcam crop
+        pw = 660                                                  # 300x200 box at 440 px tall keeps its shape
+        x0 = (1080 - pw) // 2
+        self.assertTrue((cam[:, x0 + 5:x0 + pw - 5, 2] > 200).mean() > 0.95)  # whole webcam box, uncropped
+        self.assertTrue((cam[:, :x0 - 5, 2] > 200).mean() < 0.05)            # blurred background beside it
         soft = dune.stream_frame(frame, (1500, 200, 300, 200), 440, [1500, 200, 300, 200])
         g = soft[dune.GAME_TOP:dune.GAME_TOP + dune.GAME_H]
         self.assertFalse((g[:, :, 2] > 200).any())                # softened in-game webcam is unreadable

@@ -13,10 +13,10 @@ Nothing here has been posted or submitted.
 ## Layout
 1080x1920, 30 fps, loudness -14 LUFS, no music or sound effects added.
 - The whole game screen is shown full width and never cropped.
-- The streamer's face is shown below it, following their face as they lean.
+- The streamer's face is shown below it. For Jill this is her whole webcam box, uncropped, as you asked. For the other two the crop follows their face as they lean.
 - Subtitles sit between the two panels, never over a face or the game.
 - The label, the "what's at stake" line and the hook sit above.
-- Jill's own small webcam box inside the game is frosted out, because her face is already shown below.
+- Nothing is blurred: the stream's own webcam box stays in the game picture as streamed.
 - Subtitles use only the streamer's own words. Words the recogniser was unsure of are dropped, unless two separate re-transcriptions agreed on them (`keep` in clips.json). One swear word is shown as "sh*t".
 
 ## Before you post (from the brief)

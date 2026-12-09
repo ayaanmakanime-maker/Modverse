@@ -96,10 +96,13 @@ def stream_frame(frame: np.ndarray, cam_box, cam_h: int, soften: list[int] | Non
         game[y:y + h, x:x + w] = k.astype(np.uint8)
     out[GAME_TOP:GAME_TOP + GAME_H] = cv2.resize(game, (OW, GAME_H), interpolation=cv2.INTER_AREA)
     x, y, w, h = (int(round(v)) for v in cam_box)
-    out[CAM_TOP:CAM_TOP + cam_h] = cv2.resize(frame[y:y + h, x:x + w], (OW, cam_h), interpolation=cv2.INTER_CUBIC)
+    pw = min(OW, int(round(cam_h * w / h / 2)) * 2)  # whole webcam box: keep its shape, centred
+    x0 = (OW - pw) // 2
+    out[CAM_TOP:CAM_TOP + cam_h, x0:x0 + pw] = cv2.resize(frame[y:y + h, x:x + w], (pw, cam_h),
+                                                          interpolation=cv2.INTER_CUBIC)
     # thin dark rules so the two panels read as separate pictures
     out[GAME_TOP - 3:GAME_TOP] = out[GAME_TOP + GAME_H:GAME_TOP + GAME_H + 3] = 10
-    out[CAM_TOP - 3:CAM_TOP] = out[CAM_TOP + cam_h:CAM_TOP + cam_h + 3] = 10
+    out[CAM_TOP - 3:CAM_TOP, x0:x0 + pw] = out[CAM_TOP + cam_h:CAM_TOP + cam_h + 3, x0:x0 + pw] = 10
     return out
 
 
@@ -181,7 +184,10 @@ def render_stream(clip: dict, out_mp4: Path, cover: Path, work: Path) -> dict:
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.PIPE)
     cap = cv2.VideoCapture(str(inter))
     cw_, ch_ = clip["cam_box"][2:]
-    track = track_cam(inter, clip.get("cam_area", clip["cam_box"]), (cw_, ch_), n)
+    if clip.get("cam_whole"):  # show the streamer's entire webcam box, uncropped
+        track = np.tile(clip["cam_box"][:2], (n, 1)).astype(float)
+    else:
+        track = track_cam(inter, clip.get("cam_area", clip["cam_box"]), (cw_, ch_), n)
     cover_at = thecut.out_time(segs, clip.get("cover_at", segs[0][0] + 1)) or 1.0
     i = 0
     try:
