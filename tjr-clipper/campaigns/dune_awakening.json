@@ -1,64 +1,163 @@
 {
   "id": "dune_awakening",
-  "name": "Dune: Awakening - Blood and Ice (Funcom) - Game Clipping",
+  "name": "ClipFarm x Dune: Awakening - Wave 1 (Blood and Ice + offline solo mode)",
   "enabled": true,
-  "creator": {"name": "Funcom / Dune: Awakening", "credit": "@duneawakening",
-              "credit_line": "Dune: Awakening by Funcom (@duneawakening on TikTok and Instagram, @Funcom on YouTube)"},
+  "creator": {
+    "name": "Funcom / Dune: Awakening",
+    "credit": "@duneawakening",
+    "credit_line": "Dune: Awakening by Funcom (@duneawakening on TikTok and Instagram, @Funcom on YouTube)"
+  },
   "rules_url": null,
-  "_rules_note": "Terms come from the brief screenshot you shared on 2026-12-09. Payout rate, budget, end date, platforms and footage links were not in it: add them from the Content Rewards page.",
+  "_rules_note": "Terms from the ClipFarm Wave 1 PDF brief you shared on 2026-12-09 (questions: discord.gg/clipfarm). Submissions go through Whop, not Content Rewards. The PDF's 'VIEW FOOTAGE' folder link did not survive in the file, so only the three Twitch streams it lists are used.",
   "submit_url": null,
   "permission": {
     "confirmed": true,
-    "evidence": "Brief (2026-12-09): 'Game clips and Game trailer ONLY' and 'NO DUNE MOVIE FOOTAGE'.",
-    "checked_on": "2026-12-09"
+    "checked_on": "2026-12-09",
+    "evidence": "ClipFarm brief: 'STREAMER CONTENT: (TWITCH STREAMS, ANY POSITIVE DUNE CONTENT CAN BE CLIPPED)' listing twitch.tv/videos/2950446653, 2949922283 and 2951029406; 'Use ONLY the files from these links'; 'NO DUNE MOVIE FOOTAGE'."
   },
   "creator_eligibility": {
-    "countries": [],
-    "confirmed": false,
-    "evidence": "The brief screenshot names no creator-country rule. Check the campaign page before posting from India."
+    "countries": [
+      "worldwide"
+    ],
+    "confirmed": true,
+    "evidence": "The ClipFarm brief names no creator-country restriction (only the 50%+ US/UK/CA/AU audience rule)."
   },
   "sources": [
-    {"platform": "library", "path": "campaigns/dune_awakening/assets/original", "enabled": false, "media": "campaign_footage",
-     "note": "Official Dune: Awakening gameplay or trailer files only (from the campaign's asset link, or official Funcom / Dune: Awakening uploads once you confirm they're allowed). Enabled once real files are in place. Never Dune movie footage."}
+    {
+      "platform": "twitch",
+      "url": "https://www.twitch.tv/videos/2950446653",
+      "channel": "jill",
+      "enabled": true,
+      "media": "vod",
+      "note": "Jill, 'CHECKING OUT DUNE', 2026-12-05; Dune from ~0:17 to ~2:20 (other games after: never used)."
+    },
+    {
+      "platform": "twitch",
+      "url": "https://www.twitch.tv/videos/2949922283",
+      "channel": "totallyaveragegamer",
+      "enabled": true,
+      "media": "vod",
+      "note": "TotallyAverageGamer, 'FIRST TIME PLAYING Dune: Awakening', 2026-12-05, all Dune."
+    },
+    {
+      "platform": "twitch",
+      "url": "https://www.twitch.tv/videos/2951029406",
+      "channel": "zizaran",
+      "enabled": true,
+      "media": "vod",
+      "note": "Zizaran, 2026-12-06; Dune from ~6:13 to ~8:50 only (the podcast and sponsor segments before it are not Dune)."
+    }
   ],
   "approved_sources": {
-    "youtube_handles": [], "kick_channels": [], "instagram_users": [], "tiktok_users": [], "twitch_logins": [],
-    "drive_folders": [], "direct_hosts": []
+    "youtube_handles": [],
+    "kick_channels": [],
+    "instagram_users": [],
+    "tiktok_users": [],
+    "twitch_logins": [
+      "jill",
+      "totallyaveragegamer",
+      "zizaran"
+    ],
+    "drive_folders": [],
+    "direct_hosts": []
   },
-  "publish_platforms": ["instagram", "youtube"],
-  "platforms_disabled": {"tiktok": "disabled by default (you are in India)"},
-  "payout": {"rate_per_1k_usd": null, "min_payout_usd": null, "max_payout_usd": null, "min_views": null},
-  "audience": {"eligible_countries": ["US", "GB", "CA", "AU"], "min_share": 0.5, "target_share": 0.6, "worldwide": false,
-               "_note": "Brief: '50%+ T1 AUDIENCE (US,UK,CA,AUS)'. New Zealand is NOT listed for this campaign."},
-  "retention_days": null,
+  "publish_platforms": [
+    "instagram",
+    "youtube",
+    "tiktok"
+  ],
+  "platforms_disabled": {
+    "tiktok": "not available to you (India): Instagram Reels and YouTube Shorts only"
+  },
+  "payout": {
+    "rate_per_1k_usd": 1.5,
+    "min_payout_usd": 2.25,
+    "max_payout_usd": 300,
+    "min_views": 1500
+  },
+  "audience": {
+    "eligible_countries": [
+      "US",
+      "GB",
+      "CA",
+      "AU"
+    ],
+    "min_share": 0.5,
+    "target_share": 0.6,
+    "worldwide": false,
+    "_note": "Brief: '50%+ T1 AUDIENCE (US,UK,CA,AUS)'. New Zealand is NOT listed for this campaign."
+  },
+  "retention_days": 30,
   "caption": {
     "required_text": "Now up to 50% off. Blood and Ice expansion free.",
-    "required_hashtags": ["#DunePartner", "#DuneAwakening", "#BloodAndIce"],
+    "required_hashtags": [
+      "#DunePartner",
+      "#DuneAwakening",
+      "#BloodAndIce"
+    ],
     "credit": "@duneawakening",
-    "credit_by_platform": {"instagram": "@duneawakening", "tiktok": "@duneawakening", "youtube": "@Funcom"},
+    "credit_by_platform": {
+      "instagram": "@duneawakening",
+      "tiktok": "@duneawakening",
+      "youtube": "@Funcom"
+    },
     "disclosure": "#DunePartner",
-    "banned": []
+    "banned": [
+      "free to play",
+      "free-to-play",
+      "free to try",
+      "free-to-try",
+      "http://",
+      "https://",
+      "www.",
+      "cross-play",
+      "crossplay"
+    ]
   },
   "watermark": null,
   "logos_allowed": false,
-  "edit": {"no_face_layout": "motion_crop"},
-  "highlights": {"min_face_presence": 0.0},
-  "duration": {"min": 15, "max": 60},
-  "budget": {"total_usd": null, "remaining_usd": null, "as_of": "2026-12-09"},
-  "expires": null,
+  "edit": {
+    "no_face_layout": "motion_crop",
+    "screen_layout": "full",
+    "hide_cam_overlay": false
+  },
+  "highlights": {
+    "min_face_presence": 0.0
+  },
+  "duration": {
+    "min": 15,
+    "max": 60
+  },
+  "budget": {
+    "total_usd": null,
+    "remaining_usd": null,
+    "as_of": "2026-12-09"
+  },
+  "expires": "2026-12-10",
   "submit_within_minutes": null,
-  "audio": {"music_enabled": false, "sfx_enabled": false},
+  "audio": {
+    "music_enabled": false,
+    "sfx_enabled": false
+  },
   "_audio_note": "The game's own audio carries the clip. No added music or effects unless you choose otherwise.",
   "account_requirements": [
-    "a gaming account - never the TJR Vault, The Cut or Lauren Hamden accounts",
-    "Tier 1 audience (US, UK, CA, AU) at least 50%"
+    "an ESTABLISHED page that already posts gaming content: the brief says NO FRESH PAGES",
+    "Instagram Reels / YouTube Shorts (TikTok is listed but not available to you)",
+    "likes visible (hidden likes = rejected); at least 0.50% engagement",
+    "50%+ of views from US, UK, Canada, Australia; submit video demographics",
+    "post stays up at least 30 days",
+    "never the TJR Vault, The Cut or Lauren Hamden accounts"
   ],
   "content_rules": [
-    "game clips and official game trailer footage ONLY",
-    "NO Dune movie footage (no film scenes, actors or film trailers)",
-    "caption carries the exact line 'Now up to 50% off. Blood and Ice expansion free.'",
-    "caption has #DunePartner #DuneAwakening #BloodAndIce",
-    "tag @duneawakening on TikTok and Instagram; @Funcom on YouTube",
-    "no added logos or watermarks; no AI-generated footage, voices or music; no engagement manipulation"
-  ]
+    "ONLY footage from the three listed Twitch streams (outside clips are rejected)",
+    "start on a strong game moment (sandworm, ornithopter, big fight); the offer never in the first seconds",
+    "the game is the star: big, movie-like moments; no gore",
+    "NO Dune movie footage; no leaked, fan-made or AI film edits",
+    "never say 'free to play' or 'free to try' (only the expansion is free)",
+    "no sludge, bug/glitch jokes, negative takes, other games, cross-play or character-copying talk",
+    "caption: own words, short, English only, no links, the exact offer line, #DunePartner #DuneAwakening #BloodAndIce, @duneawakening (TikTok/Instagram) or @Funcom (YouTube)",
+    "no spam reposts of the same clip, hook and caption; no paid boosting, bots or fake views",
+    "no added logos or watermarks; no AI-generated footage, voices or music"
+  ],
+  "_expires_note": "Wave 1 runs Dec 1 to about Dec 10; the Steam sale behind the required offer line ends Dec 10."
 }

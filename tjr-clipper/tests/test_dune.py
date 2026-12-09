@@ -25,13 +25,16 @@ class DuneCaptions(unittest.TestCase):
         text = dune.build_caption("Just like the movie.", "instagram")
         self.assertTrue(any("films" in e for e in dune.check_caption(text, "instagram")))
 
-    def test_campaign_valid_but_blocked_until_footage_and_country(self):
+    def test_rejects_free_to_play_links_and_glitch_jokes(self):
+        for bad in ("Now free to play!", "More at https://example.com", "Funniest glitch ever"):
+            text = dune.build_caption(bad, "instagram")
+            self.assertTrue(dune.check_caption(text, "instagram"), bad)
+
+    def test_campaign_sources_are_the_three_listed_streams(self):
         c = campaigns.get("dune_awakening")
-        e = campaigns.eligibility(c)
-        self.assertFalse(e["process"])
-        self.assertTrue(any("no enabled sources" in r for r in e["reasons"]))
-        self.assertTrue(any("creator-country" in r for r in e["reasons"]))
+        self.assertEqual(sorted(c["approved_sources"]["twitch_logins"]), ["jill", "totallyaveragegamer", "zizaran"])
         self.assertEqual(c["audience"]["min_share"], 0.5)
+        self.assertEqual(c["retention_days"], 30)
 
 
 if __name__ == "__main__":

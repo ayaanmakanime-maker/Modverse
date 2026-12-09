@@ -363,7 +363,8 @@ def plan(analysis: dict, seg_bounds: list[int], ecfg: dict, out_w: int = 1080, o
                 cx = fx[i] if has_face else bx + bw / 2
                 cy = (fy[i] if has_face else by + bh / 2)
                 box = (float(np.clip(cx - nw / 2, bx, bx + bw - nw)), float(np.clip(cy - nh * 0.45, by, by + bh - nh)), nw, nh)
-            frames.append(("screen", box, sc.get("overlay")))
+            # gameplay: leave the small webcam corner in the game (a flat patch would look broken)
+            frames.append(("screen", box, sc.get("overlay") if ecfg.get("hide_cam_overlay", True) else None))
             if has_face:
                 face_frames += 1; inside += 1
                 upscale.append(out_w / sc["cam_box"][2])

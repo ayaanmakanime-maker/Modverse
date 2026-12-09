@@ -44,6 +44,11 @@ def check_caption(text: str, platform: str, camp: dict | None = None) -> list[st
     for w in wrong:
         if re.search(rf"{re.escape(w.lower())}(?![a-z0-9_.])", low):
             errs.append(f"tags {w}, which is for another platform")
+    for b in cap.get("banned", []):
+        if b.lower() in low:
+            errs.append(f"contains '{b}' (not allowed by the brief)")
+    if re.search(r"\b(bug|glitch)", low):
+        errs.append("mentions bugs/glitches (the brief bans bug or glitch jokes)")
     if MOVIE_WORDS.search(text):
         errs.append(f"mentions the films ('{MOVIE_WORDS.search(text).group(0)}'): game footage only")
     if re.search(r"guarantee|will go viral|100% approved", text, re.I):
