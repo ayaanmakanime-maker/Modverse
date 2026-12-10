@@ -34,8 +34,6 @@ const PERSONAS = [
 
 const LitFigure: React.FC<{ k: number; lit: number; f: number; pose?: "stand" | "type" | "point" | "cheer"; poseAmt?: number; headTilt?: number }> = ({ k, lit, f, pose = "stand", poseAmt = 0, headTilt = 0 }) => {
   const p = slot(k);
-  const m = useMemo(() => new THREE.MeshPhysicalMaterial({ color: "#2B1E5C", roughness: 0.42, clearcoat: 0.6, clearcoatRoughness: 0.35, emissive: new THREE.Color(C.violet) }), []);
-  m.emissiveIntensity = 0.04 + lit * 0.22;
   const ring = useMemo(() => new THREE.MeshBasicMaterial({ color: new THREE.Color(C.neon), transparent: true, toneMapped: false, depthWrite: false }), []);
   ring.color.set(C.neon).multiplyScalar(0.6 + lit * 1.6);
   ring.opacity = 0.15 + lit * 0.75;
@@ -43,7 +41,7 @@ const LitFigure: React.FC<{ k: number; lit: number; f: number; pose?: "stand" | 
   return (
     <group>
       <mesh material={ring} position={[p[0], 0.004, p[2]]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[0.34, 0.37 + lit * 0.03, 64]} /></mesh>
-      <Mannequin pos={p} heading={facing(p) + breathe} material={m} pose={pose} poseAmt={poseAmt} headTilt={headTilt} turn={breathe * 2} />
+      <Mannequin id={10 + k} pos={p} heading={facing(p)} glow={lit} pose={pose} poseAmt={poseAmt} headTilt={headTilt} turn={breathe} />
     </group>
   );
 };

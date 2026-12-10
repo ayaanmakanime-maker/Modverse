@@ -138,7 +138,7 @@ const Vehicle: React.FC<{ f: number }> = ({ f }) => {
         </mesh>
       ))}
       {/* what the car perceives */}
-      <Mannequin pos={[3.4 - lf * 0.035, 0, 12]} heading={-Math.PI / 2} phase={lf * 0.3} walk={1} />
+      <Mannequin id={2} pos={[3.4 - lf * 0.035, 0, 12]} heading={-Math.PI / 2} phase={lf * 0.3} walk={1} />
       <DetectBox pos={[3.4 - lf * 0.035, 0.95, 12]} size={[0.8, 1.9, 0.7]} label="PEDESTRIAN 0.97" p={tween(lf, 4, 12, 0, 1, ease.quintOut)} />
       <Car pos={[-3.6, 0, 20]} heading={0} wheelSpin={f} body="#8E7BC9" />
       <DetectBox pos={[-3.6, 0.8, 20]} size={[2.3, 1.7, 4.8]} label="VEHICLE 0.94" p={tween(lf, 9, 17, 0, 1, ease.quintOut)} color={C.magenta} />

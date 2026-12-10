@@ -16,7 +16,7 @@
   {
    "asset": "Narration",
    "file": "output/SPARC_VOICEOVER.wav",
-   "origin": "Microsoft Edge online neural TTS (voice en-US-AndrewMultilingualNeural) called through MoneyPrinterTurbo's voice service",
+   "origin": "Microsoft Edge online neural TTS (voice en-US-BrianMultilingualNeural) called through MoneyPrinterTurbo's voice service",
    "licence": "Synthetic voice, no real person imitated. Microsoft's terms for the free Edge read-aloud endpoint are not a published commercial licence - see limitations; Kokoro (Apache-2.0) is the configured fallback"
   },
   {

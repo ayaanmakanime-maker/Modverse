@@ -134,7 +134,7 @@ def main():
     sf.write(raw, out, SR, subtype="FLOAT")
     dst = ROOT / "voiceover/SPARC_VOICEOVER.wav"
     # voice polish: 80 Hz high-pass, a little low-mid cut, presence lift, gentle compression, -16 LUFS
-    chain = ("highpass=f=80,equalizer=f=280:t=q:w=1.1:g=-2,equalizer=f=3600:t=q:w=1.2:g=2,"
+    chain = v.get("polish") or ("highpass=f=80,equalizer=f=280:t=q:w=1.1:g=-2,equalizer=f=3600:t=q:w=1.2:g=2,"
              "equalizer=f=9500:t=q:w=0.9:g=1,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=2,"
              "loudnorm=I=-16:TP=-1.5:LRA=8:linear=true")
     run(["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-af", chain, "-ar", str(SR), "-ac", "1",

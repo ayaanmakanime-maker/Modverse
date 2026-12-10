@@ -41,6 +41,6 @@ run 14 "assembly (OpenFilm film.html + render; burn subtitles)" $PY scripts/stag
 run 15 "cover + logo deliverables"                           $PY scripts/stage15_cover.py
 run 16 "slideshow-risk score (OpenMontage)"                  $OM/.venv/bin/python scripts/adapters/om_slideshow_risk.py
 run 17 "technical QC"                                        $PY scripts/stage17_qc.py
-run 18 "OpenFilm frame check"                                bash -c 'cd project_files/openfilm && npx -y openfilm@latest film look --full || true'
+run 18 "OpenFilm frame check"                                bash -c 'cd project_files/openfilm && npx -y openfilm@latest film look ../../output/SPARC_PURPLE_FINAL.mp4 --full || true'
 run 19 "contact sheets for visual review"                    bash -c 'mkdir -p cache/qc/frames && ffmpeg -hide_banner -loglevel error -y -i output/SPARC_PURPLE_FINAL.mp4 -vf "fps=1,scale=360:-1" -start_number 0 cache/qc/frames/t%03d.jpg && echo "frames in cache/qc/frames"'
 run 20 "package (checksums)"                                 bash -c 'cd output && sha256sum * > ../reports/output_sha256.txt && ls -la'

@@ -73,7 +73,7 @@
   "note": ""
  },
  {
-  "t": 3.45,
+  "t": 3.65,
   "sound": "steps",
   "kw": {
    "n": 4,
@@ -87,7 +87,7 @@
   "note": "person walks in"
  },
  {
-  "t": 4.033,
+  "t": 4.367,
   "sound": "beep",
   "kw": {
    "f": 1975,
@@ -101,7 +101,7 @@
   "note": "motion sensor detects"
  },
  {
-  "t": 4.033,
+  "t": 4.367,
   "sound": "ping",
   "kw": {
    "f": 1975,
@@ -112,10 +112,10 @@
   "note": ""
  },
  {
-  "t": 4.133,
+  "t": 4.633,
   "sound": "data_stream",
   "kw": {
-   "dur": 1.0,
+   "dur": 0.7333333333333325,
    "f_lo": 900,
    "f_hi": 2800,
    "rate": 30,
@@ -128,7 +128,7 @@
   "note": "signal sensor->controller->lights"
  },
  {
-  "t": 5.103,
+  "t": 5.337,
   "sound": "relay",
   "kw": {
    "seed": 9
@@ -138,7 +138,7 @@
   "note": "lights switch on"
  },
  {
-  "t": 5.133,
+  "t": 5.367,
   "sound": "hum",
   "kw": {
    "dur": 2.0,
@@ -149,7 +149,7 @@
   "note": "lights power up"
  },
  {
-  "t": 5.133,
+  "t": 5.367,
   "sound": "shimmer",
   "kw": {
    "dur": 1.6,
@@ -161,7 +161,7 @@
   "note": ""
  },
  {
-  "t": 6.433,
+  "t": 6.7,
   "sound": "click",
   "kw": {
    "seed": 11
@@ -171,7 +171,7 @@
   "note": "thermostat engages"
  },
  {
-  "t": 6.783,
+  "t": 7.05,
   "sound": "beep",
   "kw": {
    "f": 2637,
@@ -183,7 +183,7 @@
   "note": "26 -> 22"
  },
  {
-  "t": 7.046,
+  "t": 7.337,
   "sound": "beep",
   "kw": {
    "f": 2517,
@@ -195,7 +195,7 @@
   "note": "26 -> 22"
  },
  {
-  "t": 7.308,
+  "t": 7.625,
   "sound": "beep",
   "kw": {
    "f": 2397,
@@ -207,7 +207,7 @@
   "note": "26 -> 22"
  },
  {
-  "t": 7.571,
+  "t": 7.912,
   "sound": "beep",
   "kw": {
    "f": 2277,
@@ -219,7 +219,7 @@
   "note": "26 -> 22"
  },
  {
-  "t": 7.933,
+  "t": 8.3,
   "sound": "chime",
   "kw": {
    "notes": [
@@ -234,7 +234,7 @@
   "note": "comfort reached"
  },
  {
-  "t": 8.633,
+  "t": 9.067,
   "sound": "steps",
   "kw": {
    "n": 3,
@@ -248,7 +248,7 @@
   "note": "person leaves"
  },
  {
-  "t": 10.27,
+  "t": 10.87,
   "sound": "relay",
   "kw": {
    "seed": 14
@@ -258,7 +258,7 @@
   "note": "everything switches off"
  },
  {
-  "t": 10.3,
+  "t": 10.9,
   "sound": "hum",
   "kw": {
    "dur": 0.9,
@@ -269,7 +269,7 @@
   "note": ""
  },
  {
-  "t": 10.892,
+  "t": 11.595,
   "sound": "whoosh",
   "kw": {
    "dur": 0.7,
@@ -280,7 +280,7 @@
   "note": "cut to chip"
  },
  {
-  "t": 12.033,
+  "t": 12.967,
   "sound": "zap",
   "kw": {
    "dur": 0.4,
@@ -291,7 +291,7 @@
   "note": "processor wakes"
  },
  {
-  "t": 12.133,
+  "t": 13.067,
   "sound": "data_stream",
   "kw": {
    "dur": 0.7,
@@ -302,7 +302,7 @@
   "note": ""
  },
  {
-  "t": 12.867,
+  "t": 13.767,
   "sound": "swish",
   "kw": {
    "seed": 18
@@ -312,7 +312,7 @@
   "note": "cut to factory"
  },
  {
-  "t": 13.117,
+  "t": 14.017,
   "sound": "servo",
   "kw": {
    "dur": 0.45,
@@ -326,7 +326,7 @@
   "note": "pick-and-place arms"
  },
  {
-  "t": 13.717,
+  "t": 14.617,
   "sound": "servo",
   "kw": {
    "dur": 0.45,
@@ -340,7 +340,7 @@
   "note": "pick-and-place arms"
  },
  {
-  "t": 14.317,
+  "t": 15.217,
   "sound": "servo",
   "kw": {
    "dur": 0.45,
@@ -354,7 +354,7 @@
   "note": "pick-and-place arms"
  },
  {
-  "t": 14.8,
+  "t": 15.6,
   "sound": "whoosh",
   "kw": {
    "dur": 0.8,
@@ -368,7 +368,7 @@
   "note": "vehicle pass"
  },
  {
-  "t": 15.05,
+  "t": 15.85,
   "sound": "ping",
   "kw": {
    "f": 1320
@@ -378,7 +378,7 @@
   "note": "lidar"
  },
  {
-  "t": 15.7,
+  "t": 16.5,
   "sound": "ping",
   "kw": {
    "f": 1320,
@@ -389,7 +389,7 @@
   "note": ""
  },
  {
-  "t": 16.033,
+  "t": 16.8,
   "sound": "servo",
   "kw": {
    "dur": 0.7,
@@ -402,7 +402,7 @@
   "note": "hero arm move"
  },
  {
-  "t": 16.783,
+  "t": 17.55,
   "sound": "clunk",
   "kw": {
    "seed": 24
@@ -412,7 +412,7 @@
   "note": "gripper closes"
  },
  {
-  "t": 17.3,
+  "t": 18.067,
   "sound": "beep",
   "kw": {
    "f": 1760,
@@ -423,7 +423,7 @@
   "note": "DETECT."
  },
  {
-  "t": 17.3,
+  "t": 18.067,
   "sound": "swish",
   "kw": {
    "seed": 25
@@ -433,7 +433,7 @@
   "note": ""
  },
  {
-  "t": 17.767,
+  "t": 18.633,
   "sound": "data_stream",
   "kw": {
    "dur": 0.35,
@@ -445,7 +445,7 @@
   "note": "DECIDE."
  },
  {
-  "t": 17.767,
+  "t": 18.633,
   "sound": "swish",
   "kw": {
    "seed": 27,
@@ -456,7 +456,7 @@
   "note": ""
  },
  {
-  "t": 18.4,
+  "t": 19.433,
   "sound": "impact",
   "kw": {
    "sub_hz": [
@@ -470,7 +470,7 @@
   "note": "EXECUTE. flash"
  },
  {
-  "t": 18.4,
+  "t": 19.433,
   "sound": "clunk",
   "kw": {
    "seed": 29
@@ -480,7 +480,7 @@
   "note": ""
  },
  {
-  "t": 18.7,
+  "t": 19.767,
   "sound": "suck",
   "kw": {
    "dur": 0.6,
@@ -491,7 +491,7 @@
   "note": "into the brain"
  },
  {
-  "t": 18.7,
+  "t": 19.767,
   "sound": "ticks",
   "kw": {
    "n": 22,
@@ -503,7 +503,7 @@
   "note": "neurons fire"
  },
  {
-  "t": 20.2,
+  "t": 21.367,
   "sound": "zap",
   "kw": {
    "dur": 0.3,
@@ -514,7 +514,7 @@
   "note": "chip appears"
  },
  {
-  "t": 20.2,
+  "t": 21.367,
   "sound": "pop",
   "kw": {
    "pitch": 880
@@ -524,7 +524,7 @@
   "note": ""
  },
  {
-  "t": 21.867,
+  "t": 23.067,
   "sound": "whoosh",
   "kw": {
    "dur": 1.4,
@@ -540,7 +540,7 @@
   "note": "infinity trail draws"
  },
  {
-  "t": 22.067,
+  "t": 23.267,
   "sound": "data_stream",
   "kw": {
    "dur": 1.1,
@@ -554,7 +554,7 @@
   "note": ""
  },
  {
-  "t": 23.333,
+  "t": 24.8,
   "sound": "riser",
   "kw": {
    "dur": 1.1,
@@ -565,7 +565,7 @@
   "note": "into logo reveal"
  },
  {
-  "t": 23.333,
+  "t": 24.8,
   "sound": "impact",
   "kw": {
    "sub_hz": [
@@ -580,7 +580,7 @@
   "note": "LOGO REVEAL"
  },
  {
-  "t": 23.333,
+  "t": 24.8,
   "sound": "shimmer",
   "kw": {
    "dur": 2.4,
@@ -591,7 +591,7 @@
   "note": ""
  },
  {
-  "t": 24.267,
+  "t": 25.967,
   "sound": "swish",
   "kw": {
    "seed": 38
@@ -601,7 +601,7 @@
   "note": "name line"
  },
  {
-  "t": 27.0,
+  "t": 28.5,
   "sound": "toggle",
   "kw": {
    "seed": 39
@@ -611,7 +611,7 @@
   "note": "NMIMS | MPSTME"
  },
  {
-  "t": 28.967,
+  "t": 30.733,
   "sound": "whoosh",
   "kw": {
    "dur": 0.7,
@@ -622,7 +622,7 @@
   "note": "EXPLORE. / cut to lab"
  },
  {
-  "t": 29.267,
+  "t": 31.033,
   "sound": "typing",
   "kw": {
    "dur": 1.8,
@@ -634,7 +634,7 @@
   "note": "laptop code"
  },
  {
-  "t": 32.033,
+  "t": 33.667,
   "sound": "swish",
   "kw": {
    "seed": 42
@@ -644,7 +644,7 @@
   "note": ""
  },
  {
-  "t": 34.467,
+  "t": 36.167,
   "sound": "pop",
   "kw": {
    "pitch": 740
@@ -654,7 +654,7 @@
   "note": "EXPERIMENT."
  },
  {
-  "t": 34.467,
+  "t": 36.167,
   "sound": "swish",
   "kw": {
    "seed": 43,
@@ -665,7 +665,7 @@
   "note": ""
  },
  {
-  "t": 35.367,
+  "t": 36.933,
   "sound": "beep",
   "kw": {
    "f": 2093,
@@ -678,7 +678,7 @@
   "note": "AI camera boxes"
  },
  {
-  "t": 36.8,
+  "t": 38.133,
   "sound": "pop",
   "kw": {
    "pitch": 880
@@ -688,7 +688,7 @@
   "note": "AUTOMATE."
  },
  {
-  "t": 36.9,
+  "t": 38.233,
   "sound": "servo",
   "kw": {
    "dur": 0.5,
@@ -699,7 +699,7 @@
   "note": "mini arm"
  },
  {
-  "t": 38.1,
+  "t": 39.467,
   "sound": "pop",
   "kw": {
    "pitch": 1046
@@ -709,7 +709,7 @@
   "note": "BUILD."
  },
  {
-  "t": 38.3,
+  "t": 39.667,
   "sound": "sizzle",
   "kw": {
    "dur": 1.5,
@@ -720,7 +720,7 @@
   "note": "soldering"
  },
  {
-  "t": 39.667,
+  "t": 41.133,
   "sound": "whoosh",
   "kw": {
    "dur": 0.9,
@@ -731,7 +731,7 @@
   "note": "pull-back to workshop"
  },
  {
-  "t": 42.233,
+  "t": 43.733,
   "sound": "chime",
   "kw": {
    "notes": [
@@ -745,7 +745,7 @@
   "note": ""
  },
  {
-  "t": 44.467,
+  "t": 46.033,
   "sound": "whoosh",
   "kw": {
    "dur": 0.8,
@@ -756,7 +756,7 @@
   "note": "WHAT DOES SPARC MEAN FOR YOU?"
  },
  {
-  "t": 44.567,
+  "t": 46.133,
   "sound": "swell",
   "kw": {
    "dur": 2.6,
@@ -767,7 +767,7 @@
   "note": ""
  },
  {
-  "t": 47.667,
+  "t": 49.667,
   "sound": "pop",
   "kw": {
    "pitch": 587.3,
@@ -778,7 +778,7 @@
   "note": "benefit 1"
  },
  {
-  "t": 47.667,
+  "t": 49.667,
   "sound": "tick",
   "kw": {
    "pitch": 6000
@@ -788,7 +788,7 @@
   "note": ""
  },
  {
-  "t": 48.167,
+  "t": 50.233,
   "sound": "pop",
   "kw": {
    "pitch": 659.2219609720947,
@@ -799,7 +799,7 @@
   "note": "benefit 2"
  },
  {
-  "t": 48.167,
+  "t": 50.233,
   "sound": "tick",
   "kw": {
    "pitch": 6000
@@ -809,7 +809,7 @@
   "note": ""
  },
  {
-  "t": 50.133,
+  "t": 52.533,
   "sound": "pop",
   "kw": {
    "pitch": 739.951632603259,
@@ -820,7 +820,7 @@
   "note": "benefit 3"
  },
  {
-  "t": 50.133,
+  "t": 52.533,
   "sound": "tick",
   "kw": {
    "pitch": 6000
@@ -830,7 +830,7 @@
   "note": ""
  },
  {
-  "t": 51.633,
+  "t": 54.367,
   "sound": "pop",
   "kw": {
    "pitch": 830.5676251817188,
@@ -841,7 +841,7 @@
   "note": "benefit 4"
  },
  {
-  "t": 51.633,
+  "t": 54.367,
   "sound": "tick",
   "kw": {
    "pitch": 6000
@@ -851,7 +851,7 @@
   "note": ""
  },
  {
-  "t": 53.233,
+  "t": 55.8,
   "sound": "pop",
   "kw": {
    "pitch": 932.2806378209234,
@@ -862,7 +862,7 @@
   "note": "benefit 5"
  },
  {
-  "t": 53.233,
+  "t": 55.8,
   "sound": "tick",
   "kw": {
    "pitch": 6000
@@ -872,7 +872,7 @@
   "note": ""
  },
  {
-  "t": 54.667,
+  "t": 57.433,
   "sound": "pop",
   "kw": {
    "pitch": 1046.4496343276423,
@@ -883,7 +883,7 @@
   "note": "benefit 6"
  },
  {
-  "t": 54.667,
+  "t": 57.433,
   "sound": "tick",
   "kw": {
    "pitch": 6000
@@ -893,7 +893,7 @@
   "note": ""
  },
  {
-  "t": 56.767,
+  "t": 60.033,
   "sound": "swish",
   "kw": {
    "seed": 50
@@ -903,7 +903,7 @@
   "note": "persona: coder"
  },
  {
-  "t": 56.917,
+  "t": 60.183,
   "sound": "typing",
   "kw": {
    "dur": 1.4,
@@ -914,7 +914,7 @@
   "note": ""
  },
  {
-  "t": 58.833,
+  "t": 61.967,
   "sound": "swish",
   "kw": {
    "seed": 52,
@@ -925,7 +925,7 @@
   "note": "persona: engineer"
  },
  {
-  "t": 58.983,
+  "t": 62.117,
   "sound": "servo",
   "kw": {
    "dur": 0.55,
@@ -936,7 +936,7 @@
   "note": ""
  },
  {
-  "t": 60.2,
+  "t": 63.167,
   "sound": "swish",
   "kw": {
    "seed": 54
@@ -946,7 +946,7 @@
   "note": "persona: curious"
  },
  {
-  "t": 60.4,
+  "t": 63.367,
   "sound": "zap",
   "kw": {
    "dur": 0.3,
@@ -957,7 +957,7 @@
   "note": "sparks"
  },
  {
-  "t": 61.833,
+  "t": 65.367,
   "sound": "shimmer",
   "kw": {
    "dur": 2.2,
@@ -969,7 +969,7 @@
   "note": "THERE'S A PLACE FOR YOU"
  },
  {
-  "t": 61.833,
+  "t": 65.367,
   "sound": "swell",
   "kw": {
    "dur": 2.2,
@@ -981,7 +981,7 @@
   "note": ""
  },
  {
-  "t": 63.567,
+  "t": 67.333,
   "sound": "whoosh",
   "kw": {
    "dur": 0.8,
@@ -992,7 +992,7 @@
   "note": "THE FUTURE ISN'T..."
  },
  {
-  "t": 66.533,
+  "t": 70.867,
   "sound": "riser",
   "kw": {
    "dur": 1.2,
@@ -1003,7 +1003,7 @@
   "note": ""
  },
  {
-  "t": 66.533,
+  "t": 70.867,
   "sound": "impact",
   "kw": {
    "sub_hz": [
@@ -1017,7 +1017,7 @@
   "note": "WE CREATE. flash"
  },
  {
-  "t": 67.8,
+  "t": 72.3,
   "sound": "suck",
   "kw": {
    "dur": 0.7,
@@ -1028,7 +1028,7 @@
   "note": ""
  },
  {
-  "t": 67.8,
+  "t": 72.3,
   "sound": "impact",
   "kw": {
    "sub_hz": [
@@ -1043,7 +1043,7 @@
   "note": "FINAL LOGO DROP"
  },
  {
-  "t": 67.8,
+  "t": 72.3,
   "sound": "shimmer",
   "kw": {
    "dur": 2.6,
@@ -1054,7 +1054,7 @@
   "note": ""
  },
  {
-  "t": 68.8,
+  "t": 73.333,
   "sound": "pop",
   "kw": {
    "pitch": 587.3,
@@ -1065,7 +1065,7 @@
   "note": "s7_innovate"
  },
  {
-  "t": 68.8,
+  "t": 73.333,
   "sound": "swish",
   "kw": {
    "seed": 64
@@ -1075,7 +1075,7 @@
   "note": ""
  },
  {
-  "t": 69.667,
+  "t": 74.3,
   "sound": "pop",
   "kw": {
    "pitch": 740.0,
@@ -1086,7 +1086,7 @@
   "note": "s7_automate"
  },
  {
-  "t": 69.667,
+  "t": 74.3,
   "sound": "swish",
   "kw": {
    "seed": 65
@@ -1096,7 +1096,7 @@
   "note": ""
  },
  {
-  "t": 70.567,
+  "t": 75.267,
   "sound": "pop",
   "kw": {
    "pitch": 880.0,
@@ -1107,7 +1107,7 @@
   "note": "s7_elevate"
  },
  {
-  "t": 70.567,
+  "t": 75.267,
   "sound": "swish",
   "kw": {
    "seed": 66
@@ -1117,7 +1117,7 @@
   "note": ""
  },
  {
-  "t": 71.4,
+  "t": 76.233,
   "sound": "impact",
   "kw": {
    "sub_hz": [
@@ -1132,7 +1132,7 @@
   "note": "BE PART OF WHAT'S NEXT. final impact"
  },
  {
-  "t": 71.4,
+  "t": 76.233,
   "sound": "shimmer",
   "kw": {
    "dur": 3.2,

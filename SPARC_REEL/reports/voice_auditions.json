@@ -1,0 +1,49 @@
+{
+ "passage": "Whether you're a coding enthusiast, an aspiring engineer or simply curious about technology, there's a place for you here. The future isn't something we wait for. It's something we create.",
+ "rate": 1.0,
+ "chosen": "en-US-BrianMultilingualNeural-Male",
+ "why": "calmest intonation of the natural 'conversation' voices (2.7 st F0 spread vs 4.1 for the previous Andrew), unhurried natural pace; the news/novel voices (Christopher, Eric, Steffan) are deeper but an older, more announcer-like generation",
+ "note": "chosen from measurements and Microsoft's voice tags; not judged by listening",
+ "auditions": [
+  {
+   "voice": "en-US-AndrewMultilingualNeural-Mal",
+   "duration_s": 11.23,
+   "wpm": 160,
+   "f0_median_hz": 120.3,
+   "f0_spread_semitones": 4.11,
+   "spectral_centroid_hz": 1885
+  },
+  {
+   "voice": "en-US-BrianMultilingualNeural-Male",
+   "duration_s": 11.71,
+   "wpm": 154,
+   "f0_median_hz": 127.0,
+   "f0_spread_semitones": 2.7,
+   "spectral_centroid_hz": 1932
+  },
+  {
+   "voice": "en-US-ChristopherNeural-Male",
+   "duration_s": 12.65,
+   "wpm": 142,
+   "f0_median_hz": 113.5,
+   "f0_spread_semitones": 3.24,
+   "spectral_centroid_hz": 1919
+  },
+  {
+   "voice": "en-US-EricNeural-Male",
+   "duration_s": 12.98,
+   "wpm": 139,
+   "f0_median_hz": 108.8,
+   "f0_spread_semitones": 3.11,
+   "spectral_centroid_hz": 1971
+  },
+  {
+   "voice": "en-US-SteffanNeural-Male",
+   "duration_s": 11.98,
+   "wpm": 150,
+   "f0_median_hz": 126.0,
+   "f0_spread_semitones": 2.84,
+   "spectral_centroid_hz": 1739
+  }
+ ]
+}

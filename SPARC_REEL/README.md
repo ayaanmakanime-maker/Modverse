@@ -1,6 +1,6 @@
 # SPARC — Engineer the Future
 
-A 74.5 s, 1080×1920, 30 fps Instagram reel for SPARC (Smart Process Automation & Research Club, NMIMS MPSTME). It is built by a reusable 20-stage pipeline driven by one config file.
+A 79.2 s, 1080×1920, 30 fps Instagram reel for SPARC (Smart Process Automation & Research Club, NMIMS MPSTME). It is built by a reusable 20-stage pipeline driven by one config file.
 
 ## Deliverables (`output/`)
 

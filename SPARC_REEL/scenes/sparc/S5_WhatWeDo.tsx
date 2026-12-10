@@ -195,15 +195,15 @@ const Lab: React.FC<{ f: number }> = ({ f }) => {
         <pointLight position={[0.02, 0.06, 0.06]} intensity={0.06 + 0.02 * Math.sin(f / 2)} distance={0.3} decay={2} color="#FFD9F0" />
       </group>
       {/* people: a builder at each station; a workshop group gathers */}
-      <Mannequin pos={[-0.75, 0, -1.05]} heading={0.5} pose="type" poseAmt={0.7} turn={Math.sin(f / 40) * 0.3} />
-      <Mannequin pos={[3.2, 0, -1.1]} heading={0.15} headTilt={0.25} />
-      <Mannequin pos={[9.75, 0, -1.15]} heading={-0.55} headTilt={0.35} pose="type" poseAmt={0.6} />
+      <Mannequin id={4} pos={[-0.75, 0, -1.05]} heading={0.5} pose="type" poseAmt={0.7} turn={Math.sin(f / 40) * 0.3} />
+      <Mannequin id={5} pos={[3.2, 0, -1.1]} heading={0.15} headTilt={0.25} />
+      <Mannequin id={6} pos={[9.75, 0, -1.15]} heading={-0.55} headTilt={0.35} pose="type" poseAmt={0.6} />
       {people > 0.01 && (
         <>
-          <Mannequin pos={[4.9, 0, -1.15 + (1 - people) * -0.6]} heading={-0.1} pose="point" poseAmt={people} />
-          <Mannequin pos={[6.4, 0, -1.1 + (1 - people) * -0.6]} heading={-0.4} headTilt={0.15} />
-          <Mannequin pos={[2.4, 0, 1.25]} heading={Math.PI - 0.4} scale={1.02} />
-          <Mannequin pos={[5.6, 0, 1.3]} heading={Math.PI + 0.2} scale={0.98} />
+          <Mannequin id={7} pos={[4.9, 0, -1.15 + (1 - people) * -0.6]} heading={-0.1} pose="point" poseAmt={people} />
+          <Mannequin id={8} pos={[6.4, 0, -1.1 + (1 - people) * -0.6]} heading={-0.4} headTilt={0.15} />
+          <Mannequin id={9} pos={[2.4, 0, 1.25]} heading={Math.PI - 0.4} scale={1.02} />
+          <Mannequin id={10} pos={[5.6, 0, 1.3]} heading={Math.PI + 0.2} scale={0.98} />
         </>
       )}
     </>

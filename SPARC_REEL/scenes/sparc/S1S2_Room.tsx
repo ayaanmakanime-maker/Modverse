@@ -105,7 +105,7 @@ const Room: React.FC<{ f: number }> = ({ f }) => {
   const outP = walkPath(f, mark("s2_leave"), [[-0.75, 0, 0.35], [-1.55, 0, -1.2], [-1.55, 0, -2.9]], 0.07);
   const leaving = f >= mark("s2_leave");
   const person = leaving ? outP : inP;
-  const walkAmt = person.moving ? 1 : tween(f, (leaving ? mark("s2_leave") : mark("s2_walk_in")) + 40, (leaving ? mark("s2_leave") : mark("s2_walk_in")) + 52, 1, 0);
+  const walkAmt = person.gait;
   const lookAround = leaving ? 0 : Math.sin((f - 150) / 22) * tween(f, 150, 170, 0, 0.6);
   const heading = person.done && !leaving ? lerp(person.heading, 0.15, tween(f, mark("s2_walk_in") + 50, mark("s2_walk_in") + 70, 0, 1, ease.quadInOut)) : person.heading;
   const present = !(leaving && person.done);
@@ -234,7 +234,7 @@ const Room: React.FC<{ f: number }> = ({ f }) => {
         </group>
       )}
       {present && (
-        <Mannequin pos={person.pos} heading={heading} phase={person.phase} walk={walkAmt} turn={lookAround} />
+        <Mannequin id={1} pos={person.pos} heading={heading} phase={person.phase} walk={walkAmt} turn={lookAround} />
       )}
     </>
   );

@@ -35,7 +35,7 @@
  ],
  "max_lines": 2,
  "max_chars_per_line": 30,
- "min_duration_s": 0.8,
- "max_cps": 22.9,
+ "min_duration_s": 0.882,
+ "max_cps": 19.6,
  "overlaps": 0
 }

@@ -8,7 +8,7 @@ Cost of all assets: **$0**. No paid service, subscription, API credit or paid ge
 |---|---|---|---|
 | Official SPARC logo | `assets/branding/SPARC_LOGO_ORIGINAL.jpg (IMG_1671.jpeg as supplied)` | Supplied by the user (official club artwork) | Club's own mark - used with the club's supply; not recoloured, redrawn or regenerated |
 | All picture (S1-S7) | `scenes/sparc/*.tsx -> cache/render/SPARC_picture.mp4` | Original procedural 3D + motion graphics written for this film (Remotion + three.js) | Original work, no third-party footage |
-| Narration | `output/SPARC_VOICEOVER.wav` | Microsoft Edge online neural TTS (voice en-US-AndrewMultilingualNeural) called through MoneyPrinterTurbo's voice service | Synthetic voice, no real person imitated. Microsoft's terms for the free Edge read-aloud endpoint are not a published commercial licence - see limitations; Kokoro (Apache-2.0) is the configured fallback |
+| Narration | `output/SPARC_VOICEOVER.wav` | Microsoft Edge online neural TTS (voice en-US-BrianMultilingualNeural) called through MoneyPrinterTurbo's voice service | Synthetic voice, no real person imitated. Microsoft's terms for the free Edge read-aloud endpoint are not a published commercial licence - see limitations; Kokoro (Apache-2.0) is the configured fallback |
 | Music score | `assets/music/SPARC_SCORE.wav (+ stems)` | Original, synthesised in code (scripts/stage10_music.py) - no samples, no loops | Original work |
 | Sound effects | `assets/sound_effects/SPARC_SFX_BUS.wav` | Original, synthesised in code (scripts/audio/sfx.py, sfx_sparc.py; cue sheet reports/sfx_cues.json) | Original work |
 | Space Grotesk | `assets/fonts/SpaceGrotesk-VF.ttf` | Florian Karsten | SIL Open Font License 1.1 (assets/fonts/OFL-*.txt) |

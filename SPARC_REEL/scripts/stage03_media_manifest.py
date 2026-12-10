@@ -8,7 +8,10 @@ import json
 from collections import Counter
 from pathlib import Path
 
+import yaml
+
 ROOT = Path(__file__).resolve().parents[1]
+VOICE = yaml.safe_load((ROOT / "configuration/sparc.yaml").read_text())["voice"]["voice"].rsplit("-", 1)[0]
 cand = json.loads((ROOT / "cache/footage/candidates.json").read_text())
 
 USED = [
@@ -16,7 +19,7 @@ USED = [
      "licence": "Club's own mark - used with the club's supply; not recoloured, redrawn or regenerated",
      "derived": "SPARC_LOGO_TRANSPARENT / _MARK / _SYMBOL / _TIGHT / _REVEAL_CARD: denoise + 2x Lanczos + background matte only (scripts/stage04_logo.py, reports/logo/)"},
     {"asset": "All picture (S1-S7)", "file": "scenes/sparc/*.tsx -> cache/render/SPARC_picture.mp4", "origin": "Original procedural 3D + motion graphics written for this film (Remotion + three.js)", "licence": "Original work, no third-party footage"},
-    {"asset": "Narration", "file": "output/SPARC_VOICEOVER.wav", "origin": "Microsoft Edge online neural TTS (voice en-US-AndrewMultilingualNeural) called through MoneyPrinterTurbo's voice service",
+    {"asset": "Narration", "file": "output/SPARC_VOICEOVER.wav", "origin": f"Microsoft Edge online neural TTS (voice {VOICE}) called through MoneyPrinterTurbo's voice service",
      "licence": "Synthetic voice, no real person imitated. Microsoft's terms for the free Edge read-aloud endpoint are not a published commercial licence - see limitations; Kokoro (Apache-2.0) is the configured fallback"},
     {"asset": "Music score", "file": "assets/music/SPARC_SCORE.wav (+ stems)", "origin": "Original, synthesised in code (scripts/stage10_music.py) - no samples, no loops", "licence": "Original work"},
     {"asset": "Sound effects", "file": "assets/sound_effects/SPARC_SFX_BUS.wav", "origin": "Original, synthesised in code (scripts/audio/sfx.py, sfx_sparc.py; cue sheet reports/sfx_cues.json)", "licence": "Original work"},

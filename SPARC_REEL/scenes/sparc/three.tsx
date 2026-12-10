@@ -1,12 +1,12 @@
 /**
  * SPARC 3D kit (original procedural models, frame-driven, deterministic):
- * Mannequin (walk cycle), RobotArm (6-axis + gripper), Car (with lidar), CircuitBoard (traces + pulses),
+ * Mannequin (students with faces, blinks, gaze, breathing and a natural walk), RobotArm (6-axis + gripper), Car (with lidar), CircuitBoard (traces + pulses),
  * TextTag (canvas label), Tube pulse helpers, Cam (camera rig from keyframes).
  */
 import { useThree } from "@react-three/fiber";
 import { ThreeCanvas } from "@remotion/three";
 import React, { useEffect, useMemo } from "react";
-import { useVideoConfig } from "remotion";
+import { useCurrentFrame, useVideoConfig } from "remotion";
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { ease, Ease } from "../engine/motion/easing";
@@ -100,106 +100,274 @@ export const mat = {
   glow: (c: string, k = 2) => new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), toneMapped: false }),
 };
 
-/* --------------------------------- mannequin -------------------------------- */
+/* ---------------------------------- people ---------------------------------- */
 
-const Limb: React.FC<{ len: number; r: number; m: THREE.Material; rot?: number; rotZ?: number; children?: React.ReactNode }> = ({ len, r, m, rot = 0, rotZ = 0, children }) => (
+const Limb: React.FC<{ len: number; r: number; m: THREE.Material; rot?: number; rotZ?: number; r2?: number; children?: React.ReactNode }> = ({ len, r, m, rot = 0, rotZ = 0, r2, children }) => (
   <group rotation={[rot, 0, rotZ]}>
     <mesh position={[0, -len / 2, 0]} material={m} castShadow>
-      <capsuleGeometry args={[r, Math.max(0.01, len - 2 * r), 6, 14]} />
+      {r2 === undefined ? (
+        <capsuleGeometry args={[r, Math.max(0.01, len - 2 * r), 6, 14]} />
+      ) : (
+        <cylinderGeometry args={[r, r2, len, 14]} />
+      )}
     </mesh>
+    {r2 !== undefined && <mesh position={[0, -len, 0]} material={m}><sphereGeometry args={[r2, 12, 10]} /></mesh>}
     <group position={[0, -len, 0]}>{children}</group>
   </group>
 );
 
 export type Pose = "walk" | "stand" | "point" | "type" | "cheer";
 
+// one continuous torso (a lathe of a shirt's profile), flattened front-to-back in the mesh scale
+const TORSO = (() => {
+  const prof: [number, number][] = [[0.0, -0.088], [0.144, -0.088], [0.147, -0.03], [0.148, 0.02], [0.142, 0.1], [0.133, 0.18], [0.14, 0.26], [0.155, 0.34],
+    [0.164, 0.42], [0.166, 0.48], [0.155, 0.53], [0.12, 0.575], [0.075, 0.6], [0.0, 0.605]];
+  const g = new THREE.LatheGeometry(prof.map(([r, y]) => new THREE.Vector2(r, y)), 36);
+  g.computeVertexNormals();
+  return g;
+})();
+
+/** Deterministic 0..1 hash. */
+const hash = (n: number) => {
+  const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+  return x - Math.floor(x);
+};
+
+// A cast of students: skin tones, hair, clothes chosen per `id` (deterministic, so a person never changes).
+const SKIN = ["#8A5A3C", "#A8704C", "#C48A62", "#6F4632", "#B98060", "#DDAA84", "#925F42"];
+const HAIR = ["#17100D", "#24170F", "#0F0B0A", "#3A2416", "#1D1412"];
+const TOPS = [
+  { c: "#3B2C7E", long: true }, // violet hoodie
+  { c: "#E6E1F2", long: false }, // off-white tee
+  { c: "#26223D", long: true }, // charcoal sweatshirt
+  { c: "#6B40C4", long: false }, // purple tee
+  { c: "#1E3557", long: true }, // navy jacket
+  { c: "#8E7BC8", long: false }, // lilac tee
+];
+const PANTS = ["#1A1930", "#2A2E46", "#35304E", "#22263A"];
+
+function look(id: number) {
+  const h = (k: number) => hash(id * 7.31 + k * 1.93);
+  return {
+    skin: SKIN[Math.floor(h(1) * SKIN.length)],
+    hair: HAIR[Math.floor(h(2) * HAIR.length)],
+    longHair: h(3) > 0.55,
+    top: TOPS[Math.floor(h(4) * TOPS.length)],
+    pants: PANTS[Math.floor(h(5) * PANTS.length)],
+    shoes: h(6) > 0.5 ? "#ECEAF3" : "#2A2638",
+    smile: 0.35 + h(7) * 0.4,
+  };
+}
+
+/** Eye with a real upper lid (blinks), iris + pupil that follow the gaze, and a tiny catchlight. */
+const Eye: React.FC<{ x: number; gx: number; gy: number; lid: number; skin: THREE.Material; m: Record<string, THREE.Material> }> = ({ x, gx, gy, lid, skin, m }) => (
+  <group position={[x, 0.008, 0.087]}>
+    <mesh material={m.sclera}><sphereGeometry args={[0.0165, 18, 14]} /></mesh>
+    <group position={[gx * 0.0058, gy * 0.0045, 0]}>
+      <mesh material={m.iris} position={[0, 0, 0.0108]}><sphereGeometry args={[0.0098, 16, 12]} /></mesh>
+      <mesh material={m.pupil} position={[0, 0, 0.0158]}><sphereGeometry args={[0.0052, 12, 10]} /></mesh>
+      <mesh material={m.glint} position={[0.0035, 0.0038, 0.0195]}><sphereGeometry args={[0.0019, 8, 6]} /></mesh>
+    </group>
+    {/* upper lid: a skin hemisphere that rotates down over the eye (0 open -> 1 closed) */}
+    <mesh material={skin} rotation={[0.42 + lid * 1.32, 0, 0]}>
+      <sphereGeometry args={[0.0182, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2]} />
+    </mesh>
+  </group>
+);
+
 /**
- * Stylised human figure (faceless, gender-neutral). `phase` drives the walk cycle; `walk` 0..1 blends
- * from standing to walking. Heading in radians (0 = facing +z, toward camera).
+ * Stylised student (gender-neutral cast, appearance fixed by `id`). Faces have eyes that blink and look around,
+ * brows, a nose and a soft smile; the body breathes and shifts its weight when idle, and walks with hip sway,
+ * counter-rotating torso, bending elbows and a settled head. `phase` drives the gait, `walk` 0..1 blends
+ * standing -> walking. Heading in radians (0 = facing +z, toward camera). `glow` adds a violet emissive lift
+ * to the clothes (used to "light up" a person in S6).
  */
 export const Mannequin: React.FC<{
   pos: V3; heading?: number; phase?: number; walk?: number; pose?: Pose; poseAmt?: number; scale?: number;
-  material?: THREE.Material; headTilt?: number; turn?: number;
-}> = ({ pos, heading = 0, phase = 0, walk = 0, pose = "stand", poseAmt = 1, scale = 1, material, headTilt = 0, turn = 0 }) => {
-  const m = useMemo(() => material ?? mat.figure(), [material]);
-  const s = Math.sin(phase), c = Math.cos(phase);
-  const hipL = s * 0.48 * walk, hipR = -s * 0.48 * walk;
-  const kneeL = walk * 0.75 * Math.max(0, -Math.sin(phase - 0.9)) + 0.04;
-  const kneeR = walk * 0.75 * Math.max(0, Math.sin(phase - 0.9)) + 0.04;
-  let shL = -hipL * 0.75, shR = -hipR * 0.75, elL = -0.18 - 0.25 * walk, elR = -0.18 - 0.25 * walk, armOutL = 0.07, armOutR = -0.07;
-  if (pose === "point") { shR = lerp(shR, -1.45, poseAmt); elR = lerp(elR, -0.05, poseAmt); armOutR = lerp(armOutR, -0.2, poseAmt); }
-  if (pose === "type") { shL = lerp(shL, -0.6, poseAmt); shR = lerp(shR, -0.6, poseAmt); elL = lerp(elL, -1.0, poseAmt); elR = lerp(elR, -1.0, poseAmt); }
+  material?: THREE.Material; headTilt?: number; turn?: number; id?: number; glow?: number; smile?: number;
+}> = ({ pos, heading = 0, phase = 0, walk = 0, pose = "stand", poseAmt = 1, scale = 1, headTilt = 0, turn = 0, id = 0, glow = 0, smile }) => {
+  const t = useCurrentFrame();
+  const L = useMemo(() => look(id), [id]);
+  const M = useMemo(() => {
+    const fab = (c: string) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.82, sheen: 0.6, sheenRoughness: 0.6, sheenColor: new THREE.Color("#B9A6FF"), emissive: new THREE.Color(C.violet), emissiveIntensity: 0 });
+    return {
+      skin: new THREE.MeshPhysicalMaterial({ color: L.skin, roughness: 0.52, clearcoat: 0.12, clearcoatRoughness: 0.6, sheen: 0.35, sheenColor: new THREE.Color("#FFD9C2") }),
+      hair: new THREE.MeshStandardMaterial({ color: L.hair, roughness: 0.62 }),
+      top: fab(L.top.c),
+      pants: fab(L.pants),
+      shoes: new THREE.MeshStandardMaterial({ color: L.shoes, roughness: 0.55 }),
+      sclera: new THREE.MeshStandardMaterial({ color: "#EEE9E4", roughness: 0.25 }),
+      iris: new THREE.MeshStandardMaterial({ color: "#3A2316", roughness: 0.3 }),
+      pupil: new THREE.MeshStandardMaterial({ color: "#070404", roughness: 0.2 }),
+      glint: new THREE.MeshBasicMaterial({ color: new THREE.Color("#FFFFFF").multiplyScalar(1.4), toneMapped: false }),
+      lip: new THREE.MeshStandardMaterial({ color: new THREE.Color(L.skin).multiplyScalar(0.62), roughness: 0.5 }),
+      brow: new THREE.MeshStandardMaterial({ color: L.hair, roughness: 0.8 }),
+    };
+  }, [L]);
+  (M.top as THREE.MeshPhysicalMaterial).emissiveIntensity = glow * 0.32;
+  (M.pants as THREE.MeshPhysicalMaterial).emissiveIntensity = glow * 0.12;
+
+  // ---------------------------------------------------------------- idle life (deterministic per person)
+  const sd = id * 3.7 + 1.3;
+  const still = 1 - walk;
+  const breath = Math.sin((t / 30) * Math.PI * 2 / 3.9 + sd);
+  const shift = Math.sin((t / 30) * Math.PI * 2 / 7.3 + sd * 1.7);
+  const headYawIdle = (0.07 * Math.sin(t / 41 + sd) + 0.035 * Math.sin(t / 67 + 2.1 * sd)) * (0.4 + 0.6 * still);
+  const headPitchIdle = 0.03 * Math.sin(t / 53 + 0.7 * sd);
+  // blinks every ~3-5 s: close over 2 frames, open over 3
+  const period = 96 + Math.floor(hash(id + 0.5) * 60);
+  const bl = (t + Math.floor(hash(id + 0.9) * period)) % period;
+  const lid = bl < 2 ? bl / 2 : bl < 5 ? 1 - (bl - 2) / 3 : 0;
+  // gaze: small saccades to a new point every ~1.5 s (2-frame move), eyes lead the head
+  const seg = Math.floor((t + id * 17) / 46);
+  const segT = (t + id * 17) % 46;
+  const gaze = (k: number) => (hash(seg * 13.1 + id + k) - 0.5) * 1.2;
+  const prev = (k: number) => (hash((seg - 1) * 13.1 + id + k) - 0.5) * 1.2;
+  const mv = clamp(segT / 2, 0, 1);
+  const gx = lerp(prev(1), gaze(1), mv) + headYawIdle * 2.2 + turn * 0.6;
+  const gy = lerp(prev(2), gaze(2), mv) * 0.6;
+
+  // ---------------------------------------------------------------- gait
+  const s = Math.sin(phase);
+  const hipL = s * 0.42 * walk, hipR = -hipL;
+  const kneeL = walk * 0.78 * Math.max(0, -Math.sin(phase - 0.9)) + 0.05 + still * 0.03 * (1 + shift);
+  const kneeR = walk * 0.78 * Math.max(0, Math.sin(phase - 0.9)) + 0.05 + still * 0.03 * (1 - shift);
+  const pelvisYaw = 0.09 * s * walk;
+  const torsoYaw = -0.07 * s * walk;
+  const sway = 0.02 * s * walk + 0.014 * shift * still;
+  const roll = -0.03 * s * walk + 0.02 * shift * still;
+  const bob = 0.022 * (0.5 + 0.5 * Math.cos(2 * phase)) * walk - 0.008 * still * Math.abs(shift);
+
+  // arms: relaxed (slightly forward, soft elbows), swing opposite the legs, elbow bends on the forward swing
+  const relax = 0.02 * breath * still;
+  let shL = -hipL * 0.72 - 0.06 + relax, shR = -hipR * 0.72 - 0.06 + relax;
+  let elL = -0.22 - 0.4 * Math.max(0, -shL) * walk - 0.03 * still, elR = -0.22 - 0.4 * Math.max(0, -shR) * walk - 0.03 * still;
+  let armOutL = 0.1, armOutR = -0.1;
+  if (pose === "point") { shR = lerp(shR, -1.4, poseAmt); elR = lerp(elR, -0.12, poseAmt); armOutR = lerp(armOutR, -0.25, poseAmt); }
+  if (pose === "type") {
+    const tap = 0.05 * Math.sin(t * 0.9 + sd), tap2 = 0.05 * Math.sin(t * 1.1 + sd + 2);
+    shL = lerp(shL, -0.55, poseAmt); shR = lerp(shR, -0.55, poseAmt);
+    elL = lerp(elL, -1.05 + tap, poseAmt); elR = lerp(elR, -1.05 + tap2, poseAmt);
+    armOutL = lerp(armOutL, 0.2, poseAmt); armOutR = lerp(armOutR, -0.2, poseAmt);
+  }
   if (pose === "cheer") { shR = lerp(shR, -2.8, poseAmt); elR = lerp(elR, -0.2, poseAmt); }
-  const bob = Math.abs(c) * 0.035 * walk;
+  const sleeve = L.top.long;
+  const sm = smile ?? L.smile;
+  const chestS = 1 + 0.014 * breath * still;
+
   return (
     <group position={[pos[0], pos[1] + bob, pos[2]]} rotation={[0, heading, 0]} scale={scale}>
-      <group position={[0, 0.94, 0]} rotation={[0, turn * 0.3, 0]}>
-        {/* pelvis */}
-        <mesh material={m} position={[0, 0.02, 0]} scale={[1, 0.7, 0.75]}>
-          <sphereGeometry args={[0.15, 20, 14]} />
+      <group position={[sway, 0.94, 0]} rotation={[0, turn * 0.25 + pelvisYaw, roll]}>
+        {/* hips */}
+        <mesh material={M.pants} position={[0, -0.005, 0]} scale={[0.98, 0.5, 0.6]}>
+          <sphereGeometry args={[0.15, 22, 14]} />
         </mesh>
-        {/* legs */}
-        <group position={[0.095, 0, 0]}>
-          <Limb len={0.45} r={0.072} m={m} rot={hipL}>
-            <Limb len={0.44} r={0.058} m={m} rot={kneeL}>
-              <mesh material={m} position={[0, -0.02, 0.06]} scale={[1, 0.55, 1.8]}><sphereGeometry args={[0.055, 12, 10]} /></mesh>
+        {/* legs: tapered, trousers; shoes */}
+        {([[0.092, hipL, kneeL], [-0.092, hipR, kneeR]] as const).map(([x, hip, knee], i) => (
+          <group key={i} position={[x, 0, 0]}>
+            <Limb len={0.45} r={0.074} r2={0.058} m={M.pants} rot={hip}>
+              <Limb len={0.43} r={0.058} r2={0.045} m={M.pants} rot={knee}>
+                <group rotation={[-knee * 0.35 - hip * 0.2, 0, 0]}>
+                  <mesh material={M.shoes} position={[0, -0.03, 0.055]} scale={[0.9, 0.5, 1.9]}><sphereGeometry args={[0.055, 14, 10]} /></mesh>
+                </group>
+              </Limb>
             </Limb>
-          </Limb>
-        </group>
-        <group position={[-0.095, 0, 0]}>
-          <Limb len={0.45} r={0.072} m={m} rot={hipR}>
-            <Limb len={0.44} r={0.058} m={m} rot={kneeR}>
-              <mesh material={m} position={[0, -0.02, 0.06]} scale={[1, 0.55, 1.8]}><sphereGeometry args={[0.055, 12, 10]} /></mesh>
-            </Limb>
-          </Limb>
-        </group>
+          </group>
+        ))}
         {/* torso */}
-        <group rotation={[0.04 + 0.05 * walk, turn * 0.4, 0]}>
-          <mesh material={m} position={[0, 0.3, 0]} scale={[1, 1, 0.62]}>
-            <capsuleGeometry args={[0.16, 0.3, 8, 18]} />
-          </mesh>
-          {/* neck + head */}
-          <mesh material={m} position={[0, 0.6, 0]}><cylinderGeometry args={[0.045, 0.05, 0.1, 12]} /></mesh>
-          <group position={[0, 0.72, 0.01]} rotation={[headTilt, turn * 0.5, 0]}>
-            <mesh material={m} scale={[0.92, 1.12, 1]}><sphereGeometry args={[0.105, 24, 18]} /></mesh>
+        <group rotation={[0.04 + 0.05 * walk, turn * 0.35 + torsoYaw - pelvisYaw, -roll * 0.6]}>
+          <group scale={[1, chestS, 1]}>
+            <mesh material={M.top} geometry={TORSO} scale={[1.12, 1, 0.66]} />
           </group>
-          {/* arms */}
-          <group position={[0.21, 0.52, 0]} rotation={[0, 0, armOutL]}>
-            <Limb len={0.3} r={0.05} m={m} rot={shL}>
-              <Limb len={0.28} r={0.042} m={m} rot={elL} />
-            </Limb>
+          {/* neck + collar */}
+          <mesh material={M.skin} position={[0, 0.6, 0.005]}><cylinderGeometry args={[0.043, 0.05, 0.11, 14]} /></mesh>
+          <mesh material={M.top} position={[0, 0.555, 0.005]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.058, 0.014, 8, 20]} /></mesh>
+          {/* head: settles against the torso's twist, plus idle looks */}
+          <group position={[0, 0.735, 0.012]} rotation={[headTilt + headPitchIdle, turn * 0.45 - torsoYaw * 0.8 + headYawIdle, -roll * 0.3]}>
+            <mesh material={M.skin} scale={[0.9, 1.1, 0.98]}><sphereGeometry args={[0.105, 28, 22]} /></mesh>
+            {/* jaw/chin softening */}
+            <mesh material={M.skin} position={[0, -0.05, 0.022]} scale={[0.78, 0.55, 0.8]}><sphereGeometry args={[0.08, 20, 14]} /></mesh>
+            {/* ears */}
+            <mesh material={M.skin} position={[0.094, 0.0, -0.005]} scale={[0.45, 1, 0.75]}><sphereGeometry args={[0.021, 10, 8]} /></mesh>
+            <mesh material={M.skin} position={[-0.094, 0.0, -0.005]} scale={[0.45, 1, 0.75]}><sphereGeometry args={[0.021, 10, 8]} /></mesh>
+            {/* hair: cap over the crown and back, forehead clear */}
+            <mesh material={M.hair} position={[0, 0.012, -0.004]} rotation={[-0.3, 0, 0]} scale={[0.94, 1.08, 1.0]}>
+              <sphereGeometry args={[0.113, 28, 18, 0, Math.PI * 2, 0, 1.25]} />
+            </mesh>
+            {L.longHair && <mesh material={M.hair} position={[0, -0.06, -0.06]} scale={[1.02, 1.45, 0.62]}><sphereGeometry args={[0.1, 20, 14]} /></mesh>}
+            {/* eyes, brows, nose, mouth */}
+            <Eye x={0.034} gx={gx} gy={gy} lid={lid} skin={M.skin} m={M} />
+            <Eye x={-0.034} gx={gx} gy={gy} lid={lid} skin={M.skin} m={M} />
+            <mesh material={M.brow} position={[0.035, 0.041, 0.094]} rotation={[-0.38, 0, -0.1 + 0.05 * sm]}><boxGeometry args={[0.03, 0.0055, 0.008]} /></mesh>
+            <mesh material={M.brow} position={[-0.035, 0.041, 0.094]} rotation={[-0.38, 0, 0.1 - 0.05 * sm]}><boxGeometry args={[0.03, 0.0055, 0.008]} /></mesh>
+            <mesh material={M.skin} position={[0, -0.016, 0.1]} scale={[0.75, 1, 1]}><sphereGeometry args={[0.014, 12, 10]} /></mesh>
+            <mesh material={M.lip} position={[0, -0.036 - 0.004 * sm, 0.092]} rotation={[-0.25, 0, -Math.PI / 2 - (Math.PI * (0.32 + 0.22 * sm)) / 2]}>
+              <torusGeometry args={[0.018, 0.0028, 8, 20, Math.PI * (0.32 + 0.22 * sm)]} />
+            </mesh>
           </group>
-          <group position={[-0.21, 0.52, 0]} rotation={[0, 0, armOutR]}>
-            <Limb len={0.3} r={0.05} m={m} rot={shR}>
-              <Limb len={0.28} r={0.042} m={m} rot={elR} />
-            </Limb>
-          </group>
+          {/* arms: sleeve on the upper arm; forearm sleeve or skin; hands */}
+          {([[0.215, armOutL, shL, elL], [-0.215, armOutR, shR, elR]] as const).map(([x, out, sh, el], i) => (
+            <group key={i} position={[x * 0.9, 0.445, 0]} rotation={[0, 0, out]}>
+              <mesh material={M.top} scale={[1, 0.95, 0.95]}><sphereGeometry args={[0.051, 16, 12]} /></mesh>
+              <Limb len={0.29} r={0.05} r2={0.042} m={M.top} rot={sh}>
+                <Limb len={0.26} r={0.044} r2={0.036} m={sleeve ? M.top : M.skin} rot={el}>
+                  <mesh material={M.skin} position={[0, -0.045, 0.004]} scale={[0.78, 1.25, 0.55]}><sphereGeometry args={[0.04, 12, 10]} /></mesh>
+                </Limb>
+              </Limb>
+            </group>
+          ))}
         </group>
       </group>
     </group>
   );
 };
 
-/** Walk along a polyline at constant speed: returns position, heading and gait phase for a frame. */
+/**
+ * Walk along a polyline: eases in from standstill and out to a stop (no instant start/stop), rounds the
+ * corners, and turns the body smoothly toward where it is going. Returns position, heading, gait phase
+ * (tied to distance so feet never slide) and `gait` 0..1 (blend standing -> walking with speed).
+ */
 export function walkPath(frame: number, f0: number, pts: V3[], speed = 0.045) {
   const segs = pts.slice(1).map((p, i) => {
     const a = pts[i];
     return { a, b: p, len: Math.hypot(p[0] - a[0], p[2] - a[2]) };
   });
   const total = segs.reduce((s, x) => s + x.len, 0);
-  let d = clamp((frame - f0) * speed, 0, total);
-  const moving = frame > f0 && (frame - f0) * speed < total;
-  const dist = d;
-  for (const sgm of segs) {
-    if (d <= sgm.len || sgm === segs[segs.length - 1]) {
-      const t = sgm.len ? Math.min(1, d / sgm.len) : 1;
-      const pos: V3 = [lerp(sgm.a[0], sgm.b[0], t), sgm.a[1], lerp(sgm.a[2], sgm.b[2], t)];
-      const heading = Math.atan2(sgm.b[0] - sgm.a[0], sgm.b[2] - sgm.a[2]);
-      return { pos, heading, phase: dist * 4.4, moving, done: dist >= total };
+  const at = (d: number): V3 => {
+    d = clamp(d, 0, total);
+    for (const sgm of segs) {
+      if (d <= sgm.len || sgm === segs[segs.length - 1]) {
+        const u = sgm.len ? Math.min(1, d / sgm.len) : 1;
+        return [lerp(sgm.a[0], sgm.b[0], u), sgm.a[1], lerp(sgm.a[2], sgm.b[2], u)];
+      }
+      d -= sgm.len;
     }
-    d -= sgm.len;
+    return pts[pts.length - 1];
+  };
+  // trapezoid speed profile: accelerate over ra frames, cruise, decelerate over rd frames
+  const ra = 16, rd = 20, v = speed;
+  const cruise = Math.max(0, total / v - ra / 2 - rd / 2);
+  const T = ra + cruise + rd;
+  const e = clamp(frame - f0, 0, T);
+  let dist: number;
+  if (e < ra) dist = (v * e * e) / (2 * ra);
+  else if (e < ra + cruise) dist = (v * ra) / 2 + v * (e - ra);
+  else {
+    const k = e - ra - cruise;
+    dist = (v * ra) / 2 + v * cruise + v * k - (v * k * k) / (2 * rd);
   }
-  return { pos: pts[pts.length - 1], heading: 0, phase: 0, moving: false, done: true };
+  dist = Math.min(dist, total);
+  const vel = e < ra ? e / ra : e < ra + cruise ? 1 : 1 - (e - ra - cruise) / rd;
+  // rounded corners: average of nearby path points
+  const W = 0.22;
+  const p0 = at(dist - W), p1 = at(dist), p2 = at(dist + W);
+  const pos: V3 = [(p0[0] + 2 * p1[0] + p2[0]) / 4, p1[1], (p0[2] + 2 * p1[2] + p2[2]) / 4];
+  const ahead = at(Math.min(total, dist + 0.45)), behind = at(Math.max(0, dist - 0.05));
+  const dx = ahead[0] - behind[0], dz = ahead[2] - behind[2];
+  const last = segs[segs.length - 1];
+  const heading = Math.hypot(dx, dz) > 1e-4 ? Math.atan2(dx, dz) : Math.atan2(last.b[0] - last.a[0], last.b[2] - last.a[2]);
+  const moving = frame > f0 && e < T;
+  return { pos, heading, phase: dist * 4.4, moving, done: e >= T, gait: moving ? clamp(vel * 1.15, 0, 1) : 0 };
 }
 
 /* --------------------------------- robot arm -------------------------------- */

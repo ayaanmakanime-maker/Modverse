@@ -16,7 +16,7 @@ All three repositories were cloned at the pinned commits below, and their docs a
 
 **What ran**
 - `scripts/adapters/mpt_tts.py`, run with MoneyPrinterTurbo's interpreter.
-- It calls `app.services.voice.tts()` once per narration beat (voice `en-US-AndrewMultilingualNeural`, rate from config).
+- It calls `app.services.voice.tts()` once per narration beat (voice `en-US-BrianMultilingualNeural` at its natural rate, chosen for a soothing read after a five-voice audition, see `reports/voice_auditions.json`).
 - It also calls `voice.create_subtitle()`.
 - The word boundaries from its `SubMaker` (154 words) drive every scene cut and sync mark (`voiceover/words.json` → `scenes/sparc/timeline.json`).
 
