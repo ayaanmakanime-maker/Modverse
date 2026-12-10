@@ -94,10 +94,11 @@ def main():
     f = FILES["final"]
     qc["black_frames"] = detect(f, "blackdetect=d=0.1:pic_th=0.98", "black_start")
     qc["frozen"] = detect(f, "freezedetect=n=0.001:d=1.2", "freeze_start")
+    FINAL_S = qc["files"]["final"]["probe"]["format"]["duration"]
     # A check may be waived only with a written reason; the strict result is kept beside the waived one.
     WAIVERS = {
-        "duration_60_75": "Over the 60-75 s brief on purpose: the user asked for a soothing voice, and the calmer, "
-                          "natural-pace read of the exact script runs 79.2 s. Speeding it up to fit would undo the request.",
+        "duration_60_75": "Over the 60-75 s brief on purpose: the user asked for a soothing voice and then for slower pacing; "
+                          f"the calm read of the exact script runs {FINAL_S:.1f} s. Speeding it up to fit would undo the request.",
     }
     qc["waivers"] = {k: v for k, v in WAIVERS.items() if any(not r["checks"].get(k, True) for r in qc["files"].values())}
     qc["all_pass_strict"] = all(all(r["checks"].values()) for r in qc["files"].values())
