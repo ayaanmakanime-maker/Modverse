@@ -1,0 +1,122 @@
+{
+ "files": {
+  "final": {
+   "path": "output/SPARC_PURPLE_FINAL.mp4",
+   "probe": {
+    "video": {
+     "codec_name": "h264",
+     "profile": "High",
+     "width": 1080,
+     "height": 1920,
+     "r_frame_rate": "30/1",
+     "avg_frame_rate": "30/1",
+     "nb_read_frames": "2236",
+     "pix_fmt": "yuv420p",
+     "color_space": "bt709",
+     "color_primaries": "bt709",
+     "color_transfer": "bt709",
+     "duration": "74.533333"
+    },
+    "audio": {
+     "codec_name": "aac",
+     "sample_rate": "48000",
+     "channels": 2,
+     "bit_rate": "316406",
+     "duration": "74.533000"
+    },
+    "format": {
+     "duration": 74.533333,
+     "size_mb": 45.8,
+     "bit_rate_mbps": 4.92
+    }
+   },
+   "loudness": {
+    "integrated_lufs": -14.0,
+    "lra_lu": 3.2,
+    "true_peak_dbtp": -1.5
+   },
+   "watermark": {
+    "frames_checked": 2236,
+    "min_correlation": 0.9681,
+    "mean_correlation": 0.996,
+    "worst_frame": 1206,
+    "max_mean_abs_error": 5.6,
+    "frames_below_0.9": 0,
+    "pass": true
+   },
+   "checks": {
+    "resolution_1080x1920": true,
+    "fps_30": true,
+    "h264_yuv420p": true,
+    "aac_48k_stereo": true,
+    "duration_60_75": true,
+    "av_duration_match_<0.1s": true,
+    "loudness_-14\u00b10.5": true,
+    "true_peak_<=-1": true,
+    "watermark_every_frame": true
+   }
+  },
+  "no_subtitles": {
+   "path": "output/SPARC_NO_SUBTITLES.mp4",
+   "probe": {
+    "video": {
+     "codec_name": "h264",
+     "profile": "High",
+     "width": 1080,
+     "height": 1920,
+     "r_frame_rate": "30/1",
+     "avg_frame_rate": "30/1",
+     "nb_read_frames": "2236",
+     "pix_fmt": "yuv420p",
+     "color_space": "bt709",
+     "color_primaries": "bt709",
+     "color_transfer": "bt709",
+     "duration": "74.533333"
+    },
+    "audio": {
+     "codec_name": "aac",
+     "sample_rate": "48000",
+     "channels": 2,
+     "bit_rate": "316405",
+     "duration": "74.533000"
+    },
+    "format": {
+     "duration": 74.533333,
+     "size_mb": 43.2,
+     "bit_rate_mbps": 4.63
+    }
+   },
+   "loudness": {
+    "integrated_lufs": -14.0,
+    "lra_lu": 3.2,
+    "true_peak_dbtp": -1.5
+   },
+   "watermark": {
+    "frames_checked": 2236,
+    "min_correlation": 0.9681,
+    "mean_correlation": 0.9961,
+    "worst_frame": 1206,
+    "max_mean_abs_error": 5.56,
+    "frames_below_0.9": 0,
+    "pass": true
+   },
+   "checks": {
+    "resolution_1080x1920": true,
+    "fps_30": true,
+    "h264_yuv420p": true,
+    "aac_48k_stereo": true,
+    "duration_60_75": true,
+    "av_duration_match_<0.1s": true,
+    "loudness_-14\u00b10.5": true,
+    "true_peak_<=-1": true,
+    "watermark_every_frame": true
+   }
+  }
+ },
+ "black_frames": [
+  "black_start:18.7 black_end:19.3667 black_duration:0.666667",
+  "black_start:63.5667 black_end:63.8 black_duration:0.233333"
+ ],
+ "frozen": [],
+ "all_pass": true
+}

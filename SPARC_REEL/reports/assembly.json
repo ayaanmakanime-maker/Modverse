@@ -1,0 +1,19 @@
+{
+ "picture": "cache/render/SPARC_picture.mp4",
+ "picture_duration_s": 74.533333,
+ "path": "openfilm",
+ "openfilm": {
+  "command": "npx -y openfilm@latest film render --out /home/user/Modverse/SPARC_REEL/cache/render/SPARC_openfilm.mov --fps 30",
+  "cwd": "project_files/openfilm",
+  "returncode": 0,
+  "seconds": 319.9,
+  "stdout_tail": "\u2192 /home/user/Modverse/SPARC_REEL/cache/render/SPARC_openfilm.mov\n  2236 frames \u00b7 74.533s at 30 fps \u00b7 1080\u00d71920 \u00b7 1 worker \u00b7 prores_ks \u00b7 318.9 s\n",
+  "stderr_tail": "  rendering 2236 frames with 1 browser\u2026\n  224/2236 frames \u00b7 about 289 s left\n  448/2236 frames \u00b7 about 251 s left\n  671/2236 frames \u00b7 about 219 s left\n  895/2236 frames \u00b7 about 183 s left\n  1118/2236 frames \u00b7 about 152 s left\n  1342/2236 frames \u00b7 about 120 s left\n  1566/2236 frames \u00b7 about 91 s left\n  1789/2236 frames \u00b7 about 60 s left\n  2013/2236 frames \u00b7 about 30 s left\n",
+  "output_duration_s": 74.533333,
+  "audio_vs_master": {
+   "samples_compared": 3577584,
+   "difference_db_below_master": 41.3,
+   "length_delta_ms": -0.3
+  }
+ }
+}
