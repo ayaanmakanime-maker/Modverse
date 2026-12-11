@@ -1,0 +1,151 @@
+{
+  "id": "dune_awakening_wave2",
+  "name": "ClipFarm x Dune: Awakening - Wave 2 (Dune: Part Three)",
+  "enabled": true,
+  "creator": {
+    "name": "Funcom / Dune: Awakening",
+    "credit": "@duneawakening",
+    "credit_line": "Dune: Awakening by Funcom (@duneawakening on TikTok and Instagram, @Funcom on YouTube)"
+  },
+  "rules_url": null,
+  "_rules_note": "Terms from the ClipFarm Wave 2 PDF brief you shared on 2026-12-11 (questions: discord.gg/clipfarm). Submissions go through Whop. Footage ONLY from the brief's two Dropbox folders (GAME and Trailer Footage); the share links are not stored here.",
+  "submit_url": null,
+  "permission": {
+    "confirmed": true,
+    "checked_on": "2026-12-11",
+    "evidence": "Wave 2 brief: 'Make a short video using ONLY the provided footage'; 'Use ONLY the files from these links: Content folder: GAME FOLDER (gameplay, key art, Blood and Ice trailers, creator stream clips); Official Dune: Part Three trailers (less than 30% of total clip)'; 'Clips from outside the official links' are not paid."
+  },
+  "creator_eligibility": {
+    "countries": [
+      "worldwide"
+    ],
+    "confirmed": true,
+    "evidence": "The ClipFarm brief names no creator-country restriction (only the 50%+ US/UK/CA/AU audience rule)."
+  },
+  "sources": [
+    {
+      "platform": "dropbox",
+      "url": null,
+      "channel": "clipfarm",
+      "enabled": true,
+      "media": "provided_files",
+      "note": "ClipFarm 'GAME' folder (official Funcom gameplay and trailers) and 'Trailer Footage' folder (official Dune: Part Three trailers). Links are in the brief PDF."
+    }
+  ],
+  "approved_sources": {
+    "youtube_handles": [],
+    "kick_channels": [],
+    "instagram_users": [],
+    "tiktok_users": [],
+    "twitch_logins": [],
+    "drive_folders": [],
+    "direct_hosts": []
+  },
+  "publish_platforms": [
+    "instagram",
+    "youtube",
+    "tiktok"
+  ],
+  "platforms_disabled": {
+    "tiktok": "not available to you (India): Instagram Reels and YouTube Shorts only"
+  },
+  "payout": {
+    "rate_per_1k_usd": 1.5,
+    "min_payout_usd": 2.25,
+    "max_payout_usd": 300,
+    "min_views": 1500
+  },
+  "audience": {
+    "eligible_countries": [
+      "US",
+      "GB",
+      "CA",
+      "AU"
+    ],
+    "min_share": 0.5,
+    "target_share": 0.6,
+    "worldwide": false,
+    "_note": "Brief: '50%+ T1 AUDIENCE (US,UK,CA,AUS)'. New Zealand is NOT listed for this campaign."
+  },
+  "retention_days": 30,
+  "caption": {
+    "required_text": "Now up to 50% off. Blood and Ice expansion free.",
+    "required_hashtags": [
+      "#DuneAwakening",
+      "#BloodAndIce"
+    ],
+    "credit": "@duneawakening",
+    "credit_by_platform": {
+      "instagram": "@duneawakening",
+      "tiktok": "@duneawakening",
+      "youtube": "@Funcom"
+    },
+    "disclosure": "#DunePartner",
+    "banned": [
+      "free to play",
+      "free-to-play",
+      "free to try",
+      "free-to-try",
+      "http://",
+      "https://",
+      "www.",
+      "cross-play",
+      "crossplay",
+      "spoiler"
+    ],
+    "dated_hashtags": [
+      {
+        "tag": "#DunePartThree",
+        "from": "2026-12-16",
+        "to": "2026-12-31"
+      }
+    ]
+  },
+  "watermark": null,
+  "logos_allowed": false,
+  "edit": {
+    "no_face_layout": "motion_crop",
+    "screen_layout": "full",
+    "hide_cam_overlay": false,
+    "face_panel": false
+  },
+  "highlights": {
+    "min_face_presence": 0.0
+  },
+  "duration": {
+    "min": 15,
+    "max": 60
+  },
+  "budget": {
+    "total_usd": null,
+    "remaining_usd": null,
+    "as_of": "2026-12-11"
+  },
+  "expires": "2026-12-31",
+  "submit_within_minutes": null,
+  "audio": {
+    "music_enabled": false,
+    "sfx_enabled": false
+  },
+  "_audio_note": "The official footage already carries its own score and narration, so no extra music is added. Never AI-generated music.",
+  "account_requirements": [
+    "a page that posts gaming, sci-fi, film, pop culture, lore, 'explained' or meme content (Wave 2 does not repeat Wave 1's NO FRESH PAGES rule)",
+    "Instagram Reels / YouTube Shorts (TikTok is listed but not available to you)",
+    "likes visible (hidden likes = rejected); at least 0.50% engagement",
+    "50%+ of views from US, UK, Canada, Australia; submit video demographics when the clip hits min payout",
+    "post stays up at least 30 days",
+    "never the TJR Vault, The Cut or Lauren Hamden accounts"
+  ],
+  "content_rules": [
+    "ONLY footage from the brief's GAME and Trailer Footage folders (outside clips are rejected)",
+    "start on a strong game moment (sandworm, ornithopter, big fight); the offer never in the first seconds",
+    "the game is the star; no gore",
+    "film footage: official Dune: Part Three trailers only, under 30% of the clip; no film spoilers; no leaked, fan-made or AI film edits",
+    "never say 'free to play' or 'free to try' (only the expansion is free)",
+    "no sludge, bug/glitch jokes, negative takes, other games, cross-play or character-copying talk",
+    "caption: own words, short, English only, no links, the exact offer line, #DuneAwakening #BloodAndIce (+ #DunePartThree Dec 16-31), @duneawakening (TikTok/Instagram) or @Funcom (YouTube)",
+    "no spam reposts of the same clip, hook and caption; no paid boosting, bots or fake views",
+    "no added logos or watermarks; no AI-generated footage, voices or music"
+  ],
+  "_expires_note": "Wave 2 runs Dec 11 to Dec 31. Dune: Part Three is in cinemas Dec 18 (Dec 16 in some countries)."
+}

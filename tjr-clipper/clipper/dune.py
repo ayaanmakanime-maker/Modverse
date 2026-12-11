@@ -2,6 +2,8 @@
 
     python -m clipper.dune caption --platform instagram --hook "Your first sandworm never gets less scary."
     python -m clipper.dune check FILE --platform youtube
+    python -m clipper.dune render --set wave2           # clips in campaigns/dune_awakening/wave2/clips.json
+    python -m clipper.dune check FILE --platform instagram --campaign campaigns/dune_awakening_wave2.json
 """
 from __future__ import annotations
 
@@ -21,8 +23,9 @@ PLATFORMS = ("instagram", "tiktok", "youtube")
 MOVIE_WORDS = re.compile(r"\b(movie|film|villeneuve|chalamet|zendaya|legendary pictures|dune: part)", re.I)
 
 
-def campaign() -> dict:
-    return json.loads(CAMPAIGN.read_text())
+def campaign(path: str | Path | None = None) -> dict:
+    """Wave 1 by default; pass campaigns/dune_awakening_wave2.json (or --campaign) for Wave 2."""
+    return json.loads(Path(path or CAMPAIGN).read_text())
 
 
 def build_caption(hook: str, platform: str, camp: dict | None = None) -> str:
@@ -235,27 +238,32 @@ def main(argv=None) -> int:
     b = sub.add_parser("caption")
     b.add_argument("--hook", required=True)
     b.add_argument("--platform", choices=PLATFORMS, required=True)
+    b.add_argument("--campaign", help="campaign JSON (default: Wave 1)")
     c = sub.add_parser("check")
     c.add_argument("file")
     c.add_argument("--platform", choices=PLATFORMS, required=True)
-    r = sub.add_parser("render", help="render clips from campaigns/dune_awakening/clips.json")
+    c.add_argument("--campaign", help="campaign JSON (default: Wave 1)")
+    r = sub.add_parser("render", help="render clips from campaigns/dune_awakening/[SET/]clips.json")
     r.add_argument("ids", nargs="*")
+    r.add_argument("--set", default="", help="clip set subfolder, e.g. wave2")
     a = ap.parse_args(argv)
     if a.cmd == "render":
-        out = CLIP_DIR / "output"
+        base = CLIP_DIR / a.set if a.set else CLIP_DIR
+        out = base / "output"
         out.mkdir(parents=True, exist_ok=True)
-        for clip in json.loads((CLIP_DIR / "clips.json").read_text())["clips"]:
+        for clip in json.loads((base / "clips.json").read_text())["clips"]:
             if a.ids and clip["id"] not in a.ids:
                 continue
-            info = render_stream(clip, out / f"{clip['id']}.mp4", out / f"{clip['id']}_cover.jpg", CLIP_DIR / "work")
+            info = render_stream(clip, out / f"{clip['id']}.mp4", out / f"{clip['id']}_cover.jpg", base / "work")
             print(clip["id"], info["duration_s"], "s |", " / ".join(info["subtitle_phrases"]))
         return 0
     if a.cmd == "caption":
-        text = build_caption(a.hook, a.platform)
+        camp = campaign(a.campaign)
+        text = build_caption(a.hook, a.platform, camp)
         print(text)
-        errs = check_caption(text, a.platform)
+        errs = check_caption(text, a.platform, camp)
     else:
-        errs = check_caption(Path(a.file).read_text(), a.platform)
+        errs = check_caption(Path(a.file).read_text(), a.platform, campaign(a.campaign))
     for e in errs:
         print("FAIL:", e, file=sys.stderr)
     return 1 if errs else 0

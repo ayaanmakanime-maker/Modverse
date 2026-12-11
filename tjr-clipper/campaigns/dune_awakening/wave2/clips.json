@@ -1,0 +1,105 @@
+{
+ "_note": "Wave 2 clips. Footage: the ClipFarm GAME folder only (official Funcom videos). Times are seconds in the source file. Original game audio (score + official narration); subtitles are the narrator's own words.",
+ "clips": [
+  {
+   "id": "w2_01_sandworm",
+   "source_file": "ESRB_AllPlatforms_DuneAwakening_7min_ConsoleGameplay_4K_ProRes.mp4",
+   "source": "/tmp/claude-0/s/317762102182/scratchpad/wave2/src/ESRB_AllPlatforms_DuneAwakening_7min_ConsoleGameplay_4K_ProRes.mp4",
+   "offset": 0,
+   "words": "campaigns/dune_awakening/wave2/transcripts/console_gameplay_7min_words.json",
+   "hook": "One Wrong Move and the Sandworm Finds You",
+   "context": "OPEN-WORLD SURVIVAL ON ARRAKIS",
+   "segments": [
+    [
+     112.4,
+     121.0
+    ],
+    [
+     151.9,
+     173.6
+    ],
+    [
+     390.6,
+     404.4
+    ]
+   ],
+   "keep": [
+    164.7,
+    395.82
+   ],
+   "emphasis": [
+    "sandworm",
+    "vibration.",
+    "die.",
+    "comes."
+   ],
+   "cover_at": 114.5
+  },
+  {
+   "id": "w2_02_storm_thopter",
+   "source_file": "ESRB_AllPlatforms_DuneAwakening_7min_ConsoleGameplay_4K_ProRes.mp4",
+   "source": "/tmp/claude-0/s/317762102182/scratchpad/wave2/src/ESRB_AllPlatforms_DuneAwakening_7min_ConsoleGameplay_4K_ProRes.mp4",
+   "offset": 0,
+   "words": "campaigns/dune_awakening/wave2/transcripts/console_gameplay_7min_words.json",
+   "hook": "The Sandstorm Is Coming… Get to Your Ornithopter",
+   "context": "SANDSTORMS · ORNITHOPTERS · DEEP DESERT",
+   "segments": [
+    [
+     211.4,
+     222.6
+    ],
+    [
+     314.4,
+     328.4
+    ],
+    [
+     376.4,
+     398.6
+    ]
+   ],
+   "keep": [
+    218.95,
+    376.65,
+    381.81
+   ],
+   "emphasis": [
+    "sandstorms.",
+    "perish",
+    "ornithopter,",
+    "ornithopter"
+   ],
+   "cover_at": 212.0
+  },
+  {
+   "id": "w2_03_shield_combat",
+   "source_file": "UNRATED_Dune_Awakening_Sandbox_Combat_Video_HD_60_MP4.mp4",
+   "source": "/tmp/claude-0/s/317762102182/scratchpad/wave2/src/UNRATED_Dune_Awakening_Sandbox_Combat_Video_HD_60_MP4.mp4",
+   "offset": 0,
+   "words": "campaigns/dune_awakening/wave2/transcripts/sandbox_combat_words.json",
+   "hook": "Bullets Can't Break This Shield… A Slow Blade Can",
+   "context": "MELEE · SHIELDS · GUNS · ABILITIES",
+   "segments": [
+    [
+     6.6,
+     17.3
+    ],
+    [
+     85.0,
+     110.2
+    ],
+    [
+     148.8,
+     160.8
+    ]
+   ],
+   "keep": [],
+   "emphasis": [
+    "shields",
+    "slow",
+    "attack.",
+    "battle."
+   ],
+   "cover_at": 17.0
+  }
+ ]
+}
