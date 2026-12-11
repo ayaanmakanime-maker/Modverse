@@ -24,12 +24,11 @@
   },
   "sources": [
     {
-      "platform": "dropbox",
-      "url": null,
-      "channel": "clipfarm",
+      "platform": "library",
+      "path": "/tmp/claude-0/s/317762102182/scratchpad/wave2/src",
+      "manifest": null,
       "enabled": true,
-      "media": "provided_files",
-      "note": "ClipFarm 'GAME' folder (official Funcom gameplay and trailers) and 'Trailer Footage' folder (official Dune: Part Three trailers). Links are in the brief PDF."
+      "note": "Files downloaded from the brief's ClipFarm Dropbox folders ('GAME': official Funcom gameplay/trailers; 'Trailer Footage': official Dune: Part Three trailers). The share links stay in the PDF, not here."
     }
   ],
   "approved_sources": {
