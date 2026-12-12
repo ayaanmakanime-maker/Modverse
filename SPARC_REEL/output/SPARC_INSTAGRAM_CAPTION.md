@@ -8,37 +8,39 @@ No Instagram handle, recruitment link or QR code was supplied, so none is includ
 
 What if your work could run itself? ⚡
 
-Forms that sort themselves. Approvals that happen in seconds. Reports that write and share themselves. That's automation, and at SPARC we don't just explore it. We build it.
+Approvals, reports and data that move on their own. That's workflow automation, and at SPARC we build it.
 
-SPARC is the Smart Process Automation & Research Club of MPSTME, NMIMS.
+SPARC, the Smart Process Automation & Research Club of MPSTME, NMIMS: AI, smart systems and hands-on workshops. Coding enthusiast, aspiring engineer or simply curious? There's a place for you. 🚀
 
-🔁 Workflow automation · 🧠 AI · ⚙️ Smart systems · 🛠️ Hands-on projects · 🎓 Technical workshops
+Join us → [link in bio]
 
-Join for practical skills, problem-solving, teamwork with fellow innovators and leadership.
-
-Coding enthusiast, aspiring engineer or simply curious? There's a place for you here.
-
-INNOVATE. AUTOMATE. ELEVATE.
-
-Be part of what's next → [link in bio / recruitment link]
-
-#SPARC #MPSTME #NMIMS #WorkflowAutomation #ProcessAutomation #Automation #AI #ArtificialIntelligence #NoCode #SmartSystems #TechClub #StudentClub #EngineeringStudents #Innovation #FutureOfWork #Productivity #HandsOnLearning
+#WorkflowAutomation #Automation #EngineeringStudents #NMIMS #MPSTME
 
 ---
 
-## Hashtags only
+## Why these hashtags
 
-#SPARC #MPSTME #NMIMS #WorkflowAutomation #ProcessAutomation #Automation #AI #ArtificialIntelligence #NoCode #SmartSystems #TechClub #StudentClub #EngineeringStudents #Innovation #FutureOfWork #Productivity #HandsOnLearning
+Several reports say Instagram has capped posts and Reels at 5 hashtags since December 2025; one source says the help page still lists 30. Five tightly relevant tags is the safe choice either way, and Instagram leans on caption keywords for search, so the caption itself names "workflow automation", "AI", "engineer" and "MPSTME, NMIMS".
+
+| Tag | Role |
+|---|---|
+| `#WorkflowAutomation` | The reel's topic; a niche tag where it can rank |
+| `#Automation` | Broad topic reach |
+| `#EngineeringStudents` | The audience you're recruiting |
+| `#NMIMS` | The wider university's students |
+| `#MPSTME` | Your campus: the people most likely to join |
+
+**Swap-ins** (keep the total at 5): `#AI` (huge, very competitive), `#StudentClub`, `#TechClub`, `#ProcessAutomation`, `#NoCode` (fits the visual workflow editor; skip it if the club's work is mainly code), `#SPARC` (brand tag, useful once members use it too).
 
 ## Three alternative first lines
 
-1. **"Your room already knows you're home. Now imagine your workflows did too."** Leads into the smart-room demo and the workflow scene.
-2. **"Form in. Approval out. Report sent. Nobody clicked a thing."** Leads with the workflow sequence.
+1. **"Form in. Approval out. Report sent. Nobody clicked a thing."** Leads with the workflow sequence.
+2. **"Your room already knows you're home. Now imagine your workflows did too."** Leads into the smart-room opening.
 3. **"Don't wait for the future. Automate it, at SPARC."** For a recruitment-week repost.
 
 ## Posting notes
 
 - Upload `SPARC_PURPLE_FINAL.mp4` (subtitles burned in). Where the platform allows it, also add `SPARC_SUBTITLES.srt` as captions.
 - Cover: `SPARC_COVER.png`. Its title block sits inside the centre 1080×1350 area that the profile grid shows.
+- Put the hashtags in the caption itself, not in a comment.
 - The watermark sits in the top-left corner and the subtitles sit above Instagram's bottom caption and button area.
-- `#NoCode` fits the visual workflow editor shown in the reel. Drop it if the club's work is mainly code-based.
