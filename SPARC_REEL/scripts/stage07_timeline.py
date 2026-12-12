@@ -38,7 +38,7 @@ def anchor(spec):
         if "#" in key:
             key, n = key.split("#")
             nth = int(n)
-        hits = [w for w in words if w["text"].strip(".,?!—") == key]  # case-sensitive
+        hits = [w for w in words if w["text"].strip(".,?!—:;") == key]  # case-sensitive
         if len(hits) < nth:
             raise SystemExit(f"anchor not found: {spec}")
         w = hits[nth - 1]

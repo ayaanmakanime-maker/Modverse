@@ -1,6 +1,6 @@
 """Stage 15 - Instagram cover + branding deliverables.
 
-SPARC_COVER.png (1080x1920): a still from the film (the S3 microprocessor shot, original 3D render) graded down,
+SPARC_COVER.png (1080x1920): a still from the film (the S3 running-workflows shot, original 3D render) graded down,
 the official logo on its light card (pixels untouched), "ENGINEER THE FUTURE" / "THE AUTOMATION CLUB OF MPSTME".
 Everything important sits inside the central 1080x1350 area the profile grid crops to (y 285-1635).
 Also copies SPARC_LOGO_TRANSPARENT.png and SPARC_LOGO_SYMBOL.png to output/.
@@ -17,12 +17,14 @@ W, H = 1080, 1920
 PIC = ROOT / "cache/render/SPARC_picture.mp4"
 if not PIC.exists():
     PIC = ROOT / "cache/render/SPARC_picture_pass0.mp4"
-BG_T = 12.3  # S3 microprocessor close-up
+import json
+_TL = json.loads((ROOT / "scenes/sparc/timeline.json").read_text())
+BG_T = (_TL["marks"]["s3_data"] + 2) / _TL["fps"]  # S3 workflows, before the HUD label types in
 
 bg_png = ROOT / "cache/qc/cover_bg.png"
 subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-ss", str(BG_T), "-i", str(PIC), "-frames:v", "1", str(bg_png)], check=True)
 bg = Image.open(bg_png).convert("RGB")
-# push the chip into the lower third: scale up, then shift down so the type sits on clean void
+# push the workflow graph into the lower third: scale up, then shift down so the type sits on clean void
 s, shift = 1.10, 560
 big = bg.resize((round(W * s), round(H * s)), Image.LANCZOS)
 big = big.crop((round((W * s - W) / 2), 0, round((W * s + W) / 2), H))

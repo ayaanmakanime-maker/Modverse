@@ -6,10 +6,10 @@
  "target_true_peak": -1.0,
  "pass_loudness": true,
  "pass_true_peak": true,
- "duration_s": 85.1,
+ "duration_s": 86.53333333333333,
  "sample_rate": 48000,
  "channels": 2,
  "duck_db": 8.0,
  "music_gain_db": -1.5,
- "n_sfx_cues": 99
+ "n_sfx_cues": 106
 }

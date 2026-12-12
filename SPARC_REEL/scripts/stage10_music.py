@@ -239,9 +239,9 @@ for tt in np.arange(s2[0], s3[0], BEAT):
 
 # S3 energy
 harmony(s3[0], s4[0], ["Dm9", "Bbmaj7", "F", "C"], cutoff=1500, gain=0.4, arp=True, arp_gain=0.26, arp_div=4)
-bassline(M["s3_chip"], M["s3_detect"], ["Dm9", "Bbmaj7", "F", "C"], gain=0.55)
-beat(M["s3_chip"], M["s3_detect"] - 0.05, clap_on=(1, 3), hats="16ths", gain=0.95)
-for k in ("s3_detect", "s3_decide", "s3_execute"):
+bassline(M["s3_chip"], M["s3_trigger"], ["Dm9", "Bbmaj7", "F", "C"], gain=0.55)
+beat(M["s3_chip"], M["s3_trigger"] - 0.05, clap_on=(1, 3), hats="16ths", gain=0.95)
+for k in ("s3_trigger", "s3_decide", "s3_execute"):
     place(drums, K, M[k], 1.0)
     place(drums, CL, M[k], 0.5)
     place(bassb, bass("D1", 0.5), M[k], 0.7)
@@ -300,7 +300,7 @@ def sidechain(x, hits, depth=0.45, rel=0.22):
 
 
 kick_times = []
-for a, b in [(M["s3_chip"], M["s3_detect"]), (s5[0], s6[0]), (M["s6_b1"], s7[0]), (M["s7_logo"], M["s7_cta"])]:
+for a, b in [(M["s3_chip"], M["s3_trigger"]), (s5[0], s6[0]), (M["s6_b1"], s7[0]), (M["s7_logo"], M["s7_cta"])]:
     kick_times += [t for t in bars_between(a - BAR, b) for t in (t, t + BEAT, t + 2 * BEAT, t + 3 * BEAT) if a <= t < b]
 harm = sidechain(harm, kick_times, 0.35)
 bassb = sidechain(bassb, kick_times, 0.5, 0.18)

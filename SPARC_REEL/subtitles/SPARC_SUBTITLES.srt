@@ -18,120 +18,128 @@ and everything switches
 off when you leave.
 
 5
-00:00:12,389 --> 00:00:15,121
-Now imagine that same
-intelligence powering
+00:00:12,378 --> 00:00:14,411
+Now imagine
+that same intelligence
 
 6
-00:00:15,131 --> 00:00:18,963
-entire factories, autonomous
-vehicles and robots.
+00:00:14,421 --> 00:00:16,290
+running entire workflows:
 
 7
-00:00:19,262 --> 00:00:20,754
-That's automation.
+00:00:16,612 --> 00:00:19,986
+approvals, reports and data
+that move on their own.
 
 8
-00:00:21,250 --> 00:00:24,530
+00:00:20,284 --> 00:00:21,777
+That's automation.
+
+9
+00:00:22,273 --> 00:00:25,553
 And at SPARC, we don't
 just explore the future.
 
-9
-00:00:24,597 --> 00:00:25,740
+10
+00:00:25,619 --> 00:00:26,762
 We build it.
 
-10
-00:00:26,150 --> 00:00:27,685
+11
+00:00:27,172 --> 00:00:28,707
 Welcome to SPARC —
 
-11
-00:00:27,695 --> 00:00:32,669
+12
+00:00:28,717 --> 00:00:33,691
 the Smart Process Automation
 and Research Club of MPSTME.
 
-12
-00:00:33,272 --> 00:00:34,781
+13
+00:00:34,294 --> 00:00:35,803
 Here, curiosity
 
-13
-00:00:34,791 --> 00:00:38,340
+14
+00:00:35,813 --> 00:00:39,362
 meets technology and ideas
 turn into reality.
 
-14
-00:00:38,618 --> 00:00:42,342
-From robotics and artificial
-intelligence to smart systems,
-
 15
-00:00:42,422 --> 00:00:45,261
+00:00:39,649 --> 00:00:41,090
+From workflow automation
+
+16
+00:00:41,100 --> 00:00:43,910
+and artificial intelligence
+to smart systems,
+
+17
+00:00:43,963 --> 00:00:46,762
 hands-on projects
 and technical workshops,
 
-16
-00:00:45,271 --> 00:00:48,982
+18
+00:00:46,772 --> 00:00:50,402
 we explore how technology
 can solve real-world problems.
 
-17
-00:00:49,522 --> 00:00:51,848
+19
+00:00:50,946 --> 00:00:53,272
 But what does joining
 SPARC mean for you?
 
-18
-00:00:52,220 --> 00:00:55,514
+20
+00:00:53,644 --> 00:00:56,937
 It's an opportunity to gain
 practical technical skills,
 
-19
-00:00:55,661 --> 00:00:58,457
+21
+00:00:57,085 --> 00:00:59,881
 develop stronger
 problem-solving abilities,
 
-20
-00:00:58,591 --> 00:01:00,127
+22
+00:01:00,015 --> 00:01:01,550
 collaborate with like-minded
 
-21
-00:01:00,137 --> 00:01:03,713
+23
+00:01:01,560 --> 00:01:05,136
 innovators and explore
 leadership opportunities.
 
-22
-00:01:04,117 --> 00:01:06,227
+24
+00:01:05,540 --> 00:01:07,651
 Whether you're
 a coding enthusiast,
 
-23
-00:01:06,281 --> 00:01:09,991
+25
+00:01:07,704 --> 00:01:11,415
 an aspiring engineer or simply
 curious about technology,
 
-24
-00:01:10,326 --> 00:01:11,980
+26
+00:01:11,750 --> 00:01:13,404
 there's a place for you here.
 
-25
-00:01:12,689 --> 00:01:15,497
+27
+00:01:14,113 --> 00:01:16,921
 The future isn't something
 we wait for.
 
-26
-00:01:15,545 --> 00:01:17,325
+28
+00:01:16,968 --> 00:01:18,749
 It's something we create.
 
-27
-00:01:18,003 --> 00:01:18,922
+29
+00:01:19,427 --> 00:01:20,345
 SPARC.
 
-28
-00:01:18,984 --> 00:01:19,959
+30
+00:01:20,407 --> 00:01:21,382
 Innovate.
 
-29
-00:01:20,024 --> 00:01:20,999
+31
+00:01:21,448 --> 00:01:22,423
 Automate.
 
-30
-00:01:21,059 --> 00:01:22,077
+32
+00:01:22,483 --> 00:01:23,500
 Elevate.

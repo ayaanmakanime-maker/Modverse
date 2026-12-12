@@ -59,12 +59,12 @@ voice:
   # gap_after = silence (s) after the beat before the next one starts.
   beats:
     - { id: b01, scene: S2, text: "Imagine walking into a room where the lights turn on automatically, the temperature adjusts to your comfort, and everything switches off when you leave.", gap_after: 0.9 }
-    - { id: b02, scene: S3, text: "Now imagine that same intelligence powering entire factories, autonomous vehicles and robots.", gap_after: 0.55 }
+    - { id: b02, scene: S3, text: "Now imagine that same intelligence running entire workflows: approvals, reports and data that move on their own.", gap_after: 0.55 }
     - { id: b03, scene: S3, text: "That's automation.", gap_after: 0.75 }
     - { id: b04, scene: S3, text: "And at SPARC, we don't just explore the future. We build it.", say: "And at Spark, we don't just explore the future. We build it.", gap_after: 0.8 }
     - { id: b05, scene: S4, text: "Welcome to SPARC — the Smart Process Automation and Research Club of MPSTME.", say: "Welcome to Spark, the Smart Process Automation and Research Club of M P S T M E.", gap_after: 0.85 }
     - { id: b06, scene: S5, text: "Here, curiosity meets technology and ideas turn into reality.", gap_after: 0.55 }
-    - { id: b07, scene: S5, text: "From robotics and artificial intelligence to smart systems, hands-on projects and technical workshops, we explore how technology can solve real-world problems.", gap_after: 0.8 }
+    - { id: b07, scene: S5, text: "From workflow automation and artificial intelligence to smart systems, hands-on projects and technical workshops, we explore how technology can solve real-world problems.", gap_after: 0.8 }
     - { id: b08, scene: S6, text: "But what does joining SPARC mean for you?", say: "But what does joining Spark mean for you?", gap_after: 0.6 }
     - { id: b09, scene: S6, text: "It's an opportunity to gain practical technical skills, develop stronger problem-solving abilities, collaborate with like-minded innovators and explore leadership opportunities.", gap_after: 0.65 }
     - { id: b10, scene: S6, text: "Whether you're a coding enthusiast, an aspiring engineer or simply curious about technology, there's a place for you here.", gap_after: 0.95 }

@@ -10,24 +10,24 @@
      "height": 1920,
      "r_frame_rate": "30/1",
      "avg_frame_rate": "30/1",
-     "nb_read_frames": "2553",
+     "nb_read_frames": "2596",
      "pix_fmt": "yuv420p",
      "color_space": "bt709",
      "color_primaries": "bt709",
      "color_transfer": "bt709",
-     "duration": "85.100000"
+     "duration": "86.533333"
     },
     "audio": {
      "codec_name": "aac",
      "sample_rate": "48000",
      "channels": 2,
-     "bit_rate": "305111",
-     "duration": "85.100000"
+     "bit_rate": "307422",
+     "duration": "86.533000"
     },
     "format": {
-     "duration": 85.1,
-     "size_mb": 50.5,
-     "bit_rate_mbps": 4.75
+     "duration": 86.533333,
+     "size_mb": 52.2,
+     "bit_rate_mbps": 4.83
     }
    },
    "loudness": {
@@ -36,11 +36,11 @@
     "true_peak_dbtp": -1.5
    },
    "watermark": {
-    "frames_checked": 2553,
+    "frames_checked": 2596,
     "min_correlation": 0.9792,
     "mean_correlation": 0.9886,
     "worst_frame": 288,
-    "max_mean_abs_error": 7.59,
+    "max_mean_abs_error": 7.6,
     "frames_below_0.9": 0,
     "pass": true
    },
@@ -66,24 +66,24 @@
      "height": 1920,
      "r_frame_rate": "30/1",
      "avg_frame_rate": "30/1",
-     "nb_read_frames": "2553",
+     "nb_read_frames": "2596",
      "pix_fmt": "yuv420p",
      "color_space": "bt709",
      "color_primaries": "bt709",
      "color_transfer": "bt709",
-     "duration": "85.100000"
+     "duration": "86.533333"
     },
     "audio": {
      "codec_name": "aac",
      "sample_rate": "48000",
      "channels": 2,
-     "bit_rate": "305111",
-     "duration": "85.100000"
+     "bit_rate": "307420",
+     "duration": "86.533000"
     },
     "format": {
-     "duration": 85.1,
-     "size_mb": 48.0,
-     "bit_rate_mbps": 4.52
+     "duration": 86.533333,
+     "size_mb": 49.6,
+     "bit_rate_mbps": 4.59
     }
    },
    "loudness": {
@@ -92,7 +92,7 @@
     "true_peak_dbtp": -1.5
    },
    "watermark": {
-    "frames_checked": 2553,
+    "frames_checked": 2596,
     "min_correlation": 0.9794,
     "mean_correlation": 0.9886,
     "worst_frame": 288,
@@ -114,14 +114,14 @@
   }
  },
  "black_frames": [
-  "black_start:21.2 black_end:22.1667 black_duration:0.966667",
-  "black_start:23.2667 black_end:23.5 black_duration:0.233333",
-  "black_start:24.5333 black_end:24.7333 black_duration:0.2",
-  "black_start:72.6333 black_end:73.1667 black_duration:0.533333"
+  "black_start:22.2333 black_end:23.1667 black_duration:0.933333",
+  "black_start:24.3 black_end:24.5333 black_duration:0.233333",
+  "black_start:25.5667 black_end:25.7667 black_duration:0.2",
+  "black_start:74.0333 black_end:74.5333 black_duration:0.5"
  ],
  "frozen": [],
  "waivers": {
-  "duration_60_75": "Over the 60-75 s brief on purpose: the user asked for a soothing voice and then for slower pacing; the calm read of the exact script runs 85.1 s. Speeding it up to fit would undo the request."
+  "duration_60_75": "Over the 60-75 s brief on purpose: the user asked for a soothing voice and then for slower pacing; the calm read of the exact script runs 86.5 s. Speeding it up to fit would undo the request."
  },
  "all_pass_strict": false,
  "all_pass": true

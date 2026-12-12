@@ -1,7 +1,7 @@
 {
  "fps": 30,
- "durationInFrames": 2553,
- "duration_s": 85.114,
+ "durationInFrames": 2596,
+ "duration_s": 86.538,
  "scenes": [
   {
    "id": "S1",
@@ -16,55 +16,55 @@
    "id": "S2",
    "name": "Smart-room automation demo",
    "from": 112,
-   "to": 369,
-   "durationInFrames": 257,
+   "to": 368,
+   "durationInFrames": 256,
    "start_s": 3.746,
-   "end_s": 12.289
+   "end_s": 12.278
   },
   {
    "id": "S3",
    "name": "The power of automation",
-   "from": 369,
-   "to": 636,
-   "durationInFrames": 267,
-   "start_s": 12.289,
-   "end_s": 21.2
+   "from": 368,
+   "to": 667,
+   "durationInFrames": 299,
+   "start_s": 12.278,
+   "end_s": 22.223
   },
   {
    "id": "S4",
    "name": "SPARC introduction \u2014 brain, chip, infinity",
-   "from": 636,
-   "to": 992,
+   "from": 667,
+   "to": 1023,
    "durationInFrames": 356,
-   "start_s": 21.2,
-   "end_s": 33.072
+   "start_s": 22.223,
+   "end_s": 34.094
   },
   {
    "id": "S5",
    "name": "What we do",
-   "from": 992,
-   "to": 1483,
-   "durationInFrames": 491,
-   "start_s": 33.072,
-   "end_s": 49.422
+   "from": 1023,
+   "to": 1525,
+   "durationInFrames": 502,
+   "start_s": 34.094,
+   "end_s": 50.846
   },
   {
    "id": "S6",
    "name": "Why join \u2014 benefits, people",
-   "from": 1483,
-   "to": 2179,
+   "from": 1525,
+   "to": 2221,
    "durationInFrames": 696,
-   "start_s": 49.422,
-   "end_s": 72.622
+   "start_s": 50.846,
+   "end_s": 74.046
   },
   {
    "id": "S7",
    "name": "Climax + call to action",
-   "from": 2179,
-   "to": 2553,
-   "durationInFrames": 374,
-   "start_s": 72.622,
-   "end_s": 85.114
+   "from": 2221,
+   "to": 2596,
+   "durationInFrames": 375,
+   "start_s": 74.046,
+   "end_s": 86.538
   }
  ],
  "marks": {
@@ -78,45 +78,46 @@
   "s2_comfort": 251,
   "s2_leave": 283,
   "s2_lights_off": 345,
-  "s3_chip": 413,
-  "s3_factory": 439,
-  "s3_vehicle": 498,
-  "s3_robots": 537,
-  "s3_detect": 579,
-  "s3_decide": 596,
-  "s3_execute": 623,
-  "s4_brain": 636,
-  "s4_chip": 687,
-  "s4_trail": 742,
-  "s4_logo": 800,
-  "s4_name": 836,
-  "s4_nmims": 919,
-  "s5_explore": 992,
-  "s5_ideas": 1086,
-  "s5_experiment": 1168,
-  "s5_ai": 1192,
-  "s5_automate": 1231,
-  "s5_build": 1274,
-  "s5_workshops": 1328,
-  "s5_solve": 1412,
-  "s6_question": 1487,
-  "s6_b1": 1607,
-  "s6_b2": 1625,
-  "s6_b3": 1698,
-  "s6_b4": 1758,
-  "s6_b5": 1804,
-  "s6_b6": 1857,
-  "s6_coder": 1942,
-  "s6_engineer": 2005,
-  "s6_curious": 2043,
-  "s6_place": 2114,
-  "s7_future": 2179,
-  "s7_create": 2291,
-  "s7_logo": 2338,
-  "s7_innovate": 2371,
-  "s7_automate": 2402,
-  "s7_elevate": 2433,
-  "s7_cta": 2464
+  "s3_chip": 408,
+  "s3_flows": 453,
+  "s3_approvals": 497,
+  "s3_reports": 520,
+  "s3_data": 559,
+  "s3_trigger": 610,
+  "s3_decide": 627,
+  "s3_execute": 653,
+  "s4_brain": 667,
+  "s4_chip": 718,
+  "s4_trail": 773,
+  "s4_logo": 830,
+  "s4_name": 867,
+  "s4_nmims": 949,
+  "s5_explore": 1023,
+  "s5_ideas": 1116,
+  "s5_experiment": 1199,
+  "s5_ai": 1239,
+  "s5_automate": 1278,
+  "s5_build": 1320,
+  "s5_workshops": 1373,
+  "s5_solve": 1457,
+  "s6_question": 1530,
+  "s6_b1": 1649,
+  "s6_b2": 1668,
+  "s6_b3": 1741,
+  "s6_b4": 1800,
+  "s6_b5": 1847,
+  "s6_b6": 1900,
+  "s6_coder": 1985,
+  "s6_engineer": 2048,
+  "s6_curious": 2086,
+  "s6_place": 2157,
+  "s7_future": 2221,
+  "s7_create": 2334,
+  "s7_logo": 2381,
+  "s7_innovate": 2414,
+  "s7_automate": 2445,
+  "s7_elevate": 2476,
+  "s7_cta": 2506
  },
  "words": [
   {
@@ -273,775 +274,811 @@
    "text": "imagine",
    "beat": "b02",
    "f": 382,
-   "fe": 400
+   "fe": 398
   },
   {
    "text": "that",
    "beat": "b02",
-   "f": 400,
-   "fe": 406
+   "f": 398,
+   "fe": 403
   },
   {
    "text": "same",
    "beat": "b02",
-   "f": 406,
-   "fe": 417
+   "f": 403,
+   "fe": 412
   },
   {
    "text": "intelligence",
    "beat": "b02",
-   "f": 417,
-   "fe": 438
+   "f": 413,
+   "fe": 434
   },
   {
-   "text": "powering",
+   "text": "running",
    "beat": "b02",
-   "f": 439,
-   "fe": 455
+   "f": 434,
+   "fe": 443
   },
   {
    "text": "entire",
    "beat": "b02",
-   "f": 455,
-   "fe": 470
+   "f": 444,
+   "fe": 458
   },
   {
-   "text": "factories,",
+   "text": "workflows:",
    "beat": "b02",
-   "f": 470,
-   "fe": 493
+   "f": 458,
+   "fe": 480
   },
   {
-   "text": "autonomous",
+   "text": "approvals,",
    "beat": "b02",
-   "f": 501,
-   "fe": 520
+   "f": 500,
+   "fe": 522
   },
   {
-   "text": "vehicles",
+   "text": "reports",
    "beat": "b02",
-   "f": 520,
-   "fe": 536
+   "f": 523,
+   "fe": 540
   },
   {
    "text": "and",
    "beat": "b02",
-   "f": 536,
-   "fe": 540
+   "f": 541,
+   "fe": 544
   },
   {
-   "text": "robots.",
+   "text": "data",
    "beat": "b02",
-   "f": 541,
-   "fe": 560
+   "f": 545,
+   "fe": 555
+  },
+  {
+   "text": "that",
+   "beat": "b02",
+   "f": 556,
+   "fe": 561
+  },
+  {
+   "text": "move",
+   "beat": "b02",
+   "f": 562,
+   "fe": 570
+  },
+  {
+   "text": "on",
+   "beat": "b02",
+   "f": 571,
+   "fe": 574
+  },
+  {
+   "text": "their",
+   "beat": "b02",
+   "f": 575,
+   "fe": 580
+  },
+  {
+   "text": "own.",
+   "beat": "b02",
+   "f": 580,
+   "fe": 591
   },
   {
    "text": "That's",
    "beat": "b03",
-   "f": 579,
-   "fe": 587
+   "f": 610,
+   "fe": 618
   },
   {
    "text": "automation.",
    "beat": "b03",
-   "f": 587,
-   "fe": 614
+   "f": 618,
+   "fe": 644
   },
   {
    "text": "And",
    "beat": "b04",
-   "f": 639,
-   "fe": 643
+   "f": 670,
+   "fe": 674
   },
   {
    "text": "at",
    "beat": "b04",
-   "f": 643,
-   "fe": 647
+   "f": 674,
+   "fe": 678
   },
   {
    "text": "SPARC,",
    "beat": "b04",
-   "f": 647,
-   "fe": 665
+   "f": 678,
+   "fe": 696
   },
   {
    "text": "we",
    "beat": "b04",
-   "f": 666,
-   "fe": 670
+   "f": 697,
+   "fe": 701
   },
   {
    "text": "don't",
    "beat": "b04",
-   "f": 671,
-   "fe": 679
+   "f": 702,
+   "fe": 710
   },
   {
    "text": "just",
    "beat": "b04",
-   "f": 679,
-   "fe": 688
+   "f": 710,
+   "fe": 719
   },
   {
    "text": "explore",
    "beat": "b04",
-   "f": 689,
-   "fe": 705
+   "f": 719,
+   "fe": 736
   },
   {
    "text": "the",
    "beat": "b04",
-   "f": 706,
-   "fe": 708
+   "f": 736,
+   "fe": 739
   },
   {
    "text": "future.",
    "beat": "b04",
-   "f": 708,
-   "fe": 727
+   "f": 739,
+   "fe": 758
   },
   {
    "text": "We",
    "beat": "b04",
-   "f": 739,
-   "fe": 743
+   "f": 770,
+   "fe": 774
   },
   {
    "text": "build",
    "beat": "b04",
-   "f": 744,
-   "fe": 754
+   "f": 775,
+   "fe": 785
   },
   {
    "text": "it.",
    "beat": "b04",
-   "f": 754,
-   "fe": 763
+   "f": 785,
+   "fe": 794
   },
   {
    "text": "Welcome",
    "beat": "b05",
-   "f": 786,
-   "fe": 799
+   "f": 817,
+   "fe": 830
   },
   {
    "text": "to",
    "beat": "b05",
-   "f": 799,
-   "fe": 802
+   "f": 830,
+   "fe": 833
   },
   {
    "text": "SPARC",
    "beat": "b05",
-   "f": 803,
-   "fe": 822
+   "f": 833,
+   "fe": 853
   },
   {
    "text": "the",
    "beat": "b05",
-   "f": 832,
-   "fe": 836
+   "f": 863,
+   "fe": 866
   },
   {
    "text": "Smart",
    "beat": "b05",
-   "f": 836,
-   "fe": 847
+   "f": 867,
+   "fe": 878
   },
   {
    "text": "Process",
    "beat": "b05",
-   "f": 848,
-   "fe": 861
+   "f": 878,
+   "fe": 892
   },
   {
    "text": "Automation",
    "beat": "b05",
-   "f": 862,
-   "fe": 883
+   "f": 892,
+   "fe": 913
   },
   {
    "text": "and",
    "beat": "b05",
-   "f": 883,
-   "fe": 888
+   "f": 914,
+   "fe": 919
   },
   {
    "text": "Research",
    "beat": "b05",
-   "f": 889,
-   "fe": 903
+   "f": 919,
+   "fe": 933
   },
   {
    "text": "Club",
    "beat": "b05",
-   "f": 903,
-   "fe": 913
+   "f": 934,
+   "fe": 944
   },
   {
    "text": "of",
    "beat": "b05",
-   "f": 913,
-   "fe": 918
+   "f": 944,
+   "fe": 949
   },
   {
    "text": "MPSTME.",
    "beat": "b05",
-   "f": 919,
-   "fe": 971
+   "f": 949,
+   "fe": 1002
   },
   {
    "text": "Here,",
    "beat": "b06",
-   "f": 1000,
-   "fe": 1014
+   "f": 1030,
+   "fe": 1044
   },
   {
    "text": "curiosity",
    "beat": "b06",
-   "f": 1020,
-   "fe": 1045
+   "f": 1051,
+   "fe": 1075
   },
   {
    "text": "meets",
    "beat": "b06",
-   "f": 1045,
-   "fe": 1054
+   "f": 1076,
+   "fe": 1085
   },
   {
    "text": "technology",
    "beat": "b06",
-   "f": 1054,
-   "fe": 1080
+   "f": 1085,
+   "fe": 1111
   },
   {
    "text": "and",
    "beat": "b06",
-   "f": 1080,
-   "fe": 1085
+   "f": 1111,
+   "fe": 1116
   },
   {
    "text": "ideas",
    "beat": "b06",
-   "f": 1086,
-   "fe": 1102
+   "f": 1116,
+   "fe": 1132
   },
   {
    "text": "turn",
    "beat": "b06",
-   "f": 1102,
-   "fe": 1111
+   "f": 1133,
+   "fe": 1142
   },
   {
    "text": "into",
    "beat": "b06",
-   "f": 1111,
-   "fe": 1120
+   "f": 1142,
+   "fe": 1151
   },
   {
    "text": "reality.",
    "beat": "b06",
-   "f": 1121,
-   "fe": 1141
+   "f": 1151,
+   "fe": 1172
   },
   {
    "text": "From",
    "beat": "b07",
-   "f": 1160,
-   "fe": 1167
+   "f": 1191,
+   "fe": 1199
   },
   {
-   "text": "robotics",
+   "text": "workflow",
    "beat": "b07",
-   "f": 1168,
-   "fe": 1187
+   "f": 1199,
+   "fe": 1213
+  },
+  {
+   "text": "automation",
+   "beat": "b07",
+   "f": 1213,
+   "fe": 1234
   },
   {
    "text": "and",
    "beat": "b07",
-   "f": 1187,
-   "fe": 1192
+   "f": 1234,
+   "fe": 1239
   },
   {
    "text": "artificial",
    "beat": "b07",
-   "f": 1192,
-   "fe": 1208
+   "f": 1239,
+   "fe": 1255
   },
   {
    "text": "intelligence",
    "beat": "b07",
-   "f": 1208,
-   "fe": 1227
+   "f": 1255,
+   "fe": 1274
   },
   {
    "text": "to",
    "beat": "b07",
-   "f": 1227,
-   "fe": 1231
+   "f": 1274,
+   "fe": 1278
   },
   {
    "text": "smart",
    "beat": "b07",
-   "f": 1231,
-   "fe": 1242
+   "f": 1278,
+   "fe": 1289
   },
   {
    "text": "systems,",
    "beat": "b07",
-   "f": 1242,
-   "fe": 1261
+   "f": 1289,
+   "fe": 1308
   },
   {
    "text": "hands-on",
    "beat": "b07",
-   "f": 1274,
-   "fe": 1291
+   "f": 1320,
+   "fe": 1338
   },
   {
    "text": "projects",
    "beat": "b07",
-   "f": 1291,
-   "fe": 1309
+   "f": 1338,
+   "fe": 1355
   },
   {
    "text": "and",
    "beat": "b07",
-   "f": 1310,
-   "fe": 1314
+   "f": 1355,
+   "fe": 1359
   },
   {
    "text": "technical",
    "beat": "b07",
-   "f": 1314,
-   "fe": 1328
+   "f": 1360,
+   "fe": 1373
   },
   {
    "text": "workshops,",
    "beat": "b07",
-   "f": 1328,
-   "fe": 1349
+   "f": 1373,
+   "fe": 1394
   },
   {
    "text": "we",
    "beat": "b07",
-   "f": 1360,
-   "fe": 1364
+   "f": 1405,
+   "fe": 1410
   },
   {
    "text": "explore",
    "beat": "b07",
-   "f": 1364,
-   "fe": 1381
+   "f": 1410,
+   "fe": 1426
   },
   {
    "text": "how",
    "beat": "b07",
-   "f": 1381,
-   "fe": 1386
+   "f": 1426,
+   "fe": 1432
   },
   {
    "text": "technology",
    "beat": "b07",
-   "f": 1387,
-   "fe": 1408
+   "f": 1432,
+   "fe": 1453
   },
   {
    "text": "can",
    "beat": "b07",
-   "f": 1408,
-   "fe": 1412
+   "f": 1453,
+   "fe": 1457
   },
   {
    "text": "solve",
    "beat": "b07",
-   "f": 1412,
-   "fe": 1425
+   "f": 1457,
+   "fe": 1470
   },
   {
    "text": "real-world",
    "beat": "b07",
-   "f": 1426,
-   "fe": 1441
+   "f": 1470,
+   "fe": 1484
   },
   {
    "text": "problems.",
    "beat": "b07",
-   "f": 1441,
-   "fe": 1460
+   "f": 1485,
+   "fe": 1503
   },
   {
    "text": "But",
    "beat": "b08",
-   "f": 1487,
-   "fe": 1491
+   "f": 1530,
+   "fe": 1534
   },
   {
    "text": "what",
    "beat": "b08",
-   "f": 1491,
-   "fe": 1495
+   "f": 1534,
+   "fe": 1538
   },
   {
    "text": "does",
    "beat": "b08",
-   "f": 1495,
-   "fe": 1500
+   "f": 1538,
+   "fe": 1543
   },
   {
    "text": "joining",
    "beat": "b08",
-   "f": 1500,
-   "fe": 1512
+   "f": 1543,
+   "fe": 1555
   },
   {
    "text": "SPARC",
    "beat": "b08",
-   "f": 1513,
-   "fe": 1525
+   "f": 1555,
+   "fe": 1568
   },
   {
    "text": "mean",
    "beat": "b08",
-   "f": 1525,
-   "fe": 1532
+   "f": 1568,
+   "fe": 1575
   },
   {
    "text": "for",
    "beat": "b08",
-   "f": 1533,
-   "fe": 1539
+   "f": 1575,
+   "fe": 1581
   },
   {
    "text": "you?",
    "beat": "b08",
-   "f": 1539,
-   "fe": 1546
+   "f": 1582,
+   "fe": 1589
   },
   {
    "text": "It's",
    "beat": "b09",
-   "f": 1568,
-   "fe": 1572
+   "f": 1611,
+   "fe": 1615
   },
   {
    "text": "an",
    "beat": "b09",
-   "f": 1573,
-   "fe": 1575
+   "f": 1615,
+   "fe": 1618
   },
   {
    "text": "opportunity",
    "beat": "b09",
-   "f": 1576,
-   "fe": 1596
+   "f": 1618,
+   "fe": 1639
   },
   {
    "text": "to",
    "beat": "b09",
-   "f": 1597,
-   "fe": 1600
+   "f": 1639,
+   "fe": 1643
   },
   {
    "text": "gain",
    "beat": "b09",
-   "f": 1600,
-   "fe": 1609
+   "f": 1643,
+   "fe": 1652
   },
   {
    "text": "practical",
    "beat": "b09",
-   "f": 1610,
-   "fe": 1626
+   "f": 1652,
+   "fe": 1669
   },
   {
    "text": "technical",
    "beat": "b09",
-   "f": 1627,
-   "fe": 1641
+   "f": 1669,
+   "fe": 1683
   },
   {
    "text": "skills,",
    "beat": "b09",
-   "f": 1641,
-   "fe": 1656
+   "f": 1684,
+   "fe": 1699
   },
   {
    "text": "develop",
    "beat": "b09",
-   "f": 1671,
-   "fe": 1683
+   "f": 1714,
+   "fe": 1726
   },
   {
    "text": "stronger",
    "beat": "b09",
-   "f": 1683,
-   "fe": 1700
+   "f": 1726,
+   "fe": 1742
   },
   {
    "text": "problem-solving",
    "beat": "b09",
-   "f": 1700,
-   "fe": 1725
+   "f": 1743,
+   "fe": 1768
   },
   {
    "text": "abilities,",
    "beat": "b09",
-   "f": 1725,
-   "fe": 1745
+   "f": 1768,
+   "fe": 1787
   },
   {
    "text": "collaborate",
    "beat": "b09",
-   "f": 1759,
-   "fe": 1779
+   "f": 1802,
+   "fe": 1822
   },
   {
    "text": "with",
    "beat": "b09",
-   "f": 1779,
-   "fe": 1783
+   "f": 1822,
+   "fe": 1826
   },
   {
    "text": "like-minded",
    "beat": "b09",
-   "f": 1784,
-   "fe": 1805
+   "f": 1827,
+   "fe": 1848
   },
   {
    "text": "innovators",
    "beat": "b09",
-   "f": 1806,
-   "fe": 1827
+   "f": 1848,
+   "fe": 1870
   },
   {
    "text": "and",
    "beat": "b09",
-   "f": 1837,
-   "fe": 1841
+   "f": 1880,
+   "fe": 1883
   },
   {
    "text": "explore",
    "beat": "b09",
-   "f": 1841,
-   "fe": 1858
+   "f": 1884,
+   "fe": 1901
   },
   {
    "text": "leadership",
    "beat": "b09",
-   "f": 1859,
-   "fe": 1876
+   "f": 1902,
+   "fe": 1919
   },
   {
    "text": "opportunities.",
    "beat": "b09",
-   "f": 1877,
-   "fe": 1902
+   "f": 1919,
+   "fe": 1945
   },
   {
    "text": "Whether",
    "beat": "b10",
-   "f": 1925,
-   "fe": 1933
+   "f": 1968,
+   "fe": 1976
   },
   {
    "text": "you're",
    "beat": "b10",
-   "f": 1933,
-   "fe": 1939
+   "f": 1976,
+   "fe": 1982
   },
   {
    "text": "a",
    "beat": "b10",
-   "f": 1940,
-   "fe": 1942
+   "f": 1982,
+   "fe": 1984
   },
   {
    "text": "coding",
    "beat": "b10",
-   "f": 1942,
-   "fe": 1954
+   "f": 1985,
+   "fe": 1997
   },
   {
    "text": "enthusiast,",
    "beat": "b10",
-   "f": 1954,
-   "fe": 1978
+   "f": 1997,
+   "fe": 2021
   },
   {
    "text": "an",
    "beat": "b10",
-   "f": 1990,
-   "fe": 1992
+   "f": 2033,
+   "fe": 2035
   },
   {
    "text": "aspiring",
    "beat": "b10",
-   "f": 1992,
-   "fe": 2010
+   "f": 2035,
+   "fe": 2053
   },
   {
    "text": "engineer",
    "beat": "b10",
-   "f": 2011,
-   "fe": 2029
+   "f": 2054,
+   "fe": 2071
   },
   {
    "text": "or",
    "beat": "b10",
-   "f": 2029,
-   "fe": 2034
+   "f": 2072,
+   "fe": 2077
   },
   {
    "text": "simply",
    "beat": "b10",
-   "f": 2035,
-   "fe": 2046
+   "f": 2077,
+   "fe": 2089
   },
   {
    "text": "curious",
    "beat": "b10",
-   "f": 2046,
-   "fe": 2062
+   "f": 2089,
+   "fe": 2104
   },
   {
    "text": "about",
    "beat": "b10",
-   "f": 2062,
-   "fe": 2069
+   "f": 2105,
+   "fe": 2112
   },
   {
    "text": "technology,",
    "beat": "b10",
-   "f": 2070,
-   "fe": 2091
+   "f": 2112,
+   "fe": 2133
   },
   {
    "text": "there's",
    "beat": "b10",
-   "f": 2111,
-   "fe": 2116
+   "f": 2154,
+   "fe": 2159
   },
   {
    "text": "a",
    "beat": "b10",
-   "f": 2117,
-   "fe": 2119
+   "f": 2159,
+   "fe": 2161
   },
   {
    "text": "place",
    "beat": "b10",
-   "f": 2119,
-   "fe": 2130
+   "f": 2162,
+   "fe": 2173
   },
   {
    "text": "for",
    "beat": "b10",
-   "f": 2130,
-   "fe": 2134
+   "f": 2173,
+   "fe": 2177
   },
   {
    "text": "you",
    "beat": "b10",
-   "f": 2135,
-   "fe": 2138
+   "f": 2177,
+   "fe": 2181
   },
   {
    "text": "here.",
    "beat": "b10",
-   "f": 2138,
-   "fe": 2150
+   "f": 2181,
+   "fe": 2193
   },
   {
    "text": "The",
    "beat": "b11",
-   "f": 2182,
-   "fe": 2184
+   "f": 2225,
+   "fe": 2227
   },
   {
    "text": "future",
    "beat": "b11",
-   "f": 2185,
-   "fe": 2202
+   "f": 2227,
+   "fe": 2245
   },
   {
    "text": "isn't",
    "beat": "b11",
-   "f": 2203,
-   "fe": 2213
+   "f": 2245,
+   "fe": 2256
   },
   {
    "text": "something",
    "beat": "b11",
-   "f": 2213,
-   "fe": 2226
+   "f": 2256,
+   "fe": 2269
   },
   {
    "text": "we",
    "beat": "b11",
-   "f": 2227,
-   "fe": 2231
+   "f": 2269,
+   "fe": 2274
   },
   {
    "text": "wait",
    "beat": "b11",
-   "f": 2232,
-   "fe": 2241
+   "f": 2274,
+   "fe": 2284
   },
   {
    "text": "for.",
    "beat": "b11",
-   "f": 2241,
-   "fe": 2256
+   "f": 2284,
+   "fe": 2299
   },
   {
    "text": "It's",
    "beat": "b11",
-   "f": 2268,
-   "fe": 2272
+   "f": 2311,
+   "fe": 2315
   },
   {
    "text": "something",
    "beat": "b11",
-   "f": 2273,
-   "fe": 2286
+   "f": 2316,
+   "fe": 2328
   },
   {
    "text": "we",
    "beat": "b11",
-   "f": 2286,
-   "fe": 2291
+   "f": 2329,
+   "fe": 2333
   },
   {
    "text": "create.",
    "beat": "b11",
-   "f": 2291,
-   "fe": 2311
+   "f": 2334,
+   "fe": 2353
   },
   {
    "text": "SPARC.",
    "beat": "b12",
-   "f": 2342,
-   "fe": 2359
+   "f": 2384,
+   "fe": 2401
   },
   {
    "text": "Innovate.",
    "beat": "b12",
-   "f": 2371,
-   "fe": 2390
+   "f": 2414,
+   "fe": 2432
   },
   {
    "text": "Automate.",
    "beat": "b12",
-   "f": 2402,
-   "fe": 2421
+   "f": 2445,
+   "fe": 2464
   },
   {
    "text": "Elevate.",
    "beat": "b12",
-   "f": 2433,
-   "fe": 2453
+   "f": 2476,
+   "fe": 2496
   }
  ],
  "beats": [
@@ -1058,112 +1095,112 @@
   {
    "id": "b02",
    "scene": "S3",
-   "text": "Now imagine that same intelligence powering entire factories, autonomous vehicles and robots.",
+   "text": "Now imagine that same intelligence running entire workflows: approvals, reports and data that move on their own.",
    "start": 12.464,
-   "end": 18.793,
-   "duration": 6.329,
+   "end": 19.815,
+   "duration": 7.351,
    "f": 374,
-   "fe": 564
+   "fe": 594
   },
   {
    "id": "b03",
    "scene": "S3",
    "text": "That's automation.",
-   "start": 19.343,
-   "end": 20.587,
+   "start": 20.365,
+   "end": 21.61,
    "duration": 1.245,
-   "f": 580,
-   "fe": 618
+   "f": 611,
+   "fe": 648
   },
   {
    "id": "b04",
    "scene": "S3",
    "text": "And at SPARC, we don't just explore the future. We build it.",
-   "start": 21.337,
-   "end": 25.439,
+   "start": 22.36,
+   "end": 26.461,
    "duration": 4.101,
-   "f": 640,
-   "fe": 763
+   "f": 671,
+   "fe": 794
   },
   {
    "id": "b05",
    "scene": "S4",
    "text": "Welcome to SPARC \u2014 the Smart Process Automation and Research Club of MPSTME.",
-   "start": 26.239,
-   "end": 32.507,
+   "start": 27.261,
+   "end": 33.529,
    "duration": 6.268,
-   "f": 787,
-   "fe": 975
+   "f": 818,
+   "fe": 1006
   },
   {
    "id": "b06",
    "scene": "S5",
    "text": "Here, curiosity meets technology and ideas turn into reality.",
-   "start": 33.357,
-   "end": 38.169,
+   "start": 34.379,
+   "end": 39.191,
    "duration": 4.812,
-   "f": 1001,
-   "fe": 1145
+   "f": 1031,
+   "fe": 1176
   },
   {
    "id": "b07",
    "scene": "S5",
-   "text": "From robotics and artificial intelligence to smart systems, hands-on projects and technical workshops, we explore how technology can solve real-world problems.",
-   "start": 38.719,
-   "end": 48.797,
-   "duration": 10.078,
-   "f": 1162,
-   "fe": 1464
+   "text": "From workflow automation and artificial intelligence to smart systems, hands-on projects and technical workshops, we explore how technology can solve real-world problems.",
+   "start": 39.741,
+   "end": 50.221,
+   "duration": 10.479,
+   "f": 1192,
+   "fe": 1507
   },
   {
    "id": "b08",
    "scene": "S6",
    "text": "But what does joining SPARC mean for you?",
-   "start": 49.597,
-   "end": 51.699,
+   "start": 51.021,
+   "end": 53.122,
    "duration": 2.102,
-   "f": 1488,
-   "fe": 1551
+   "f": 1531,
+   "fe": 1594
   },
   {
    "id": "b09",
    "scene": "S6",
    "text": "It's an opportunity to gain practical technical skills, develop stronger problem-solving abilities, collaborate with like-minded innovators and explore leadership opportunities.",
-   "start": 52.299,
-   "end": 63.547,
+   "start": 53.722,
+   "end": 64.971,
    "duration": 11.249,
-   "f": 1569,
-   "fe": 1906
+   "f": 1612,
+   "fe": 1949
   },
   {
    "id": "b10",
    "scene": "S6",
    "text": "Whether you're a coding enthusiast, an aspiring engineer or simply curious about technology, there's a place for you here.",
-   "start": 64.197,
-   "end": 71.817,
+   "start": 65.621,
+   "end": 73.241,
    "duration": 7.62,
-   "f": 1926,
-   "fe": 2155
+   "f": 1969,
+   "fe": 2197
   },
   {
    "id": "b11",
    "scene": "S7",
    "text": "The future isn't something we wait for. It's something we create.",
-   "start": 72.767,
-   "end": 77.039,
+   "start": 74.191,
+   "end": 78.463,
    "duration": 4.272,
-   "f": 2183,
-   "fe": 2311
+   "f": 2226,
+   "fe": 2354
   },
   {
    "id": "b12",
    "scene": "S7",
    "text": "SPARC. Innovate. Automate. Elevate.",
-   "start": 78.089,
-   "end": 81.814,
+   "start": 79.513,
+   "end": 83.238,
    "duration": 3.725,
-   "f": 2343,
-   "fe": 2454
+   "f": 2385,
+   "fe": 2497
   }
  ]
 }

@@ -1,5 +1,5 @@
 {
- "duration": 85.114,
+ "duration": 86.538,
  "beats": [
   {
    "id": "b01",
@@ -12,89 +12,89 @@
   {
    "id": "b02",
    "scene": "S3",
-   "text": "Now imagine that same intelligence powering entire factories, autonomous vehicles and robots.",
+   "text": "Now imagine that same intelligence running entire workflows: approvals, reports and data that move on their own.",
    "start": 12.464,
-   "end": 18.793,
-   "duration": 6.329
+   "end": 19.815,
+   "duration": 7.351
   },
   {
    "id": "b03",
    "scene": "S3",
    "text": "That's automation.",
-   "start": 19.343,
-   "end": 20.587,
+   "start": 20.365,
+   "end": 21.61,
    "duration": 1.245
   },
   {
    "id": "b04",
    "scene": "S3",
    "text": "And at SPARC, we don't just explore the future. We build it.",
-   "start": 21.337,
-   "end": 25.439,
+   "start": 22.36,
+   "end": 26.461,
    "duration": 4.101
   },
   {
    "id": "b05",
    "scene": "S4",
    "text": "Welcome to SPARC \u2014 the Smart Process Automation and Research Club of MPSTME.",
-   "start": 26.239,
-   "end": 32.507,
+   "start": 27.261,
+   "end": 33.529,
    "duration": 6.268
   },
   {
    "id": "b06",
    "scene": "S5",
    "text": "Here, curiosity meets technology and ideas turn into reality.",
-   "start": 33.357,
-   "end": 38.169,
+   "start": 34.379,
+   "end": 39.191,
    "duration": 4.812
   },
   {
    "id": "b07",
    "scene": "S5",
-   "text": "From robotics and artificial intelligence to smart systems, hands-on projects and technical workshops, we explore how technology can solve real-world problems.",
-   "start": 38.719,
-   "end": 48.797,
-   "duration": 10.078
+   "text": "From workflow automation and artificial intelligence to smart systems, hands-on projects and technical workshops, we explore how technology can solve real-world problems.",
+   "start": 39.741,
+   "end": 50.221,
+   "duration": 10.479
   },
   {
    "id": "b08",
    "scene": "S6",
    "text": "But what does joining SPARC mean for you?",
-   "start": 49.597,
-   "end": 51.699,
+   "start": 51.021,
+   "end": 53.122,
    "duration": 2.102
   },
   {
    "id": "b09",
    "scene": "S6",
    "text": "It's an opportunity to gain practical technical skills, develop stronger problem-solving abilities, collaborate with like-minded innovators and explore leadership opportunities.",
-   "start": 52.299,
-   "end": 63.547,
+   "start": 53.722,
+   "end": 64.971,
    "duration": 11.249
   },
   {
    "id": "b10",
    "scene": "S6",
    "text": "Whether you're a coding enthusiast, an aspiring engineer or simply curious about technology, there's a place for you here.",
-   "start": 64.197,
-   "end": 71.817,
+   "start": 65.621,
+   "end": 73.241,
    "duration": 7.62
   },
   {
    "id": "b11",
    "scene": "S7",
    "text": "The future isn't something we wait for. It's something we create.",
-   "start": 72.767,
-   "end": 77.039,
+   "start": 74.191,
+   "end": 78.463,
    "duration": 4.272
   },
   {
    "id": "b12",
    "scene": "S7",
    "text": "SPARC. Innovate. Automate. Elevate.",
-   "start": 78.089,
-   "end": 81.814,
+   "start": 79.513,
+   "end": 83.238,
    "duration": 3.725
   }
  ]
