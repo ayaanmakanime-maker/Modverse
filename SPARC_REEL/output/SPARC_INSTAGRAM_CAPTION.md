@@ -14,11 +14,10 @@ SPARC is the Smart Process Automation & Research Club of MPSTME, NMIMS.
 
 🔁 Workflow automation · 🧠 AI · ⚙️ Smart systems · 🛠️ Hands-on projects · 🎓 Technical workshops
 
-Join us to gain practical technical skills, sharpen your problem-solving, collaborate with like-minded innovators and step into leadership.
+Join for practical skills, problem-solving, teamwork with fellow innovators and leadership.
 
 Coding enthusiast, aspiring engineer or simply curious? There's a place for you here.
 
-The future isn't something we wait for. It's something we create.
 INNOVATE. AUTOMATE. ELEVATE.
 
 Be part of what's next → [link in bio / recruitment link]

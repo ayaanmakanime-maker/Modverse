@@ -1,41 +1,31 @@
 {
- "cues_total": 32,
- "cues_burned": 26,
+ "cues_total": 17,
+ "cues_burned": 13,
  "skipped_in_burn_in": [
   {
-   "cue": 27,
-   "beat": "b11",
-   "text": "The future isn't something / we wait for."
-  },
-  {
-   "cue": 28,
-   "beat": "b11",
-   "text": "It's something we create."
-  },
-  {
-   "cue": 29,
-   "beat": "b12",
+   "cue": 14,
+   "beat": "b08",
    "text": "SPARC."
   },
   {
-   "cue": 30,
-   "beat": "b12",
+   "cue": 15,
+   "beat": "b08",
    "text": "Innovate."
   },
   {
-   "cue": 31,
-   "beat": "b12",
+   "cue": 16,
+   "beat": "b08",
    "text": "Automate."
   },
   {
-   "cue": 32,
-   "beat": "b12",
+   "cue": 17,
+   "beat": "b08",
    "text": "Elevate."
   }
  ],
  "max_lines": 2,
- "max_chars_per_line": 30,
- "min_duration_s": 0.918,
- "max_cps": 18.2,
+ "max_chars_per_line": 29,
+ "min_duration_s": 0.906,
+ "max_cps": 16.5,
  "overlaps": 0
 }

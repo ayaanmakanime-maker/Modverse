@@ -2,961 +2,511 @@
  {
   "beat": "b01",
   "text": "Imagine",
-  "start": 2.769,
-  "end": 3.294
- },
- {
-  "beat": "b01",
-  "text": "walking",
-  "start": 3.307,
-  "end": 3.697
- },
- {
-  "beat": "b01",
-  "text": "into",
-  "start": 3.71,
-  "end": 3.979
+  "start": 1.363,
+  "end": 1.798
  },
  {
   "beat": "b01",
   "text": "a",
-  "start": 3.992,
-  "end": 4.033
+  "start": 1.811,
+  "end": 1.85
  },
  {
   "beat": "b01",
   "text": "room",
-  "start": 4.046,
-  "end": 4.517
+  "start": 1.863,
+  "end": 2.258
  },
  {
   "beat": "b01",
-  "text": "where",
-  "start": 4.544,
-  "end": 4.718
- },
- {
-  "beat": "b01",
-  "text": "the",
-  "start": 4.732,
-  "end": 4.853
+  "text": "that",
+  "start": 2.271,
+  "end": 2.455
  },
  {
   "beat": "b01",
   "text": "lights",
-  "start": 4.866,
-  "end": 5.242
+  "start": 2.469,
+  "end": 2.811
  },
  {
   "beat": "b01",
-  "text": "turn",
-  "start": 5.256,
-  "end": 5.538
+  "text": "up",
+  "start": 2.824,
+  "end": 2.995
  },
  {
   "beat": "b01",
-  "text": "on",
-  "start": 5.552,
-  "end": 5.713
+  "text": "as",
+  "start": 3.008,
+  "end": 3.127
  },
  {
   "beat": "b01",
-  "text": "automatically,",
-  "start": 5.726,
-  "end": 6.6
+  "text": "you",
+  "start": 3.14,
+  "end": 3.258
  },
  {
   "beat": "b01",
-  "text": "the",
-  "start": 6.949,
-  "end": 7.07
+  "text": "walk",
+  "start": 3.271,
+  "end": 3.574
  },
  {
   "beat": "b01",
-  "text": "temperature",
-  "start": 7.084,
-  "end": 7.662
- },
- {
-  "beat": "b01",
-  "text": "adjusts",
-  "start": 7.675,
-  "end": 8.092
- },
- {
-  "beat": "b01",
-  "text": "to",
-  "start": 8.105,
-  "end": 8.213
- },
- {
-  "beat": "b01",
-  "text": "your",
-  "start": 8.226,
-  "end": 8.361
- },
- {
-  "beat": "b01",
-  "text": "comfort,",
-  "start": 8.374,
-  "end": 8.939
+  "text": "in,",
+  "start": 3.587,
+  "end": 3.89
  },
  {
   "beat": "b01",
   "text": "and",
-  "start": 9.275,
-  "end": 9.53
- },
- {
-  "beat": "b01",
-  "text": "everything",
-  "start": 9.544,
-  "end": 9.933
+  "start": 4.39,
+  "end": 4.534
  },
  {
   "beat": "b01",
   "text": "switches",
-  "start": 9.947,
-  "end": 10.417
+  "start": 4.548,
+  "end": 5.021
  },
  {
   "beat": "b01",
   "text": "off",
-  "start": 10.431,
-  "end": 10.713
+  "start": 5.034,
+  "end": 5.324
  },
  {
   "beat": "b01",
   "text": "when",
-  "start": 10.726,
-  "end": 10.847
+  "start": 5.337,
+  "end": 5.469
  },
  {
   "beat": "b01",
   "text": "you",
-  "start": 10.861,
-  "end": 10.982
+  "start": 5.482,
+  "end": 5.6
  },
  {
   "beat": "b01",
   "text": "leave.",
-  "start": 10.995,
-  "end": 11.452
+  "start": 5.613,
+  "end": 6.061
  },
  {
   "beat": "b02",
   "text": "Now",
-  "start": 12.428,
-  "end": 12.723
+  "start": 6.71,
+  "end": 6.999
  },
  {
   "beat": "b02",
   "text": "imagine",
-  "start": 12.737,
-  "end": 13.261
+  "start": 7.012,
+  "end": 7.539
  },
  {
   "beat": "b02",
   "text": "that",
-  "start": 13.275,
-  "end": 13.422
- },
- {
-  "beat": "b02",
-  "text": "same",
-  "start": 13.436,
-  "end": 13.745
+  "start": 7.552,
+  "end": 7.723
  },
  {
   "beat": "b02",
   "text": "intelligence",
-  "start": 13.758,
-  "end": 14.457
+  "start": 7.736,
+  "end": 8.447
  },
  {
   "beat": "b02",
   "text": "running",
-  "start": 14.471,
-  "end": 14.78
+  "start": 8.46,
+  "end": 8.762
  },
  {
   "beat": "b02",
   "text": "entire",
-  "start": 14.793,
-  "end": 15.25
+  "start": 8.775,
+  "end": 9.236
  },
  {
   "beat": "b02",
   "text": "workflows:",
-  "start": 15.264,
-  "end": 15.99
+  "start": 9.249,
+  "end": 9.973
  },
  {
   "beat": "b02",
   "text": "approvals,",
-  "start": 16.662,
-  "end": 17.401
+  "start": 10.578,
+  "end": 11.315
  },
  {
   "beat": "b02",
   "text": "reports",
-  "start": 17.428,
-  "end": 18.006
+  "start": 11.341,
+  "end": 11.92
  },
  {
   "beat": "b02",
   "text": "and",
-  "start": 18.019,
-  "end": 18.14
+  "start": 11.933,
+  "end": 12.052
  },
  {
   "beat": "b02",
   "text": "data",
-  "start": 18.154,
-  "end": 18.516
+  "start": 12.065,
+  "end": 12.407
  },
  {
   "beat": "b02",
   "text": "that",
-  "start": 18.53,
-  "end": 18.705
+  "start": 12.42,
+  "end": 12.591
  },
  {
   "beat": "b02",
   "text": "move",
-  "start": 18.718,
-  "end": 19.014
+  "start": 12.604,
+  "end": 12.894
  },
  {
   "beat": "b02",
   "text": "on",
-  "start": 19.027,
-  "end": 19.148
+  "start": 12.907,
+  "end": 13.025
  },
  {
   "beat": "b02",
   "text": "their",
-  "start": 19.162,
-  "end": 19.336
+  "start": 13.039,
+  "end": 13.21
  },
  {
   "beat": "b02",
   "text": "own.",
-  "start": 19.35,
-  "end": 19.686
+  "start": 13.223,
+  "end": 13.565
  },
  {
   "beat": "b03",
   "text": "That's",
-  "start": 20.334,
-  "end": 20.589
+  "start": 14.009,
+  "end": 14.259
  },
  {
   "beat": "b03",
   "text": "automation.",
-  "start": 20.603,
-  "end": 21.477
+  "start": 14.273,
+  "end": 15.128
  },
  {
   "beat": "b04",
-  "text": "And",
-  "start": 22.323,
-  "end": 22.457
- },
- {
-  "beat": "b04",
-  "text": "at",
-  "start": 22.47,
-  "end": 22.591
+  "text": "At",
+  "start": 15.73,
+  "end": 15.874
  },
  {
   "beat": "b04",
   "text": "SPARC,",
-  "start": 22.605,
-  "end": 23.196
+  "start": 15.887,
+  "end": 16.453
  },
  {
   "beat": "b04",
   "text": "we",
-  "start": 23.223,
-  "end": 23.371
+  "start": 16.48,
+  "end": 16.624
  },
  {
   "beat": "b04",
   "text": "don't",
-  "start": 23.384,
-  "end": 23.653
+  "start": 16.637,
+  "end": 16.887
  },
  {
   "beat": "b04",
   "text": "just",
-  "start": 23.667,
-  "end": 23.962
+  "start": 16.901,
+  "end": 17.177
  },
  {
   "beat": "b04",
   "text": "explore",
-  "start": 23.976,
-  "end": 24.527
+  "start": 17.19,
+  "end": 17.73
  },
  {
   "beat": "b04",
   "text": "the",
-  "start": 24.54,
-  "end": 24.621
+  "start": 17.743,
+  "end": 17.822
  },
  {
   "beat": "b04",
   "text": "future.",
-  "start": 24.634,
-  "end": 25.253
+  "start": 17.835,
+  "end": 18.453
  },
  {
   "beat": "b04",
   "text": "We",
-  "start": 25.669,
-  "end": 25.804
+  "start": 18.864,
+  "end": 18.995
  },
  {
   "beat": "b04",
   "text": "build",
-  "start": 25.817,
-  "end": 26.153
+  "start": 19.009,
+  "end": 19.337
  },
  {
   "beat": "b04",
   "text": "it.",
-  "start": 26.167,
-  "end": 26.462
+  "start": 19.351,
+  "end": 19.64
  },
  {
   "beat": "b05",
   "text": "Welcome",
-  "start": 27.222,
-  "end": 27.652
+  "start": 20.102,
+  "end": 20.523
  },
  {
   "beat": "b05",
   "text": "to",
-  "start": 27.665,
-  "end": 27.759
+  "start": 20.536,
+  "end": 20.628
  },
  {
   "beat": "b05",
   "text": "SPARC",
-  "start": 27.773,
-  "end": 28.431
+  "start": 20.641,
+  "end": 21.286
  },
  {
   "beat": "b05",
   "text": "the",
-  "start": 28.767,
-  "end": 28.875
+  "start": 21.615,
+  "end": 21.72
  },
  {
   "beat": "b05",
   "text": "Smart",
-  "start": 28.888,
-  "end": 29.265
+  "start": 21.734,
+  "end": 22.102
  },
  {
   "beat": "b05",
   "text": "Process",
-  "start": 29.278,
-  "end": 29.735
+  "start": 22.115,
+  "end": 22.562
  },
  {
   "beat": "b05",
   "text": "Automation",
-  "start": 29.749,
-  "end": 30.447
+  "start": 22.576,
+  "end": 23.26
  },
  {
   "beat": "b05",
   "text": "and",
-  "start": 30.461,
-  "end": 30.636
+  "start": 23.273,
+  "end": 23.444
  },
  {
   "beat": "b05",
   "text": "Research",
-  "start": 30.649,
-  "end": 31.106
+  "start": 23.457,
+  "end": 23.905
  },
  {
   "beat": "b05",
   "text": "Club",
-  "start": 31.12,
-  "end": 31.456
+  "start": 23.918,
+  "end": 24.247
  },
  {
   "beat": "b05",
   "text": "of",
-  "start": 31.469,
-  "end": 31.63
+  "start": 24.26,
+  "end": 24.418
  },
  {
   "beat": "b05",
   "text": "MPSTME.",
-  "start": 31.644,
-  "end": 33.391
+  "start": 24.431,
+  "end": 26.141
  },
  {
   "beat": "b06",
-  "text": "Here,",
-  "start": 34.344,
-  "end": 34.814
- },
- {
-  "beat": "b06",
-  "text": "curiosity",
-  "start": 35.029,
-  "end": 35.849
- },
- {
-  "beat": "b06",
-  "text": "meets",
-  "start": 35.863,
-  "end": 36.159
- },
- {
-  "beat": "b06",
-  "text": "technology",
-  "start": 36.172,
-  "end": 37.019
- },
- {
-  "beat": "b06",
-  "text": "and",
-  "start": 37.032,
-  "end": 37.193
- },
- {
-  "beat": "b06",
-  "text": "ideas",
-  "start": 37.207,
-  "end": 37.745
- },
- {
-  "beat": "b06",
-  "text": "turn",
-  "start": 37.758,
-  "end": 38.054
- },
- {
-  "beat": "b06",
-  "text": "into",
-  "start": 38.067,
-  "end": 38.363
- },
- {
-  "beat": "b06",
-  "text": "reality.",
-  "start": 38.376,
-  "end": 39.062
- },
- {
-  "beat": "b07",
   "text": "From",
-  "start": 39.699,
-  "end": 39.954
+  "start": 27.036,
+  "end": 27.365
  },
  {
-  "beat": "b07",
+  "beat": "b06",
   "text": "workflow",
-  "start": 39.968,
-  "end": 40.425
+  "start": 27.378,
+  "end": 27.865
  },
  {
-  "beat": "b07",
+  "beat": "b06",
   "text": "automation",
-  "start": 40.438,
-  "end": 41.137
+  "start": 27.878,
+  "end": 28.588
  },
  {
-  "beat": "b07",
+  "beat": "b06",
   "text": "and",
-  "start": 41.15,
-  "end": 41.298
+  "start": 28.602,
+  "end": 28.799
  },
  {
-  "beat": "b07",
-  "text": "artificial",
-  "start": 41.312,
-  "end": 41.822
+  "beat": "b06",
+  "text": "AI",
+  "start": 28.812,
+  "end": 29.233
  },
  {
-  "beat": "b07",
-  "text": "intelligence",
-  "start": 41.836,
-  "end": 42.467
- },
- {
-  "beat": "b07",
+  "beat": "b06",
   "text": "to",
-  "start": 42.481,
-  "end": 42.588
+  "start": 29.246,
+  "end": 29.391
  },
  {
-  "beat": "b07",
+  "beat": "b06",
   "text": "smart",
-  "start": 42.602,
-  "end": 42.965
+  "start": 29.404,
+  "end": 29.773
  },
  {
-  "beat": "b07",
-  "text": "systems,",
-  "start": 42.978,
-  "end": 43.61
+  "beat": "b06",
+  "text": "systems",
+  "start": 29.786,
+  "end": 30.312
  },
  {
-  "beat": "b07",
+  "beat": "b06",
+  "text": "and",
+  "start": 30.325,
+  "end": 30.444
+ },
+ {
+  "beat": "b06",
   "text": "hands-on",
-  "start": 44.013,
-  "end": 44.591
+  "start": 30.457,
+  "end": 30.93
+ },
+ {
+  "beat": "b06",
+  "text": "workshops.",
+  "start": 30.944,
+  "end": 31.667
  },
  {
   "beat": "b07",
-  "text": "projects",
-  "start": 44.605,
-  "end": 45.169
+  "text": "Coding",
+  "start": 32.268,
+  "end": 32.636
  },
  {
   "beat": "b07",
-  "text": "and",
-  "start": 45.183,
-  "end": 45.304
- },
- {
-  "beat": "b07",
-  "text": "technical",
-  "start": 45.317,
-  "end": 45.761
- },
- {
-  "beat": "b07",
-  "text": "workshops,",
-  "start": 45.774,
-  "end": 46.473
- },
- {
-  "beat": "b07",
-  "text": "we",
-  "start": 46.822,
-  "end": 46.984
- },
- {
-  "beat": "b07",
-  "text": "explore",
-  "start": 46.997,
-  "end": 47.535
- },
- {
-  "beat": "b07",
-  "text": "how",
-  "start": 47.548,
-  "end": 47.723
- },
- {
-  "beat": "b07",
-  "text": "technology",
-  "start": 47.736,
-  "end": 48.422
- },
- {
-  "beat": "b07",
-  "text": "can",
-  "start": 48.435,
-  "end": 48.57
- },
- {
-  "beat": "b07",
-  "text": "solve",
-  "start": 48.583,
-  "end": 48.986
- },
- {
-  "beat": "b07",
-  "text": "real-world",
-  "start": 49.0,
-  "end": 49.47
- },
- {
-  "beat": "b07",
-  "text": "problems.",
-  "start": 49.484,
-  "end": 50.102
- },
- {
-  "beat": "b08",
-  "text": "But",
-  "start": 50.996,
-  "end": 51.117
- },
- {
-  "beat": "b08",
-  "text": "what",
-  "start": 51.13,
-  "end": 51.251
- },
- {
-  "beat": "b08",
-  "text": "does",
-  "start": 51.265,
-  "end": 51.426
- },
- {
-  "beat": "b08",
-  "text": "joining",
-  "start": 51.439,
-  "end": 51.829
- },
- {
-  "beat": "b08",
-  "text": "SPARC",
-  "start": 51.843,
-  "end": 52.259
- },
- {
-  "beat": "b08",
-  "text": "mean",
-  "start": 52.273,
-  "end": 52.501
- },
- {
-  "beat": "b08",
-  "text": "for",
-  "start": 52.515,
-  "end": 52.716
- },
- {
-  "beat": "b08",
-  "text": "you?",
-  "start": 52.73,
-  "end": 52.972
- },
- {
-  "beat": "b09",
-  "text": "It's",
-  "start": 53.694,
-  "end": 53.828
- },
- {
-  "beat": "b09",
-  "text": "an",
-  "start": 53.842,
-  "end": 53.936
- },
- {
-  "beat": "b09",
-  "text": "opportunity",
-  "start": 53.949,
-  "end": 54.635
- },
- {
-  "beat": "b09",
-  "text": "to",
-  "start": 54.648,
-  "end": 54.756
- },
- {
-  "beat": "b09",
-  "text": "gain",
-  "start": 54.769,
-  "end": 55.065
- },
- {
-  "beat": "b09",
-  "text": "practical",
-  "start": 55.078,
-  "end": 55.629
- },
- {
-  "beat": "b09",
-  "text": "technical",
-  "start": 55.643,
-  "end": 56.113
- },
- {
-  "beat": "b09",
-  "text": "skills,",
-  "start": 56.127,
-  "end": 56.637
- },
- {
-  "beat": "b09",
-  "text": "develop",
-  "start": 57.135,
-  "end": 57.524
- },
- {
-  "beat": "b09",
-  "text": "stronger",
-  "start": 57.538,
-  "end": 58.075
- },
- {
-  "beat": "b09",
-  "text": "problem-solving",
-  "start": 58.089,
-  "end": 58.922
- },
- {
-  "beat": "b09",
-  "text": "abilities,",
-  "start": 58.936,
-  "end": 59.581
- },
- {
-  "beat": "b09",
-  "text": "collaborate",
-  "start": 60.065,
-  "end": 60.723
- },
- {
-  "beat": "b09",
-  "text": "with",
-  "start": 60.737,
-  "end": 60.871
- },
- {
-  "beat": "b09",
-  "text": "like-minded",
-  "start": 60.885,
-  "end": 61.597
- },
- {
-  "beat": "b09",
-  "text": "innovators",
-  "start": 61.61,
-  "end": 62.323
- },
- {
-  "beat": "b09",
-  "text": "and",
-  "start": 62.672,
-  "end": 62.78
- },
- {
-  "beat": "b09",
-  "text": "explore",
-  "start": 62.793,
-  "end": 63.371
- },
- {
-  "beat": "b09",
-  "text": "leadership",
-  "start": 63.385,
-  "end": 63.963
- },
- {
-  "beat": "b09",
-  "text": "opportunities.",
-  "start": 63.976,
-  "end": 64.836
- },
- {
-  "beat": "b10",
-  "text": "Whether",
-  "start": 65.59,
-  "end": 65.859
- },
- {
-  "beat": "b10",
-  "text": "you're",
-  "start": 65.873,
-  "end": 66.061
- },
- {
-  "beat": "b10",
-  "text": "a",
-  "start": 66.074,
-  "end": 66.141
- },
- {
-  "beat": "b10",
-  "text": "coding",
-  "start": 66.155,
-  "end": 66.558
- },
- {
-  "beat": "b10",
   "text": "enthusiast,",
-  "start": 66.572,
-  "end": 67.351
+  "start": 32.65,
+  "end": 33.479
  },
  {
-  "beat": "b10",
-  "text": "an",
-  "start": 67.754,
-  "end": 67.822
- },
- {
-  "beat": "b10",
+  "beat": "b07",
   "text": "aspiring",
-  "start": 67.835,
-  "end": 68.44
+  "start": 33.505,
+  "end": 34.11
  },
  {
-  "beat": "b10",
+  "beat": "b07",
   "text": "engineer",
-  "start": 68.453,
-  "end": 69.045
+  "start": 34.123,
+  "end": 34.781
  },
  {
-  "beat": "b10",
+  "beat": "b07",
   "text": "or",
-  "start": 69.058,
-  "end": 69.233
+  "start": 34.794,
+  "end": 34.978
  },
  {
-  "beat": "b10",
+  "beat": "b07",
   "text": "simply",
-  "start": 69.246,
-  "end": 69.623
+  "start": 34.992,
+  "end": 35.373
  },
  {
-  "beat": "b10",
-  "text": "curious",
-  "start": 69.636,
-  "end": 70.147
+  "beat": "b07",
+  "text": "curious?",
+  "start": 35.386,
+  "end": 36.057
  },
  {
-  "beat": "b10",
-  "text": "about",
-  "start": 70.16,
-  "end": 70.402
+  "beat": "b07",
+  "text": "There's",
+  "start": 36.465,
+  "end": 36.61
  },
  {
-  "beat": "b10",
-  "text": "technology,",
-  "start": 70.416,
-  "end": 71.115
- },
- {
-  "beat": "b10",
-  "text": "there's",
-  "start": 71.8,
-  "end": 71.961
- },
- {
-  "beat": "b10",
+  "beat": "b07",
   "text": "a",
-  "start": 71.975,
-  "end": 72.042
+  "start": 36.623,
+  "end": 36.702
  },
  {
-  "beat": "b10",
+  "beat": "b07",
   "text": "place",
-  "start": 72.055,
-  "end": 72.418
+  "start": 36.715,
+  "end": 37.097
  },
  {
-  "beat": "b10",
+  "beat": "b07",
   "text": "for",
-  "start": 72.432,
-  "end": 72.566
+  "start": 37.11,
+  "end": 37.242
  },
  {
-  "beat": "b10",
+  "beat": "b07",
   "text": "you",
-  "start": 72.58,
-  "end": 72.687
+  "start": 37.255,
+  "end": 37.4
  },
  {
-  "beat": "b10",
+  "beat": "b07",
   "text": "here.",
-  "start": 72.701,
-  "end": 73.104
+  "start": 37.413,
+  "end": 37.873
  },
  {
-  "beat": "b11",
-  "text": "The",
-  "start": 74.163,
-  "end": 74.232
- },
- {
-  "beat": "b11",
-  "text": "future",
-  "start": 74.246,
-  "end": 74.829
- },
- {
-  "beat": "b11",
-  "text": "isn't",
-  "start": 74.843,
-  "end": 75.191
- },
- {
-  "beat": "b11",
-  "text": "something",
-  "start": 75.204,
-  "end": 75.635
- },
- {
-  "beat": "b11",
-  "text": "we",
-  "start": 75.649,
-  "end": 75.802
- },
- {
-  "beat": "b11",
-  "text": "wait",
-  "start": 75.816,
-  "end": 76.121
- },
- {
-  "beat": "b11",
-  "text": "for.",
-  "start": 76.135,
-  "end": 76.621
- },
- {
-  "beat": "b11",
-  "text": "It's",
-  "start": 77.018,
-  "end": 77.171
- },
- {
-  "beat": "b11",
-  "text": "something",
-  "start": 77.185,
-  "end": 77.616
- },
- {
-  "beat": "b11",
-  "text": "we",
-  "start": 77.629,
-  "end": 77.782
- },
- {
-  "beat": "b11",
-  "text": "create.",
-  "start": 77.796,
-  "end": 78.449
- },
- {
-  "beat": "b12",
+  "beat": "b08",
   "text": "SPARC.",
-  "start": 79.477,
-  "end": 80.045
+  "start": 38.471,
+  "end": 39.027
  },
  {
-  "beat": "b12",
+  "beat": "b08",
   "text": "Innovate.",
-  "start": 80.457,
-  "end": 81.082
+  "start": 39.429,
+  "end": 40.041
  },
  {
-  "beat": "b12",
+  "beat": "b08",
   "text": "Automate.",
-  "start": 81.498,
-  "end": 82.123
+  "start": 40.446,
+  "end": 41.057
  },
  {
-  "beat": "b12",
+  "beat": "b08",
   "text": "Elevate.",
-  "start": 82.533,
-  "end": 83.2
+  "start": 41.459,
+  "end": 42.111
  }
 ]

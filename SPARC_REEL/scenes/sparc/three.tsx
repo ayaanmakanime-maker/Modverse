@@ -39,7 +39,10 @@ const Setup: React.FC<{ exposure: number; env: number; fog?: [string, number, nu
 export type CamKey = { f: number; pos: V3; at: V3; fov?: number; e?: Ease };
 
 /** Camera from keyframes; positions and targets glide with the cinematic curve. */
-export function camAt(frame: number, keys: CamKey[]) {
+export function camAt(frame: number, rawKeys: CamKey[]) {
+  // keep keys strictly increasing in time, so tightly timed cuts never reverse the camera
+  const keys: CamKey[] = [];
+  for (const k of rawKeys) keys.push(keys.length && k.f <= keys[keys.length - 1].f ? { ...k, f: keys[keys.length - 1].f + 1 } : k);
   if (frame <= keys[0].f) return keys[0];
   for (let i = 1; i < keys.length; i++) {
     const a = keys[i - 1], b = keys[i];

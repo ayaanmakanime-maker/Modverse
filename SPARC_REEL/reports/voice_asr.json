@@ -2,12 +2,12 @@
  {
   "id": "b01",
   "wer": 0.0,
-  "heard": "Imagine walking into a room where the lights turn on automatically, the temperature adjusts to your comfort, and everything switches off when you leave."
+  "heard": "Imagine a room that lights up as you walk in and switches off when you leave."
  },
  {
   "id": "b02",
   "wer": 0.0,
-  "heard": "Now imagine that same intelligence running entire workflows, approvals, reports, and data that move on their own."
+  "heard": "Now imagine that intelligence running entire workflows, approvals, reports, and data that move on their own."
  },
  {
   "id": "b03",
@@ -17,45 +17,25 @@
  {
   "id": "b04",
   "wer": 0.0,
-  "heard": "And at Spark, we don't just explore the future, we build it."
+  "heard": "At Spark, we don't just explore the future, we build it."
  },
  {
   "id": "b05",
   "wer": 0.0,
-  "heard": "Welcome to SPARK, the smart process automation and research club of MPS-TME."
+  "heard": "Welcome to Spark, the smart process automation and research club of MPS-TME."
  },
  {
   "id": "b06",
   "wer": 0.0,
-  "heard": "Here, curiosity meets technology and ideas turn into reality."
+  "heard": "from workflow automation and AI to smart systems and hands-on workshops."
  },
  {
   "id": "b07",
   "wer": 0.0,
-  "heard": "From workflow automation and artificial intelligence to smart systems, hands-on projects and technical workshops, we explore how technology can solve real-world problems."
+  "heard": "coding enthusiast, aspiring engineer, or simply curious. There's a place for you here."
  },
  {
   "id": "b08",
-  "wer": 0.0,
-  "heard": "But what does joining spark mean for you?"
- },
- {
-  "id": "b09",
-  "wer": 0.0,
-  "heard": "It's an opportunity to gain practical technical skills, develop stronger problem-solving abilities, collaborate with like-minded innovators, and explore leadership opportunities."
- },
- {
-  "id": "b10",
-  "wer": 0.0,
-  "heard": "Whether you're a coding enthusiast, an aspiring engineer, or simply curious about technology, there's a place for you here."
- },
- {
-  "id": "b11",
-  "wer": 0.0,
-  "heard": "The future isn't something we wait for, it's something we create."
- },
- {
-  "id": "b12",
   "wer": 0.0,
   "heard": "Spark. Innovate. Automate. Elevate."
  }

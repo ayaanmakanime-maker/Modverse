@@ -1,101 +1,69 @@
 {
- "duration": 86.538,
+ "duration": 44.354,
  "beats": [
   {
    "id": "b01",
    "scene": "S2",
-   "text": "Imagine walking into a room where the lights turn on automatically, the temperature adjusts to your comfort, and everything switches off when you leave.",
-   "start": 2.8,
-   "end": 11.564,
-   "duration": 8.764
+   "text": "Imagine a room that lights up as you walk in, and switches off when you leave.",
+   "start": 1.4,
+   "end": 6.2,
+   "duration": 4.8
   },
   {
    "id": "b02",
    "scene": "S3",
-   "text": "Now imagine that same intelligence running entire workflows: approvals, reports and data that move on their own.",
-   "start": 12.464,
-   "end": 19.815,
-   "duration": 7.351
+   "text": "Now imagine that intelligence running entire workflows: approvals, reports and data that move on their own.",
+   "start": 6.75,
+   "end": 13.692,
+   "duration": 6.942
   },
   {
    "id": "b03",
    "scene": "S3",
    "text": "That's automation.",
-   "start": 20.365,
-   "end": 21.61,
-   "duration": 1.245
+   "start": 14.042,
+   "end": 15.261,
+   "duration": 1.22
   },
   {
    "id": "b04",
-   "scene": "S3",
-   "text": "And at SPARC, we don't just explore the future. We build it.",
-   "start": 22.36,
-   "end": 26.461,
-   "duration": 4.101
+   "scene": "S4",
+   "text": "At SPARC, we don't just explore the future. We build it.",
+   "start": 15.811,
+   "end": 19.645,
+   "duration": 3.834
   },
   {
    "id": "b05",
    "scene": "S4",
    "text": "Welcome to SPARC \u2014 the Smart Process Automation and Research Club of MPSTME.",
-   "start": 27.261,
-   "end": 33.529,
-   "duration": 6.268
+   "start": 20.145,
+   "end": 26.281,
+   "duration": 6.136
   },
   {
    "id": "b06",
    "scene": "S5",
-   "text": "Here, curiosity meets technology and ideas turn into reality.",
-   "start": 34.379,
-   "end": 39.191,
-   "duration": 4.812
+   "text": "From workflow automation and AI to smart systems and hands-on workshops.",
+   "start": 27.081,
+   "end": 31.799,
+   "duration": 4.718
   },
   {
    "id": "b07",
-   "scene": "S5",
-   "text": "From workflow automation and artificial intelligence to smart systems, hands-on projects and technical workshops, we explore how technology can solve real-world problems.",
-   "start": 39.741,
-   "end": 50.221,
-   "duration": 10.479
+   "scene": "S6",
+   "text": "Coding enthusiast, aspiring engineer or simply curious? There's a place for you here.",
+   "start": 32.299,
+   "end": 38.006,
+   "duration": 5.707
   },
   {
    "id": "b08",
-   "scene": "S6",
-   "text": "But what does joining SPARC mean for you?",
-   "start": 51.021,
-   "end": 53.122,
-   "duration": 2.102
-  },
-  {
-   "id": "b09",
-   "scene": "S6",
-   "text": "It's an opportunity to gain practical technical skills, develop stronger problem-solving abilities, collaborate with like-minded innovators and explore leadership opportunities.",
-   "start": 53.722,
-   "end": 64.971,
-   "duration": 11.249
-  },
-  {
-   "id": "b10",
-   "scene": "S6",
-   "text": "Whether you're a coding enthusiast, an aspiring engineer or simply curious about technology, there's a place for you here.",
-   "start": 65.621,
-   "end": 73.241,
-   "duration": 7.62
-  },
-  {
-   "id": "b11",
-   "scene": "S7",
-   "text": "The future isn't something we wait for. It's something we create.",
-   "start": 74.191,
-   "end": 78.463,
-   "duration": 4.272
-  },
-  {
-   "id": "b12",
    "scene": "S7",
    "text": "SPARC. Innovate. Automate. Elevate.",
-   "start": 79.513,
-   "end": 83.238,
-   "duration": 3.725
+   "start": 38.506,
+   "end": 42.154,
+   "duration": 3.648
   }
  ]
 }

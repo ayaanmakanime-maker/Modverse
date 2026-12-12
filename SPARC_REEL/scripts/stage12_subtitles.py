@@ -20,7 +20,7 @@ SUB = CFG["subtitles"]
 W, H = CFG["video"]["width"], CFG["video"]["height"]
 MAXC = SUB["max_chars_per_line"]
 WORDS = json.loads((ROOT / "voiceover/words.json").read_text())
-ON_SCREEN_VERBATIM = {"b11", "b12"}  # S7: the kinetic titles are the narration word for word
+ON_SCREEN_VERBATIM = {b["id"] for b in CFG["voice"]["beats"] if b["text"].startswith("SPARC. Innovate")} | ({"b11"} if any(b["id"] == "b11" and b["text"].startswith("The future") for b in CFG["voice"]["beats"]) else set())  # S7 kinetic titles = narration
 
 # restore punctuation the word aligner drops
 for i, w in enumerate(WORDS[:-1]):

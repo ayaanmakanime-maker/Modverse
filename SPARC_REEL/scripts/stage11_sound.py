@@ -114,9 +114,10 @@ cue(M["s5_build"] + 0.2, "sizzle", -20, dur=1.5, seed=45, note="soldering")
 cue(M["s5_workshops"], "whoosh", -14, dur=0.9, seed=46, note="pull-back to workshop")
 cue(M["s5_solve"], "chime", -19, notes=(1174.7, 1568.0), seed=47)
 # S6 benefits
-cue(M["s6_question"], "whoosh", -11, dur=0.8, seed=48, note="WHAT DOES SPARC MEAN FOR YOU?")
-cue(M["s6_question"] + 0.1, "swell", -14, dur=2.6, seed=49)
-for i, k in enumerate(("s6_b1", "s6_b2", "s6_b3", "s6_b4", "s6_b5", "s6_b6")):
+if "s6_question" in M:
+  cue(M["s6_question"], "whoosh", -11, dur=0.8, seed=48, note="WHAT DOES SPARC MEAN FOR YOU?")
+  cue(M["s6_question"] + 0.1, "swell", -14, dur=2.6, seed=49)
+for i, k in enumerate(k for k in ("s6_b1", "s6_b2", "s6_b3", "s6_b4", "s6_b5", "s6_b6") if k in M):
     cue(M[k], "pop", -14, pitch=587.3 * 2 ** (i * 2 / 12), pan_pos=-0.3, note=f"benefit {i + 1}")
     cue(M[k], "tick", -22, pitch=6000)
 cue(M["s6_coder"], "swish", -15, seed=50, note="persona: coder")
@@ -128,9 +129,10 @@ cue(M["s6_curious"] + 0.2, "zap", -21, dur=0.3, seed=55, note="sparks")
 cue(M["s6_place"], "shimmer", -15, dur=2.2, root_hz=880.0, seed=56, note="THERE'S A PLACE FOR YOU")
 cue(M["s6_place"], "swell", -16, dur=2.2, root_hz=87.31, seed=57)
 # S7 climax
-cue(M["s7_future"], "whoosh", -12, dur=0.8, seed=58, note="THE FUTURE ISN'T...")
-cue(M["s7_create"], "riser", -12, align="end", dur=1.2, seed=59)
-cue(M["s7_create"], "impact", -8, sub_hz=(74, 36), seed=60, note="WE CREATE. flash")
+if "s7_future" in M:
+  cue(M["s7_future"], "whoosh", -12, dur=0.8, seed=58, note="THE FUTURE ISN'T...")
+  cue(M["s7_create"], "riser", -12, align="end", dur=1.2, seed=59)
+  cue(M["s7_create"], "impact", -8, sub_hz=(74, 36), seed=60, note="WE CREATE. flash")
 cue(M["s7_logo"], "suck", -14, align="end", dur=0.7, seed=61)
 cue(M["s7_logo"], "impact", -5, sub_hz=(66, 32), seed=62, verb=0.4, note="FINAL LOGO DROP")
 cue(M["s7_logo"], "shimmer", -13, dur=2.6, seed=63)

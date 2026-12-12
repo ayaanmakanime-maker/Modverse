@@ -3,7 +3,7 @@ import { AbsoluteFill, useCurrentFrame } from "remotion";
 import * as THREE from "three";
 import { ease } from "../engine/motion/easing";
 import { lerp, tween } from "../engine/motion/interp";
-import { C, F, SCENES, mark } from "./brand";
+import { C, F, SCENES, mark, hasMark } from "./brand";
 import { Grain, Title, Vignette } from "./kit";
 import { CamKey, GlowTube, Mannequin, RobotArm, Stage, V3, camAt, mat } from "./three";
 
@@ -17,6 +17,10 @@ const slot = (k: number): V3 => {
   return [CENTER[0] + Math.cos(th) * R, 0, CENTER[2] + Math.sin(th) * R];
 };
 const facing = (p: V3) => Math.atan2(CENTER[0] - p[0], CENTER[2] - p[2]);
+
+/** The benefits list is narrated only in the long cut; in the short cut the circle lights up at once. */
+const HAS_BENEFITS = hasMark("s6_b1");
+const bAt = (m: string, i: number) => (HAS_BENEFITS ? mark(m) - SCENES.S6.from : 3 + i * 3);
 
 const BENEFITS = [
   { t: "PRACTICAL EXPERIENCE", m: "s6_b1", slot: 2 },
@@ -73,7 +77,7 @@ const Circle: React.FC<{ f: number }> = ({ f }) => {
   beam.opacity = place * 0.12;
   const lit = (k: number) => {
     const b = BENEFITS.find((x) => x.slot === k);
-    return b ? tween(f, L(b.m), L(b.m) + 8, 0, 1, ease.quintOut) : 0;
+    return b ? tween(f, bAt(b.m, BENEFITS.indexOf(b)), bAt(b.m, BENEFITS.indexOf(b)) + 8, 0, 1, ease.quintOut) : 0;
   };
   const persona = (k: number) => {
     const p = PERSONAS.find((x) => x.slot === k);
@@ -102,7 +106,7 @@ const Circle: React.FC<{ f: number }> = ({ f }) => {
       {/* connections between people as each benefit lands */}
       {order.slice(1).map((k, i) => {
         const a = slot(order[i]), b = slot(k);
-        const p = tween(f, L(BENEFITS[i + 1].m), L(BENEFITS[i + 1].m) + 12, 0, 1, ease.quadInOut);
+        const p = tween(f, bAt(BENEFITS[i + 1].m, i + 1), bAt(BENEFITS[i + 1].m, i + 1) + 12, 0, 1, ease.quadInOut);
         if (f > L("s6_coder") + 4 && f < L("s6_place")) return null;
         return <GlowTube key={k} pts={[[a[0], 1.25, a[2]], [lerp(a[0], b[0], 0.5), 1.45, lerp(a[2], b[2], 0.5)], [b[0], 1.25, b[2]]]} p={p} r={0.006} k={1.3} />;
       })}
@@ -144,8 +148,12 @@ export const S6Benefits: React.FC = () => {
   const fig = (k: number): V3 => [slot(k)[0], 1.3, slot(k)[2]];
   const keys: CamKey[] = [
     { f: 0, pos: orbit(90, 6.4, 2.6), at: [0, 1.0, -1.2], fov: 44 },
-    { f: L("s6_b1") - 6, pos: orbit(88, 5.6, 2.5), at: [0, 1.0, -1.2], fov: 44, e: ease.linear },
-    { f: L("s6_b6") + 30, pos: orbit(62, 5.4, 2.9), at: [0, 0.9, -1.2], fov: 44, e: ease.linear },
+    ...(HAS_BENEFITS
+      ? [
+          { f: L("s6_b1") - 6, pos: orbit(88, 5.6, 2.5), at: [0, 1.0, -1.2] as V3, fov: 44, e: ease.linear },
+          { f: L("s6_b6") + 30, pos: orbit(62, 5.4, 2.9), at: [0, 0.9, -1.2] as V3, fov: 44, e: ease.linear },
+        ]
+      : []),
     { f: L("s6_coder") - 4, pos: orbit(60, 5.4, 2.9), at: [0, 0.9, -1.2], fov: 44, e: ease.linear },
     { f: L("s6_coder") + 12, pos: toward(3, 2.55, 1.85), at: fig(3), fov: 50, e: ease.heavyInOut },
     { f: L("s6_engineer") - 4, pos: toward(3, 2.4, 1.82), at: fig(3), fov: 50, e: ease.linear },
@@ -164,17 +172,17 @@ export const S6Benefits: React.FC = () => {
         <Circle f={f} />
       </Stage>
       <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(8,5,20,0.85) 0%, rgba(8,5,20,0.55) 30%, transparent 48%)` }} />
-      <Title
+      {HAS_BENEFITS && <Title
         lines={[[{ t: "WHAT" }, { t: "DOES" }, { t: "SPARC" }], [{ t: "MEAN" }, { t: "FOR" }, { t: "YOU?", c: C.neon }]]}
         at={L("s6_question")}
         step={3}
         size={92}
         y={380}
         exitAt={L("s6_b1") - 10}
-      />
+      />}
       {/* benefits: one at a time, building a list */}
       <div style={{ position: "absolute", top: 360, left: 90, opacity: 1 - listOut }}>
-        {BENEFITS.map((b, i) => {
+        {HAS_BENEFITS && BENEFITS.map((b, i) => {
           const a = L(b.m);
           const p = tween(f, a, a + 12, 0, 1, ease.typeIn);
           const next = i < BENEFITS.length - 1 ? L(BENEFITS[i + 1].m) : 1e9;

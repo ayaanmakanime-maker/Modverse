@@ -261,9 +261,9 @@ beat(s5[0] + 0.05, s6[0] - 0.2, clap_on=(1, 3), hats="8ths", gain=0.7)
 SEQ6 = ["Bbmaj7", "F", "Dm9", "C"]
 harmony(s6[0], s7[0], SEQ6, cutoff=1700, gain=0.4, arp=True, arp_gain=0.18, arp_div=2)
 bassline(s6[0], s7[0] - BAR / 2, SEQ6, pattern="4ths", gain=0.45)
-beat(M["s6_b1"] - 0.02, s7[0] - BAR / 2, clap_on=(1, 3), hats="8ths", gain=0.55)
+beat(M.get("s6_b1", s6[0]) - 0.02, s7[0] - BAR / 2, clap_on=(1, 3), hats="8ths", gain=0.55)
 motif = [("A4", 1), ("C5", 1), ("D5", 2), ("F5", 1.5), ("E5", 0.5), ("D5", 2)]
-for b in bars_between(M["s6_b1"], s7[0] - BAR)[::2]:
+for b in bars_between(M.get("s6_b1", s6[0]), s7[0] - BAR)[::2]:
     tt = b
     for note, beats in motif:
         place(leadb, S.stereo(lead(note, beats * BEAT * 0.95), 0.3, rng), tt, 0.16)
@@ -300,7 +300,7 @@ def sidechain(x, hits, depth=0.45, rel=0.22):
 
 
 kick_times = []
-for a, b in [(M["s3_chip"], M["s3_trigger"]), (s5[0], s6[0]), (M["s6_b1"], s7[0]), (M["s7_logo"], M["s7_cta"])]:
+for a, b in [(M["s3_chip"], M["s3_trigger"]), (s5[0], s6[0]), (M.get("s6_b1", s6[0]), s7[0]), (M["s7_logo"], M["s7_cta"])]:
     kick_times += [t for t in bars_between(a - BAR, b) for t in (t, t + BEAT, t + 2 * BEAT, t + 3 * BEAT) if a <= t < b]
 harm = sidechain(harm, kick_times, 0.35)
 bassb = sidechain(bassb, kick_times, 0.5, 0.18)

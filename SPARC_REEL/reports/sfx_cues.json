@@ -40,7 +40,7 @@
   "note": "headline rise"
  },
  {
-  "t": 1.733,
+  "t": 0.933,
   "sound": "riser",
   "kw": {
    "dur": 0.8,
@@ -51,7 +51,7 @@
   "note": "into match cut"
  },
  {
-  "t": 1.733,
+  "t": 0.933,
   "sound": "whoosh",
   "kw": {
    "dur": 0.6,
@@ -62,7 +62,7 @@
   "note": "match cut PCB -> sensor"
  },
  {
-  "t": 1.833,
+  "t": 1.033,
   "sound": "zap",
   "kw": {
    "dur": 0.25,
@@ -73,7 +73,7 @@
   "note": ""
  },
  {
-  "t": 3.75,
+  "t": 1.55,
   "sound": "steps",
   "kw": {
    "n": 4,
@@ -87,7 +87,7 @@
   "note": "person walks in"
  },
  {
-  "t": 4.5,
+  "t": 2.233,
   "sound": "beep",
   "kw": {
    "f": 1975,
@@ -101,7 +101,7 @@
   "note": "motion sensor detects"
  },
  {
-  "t": 4.5,
+  "t": 2.233,
   "sound": "ping",
   "kw": {
    "f": 1975,
@@ -112,10 +112,10 @@
   "note": ""
  },
  {
-  "t": 4.767,
+  "t": 2.367,
   "sound": "data_stream",
   "kw": {
-   "dur": 0.7999999999999998,
+   "dur": 0.4666666666666668,
    "f_lo": 900,
    "f_hi": 2800,
    "rate": 30,
@@ -128,7 +128,7 @@
   "note": "signal sensor->controller->lights"
  },
  {
-  "t": 5.537,
+  "t": 2.803,
   "sound": "relay",
   "kw": {
    "seed": 9
@@ -138,7 +138,7 @@
   "note": "lights switch on"
  },
  {
-  "t": 5.567,
+  "t": 2.833,
   "sound": "hum",
   "kw": {
    "dur": 2.0,
@@ -149,7 +149,7 @@
   "note": "lights power up"
  },
  {
-  "t": 5.567,
+  "t": 2.833,
   "sound": "shimmer",
   "kw": {
    "dur": 1.6,
@@ -161,7 +161,7 @@
   "note": ""
  },
  {
-  "t": 7.0,
+  "t": 3.133,
   "sound": "click",
   "kw": {
    "seed": 11
@@ -171,7 +171,7 @@
   "note": "thermostat engages"
  },
  {
-  "t": 7.35,
+  "t": 3.483,
   "sound": "beep",
   "kw": {
    "f": 2637,
@@ -183,7 +183,7 @@
   "note": "26 -> 22"
  },
  {
-  "t": 7.654,
+  "t": 3.562,
   "sound": "beep",
   "kw": {
    "f": 2517,
@@ -195,7 +195,7 @@
   "note": "26 -> 22"
  },
  {
-  "t": 7.958,
+  "t": 3.642,
   "sound": "beep",
   "kw": {
    "f": 2397,
@@ -207,7 +207,7 @@
   "note": "26 -> 22"
  },
  {
-  "t": 8.262,
+  "t": 3.721,
   "sound": "beep",
   "kw": {
    "f": 2277,
@@ -219,7 +219,7 @@
   "note": "26 -> 22"
  },
  {
-  "t": 8.667,
+  "t": 3.9,
   "sound": "chime",
   "kw": {
    "notes": [
@@ -234,7 +234,7 @@
   "note": "comfort reached"
  },
  {
-  "t": 9.533,
+  "t": 4.5,
   "sound": "steps",
   "kw": {
    "n": 3,
@@ -248,7 +248,7 @@
   "note": "person leaves"
  },
  {
-  "t": 11.47,
+  "t": 6.07,
   "sound": "relay",
   "kw": {
    "seed": 14
@@ -258,7 +258,7 @@
   "note": "everything switches off"
  },
  {
-  "t": 11.5,
+  "t": 6.1,
   "sound": "hum",
   "kw": {
    "dur": 0.9,
@@ -269,7 +269,7 @@
   "note": ""
  },
  {
-  "t": 12.278,
+  "t": 6.56,
   "sound": "whoosh",
   "kw": {
    "dur": 0.7,
@@ -280,7 +280,7 @@
   "note": "cut to chip"
  },
  {
-  "t": 13.6,
+  "t": 7.6,
   "sound": "zap",
   "kw": {
    "dur": 0.4,
@@ -291,7 +291,7 @@
   "note": "processor wakes"
  },
  {
-  "t": 13.7,
+  "t": 7.7,
   "sound": "data_stream",
   "kw": {
    "dur": 0.7,
@@ -302,7 +302,7 @@
   "note": ""
  },
  {
-  "t": 15.1,
+  "t": 9.1,
   "sound": "swish",
   "kw": {
    "seed": 18
@@ -312,7 +312,7 @@
   "note": "cut to workflow graph"
  },
  {
-  "t": 15.22,
+  "t": 9.22,
   "sound": "tick",
   "kw": {
    "pitch": 2400,
@@ -323,7 +323,7 @@
   "note": "workflow nodes appear"
  },
  {
-  "t": 15.39,
+  "t": 9.39,
   "sound": "tick",
   "kw": {
    "pitch": 2580,
@@ -334,7 +334,7 @@
   "note": "workflow nodes appear"
  },
  {
-  "t": 15.56,
+  "t": 9.56,
   "sound": "tick",
   "kw": {
    "pitch": 2760,
@@ -345,7 +345,7 @@
   "note": "workflow nodes appear"
  },
  {
-  "t": 15.73,
+  "t": 9.73,
   "sound": "tick",
   "kw": {
    "pitch": 2940,
@@ -356,7 +356,7 @@
   "note": "workflow nodes appear"
  },
  {
-  "t": 15.9,
+  "t": 9.9,
   "sound": "tick",
   "kw": {
    "pitch": 3120,
@@ -367,7 +367,7 @@
   "note": "workflow nodes appear"
  },
  {
-  "t": 15.5,
+  "t": 9.5,
   "sound": "data_stream",
   "kw": {
    "dur": 0.9,
@@ -378,7 +378,7 @@
   "note": "packets along connectors"
  },
  {
-  "t": 16.567,
+  "t": 10.467,
   "sound": "whoosh",
   "kw": {
    "dur": 0.5,
@@ -389,7 +389,7 @@
   "note": "cut to approval"
  },
  {
-  "t": 16.737,
+  "t": 10.637,
   "sound": "beep",
   "kw": {
    "f": 1760,
@@ -400,7 +400,7 @@
   "note": "budget check"
  },
  {
-  "t": 16.897,
+  "t": 10.797,
   "sound": "beep",
   "kw": {
    "f": 2093,
@@ -411,7 +411,7 @@
   "note": "policy check"
  },
  {
-  "t": 17.067,
+  "t": 10.967,
   "sound": "clunk",
   "kw": {
    "seed": 23
@@ -421,7 +421,7 @@
   "note": "APPROVED stamp"
  },
  {
-  "t": 17.603,
+  "t": 11.503,
   "sound": "swish",
   "kw": {
    "seed": 24,
@@ -432,7 +432,7 @@
   "note": "cut to report"
  },
  {
-  "t": 17.683,
+  "t": 11.583,
   "sound": "data_stream",
   "kw": {
    "dur": 1.0,
@@ -446,7 +446,7 @@
   "note": "report builds"
  },
  {
-  "t": 18.633,
+  "t": 12.5,
   "sound": "whoosh",
   "kw": {
    "dur": 0.9,
@@ -460,7 +460,7 @@
   "note": "pull back: data in motion"
  },
  {
-  "t": 18.833,
+  "t": 12.7,
   "sound": "data_stream",
   "kw": {
    "dur": 1.4,
@@ -471,7 +471,7 @@
   "note": ""
  },
  {
-  "t": 20.333,
+  "t": 14.0,
   "sound": "beep",
   "kw": {
    "f": 1760,
@@ -482,7 +482,7 @@
   "note": "TRIGGER."
  },
  {
-  "t": 20.333,
+  "t": 14.0,
   "sound": "swish",
   "kw": {
    "seed": 25
@@ -492,7 +492,7 @@
   "note": ""
  },
  {
-  "t": 20.9,
+  "t": 14.567,
   "sound": "data_stream",
   "kw": {
    "dur": 0.35,
@@ -504,7 +504,7 @@
   "note": "DECIDE."
  },
  {
-  "t": 20.9,
+  "t": 14.567,
   "sound": "swish",
   "kw": {
    "seed": 27,
@@ -515,7 +515,7 @@
   "note": ""
  },
  {
-  "t": 21.767,
+  "t": 15.433,
   "sound": "impact",
   "kw": {
    "sub_hz": [
@@ -529,7 +529,7 @@
   "note": "EXECUTE. flash"
  },
  {
-  "t": 21.767,
+  "t": 15.433,
   "sound": "clunk",
   "kw": {
    "seed": 29
@@ -539,7 +539,7 @@
   "note": ""
  },
  {
-  "t": 22.233,
+  "t": 15.633,
   "sound": "suck",
   "kw": {
    "dur": 0.6,
@@ -550,7 +550,7 @@
   "note": "into the brain"
  },
  {
-  "t": 22.233,
+  "t": 15.633,
   "sound": "ticks",
   "kw": {
    "n": 22,
@@ -562,7 +562,7 @@
   "note": "neurons fire"
  },
  {
-  "t": 23.933,
+  "t": 17.133,
   "sound": "zap",
   "kw": {
    "dur": 0.3,
@@ -573,7 +573,7 @@
   "note": "chip appears"
  },
  {
-  "t": 23.933,
+  "t": 17.133,
   "sound": "pop",
   "kw": {
    "pitch": 880
@@ -583,7 +583,7 @@
   "note": ""
  },
  {
-  "t": 25.767,
+  "t": 18.967,
   "sound": "whoosh",
   "kw": {
    "dur": 1.4,
@@ -599,7 +599,7 @@
   "note": "infinity trail draws"
  },
  {
-  "t": 25.967,
+  "t": 19.167,
   "sound": "data_stream",
   "kw": {
    "dur": 1.1,
@@ -613,7 +613,7 @@
   "note": ""
  },
  {
-  "t": 27.667,
+  "t": 20.533,
   "sound": "riser",
   "kw": {
    "dur": 1.1,
@@ -624,7 +624,7 @@
   "note": "into logo reveal"
  },
  {
-  "t": 27.667,
+  "t": 20.533,
   "sound": "impact",
   "kw": {
    "sub_hz": [
@@ -639,7 +639,7 @@
   "note": "LOGO REVEAL"
  },
  {
-  "t": 27.667,
+  "t": 20.533,
   "sound": "shimmer",
   "kw": {
    "dur": 2.4,
@@ -650,7 +650,7 @@
   "note": ""
  },
  {
-  "t": 28.9,
+  "t": 21.733,
   "sound": "swish",
   "kw": {
    "seed": 38
@@ -660,7 +660,7 @@
   "note": "name line"
  },
  {
-  "t": 31.633,
+  "t": 24.433,
   "sound": "toggle",
   "kw": {
    "seed": 39
@@ -670,7 +670,7 @@
   "note": "NMIMS | MPSTME"
  },
  {
-  "t": 34.1,
+  "t": 26.4,
   "sound": "whoosh",
   "kw": {
    "dur": 0.7,
@@ -681,7 +681,7 @@
   "note": "EXPLORE. / cut to lab"
  },
  {
-  "t": 34.4,
+  "t": 26.7,
   "sound": "typing",
   "kw": {
    "dur": 1.8,
@@ -693,7 +693,7 @@
   "note": "laptop code"
  },
  {
-  "t": 37.2,
+  "t": 26.6,
   "sound": "swish",
   "kw": {
    "seed": 42
@@ -703,7 +703,7 @@
   "note": ""
  },
  {
-  "t": 39.967,
+  "t": 27.367,
   "sound": "pop",
   "kw": {
    "pitch": 740
@@ -713,7 +713,7 @@
   "note": "EXPERIMENT."
  },
  {
-  "t": 39.967,
+  "t": 27.367,
   "sound": "swish",
   "kw": {
    "seed": 43,
@@ -724,7 +724,7 @@
   "note": ""
  },
  {
-  "t": 40.567,
+  "t": 27.967,
   "sound": "data_stream",
   "kw": {
    "dur": 0.9,
@@ -735,7 +735,7 @@
   "note": "editor runs the workflow"
  },
  {
-  "t": 41.3,
+  "t": 28.8,
   "sound": "beep",
   "kw": {
    "f": 2093,
@@ -748,7 +748,7 @@
   "note": "AI reads the documents"
  },
  {
-  "t": 42.6,
+  "t": 29.4,
   "sound": "pop",
   "kw": {
    "pitch": 880
@@ -758,7 +758,7 @@
   "note": "AUTOMATE."
  },
  {
-  "t": 42.7,
+  "t": 29.5,
   "sound": "relay",
   "kw": {
    "seed": 44
@@ -768,7 +768,7 @@
   "note": "smart system switches"
  },
  {
-  "t": 44.0,
+  "t": 30.467,
   "sound": "pop",
   "kw": {
    "pitch": 1046
@@ -778,7 +778,7 @@
   "note": "BUILD."
  },
  {
-  "t": 44.2,
+  "t": 30.667,
   "sound": "sizzle",
   "kw": {
    "dur": 1.5,
@@ -789,7 +789,7 @@
   "note": "soldering"
  },
  {
-  "t": 45.767,
+  "t": 30.933,
   "sound": "whoosh",
   "kw": {
    "dur": 0.9,
@@ -800,7 +800,7 @@
   "note": "pull-back to workshop"
  },
  {
-  "t": 48.567,
+  "t": 31.667,
   "sound": "chime",
   "kw": {
    "notes": [
@@ -814,155 +814,7 @@
   "note": ""
  },
  {
-  "t": 51.0,
-  "sound": "whoosh",
-  "kw": {
-   "dur": 0.8,
-   "seed": 48
-  },
-  "gain_db": -11,
-  "align": "start",
-  "note": "WHAT DOES SPARC MEAN FOR YOU?"
- },
- {
-  "t": 51.1,
-  "sound": "swell",
-  "kw": {
-   "dur": 2.6,
-   "seed": 49
-  },
-  "gain_db": -14,
-  "align": "start",
-  "note": ""
- },
- {
-  "t": 54.967,
-  "sound": "pop",
-  "kw": {
-   "pitch": 587.3,
-   "pan_pos": -0.3
-  },
-  "gain_db": -14,
-  "align": "start",
-  "note": "benefit 1"
- },
- {
-  "t": 54.967,
-  "sound": "tick",
-  "kw": {
-   "pitch": 6000
-  },
-  "gain_db": -22,
-  "align": "start",
-  "note": ""
- },
- {
-  "t": 55.6,
-  "sound": "pop",
-  "kw": {
-   "pitch": 659.2219609720947,
-   "pan_pos": -0.3
-  },
-  "gain_db": -14,
-  "align": "start",
-  "note": "benefit 2"
- },
- {
-  "t": 55.6,
-  "sound": "tick",
-  "kw": {
-   "pitch": 6000
-  },
-  "gain_db": -22,
-  "align": "start",
-  "note": ""
- },
- {
-  "t": 58.033,
-  "sound": "pop",
-  "kw": {
-   "pitch": 739.951632603259,
-   "pan_pos": -0.3
-  },
-  "gain_db": -14,
-  "align": "start",
-  "note": "benefit 3"
- },
- {
-  "t": 58.033,
-  "sound": "tick",
-  "kw": {
-   "pitch": 6000
-  },
-  "gain_db": -22,
-  "align": "start",
-  "note": ""
- },
- {
-  "t": 60.0,
-  "sound": "pop",
-  "kw": {
-   "pitch": 830.5676251817188,
-   "pan_pos": -0.3
-  },
-  "gain_db": -14,
-  "align": "start",
-  "note": "benefit 4"
- },
- {
-  "t": 60.0,
-  "sound": "tick",
-  "kw": {
-   "pitch": 6000
-  },
-  "gain_db": -22,
-  "align": "start",
-  "note": ""
- },
- {
-  "t": 61.567,
-  "sound": "pop",
-  "kw": {
-   "pitch": 932.2806378209234,
-   "pan_pos": -0.3
-  },
-  "gain_db": -14,
-  "align": "start",
-  "note": "benefit 5"
- },
- {
-  "t": 61.567,
-  "sound": "tick",
-  "kw": {
-   "pitch": 6000
-  },
-  "gain_db": -22,
-  "align": "start",
-  "note": ""
- },
- {
-  "t": 63.333,
-  "sound": "pop",
-  "kw": {
-   "pitch": 1046.4496343276423,
-   "pan_pos": -0.3
-  },
-  "gain_db": -14,
-  "align": "start",
-  "note": "benefit 6"
- },
- {
-  "t": 63.333,
-  "sound": "tick",
-  "kw": {
-   "pitch": 6000
-  },
-  "gain_db": -22,
-  "align": "start",
-  "note": ""
- },
- {
-  "t": 66.167,
+  "t": 32.267,
   "sound": "swish",
   "kw": {
    "seed": 50
@@ -972,7 +824,7 @@
   "note": "persona: coder"
  },
  {
-  "t": 66.317,
+  "t": 32.417,
   "sound": "typing",
   "kw": {
    "dur": 1.4,
@@ -983,7 +835,7 @@
   "note": ""
  },
  {
-  "t": 68.267,
+  "t": 33.933,
   "sound": "swish",
   "kw": {
    "seed": 52,
@@ -994,7 +846,7 @@
   "note": "persona: engineer"
  },
  {
-  "t": 68.417,
+  "t": 34.083,
   "sound": "servo",
   "kw": {
    "dur": 0.55,
@@ -1005,7 +857,7 @@
   "note": ""
  },
  {
-  "t": 69.533,
+  "t": 35.3,
   "sound": "swish",
   "kw": {
    "seed": 54
@@ -1015,7 +867,7 @@
   "note": "persona: curious"
  },
  {
-  "t": 69.733,
+  "t": 35.5,
   "sound": "zap",
   "kw": {
    "dur": 0.3,
@@ -1026,7 +878,7 @@
   "note": "sparks"
  },
  {
-  "t": 71.9,
+  "t": 36.567,
   "sound": "shimmer",
   "kw": {
    "dur": 2.2,
@@ -1038,7 +890,7 @@
   "note": "THERE'S A PLACE FOR YOU"
  },
  {
-  "t": 71.9,
+  "t": 36.567,
   "sound": "swell",
   "kw": {
    "dur": 2.2,
@@ -1050,43 +902,7 @@
   "note": ""
  },
  {
-  "t": 74.033,
-  "sound": "whoosh",
-  "kw": {
-   "dur": 0.8,
-   "seed": 58
-  },
-  "gain_db": -12,
-  "align": "start",
-  "note": "THE FUTURE ISN'T..."
- },
- {
-  "t": 77.8,
-  "sound": "riser",
-  "kw": {
-   "dur": 1.2,
-   "seed": 59
-  },
-  "gain_db": -12,
-  "align": "end",
-  "note": ""
- },
- {
-  "t": 77.8,
-  "sound": "impact",
-  "kw": {
-   "sub_hz": [
-    74,
-    36
-   ],
-   "seed": 60
-  },
-  "gain_db": -8,
-  "align": "start",
-  "note": "WE CREATE. flash"
- },
- {
-  "t": 79.367,
+  "t": 38.367,
   "sound": "suck",
   "kw": {
    "dur": 0.7,
@@ -1097,7 +913,7 @@
   "note": ""
  },
  {
-  "t": 79.367,
+  "t": 38.367,
   "sound": "impact",
   "kw": {
    "sub_hz": [
@@ -1112,7 +928,7 @@
   "note": "FINAL LOGO DROP"
  },
  {
-  "t": 79.367,
+  "t": 38.367,
   "sound": "shimmer",
   "kw": {
    "dur": 2.6,
@@ -1123,7 +939,7 @@
   "note": ""
  },
  {
-  "t": 80.467,
+  "t": 39.433,
   "sound": "pop",
   "kw": {
    "pitch": 587.3,
@@ -1134,7 +950,7 @@
   "note": "s7_innovate"
  },
  {
-  "t": 80.467,
+  "t": 39.433,
   "sound": "swish",
   "kw": {
    "seed": 64
@@ -1144,7 +960,7 @@
   "note": ""
  },
  {
-  "t": 81.5,
+  "t": 40.433,
   "sound": "pop",
   "kw": {
    "pitch": 740.0,
@@ -1155,7 +971,7 @@
   "note": "s7_automate"
  },
  {
-  "t": 81.5,
+  "t": 40.433,
   "sound": "swish",
   "kw": {
    "seed": 65
@@ -1165,7 +981,7 @@
   "note": ""
  },
  {
-  "t": 82.533,
+  "t": 41.467,
   "sound": "pop",
   "kw": {
    "pitch": 880.0,
@@ -1176,7 +992,7 @@
   "note": "s7_elevate"
  },
  {
-  "t": 82.533,
+  "t": 41.467,
   "sound": "swish",
   "kw": {
    "seed": 66
@@ -1186,7 +1002,7 @@
   "note": ""
  },
  {
-  "t": 83.533,
+  "t": 42.467,
   "sound": "impact",
   "kw": {
    "sub_hz": [
@@ -1201,7 +1017,7 @@
   "note": "BE PART OF WHAT'S NEXT. final impact"
  },
  {
-  "t": 83.533,
+  "t": 42.467,
   "sound": "shimmer",
   "kw": {
    "dur": 3.2,

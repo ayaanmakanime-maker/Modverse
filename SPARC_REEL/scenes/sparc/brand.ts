@@ -31,6 +31,8 @@ export const mark = (k: string): number => {
   if (!(k in MARKS)) throw new Error(`unknown mark ${k}`);
   return MARKS[k];
 };
+/** Whether a sync mark exists (optional sections are dropped from shorter cuts). */
+export const hasMark = (k: string): boolean => k in MARKS;
 /** Mark relative to the start of a scene (scenes render inside <Sequence from=scene.from>). */
 export const rel = (scene: SceneId, k: string) => mark(k) - SCENES[scene].from;
 

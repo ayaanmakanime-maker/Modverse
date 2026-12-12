@@ -1,145 +1,75 @@
 1
-00:00:02,719 --> 00:00:04,484
-Imagine walking into a room
+00:00:01,313 --> 00:00:04,190
+Imagine a room that lights
+up as you walk in,
 
 2
-00:00:04,494 --> 00:00:06,889
-where the lights turn
-on automatically,
+00:00:04,340 --> 00:00:06,361
+and switches off
+when you leave.
 
 3
-00:00:06,899 --> 00:00:09,215
-the temperature adjusts
-to your comfort,
-
-4
-00:00:09,225 --> 00:00:11,752
-and everything switches
-off when you leave.
-
-5
-00:00:12,378 --> 00:00:14,411
-Now imagine
-that same intelligence
-
-6
-00:00:14,421 --> 00:00:16,290
+00:00:06,660 --> 00:00:10,273
+Now imagine that intelligence
 running entire workflows:
 
-7
-00:00:16,612 --> 00:00:19,986
+4
+00:00:10,528 --> 00:00:13,865
 approvals, reports and data
 that move on their own.
 
-8
-00:00:20,284 --> 00:00:21,777
+5
+00:00:13,959 --> 00:00:15,428
 That's automation.
 
-9
-00:00:22,273 --> 00:00:25,553
-And at SPARC, we don't
-just explore the future.
+6
+00:00:15,680 --> 00:00:18,753
+At SPARC, we don't just
+explore the future.
 
-10
-00:00:25,619 --> 00:00:26,762
+7
+00:00:18,814 --> 00:00:19,940
 We build it.
 
-11
-00:00:27,172 --> 00:00:28,707
+8
+00:00:20,052 --> 00:00:21,555
 Welcome to SPARC —
 
-12
-00:00:28,717 --> 00:00:33,691
+9
+00:00:21,565 --> 00:00:26,441
 the Smart Process Automation
 and Research Club of MPSTME.
 
-13
-00:00:34,294 --> 00:00:35,803
-Here, curiosity
-
-14
-00:00:35,813 --> 00:00:39,362
-meets technology and ideas
-turn into reality.
-
-15
-00:00:39,649 --> 00:00:41,090
+10
+00:00:26,986 --> 00:00:28,542
 From workflow automation
 
-16
-00:00:41,100 --> 00:00:43,910
-and artificial intelligence
-to smart systems,
+11
+00:00:28,552 --> 00:00:31,967
+and AI to smart systems
+and hands-on workshops.
 
-17
-00:00:43,963 --> 00:00:46,762
-hands-on projects
-and technical workshops,
+12
+00:00:32,218 --> 00:00:36,357
+Coding enthusiast, aspiring
+engineer or simply curious?
 
-18
-00:00:46,772 --> 00:00:50,402
-we explore how technology
-can solve real-world problems.
+13
+00:00:36,415 --> 00:00:38,173
+There's a place for you here.
 
-19
-00:00:50,946 --> 00:00:53,272
-But what does joining
-SPARC mean for you?
-
-20
-00:00:53,644 --> 00:00:56,937
-It's an opportunity to gain
-practical technical skills,
-
-21
-00:00:57,085 --> 00:00:59,881
-develop stronger
-problem-solving abilities,
-
-22
-00:01:00,015 --> 00:01:01,550
-collaborate with like-minded
-
-23
-00:01:01,560 --> 00:01:05,136
-innovators and explore
-leadership opportunities.
-
-24
-00:01:05,540 --> 00:01:07,651
-Whether you're
-a coding enthusiast,
-
-25
-00:01:07,704 --> 00:01:11,415
-an aspiring engineer or simply
-curious about technology,
-
-26
-00:01:11,750 --> 00:01:13,404
-there's a place for you here.
-
-27
-00:01:14,113 --> 00:01:16,921
-The future isn't something
-we wait for.
-
-28
-00:01:16,968 --> 00:01:18,749
-It's something we create.
-
-29
-00:01:19,427 --> 00:01:20,345
+14
+00:00:38,421 --> 00:00:39,327
 SPARC.
 
-30
-00:01:20,407 --> 00:01:21,382
+15
+00:00:39,379 --> 00:00:40,341
 Innovate.
 
-31
-00:01:21,448 --> 00:01:22,423
+16
+00:00:40,396 --> 00:00:41,357
 Automate.
 
-32
-00:01:22,483 --> 00:01:23,500
+17
+00:00:41,409 --> 00:00:42,411
 Elevate.

@@ -12,148 +12,84 @@ Style: Sub,Manrope,50,&H00FFF3F5,&H00FFF3F5,&H30140508,&H70140508,-1,0,0,0,100,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,00:00:02.71,00:00:03.30,Sub,,0,0,0,,{\an5\pos(540,1390)\fad(90,0)}{\c&H00FF4CB4\3c&H00450D17}Imagine{\c&H00FFF3F5\3c&H00140508} walking into a room
-Dialogue: 0,00:00:03.30,00:00:03.71,Sub,,0,0,0,,{\an5\pos(540,1390)}Imagine {\c&H00FF4CB4\3c&H00450D17}walking{\c&H00FFF3F5\3c&H00140508} into a room
-Dialogue: 0,00:00:03.71,00:00:03.99,Sub,,0,0,0,,{\an5\pos(540,1390)}Imagine walking {\c&H00FF4CB4\3c&H00450D17}into{\c&H00FFF3F5\3c&H00140508} a room
-Dialogue: 0,00:00:03.99,00:00:04.04,Sub,,0,0,0,,{\an5\pos(540,1390)}Imagine walking into {\c&H00FF4CB4\3c&H00450D17}a{\c&H00FFF3F5\3c&H00140508} room
-Dialogue: 0,00:00:04.04,00:00:04.48,Sub,,0,0,0,,{\an5\pos(540,1390)}Imagine walking into a {\c&H00FF4CB4\3c&H00450D17}room{\c&H00FFF3F5\3c&H00140508}
-Dialogue: 0,00:00:04.49,00:00:04.73,Sub,,0,0,0,,{\an5\pos(540,1390)\fad(90,0)}{\c&H00FF4CB4\3c&H00450D17}where{\c&H00FFF3F5\3c&H00140508} the lights turn\Non automatically,
-Dialogue: 0,00:00:04.73,00:00:04.86,Sub,,0,0,0,,{\an5\pos(540,1390)}where {\c&H00FF4CB4\3c&H00450D17}the{\c&H00FFF3F5\3c&H00140508} lights turn\Non automatically,
-Dialogue: 0,00:00:04.86,00:00:05.25,Sub,,0,0,0,,{\an5\pos(540,1390)}where the {\c&H00FF4CB4\3c&H00450D17}lights{\c&H00FFF3F5\3c&H00140508} turn\Non automatically,
-Dialogue: 0,00:00:05.25,00:00:05.55,Sub,,0,0,0,,{\an5\pos(540,1390)}where the lights {\c&H00FF4CB4\3c&H00450D17}turn{\c&H00FFF3F5\3c&H00140508}\Non automatically,
-Dialogue: 0,00:00:05.55,00:00:05.72,Sub,,0,0,0,,{\an5\pos(540,1390)}where the lights turn\N{\c&H00FF4CB4\3c&H00450D17}on{\c&H00FFF3F5\3c&H00140508} automatically,
-Dialogue: 0,00:00:05.72,00:00:06.88,Sub,,0,0,0,,{\an5\pos(540,1390)}where the lights turn\Non {\c&H00FF4CB4\3c&H00450D17}automatically,{\c&H00FFF3F5\3c&H00140508}
-Dialogue: 0,00:00:06.89,00:00:07.08,Sub,,0,0,0,,{\an5\pos(540,1390)\fad(90,0)}{\c&H00FF4CB4\3c&H00450D17}the{\c&H00FFF3F5\3c&H00140508} temperature adjusts\Nto your comfort,
-Dialogue: 0,00:00:07.08,00:00:07.67,Sub,,0,0,0,,{\an5\pos(540,1390)}the {\c&H00FF4CB4\3c&H00450D17}temperature{\c&H00FFF3F5\3c&H00140508} adjusts\Nto your comfort,
-Dialogue: 0,00:00:07.67,00:00:08.10,Sub,,0,0,0,,{\an5\pos(540,1390)}the temperature {\c&H00FF4CB4\3c&H00450D17}adjusts{\c&H00FFF3F5\3c&H00140508}\Nto your comfort,
-Dialogue: 0,00:00:08.10,00:00:08.22,Sub,,0,0,0,,{\an5\pos(540,1390)}the temperature adjusts\N{\c&H00FF4CB4\3c&H00450D17}to{\c&H00FFF3F5\3c&H00140508} your comfort,
-Dialogue: 0,00:00:08.22,00:00:08.37,Sub,,0,0,0,,{\an5\pos(540,1390)}the temperature adjusts\Nto {\c&H00FF4CB4\3c&H00450D17}your{\c&H00FFF3F5\3c&H00140508} comfort,
-Dialogue: 0,00:00:08.37,00:00:09.21,Sub,,0,0,0,,{\an5\pos(540,1390)}the temperature adjusts\Nto your {\c&H00FF4CB4\3c&H00450D17}comfort,{\c&H00FFF3F5\3c&H00140508}
-Dialogue: 0,00:00:09.22,00:00:09.54,Sub,,0,0,0,,{\an5\pos(540,1390)\fad(90,0)}{\c&H00FF4CB4\3c&H00450D17}and{\c&H00FFF3F5\3c&H00140508} everything switches\Noff when you leave.
-Dialogue: 0,00:00:09.54,00:00:09.94,Sub,,0,0,0,,{\an5\pos(540,1390)}and {\c&H00FF4CB4\3c&H00450D17}everything{\c&H00FFF3F5\3c&H00140508} switches\Noff when you leave.
-Dialogue: 0,00:00:09.94,00:00:10.43,Sub,,0,0,0,,{\an5\pos(540,1390)}and everything {\c&H00FF4CB4\3c&H00450D17}switches{\c&H00FFF3F5\3c&H00140508}\Noff when you leave.
-Dialogue: 0,00:00:10.43,00:00:10.72,Sub,,0,0,0,,{\an5\pos(540,1390)}and everything switches\N{\c&H00FF4CB4\3c&H00450D17}off{\c&H00FFF3F5\3c&H00140508} when you leave.
-Dialogue: 0,00:00:10.72,00:00:10.86,Sub,,0,0,0,,{\an5\pos(540,1390)}and everything switches\Noff {\c&H00FF4CB4\3c&H00450D17}when{\c&H00FFF3F5\3c&H00140508} you leave.
-Dialogue: 0,00:00:10.86,00:00:10.99,Sub,,0,0,0,,{\an5\pos(540,1390)}and everything switches\Noff when {\c&H00FF4CB4\3c&H00450D17}you{\c&H00FFF3F5\3c&H00140508} leave.
-Dialogue: 0,00:00:10.99,00:00:11.75,Sub,,0,0,0,,{\an5\pos(540,1390)}and everything switches\Noff when you {\c&H00FF4CB4\3c&H00450D17}leave.{\c&H00FFF3F5\3c&H00140508}
-Dialogue: 0,00:00:12.37,00:00:12.73,Sub,,0,0,0,,{\an5\pos(540,1390)\fad(90,0)}{\c&H00FF4CB4\3c&H00450D17}Now{\c&H00FFF3F5\3c&H00140508} imagine\Nthat same intelligence
-Dialogue: 0,00:00:12.73,00:00:13.27,Sub,,0,0,0,,{\an5\pos(540,1390)}Now {\c&H00FF4CB4\3c&H00450D17}imagine{\c&H00FFF3F5\3c&H00140508}\Nthat same intelligence
-Dialogue: 0,00:00:13.27,00:00:13.43,Sub,,0,0,0,,{\an5\pos(540,1390)}Now imagine\N{\c&H00FF4CB4\3c&H00450D17}that{\c&H00FFF3F5\3c&H00140508} same intelligence
-Dialogue: 0,00:00:13.43,00:00:13.75,Sub,,0,0,0,,{\an5\pos(540,1390)}Now imagine\Nthat {\c&H00FF4CB4\3c&H00450D17}same{\c&H00FFF3F5\3c&H00140508} intelligence
-Dialogue: 0,00:00:13.75,00:00:14.41,Sub,,0,0,0,,{\an5\pos(540,1390)}Now imagine\Nthat same {\c&H00FF4CB4\3c&H00450D17}intelligence{\c&H00FFF3F5\3c&H00140508}
-Dialogue: 0,00:00:14.42,00:00:14.79,Sub,,0,0,0,,{\an5\pos(540,1390)\fad(90,0)}{\c&H00FF4CB4\3c&H00450D17}running{\c&H00FFF3F5\3c&H00140508} entire workflows:
-Dialogue: 0,00:00:14.79,00:00:15.26,Sub,,0,0,0,,{\an5\pos(540,1390)}running {\c&H00FF4CB4\3c&H00450D17}entire{\c&H00FFF3F5\3c&H00140508} workflows:
-Dialogue: 0,00:00:15.26,00:00:16.29,Sub,,0,0,0,,{\an5\pos(540,1390)}running entire {\c&H00FF4CB4\3c&H00450D17}workflows:{\c&H00FFF3F5\3c&H00140508}
-Dialogue: 0,00:00:16.61,00:00:17.42,Sub,,0,0,0,,{\an5\pos(540,1390)\fad(90,0)}{\c&H00FF4CB4\3c&H00450D17}approvals,{\c&H00FFF3F5\3c&H00140508} reports and data\Nthat move on their own.
-Dialogue: 0,00:00:17.42,00:00:18.01,Sub,,0,0,0,,{\an5\pos(540,1390)}approvals, {\c&H00FF4CB4\3c&H00450D17}reports{\c&H00FFF3F5\3c&H00140508} and data\Nthat move on their own.
-Dialogue: 0,00:00:18.01,00:00:18.15,Sub,,0,0,0,,{\an5\pos(540,1390)}approvals, reports {\c&H00FF4CB4\3c&H00450D17}and{\c&H00FFF3F5\3c&H00140508} data\Nthat move on their own.
-Dialogue: 0,00:00:18.15,00:00:18.53,Sub,,0,0,0,,{\an5\pos(540,1390)}approvals, reports and {\c&H00FF4CB4\3c&H00450D17}data{\c&H00FFF3F5\3c&H00140508}\Nthat move on their own.
-Dialogue: 0,00:00:18.53,00:00:18.71,Sub,,0,0,0,,{\an5\pos(540,1390)}approvals, reports and data\N{\c&H00FF4CB4\3c&H00450D17}that{\c&H00FFF3F5\3c&H00140508} move on their own.
-Dialogue: 0,00:00:18.71,00:00:19.02,Sub,,0,0,0,,{\an5\pos(540,1390)}approvals, reports and data\Nthat {\c&H00FF4CB4\3c&H00450D17}move{\c&H00FFF3F5\3c&H00140508} on their own.
-Dialogue: 0,00:00:19.02,00:00:19.16,Sub,,0,0,0,,{\an5\pos(540,1390)}approvals, reports and data\Nthat move {\c&H00FF4CB4\3c&H00450D17}on{\c&H00FFF3F5\3c&H00140508} their own.
-Dialogue: 0,00:00:19.16,00:00:19.35,Sub,,0,0,0,,{\an5\pos(540,1390)}approvals, reports and data\Nthat move on {\c&H00FF4CB4\3c&H00450D17}their{\c&H00FFF3F5\3c&H00140508} own.
-Dialogue: 0,00:00:19.35,00:00:19.98,Sub,,0,0,0,,{\an5\pos(540,1390)}approvals, reports and data\Nthat move on their {\c&H00FF4CB4\3c&H00450D17}own.{\c&H00FFF3F5\3c&H00140508}
-Dialogue: 0,00:00:20.28,00:00:20.60,Sub,,0,0,0,,{\an5\pos(540,1390)\fad(90,0)}{\c&H00FF4CB4\3c&H00450D17}That's{\c&H00FFF3F5\3c&H00140508} automation.
-Dialogue: 0,00:00:20.60,00:00:21.77,Sub,,0,0,0,,{\an5\pos(540,1390)}That's {\c&H00FF4CB4\3c&H00450D17}automation.{\c&H00FFF3F5\3c&H00140508}
-Dialogue: 0,00:00:22.27,00:00:22.47,Sub,,0,0,0,,{\an5\pos(540,1390)\fad(90,0)}{\c&H00FF4CB4\3c&H00450D17}And{\c&H00FFF3F5\3c&H00140508} at SPARC, we don't\Njust explore the future.
-Dialogue: 0,00:00:22.47,00:00:22.60,Sub,,0,0,0,,{\an5\pos(540,1390)}And {\c&H00FF4CB4\3c&H00450D17}at{\c&H00FFF3F5\3c&H00140508} SPARC, we don't\Njust explore the future.
-Dialogue: 0,00:00:22.60,00:00:23.22,Sub,,0,0,0,,{\an5\pos(540,1390)}And at {\c&H00601BF2\3c&H00450D17}SPARC,{\c&H00FFF3F5\3c&H00140508} we don't\Njust explore the future.
-Dialogue: 0,00:00:23.22,00:00:23.38,Sub,,0,0,0,,{\an5\pos(540,1390)}And at SPARC, {\c&H00FF4CB4\3c&H00450D17}we{\c&H00FFF3F5\3c&H00140508} don't\Njust explore the future.
-Dialogue: 0,00:00:23.38,00:00:23.66,Sub,,0,0,0,,{\an5\pos(540,1390)}And at SPARC, we {\c&H00FF4CB4\3c&H00450D17}don't{\c&H00FFF3F5\3c&H00140508}\Njust explore the future.
-Dialogue: 0,00:00:23.66,00:00:23.97,Sub,,0,0,0,,{\an5\pos(540,1390)}And at SPARC, we don't\N{\c&H00FF4CB4\3c&H00450D17}just{\c&H00FFF3F5\3c&H00140508} explore the future.
-Dialogue: 0,00:00:23.97,00:00:24.54,Sub,,0,0,0,,{\an5\pos(540,1390)}And at SPARC, we don't\Njust {\c&H00FF4CB4\3c&H00450D17}explore{\c&H00FFF3F5\3c&H00140508} the future.
-Dialogue: 0,00:00:24.54,00:00:24.63,Sub,,0,0,0,,{\an5\pos(540,1390)}And at SPARC, we don't\Njust explore {\c&H00FF4CB4\3c&H00450D17}the{\c&H00FFF3F5\3c&H00140508} future.
-Dialogue: 0,00:00:24.63,00:00:25.55,Sub,,0,0,0,,{\an5\pos(540,1390)}And at SPARC, we don't\Njust explore the {\c&H00FF4CB4\3c&H00450D17}future.{\c&H00FFF3F5\3c&H00140508}
-Dialogue: 0,00:00:25.61,00:00:25.81,Sub,,0,0,0,,{\an5\pos(540,1390)\fad(90,0)}{\c&H00FF4CB4\3c&H00450D17}We{\c&H00FFF3F5\3c&H00140508} build it.
-Dialogue: 0,00:00:25.81,00:00:26.16,Sub,,0,0,0,,{\an5\pos(540,1390)}We {\c&H00FF4CB4\3c&H00450D17}build{\c&H00FFF3F5\3c&H00140508} it.
-Dialogue: 0,00:00:26.16,00:00:26.76,Sub,,0,0,0,,{\an5\pos(540,1390)}We build {\c&H00FF4CB4\3c&H00450D17}it.{\c&H00FFF3F5\3c&H00140508}
-Dialogue: 0,00:00:27.17,00:00:27.66,Sub,,0,0,0,,{\an5\pos(540,1390)\fad(90,0)}{\c&H00FF4CB4\3c&H00450D17}Welcome{\c&H00FFF3F5\3c&H00140508} to SPARC —
-Dialogue: 0,00:00:27.66,00:00:27.77,Sub,,0,0,0,,{\an5\pos(540,1390)}Welcome {\c&H00FF4CB4\3c&H00450D17}to{\c&H00FFF3F5\3c&H00140508} SPARC —
-Dialogue: 0,00:00:27.77,00:00:28.70,Sub,,0,0,0,,{\an5\pos(540,1390)}Welcome to {\c&H00601BF2\3c&H00450D17}SPARC —{\c&H00FFF3F5\3c&H00140508}
-Dialogue: 0,00:00:28.71,00:00:28.88,Sub,,0,0,0,,{\an5\pos(540,1390)\fad(90,0)}{\c&H00FF4CB4\3c&H00450D17}the{\c&H00FFF3F5\3c&H00140508} Smart Process Automation\Nand Research Club of MPSTME.
-Dialogue: 0,00:00:28.88,00:00:29.27,Sub,,0,0,0,,{\an5\pos(540,1390)}the {\c&H00FF4CB4\3c&H00450D17}Smart{\c&H00FFF3F5\3c&H00140508} Process Automation\Nand Research Club of MPSTME.
-Dialogue: 0,00:00:29.27,00:00:29.74,Sub,,0,0,0,,{\an5\pos(540,1390)}the Smart {\c&H00FF4CB4\3c&H00450D17}Process{\c&H00FFF3F5\3c&H00140508} Automation\Nand Research Club of MPSTME.
-Dialogue: 0,00:00:29.74,00:00:30.46,Sub,,0,0,0,,{\an5\pos(540,1390)}the Smart Process {\c&H00FF4CB4\3c&H00450D17}Automation{\c&H00FFF3F5\3c&H00140508}\Nand Research Club of MPSTME.
-Dialogue: 0,00:00:30.46,00:00:30.64,Sub,,0,0,0,,{\an5\pos(540,1390)}the Smart Process Automation\N{\c&H00FF4CB4\3c&H00450D17}and{\c&H00FFF3F5\3c&H00140508} Research Club of MPSTME.
-Dialogue: 0,00:00:30.64,00:00:31.12,Sub,,0,0,0,,{\an5\pos(540,1390)}the Smart Process Automation\Nand {\c&H00FF4CB4\3c&H00450D17}Research{\c&H00FFF3F5\3c&H00140508} Club of MPSTME.
-Dialogue: 0,00:00:31.12,00:00:31.46,Sub,,0,0,0,,{\an5\pos(540,1390)}the Smart Process Automation\Nand Research {\c&H00FF4CB4\3c&H00450D17}Club{\c&H00FFF3F5\3c&H00140508} of MPSTME.
-Dialogue: 0,00:00:31.46,00:00:31.64,Sub,,0,0,0,,{\an5\pos(540,1390)}the Smart Process Automation\Nand Research Club {\c&H00FF4CB4\3c&H00450D17}of{\c&H00FFF3F5\3c&H00140508} MPSTME.
-Dialogue: 0,00:00:31.64,00:00:33.69,Sub,,0,0,0,,{\an5\pos(540,1390)}the Smart Process Automation\Nand Research Club of {\c&H00FF4CB4\3c&H00450D17}MPSTME.{\c&H00FFF3F5\3c&H00140508}
-Dialogue: 0,00:00:34.29,00:00:35.02,Sub,,0,0,0,,{\an5\pos(540,1390)\fad(90,0)}{\c&H00FF4CB4\3c&H00450D17}Here,{\c&H00FFF3F5\3c&H00140508} curiosity
-Dialogue: 0,00:00:35.02,00:00:35.80,Sub,,0,0,0,,{\an5\pos(540,1390)}Here, {\c&H00FF4CB4\3c&H00450D17}curiosity{\c&H00FFF3F5\3c&H00140508}
-Dialogue: 0,00:00:35.81,00:00:36.17,Sub,,0,0,0,,{\an5\pos(540,1390)\fad(90,0)}{\c&H00FF4CB4\3c&H00450D17}meets{\c&H00FFF3F5\3c&H00140508} technology and ideas\Nturn into reality.
-Dialogue: 0,00:00:36.17,00:00:37.03,Sub,,0,0,0,,{\an5\pos(540,1390)}meets {\c&H00FF4CB4\3c&H00450D17}technology{\c&H00FFF3F5\3c&H00140508} and ideas\Nturn into reality.
-Dialogue: 0,00:00:37.03,00:00:37.20,Sub,,0,0,0,,{\an5\pos(540,1390)}meets technology {\c&H00FF4CB4\3c&H00450D17}and{\c&H00FFF3F5\3c&H00140508} ideas\Nturn into reality.
-Dialogue: 0,00:00:37.20,00:00:37.75,Sub,,0,0,0,,{\an5\pos(540,1390)}meets technology and {\c&H00FF4CB4\3c&H00450D17}ideas{\c&H00FFF3F5\3c&H00140508}\Nturn into reality.
-Dialogue: 0,00:00:37.75,00:00:38.06,Sub,,0,0,0,,{\an5\pos(540,1390)}meets technology and ideas\N{\c&H00FF4CB4\3c&H00450D17}turn{\c&H00FFF3F5\3c&H00140508} into reality.
-Dialogue: 0,00:00:38.06,00:00:38.37,Sub,,0,0,0,,{\an5\pos(540,1390)}meets technology and ideas\Nturn {\c&H00FF4CB4\3c&H00450D17}into{\c&H00FFF3F5\3c&H00140508} reality.
-Dialogue: 0,00:00:38.37,00:00:39.36,Sub,,0,0,0,,{\an5\pos(540,1390)}meets technology and ideas\Nturn into {\c&H00FF4CB4\3c&H00450D17}reality.{\c&H00FFF3F5\3c&H00140508}
-Dialogue: 0,00:00:39.64,00:00:39.96,Sub,,0,0,0,,{\an5\pos(540,1390)\fad(90,0)}{\c&H00FF4CB4\3c&H00450D17}From{\c&H00FFF3F5\3c&H00140508} workflow automation
-Dialogue: 0,00:00:39.96,00:00:40.43,Sub,,0,0,0,,{\an5\pos(540,1390)}From {\c&H00FF4CB4\3c&H00450D17}workflow{\c&H00FFF3F5\3c&H00140508} automation
-Dialogue: 0,00:00:40.43,00:00:41.09,Sub,,0,0,0,,{\an5\pos(540,1390)}From workflow {\c&H00FF4CB4\3c&H00450D17}automation{\c&H00FFF3F5\3c&H00140508}
-Dialogue: 0,00:00:41.10,00:00:41.31,Sub,,0,0,0,,{\an5\pos(540,1390)\fad(90,0)}{\c&H00FF4CB4\3c&H00450D17}and{\c&H00FFF3F5\3c&H00140508} artificial intelligence\Nto smart systems,
-Dialogue: 0,00:00:41.31,00:00:41.83,Sub,,0,0,0,,{\an5\pos(540,1390)}and {\c&H00FF4CB4\3c&H00450D17}artificial{\c&H00FFF3F5\3c&H00140508} intelligence\Nto smart systems,
-Dialogue: 0,00:00:41.83,00:00:42.48,Sub,,0,0,0,,{\an5\pos(540,1390)}and artificial {\c&H00FF4CB4\3c&H00450D17}intelligence{\c&H00FFF3F5\3c&H00140508}\Nto smart systems,
-Dialogue: 0,00:00:42.48,00:00:42.60,Sub,,0,0,0,,{\an5\pos(540,1390)}and artificial intelligence\N{\c&H00FF4CB4\3c&H00450D17}to{\c&H00FFF3F5\3c&H00140508} smart systems,
-Dialogue: 0,00:00:42.60,00:00:42.97,Sub,,0,0,0,,{\an5\pos(540,1390)}and artificial intelligence\Nto {\c&H00FF4CB4\3c&H00450D17}smart{\c&H00FFF3F5\3c&H00140508} systems,
-Dialogue: 0,00:00:42.97,00:00:43.91,Sub,,0,0,0,,{\an5\pos(540,1390)}and artificial intelligence\Nto smart {\c&H00FF4CB4\3c&H00450D17}systems,{\c&H00FFF3F5\3c&H00140508}
-Dialogue: 0,00:00:43.96,00:00:44.60,Sub,,0,0,0,,{\an5\pos(540,1390)\fad(90,0)}{\c&H00FF4CB4\3c&H00450D17}hands-on{\c&H00FFF3F5\3c&H00140508} projects\Nand technical workshops,
-Dialogue: 0,00:00:44.60,00:00:45.18,Sub,,0,0,0,,{\an5\pos(540,1390)}hands-on {\c&H00FF4CB4\3c&H00450D17}projects{\c&H00FFF3F5\3c&H00140508}\Nand technical workshops,
-Dialogue: 0,00:00:45.18,00:00:45.31,Sub,,0,0,0,,{\an5\pos(540,1390)}hands-on projects\N{\c&H00FF4CB4\3c&H00450D17}and{\c&H00FFF3F5\3c&H00140508} technical workshops,
-Dialogue: 0,00:00:45.31,00:00:45.77,Sub,,0,0,0,,{\an5\pos(540,1390)}hands-on projects\Nand {\c&H00FF4CB4\3c&H00450D17}technical{\c&H00FFF3F5\3c&H00140508} workshops,
-Dialogue: 0,00:00:45.77,00:00:46.76,Sub,,0,0,0,,{\an5\pos(540,1390)}hands-on projects\Nand technical {\c&H00FF4CB4\3c&H00450D17}workshops,{\c&H00FFF3F5\3c&H00140508}
-Dialogue: 0,00:00:46.77,00:00:46.99,Sub,,0,0,0,,{\an5\pos(540,1390)\fad(90,0)}{\c&H00FF4CB4\3c&H00450D17}we{\c&H00FFF3F5\3c&H00140508} explore how technology\Ncan solve real-world problems.
-Dialogue: 0,00:00:46.99,00:00:47.54,Sub,,0,0,0,,{\an5\pos(540,1390)}we {\c&H00FF4CB4\3c&H00450D17}explore{\c&H00FFF3F5\3c&H00140508} how technology\Ncan solve real-world problems.
-Dialogue: 0,00:00:47.54,00:00:47.73,Sub,,0,0,0,,{\an5\pos(540,1390)}we explore {\c&H00FF4CB4\3c&H00450D17}how{\c&H00FFF3F5\3c&H00140508} technology\Ncan solve real-world problems.
-Dialogue: 0,00:00:47.73,00:00:48.43,Sub,,0,0,0,,{\an5\pos(540,1390)}we explore how {\c&H00FF4CB4\3c&H00450D17}technology{\c&H00FFF3F5\3c&H00140508}\Ncan solve real-world problems.
-Dialogue: 0,00:00:48.43,00:00:48.58,Sub,,0,0,0,,{\an5\pos(540,1390)}we explore how technology\N{\c&H00FF4CB4\3c&H00450D17}can{\c&H00FFF3F5\3c&H00140508} solve real-world problems.
-Dialogue: 0,00:00:48.58,00:00:49.00,Sub,,0,0,0,,{\an5\pos(540,1390)}we explore how technology\Ncan {\c&H00FF4CB4\3c&H00450D17}solve{\c&H00FFF3F5\3c&H00140508} real-world problems.
-Dialogue: 0,00:00:49.00,00:00:49.48,Sub,,0,0,0,,{\an5\pos(540,1390)}we explore how technology\Ncan solve {\c&H00FF4CB4\3c&H00450D17}real-world{\c&H00FFF3F5\3c&H00140508} problems.
-Dialogue: 0,00:00:49.48,00:00:50.40,Sub,,0,0,0,,{\an5\pos(540,1390)}we explore how technology\Ncan solve real-world {\c&H00FF4CB4\3c&H00450D17}problems.{\c&H00FFF3F5\3c&H00140508}
-Dialogue: 0,00:00:50.94,00:00:51.13,Sub,,0,0,0,,{\an5\pos(540,1390)\fad(90,0)}{\c&H00FF4CB4\3c&H00450D17}But{\c&H00FFF3F5\3c&H00140508} what does joining\NSPARC mean for you?
-Dialogue: 0,00:00:51.13,00:00:51.26,Sub,,0,0,0,,{\an5\pos(540,1390)}But {\c&H00FF4CB4\3c&H00450D17}what{\c&H00FFF3F5\3c&H00140508} does joining\NSPARC mean for you?
-Dialogue: 0,00:00:51.26,00:00:51.43,Sub,,0,0,0,,{\an5\pos(540,1390)}But what {\c&H00FF4CB4\3c&H00450D17}does{\c&H00FFF3F5\3c&H00140508} joining\NSPARC mean for you?
-Dialogue: 0,00:00:51.43,00:00:51.84,Sub,,0,0,0,,{\an5\pos(540,1390)}But what does {\c&H00FF4CB4\3c&H00450D17}joining{\c&H00FFF3F5\3c&H00140508}\NSPARC mean for you?
-Dialogue: 0,00:00:51.84,00:00:52.27,Sub,,0,0,0,,{\an5\pos(540,1390)}But what does joining\N{\c&H00601BF2\3c&H00450D17}SPARC{\c&H00FFF3F5\3c&H00140508} mean for you?
-Dialogue: 0,00:00:52.27,00:00:52.51,Sub,,0,0,0,,{\an5\pos(540,1390)}But what does joining\NSPARC {\c&H00FF4CB4\3c&H00450D17}mean{\c&H00FFF3F5\3c&H00140508} for you?
-Dialogue: 0,00:00:52.51,00:00:52.73,Sub,,0,0,0,,{\an5\pos(540,1390)}But what does joining\NSPARC mean {\c&H00FF4CB4\3c&H00450D17}for{\c&H00FFF3F5\3c&H00140508} you?
-Dialogue: 0,00:00:52.73,00:00:53.27,Sub,,0,0,0,,{\an5\pos(540,1390)}But what does joining\NSPARC mean for {\c&H00FF4CB4\3c&H00450D17}you?{\c&H00FFF3F5\3c&H00140508}
-Dialogue: 0,00:00:53.64,00:00:53.84,Sub,,0,0,0,,{\an5\pos(540,1390)\fad(90,0)}{\c&H00FF4CB4\3c&H00450D17}It's{\c&H00FFF3F5\3c&H00140508} an opportunity to gain\Npractical technical skills,
-Dialogue: 0,00:00:53.84,00:00:53.94,Sub,,0,0,0,,{\an5\pos(540,1390)}It's {\c&H00FF4CB4\3c&H00450D17}an{\c&H00FFF3F5\3c&H00140508} opportunity to gain\Npractical technical skills,
-Dialogue: 0,00:00:53.94,00:00:54.64,Sub,,0,0,0,,{\an5\pos(540,1390)}It's an {\c&H00FF4CB4\3c&H00450D17}opportunity{\c&H00FFF3F5\3c&H00140508} to gain\Npractical technical skills,
-Dialogue: 0,00:00:54.64,00:00:54.76,Sub,,0,0,0,,{\an5\pos(540,1390)}It's an opportunity {\c&H00FF4CB4\3c&H00450D17}to{\c&H00FFF3F5\3c&H00140508} gain\Npractical technical skills,
-Dialogue: 0,00:00:54.76,00:00:55.07,Sub,,0,0,0,,{\an5\pos(540,1390)}It's an opportunity to {\c&H00FF4CB4\3c&H00450D17}gain{\c&H00FFF3F5\3c&H00140508}\Npractical technical skills,
-Dialogue: 0,00:00:55.07,00:00:55.64,Sub,,0,0,0,,{\an5\pos(540,1390)}It's an opportunity to gain\N{\c&H00FF4CB4\3c&H00450D17}practical{\c&H00FFF3F5\3c&H00140508} technical skills,
-Dialogue: 0,00:00:55.64,00:00:56.12,Sub,,0,0,0,,{\an5\pos(540,1390)}It's an opportunity to gain\Npractical {\c&H00FF4CB4\3c&H00450D17}technical{\c&H00FFF3F5\3c&H00140508} skills,
-Dialogue: 0,00:00:56.12,00:00:56.93,Sub,,0,0,0,,{\an5\pos(540,1390)}It's an opportunity to gain\Npractical technical {\c&H00FF4CB4\3c&H00450D17}skills,{\c&H00FFF3F5\3c&H00140508}
-Dialogue: 0,00:00:57.08,00:00:57.53,Sub,,0,0,0,,{\an5\pos(540,1390)\fad(90,0)}{\c&H00FF4CB4\3c&H00450D17}develop{\c&H00FFF3F5\3c&H00140508} stronger\Nproblem-solving abilities,
-Dialogue: 0,00:00:57.53,00:00:58.08,Sub,,0,0,0,,{\an5\pos(540,1390)}develop {\c&H00FF4CB4\3c&H00450D17}stronger{\c&H00FFF3F5\3c&H00140508}\Nproblem-solving abilities,
-Dialogue: 0,00:00:58.08,00:00:58.93,Sub,,0,0,0,,{\an5\pos(540,1390)}develop stronger\N{\c&H00FF4CB4\3c&H00450D17}problem-solving{\c&H00FFF3F5\3c&H00140508} abilities,
-Dialogue: 0,00:00:58.93,00:00:59.88,Sub,,0,0,0,,{\an5\pos(540,1390)}develop stronger\Nproblem-solving {\c&H00FF4CB4\3c&H00450D17}abilities,{\c&H00FFF3F5\3c&H00140508}
-Dialogue: 0,00:01:00.01,00:01:00.73,Sub,,0,0,0,,{\an5\pos(540,1390)\fad(90,0)}{\c&H00FF4CB4\3c&H00450D17}collaborate{\c&H00FFF3F5\3c&H00140508} with like-minded
-Dialogue: 0,00:01:00.73,00:01:00.88,Sub,,0,0,0,,{\an5\pos(540,1390)}collaborate {\c&H00FF4CB4\3c&H00450D17}with{\c&H00FFF3F5\3c&H00140508} like-minded
-Dialogue: 0,00:01:00.88,00:01:01.55,Sub,,0,0,0,,{\an5\pos(540,1390)}collaborate with {\c&H00FF4CB4\3c&H00450D17}like-minded{\c&H00FFF3F5\3c&H00140508}
-Dialogue: 0,00:01:01.56,00:01:02.67,Sub,,0,0,0,,{\an5\pos(540,1390)\fad(90,0)}{\c&H00FF4CB4\3c&H00450D17}innovators{\c&H00FFF3F5\3c&H00140508} and explore\Nleadership opportunities.
-Dialogue: 0,00:01:02.67,00:01:02.79,Sub,,0,0,0,,{\an5\pos(540,1390)}innovators {\c&H00FF4CB4\3c&H00450D17}and{\c&H00FFF3F5\3c&H00140508} explore\Nleadership opportunities.
-Dialogue: 0,00:01:02.79,00:01:03.38,Sub,,0,0,0,,{\an5\pos(540,1390)}innovators and {\c&H00FF4CB4\3c&H00450D17}explore{\c&H00FFF3F5\3c&H00140508}\Nleadership opportunities.
-Dialogue: 0,00:01:03.38,00:01:03.97,Sub,,0,0,0,,{\an5\pos(540,1390)}innovators and explore\N{\c&H00FF4CB4\3c&H00450D17}leadership{\c&H00FFF3F5\3c&H00140508} opportunities.
-Dialogue: 0,00:01:03.97,00:01:05.13,Sub,,0,0,0,,{\an5\pos(540,1390)}innovators and explore\Nleadership {\c&H00FF4CB4\3c&H00450D17}opportunities.{\c&H00FFF3F5\3c&H00140508}
-Dialogue: 0,00:01:05.54,00:01:05.87,Sub,,0,0,0,,{\an5\pos(540,1390)\fad(90,0)}{\c&H00FF4CB4\3c&H00450D17}Whether{\c&H00FFF3F5\3c&H00140508} you're\Na coding enthusiast,
-Dialogue: 0,00:01:05.87,00:01:06.07,Sub,,0,0,0,,{\an5\pos(540,1390)}Whether {\c&H00FF4CB4\3c&H00450D17}you're{\c&H00FFF3F5\3c&H00140508}\Na coding enthusiast,
-Dialogue: 0,00:01:06.07,00:01:06.15,Sub,,0,0,0,,{\an5\pos(540,1390)}Whether you're\N{\c&H00FF4CB4\3c&H00450D17}a{\c&H00FFF3F5\3c&H00140508} coding enthusiast,
-Dialogue: 0,00:01:06.15,00:01:06.57,Sub,,0,0,0,,{\an5\pos(540,1390)}Whether you're\Na {\c&H00FF4CB4\3c&H00450D17}coding{\c&H00FFF3F5\3c&H00140508} enthusiast,
-Dialogue: 0,00:01:06.57,00:01:07.65,Sub,,0,0,0,,{\an5\pos(540,1390)}Whether you're\Na coding {\c&H00FF4CB4\3c&H00450D17}enthusiast,{\c&H00FFF3F5\3c&H00140508}
-Dialogue: 0,00:01:07.70,00:01:07.83,Sub,,0,0,0,,{\an5\pos(540,1390)\fad(90,0)}{\c&H00FF4CB4\3c&H00450D17}an{\c&H00FFF3F5\3c&H00140508} aspiring engineer or simply\Ncurious about technology,
-Dialogue: 0,00:01:07.83,00:01:08.45,Sub,,0,0,0,,{\an5\pos(540,1390)}an {\c&H00FF4CB4\3c&H00450D17}aspiring{\c&H00FFF3F5\3c&H00140508} engineer or simply\Ncurious about technology,
-Dialogue: 0,00:01:08.45,00:01:09.05,Sub,,0,0,0,,{\an5\pos(540,1390)}an aspiring {\c&H00FF4CB4\3c&H00450D17}engineer{\c&H00FFF3F5\3c&H00140508} or simply\Ncurious about technology,
-Dialogue: 0,00:01:09.05,00:01:09.24,Sub,,0,0,0,,{\an5\pos(540,1390)}an aspiring engineer {\c&H00FF4CB4\3c&H00450D17}or{\c&H00FFF3F5\3c&H00140508} simply\Ncurious about technology,
-Dialogue: 0,00:01:09.24,00:01:09.63,Sub,,0,0,0,,{\an5\pos(540,1390)}an aspiring engineer or {\c&H00FF4CB4\3c&H00450D17}simply{\c&H00FFF3F5\3c&H00140508}\Ncurious about technology,
-Dialogue: 0,00:01:09.63,00:01:10.16,Sub,,0,0,0,,{\an5\pos(540,1390)}an aspiring engineer or simply\N{\c&H00FF4CB4\3c&H00450D17}curious{\c&H00FFF3F5\3c&H00140508} about technology,
-Dialogue: 0,00:01:10.16,00:01:10.41,Sub,,0,0,0,,{\an5\pos(540,1390)}an aspiring engineer or simply\Ncurious {\c&H00FF4CB4\3c&H00450D17}about{\c&H00FFF3F5\3c&H00140508} technology,
-Dialogue: 0,00:01:10.41,00:01:11.41,Sub,,0,0,0,,{\an5\pos(540,1390)}an aspiring engineer or simply\Ncurious about {\c&H00FF4CB4\3c&H00450D17}technology,{\c&H00FFF3F5\3c&H00140508}
-Dialogue: 0,00:01:11.75,00:01:11.97,Sub,,0,0,0,,{\an5\pos(540,1390)\fad(90,0)}{\c&H00FF4CB4\3c&H00450D17}there's{\c&H00FFF3F5\3c&H00140508} a place for you here.
-Dialogue: 0,00:01:11.97,00:01:12.05,Sub,,0,0,0,,{\an5\pos(540,1390)}there's {\c&H00FF4CB4\3c&H00450D17}a{\c&H00FFF3F5\3c&H00140508} place for you here.
-Dialogue: 0,00:01:12.05,00:01:12.43,Sub,,0,0,0,,{\an5\pos(540,1390)}there's a {\c&H00FF4CB4\3c&H00450D17}place{\c&H00FFF3F5\3c&H00140508} for you here.
-Dialogue: 0,00:01:12.43,00:01:12.58,Sub,,0,0,0,,{\an5\pos(540,1390)}there's a place {\c&H00FF4CB4\3c&H00450D17}for{\c&H00FFF3F5\3c&H00140508} you here.
-Dialogue: 0,00:01:12.58,00:01:12.70,Sub,,0,0,0,,{\an5\pos(540,1390)}there's a place for {\c&H00FF4CB4\3c&H00450D17}you{\c&H00FFF3F5\3c&H00140508} here.
-Dialogue: 0,00:01:12.70,00:01:13.40,Sub,,0,0,0,,{\an5\pos(540,1390)}there's a place for you {\c&H00FF4CB4\3c&H00450D17}here.{\c&H00FFF3F5\3c&H00140508}
+Dialogue: 0,00:00:01.31,00:00:01.81,Sub,,0,0,0,,{\an5\pos(540,1390)\fad(90,0)}{\c&H00FF4CB4\3c&H00450D17}Imagine{\c&H00FFF3F5\3c&H00140508} a room that lights\Nup as you walk in,
+Dialogue: 0,00:00:01.81,00:00:01.86,Sub,,0,0,0,,{\an5\pos(540,1390)}Imagine {\c&H00FF4CB4\3c&H00450D17}a{\c&H00FFF3F5\3c&H00140508} room that lights\Nup as you walk in,
+Dialogue: 0,00:00:01.86,00:00:02.27,Sub,,0,0,0,,{\an5\pos(540,1390)}Imagine a {\c&H00FF4CB4\3c&H00450D17}room{\c&H00FFF3F5\3c&H00140508} that lights\Nup as you walk in,
+Dialogue: 0,00:00:02.27,00:00:02.46,Sub,,0,0,0,,{\an5\pos(540,1390)}Imagine a room {\c&H00FF4CB4\3c&H00450D17}that{\c&H00FFF3F5\3c&H00140508} lights\Nup as you walk in,
+Dialogue: 0,00:00:02.46,00:00:02.82,Sub,,0,0,0,,{\an5\pos(540,1390)}Imagine a room that {\c&H00FF4CB4\3c&H00450D17}lights{\c&H00FFF3F5\3c&H00140508}\Nup as you walk in,
+Dialogue: 0,00:00:02.82,00:00:03.00,Sub,,0,0,0,,{\an5\pos(540,1390)}Imagine a room that lights\N{\c&H00FF4CB4\3c&H00450D17}up{\c&H00FFF3F5\3c&H00140508} as you walk in,
+Dialogue: 0,00:00:03.00,00:00:03.14,Sub,,0,0,0,,{\an5\pos(540,1390)}Imagine a room that lights\Nup {\c&H00FF4CB4\3c&H00450D17}as{\c&H00FFF3F5\3c&H00140508} you walk in,
+Dialogue: 0,00:00:03.14,00:00:03.27,Sub,,0,0,0,,{\an5\pos(540,1390)}Imagine a room that lights\Nup as {\c&H00FF4CB4\3c&H00450D17}you{\c&H00FFF3F5\3c&H00140508} walk in,
+Dialogue: 0,00:00:03.27,00:00:03.58,Sub,,0,0,0,,{\an5\pos(540,1390)}Imagine a room that lights\Nup as you {\c&H00FF4CB4\3c&H00450D17}walk{\c&H00FFF3F5\3c&H00140508} in,
+Dialogue: 0,00:00:03.58,00:00:04.19,Sub,,0,0,0,,{\an5\pos(540,1390)}Imagine a room that lights\Nup as you walk {\c&H00FF4CB4\3c&H00450D17}in,{\c&H00FFF3F5\3c&H00140508}
+Dialogue: 0,00:00:04.34,00:00:04.54,Sub,,0,0,0,,{\an5\pos(540,1390)\fad(90,0)}{\c&H00FF4CB4\3c&H00450D17}and{\c&H00FFF3F5\3c&H00140508} switches off\Nwhen you leave.
+Dialogue: 0,00:00:04.54,00:00:05.03,Sub,,0,0,0,,{\an5\pos(540,1390)}and {\c&H00FF4CB4\3c&H00450D17}switches{\c&H00FFF3F5\3c&H00140508} off\Nwhen you leave.
+Dialogue: 0,00:00:05.03,00:00:05.33,Sub,,0,0,0,,{\an5\pos(540,1390)}and switches {\c&H00FF4CB4\3c&H00450D17}off{\c&H00FFF3F5\3c&H00140508}\Nwhen you leave.
+Dialogue: 0,00:00:05.33,00:00:05.48,Sub,,0,0,0,,{\an5\pos(540,1390)}and switches off\N{\c&H00FF4CB4\3c&H00450D17}when{\c&H00FFF3F5\3c&H00140508} you leave.
+Dialogue: 0,00:00:05.48,00:00:05.61,Sub,,0,0,0,,{\an5\pos(540,1390)}and switches off\Nwhen {\c&H00FF4CB4\3c&H00450D17}you{\c&H00FFF3F5\3c&H00140508} leave.
+Dialogue: 0,00:00:05.61,00:00:06.36,Sub,,0,0,0,,{\an5\pos(540,1390)}and switches off\Nwhen you {\c&H00FF4CB4\3c&H00450D17}leave.{\c&H00FFF3F5\3c&H00140508}
+Dialogue: 0,00:00:06.66,00:00:07.01,Sub,,0,0,0,,{\an5\pos(540,1390)\fad(90,0)}{\c&H00FF4CB4\3c&H00450D17}Now{\c&H00FFF3F5\3c&H00140508} imagine that intelligence\Nrunning entire workflows:
+Dialogue: 0,00:00:07.01,00:00:07.55,Sub,,0,0,0,,{\an5\pos(540,1390)}Now {\c&H00FF4CB4\3c&H00450D17}imagine{\c&H00FFF3F5\3c&H00140508} that intelligence\Nrunning entire workflows:
+Dialogue: 0,00:00:07.55,00:00:07.73,Sub,,0,0,0,,{\an5\pos(540,1390)}Now imagine {\c&H00FF4CB4\3c&H00450D17}that{\c&H00FFF3F5\3c&H00140508} intelligence\Nrunning entire workflows:
+Dialogue: 0,00:00:07.73,00:00:08.46,Sub,,0,0,0,,{\an5\pos(540,1390)}Now imagine that {\c&H00FF4CB4\3c&H00450D17}intelligence{\c&H00FFF3F5\3c&H00140508}\Nrunning entire workflows:
+Dialogue: 0,00:00:08.46,00:00:08.77,Sub,,0,0,0,,{\an5\pos(540,1390)}Now imagine that intelligence\N{\c&H00FF4CB4\3c&H00450D17}running{\c&H00FFF3F5\3c&H00140508} entire workflows:
+Dialogue: 0,00:00:08.77,00:00:09.24,Sub,,0,0,0,,{\an5\pos(540,1390)}Now imagine that intelligence\Nrunning {\c&H00FF4CB4\3c&H00450D17}entire{\c&H00FFF3F5\3c&H00140508} workflows:
+Dialogue: 0,00:00:09.24,00:00:10.27,Sub,,0,0,0,,{\an5\pos(540,1390)}Now imagine that intelligence\Nrunning entire {\c&H00FF4CB4\3c&H00450D17}workflows:{\c&H00FFF3F5\3c&H00140508}
+Dialogue: 0,00:00:10.52,00:00:11.34,Sub,,0,0,0,,{\an5\pos(540,1390)\fad(90,0)}{\c&H00FF4CB4\3c&H00450D17}approvals,{\c&H00FFF3F5\3c&H00140508} reports and data\Nthat move on their own.
+Dialogue: 0,00:00:11.34,00:00:11.93,Sub,,0,0,0,,{\an5\pos(540,1390)}approvals, {\c&H00FF4CB4\3c&H00450D17}reports{\c&H00FFF3F5\3c&H00140508} and data\Nthat move on their own.
+Dialogue: 0,00:00:11.93,00:00:12.06,Sub,,0,0,0,,{\an5\pos(540,1390)}approvals, reports {\c&H00FF4CB4\3c&H00450D17}and{\c&H00FFF3F5\3c&H00140508} data\Nthat move on their own.
+Dialogue: 0,00:00:12.06,00:00:12.42,Sub,,0,0,0,,{\an5\pos(540,1390)}approvals, reports and {\c&H00FF4CB4\3c&H00450D17}data{\c&H00FFF3F5\3c&H00140508}\Nthat move on their own.
+Dialogue: 0,00:00:12.42,00:00:12.60,Sub,,0,0,0,,{\an5\pos(540,1390)}approvals, reports and data\N{\c&H00FF4CB4\3c&H00450D17}that{\c&H00FFF3F5\3c&H00140508} move on their own.
+Dialogue: 0,00:00:12.60,00:00:12.90,Sub,,0,0,0,,{\an5\pos(540,1390)}approvals, reports and data\Nthat {\c&H00FF4CB4\3c&H00450D17}move{\c&H00FFF3F5\3c&H00140508} on their own.
+Dialogue: 0,00:00:12.90,00:00:13.03,Sub,,0,0,0,,{\an5\pos(540,1390)}approvals, reports and data\Nthat move {\c&H00FF4CB4\3c&H00450D17}on{\c&H00FFF3F5\3c&H00140508} their own.
+Dialogue: 0,00:00:13.03,00:00:13.22,Sub,,0,0,0,,{\an5\pos(540,1390)}approvals, reports and data\Nthat move on {\c&H00FF4CB4\3c&H00450D17}their{\c&H00FFF3F5\3c&H00140508} own.
+Dialogue: 0,00:00:13.22,00:00:13.86,Sub,,0,0,0,,{\an5\pos(540,1390)}approvals, reports and data\Nthat move on their {\c&H00FF4CB4\3c&H00450D17}own.{\c&H00FFF3F5\3c&H00140508}
+Dialogue: 0,00:00:13.95,00:00:14.27,Sub,,0,0,0,,{\an5\pos(540,1390)\fad(90,0)}{\c&H00FF4CB4\3c&H00450D17}That's{\c&H00FFF3F5\3c&H00140508} automation.
+Dialogue: 0,00:00:14.27,00:00:15.42,Sub,,0,0,0,,{\an5\pos(540,1390)}That's {\c&H00FF4CB4\3c&H00450D17}automation.{\c&H00FFF3F5\3c&H00140508}
+Dialogue: 0,00:00:15.68,00:00:15.88,Sub,,0,0,0,,{\an5\pos(540,1390)\fad(90,0)}{\c&H00FF4CB4\3c&H00450D17}At{\c&H00FFF3F5\3c&H00140508} SPARC, we don't just\Nexplore the future.
+Dialogue: 0,00:00:15.88,00:00:16.48,Sub,,0,0,0,,{\an5\pos(540,1390)}At {\c&H00601BF2\3c&H00450D17}SPARC,{\c&H00FFF3F5\3c&H00140508} we don't just\Nexplore the future.
+Dialogue: 0,00:00:16.48,00:00:16.63,Sub,,0,0,0,,{\an5\pos(540,1390)}At SPARC, {\c&H00FF4CB4\3c&H00450D17}we{\c&H00FFF3F5\3c&H00140508} don't just\Nexplore the future.
+Dialogue: 0,00:00:16.63,00:00:16.90,Sub,,0,0,0,,{\an5\pos(540,1390)}At SPARC, we {\c&H00FF4CB4\3c&H00450D17}don't{\c&H00FFF3F5\3c&H00140508} just\Nexplore the future.
+Dialogue: 0,00:00:16.90,00:00:17.19,Sub,,0,0,0,,{\an5\pos(540,1390)}At SPARC, we don't {\c&H00FF4CB4\3c&H00450D17}just{\c&H00FFF3F5\3c&H00140508}\Nexplore the future.
+Dialogue: 0,00:00:17.19,00:00:17.74,Sub,,0,0,0,,{\an5\pos(540,1390)}At SPARC, we don't just\N{\c&H00FF4CB4\3c&H00450D17}explore{\c&H00FFF3F5\3c&H00140508} the future.
+Dialogue: 0,00:00:17.74,00:00:17.83,Sub,,0,0,0,,{\an5\pos(540,1390)}At SPARC, we don't just\Nexplore {\c&H00FF4CB4\3c&H00450D17}the{\c&H00FFF3F5\3c&H00140508} future.
+Dialogue: 0,00:00:17.83,00:00:18.75,Sub,,0,0,0,,{\an5\pos(540,1390)}At SPARC, we don't just\Nexplore the {\c&H00FF4CB4\3c&H00450D17}future.{\c&H00FFF3F5\3c&H00140508}
+Dialogue: 0,00:00:18.81,00:00:19.00,Sub,,0,0,0,,{\an5\pos(540,1390)\fad(90,0)}{\c&H00FF4CB4\3c&H00450D17}We{\c&H00FFF3F5\3c&H00140508} build it.
+Dialogue: 0,00:00:19.00,00:00:19.35,Sub,,0,0,0,,{\an5\pos(540,1390)}We {\c&H00FF4CB4\3c&H00450D17}build{\c&H00FFF3F5\3c&H00140508} it.
+Dialogue: 0,00:00:19.35,00:00:19.94,Sub,,0,0,0,,{\an5\pos(540,1390)}We build {\c&H00FF4CB4\3c&H00450D17}it.{\c&H00FFF3F5\3c&H00140508}
+Dialogue: 0,00:00:20.05,00:00:20.53,Sub,,0,0,0,,{\an5\pos(540,1390)\fad(90,0)}{\c&H00FF4CB4\3c&H00450D17}Welcome{\c&H00FFF3F5\3c&H00140508} to SPARC —
+Dialogue: 0,00:00:20.53,00:00:20.64,Sub,,0,0,0,,{\an5\pos(540,1390)}Welcome {\c&H00FF4CB4\3c&H00450D17}to{\c&H00FFF3F5\3c&H00140508} SPARC —
+Dialogue: 0,00:00:20.64,00:00:21.55,Sub,,0,0,0,,{\an5\pos(540,1390)}Welcome to {\c&H00601BF2\3c&H00450D17}SPARC —{\c&H00FFF3F5\3c&H00140508}
+Dialogue: 0,00:00:21.56,00:00:21.73,Sub,,0,0,0,,{\an5\pos(540,1390)\fad(90,0)}{\c&H00FF4CB4\3c&H00450D17}the{\c&H00FFF3F5\3c&H00140508} Smart Process Automation\Nand Research Club of MPSTME.
+Dialogue: 0,00:00:21.73,00:00:22.11,Sub,,0,0,0,,{\an5\pos(540,1390)}the {\c&H00FF4CB4\3c&H00450D17}Smart{\c&H00FFF3F5\3c&H00140508} Process Automation\Nand Research Club of MPSTME.
+Dialogue: 0,00:00:22.11,00:00:22.57,Sub,,0,0,0,,{\an5\pos(540,1390)}the Smart {\c&H00FF4CB4\3c&H00450D17}Process{\c&H00FFF3F5\3c&H00140508} Automation\Nand Research Club of MPSTME.
+Dialogue: 0,00:00:22.57,00:00:23.27,Sub,,0,0,0,,{\an5\pos(540,1390)}the Smart Process {\c&H00FF4CB4\3c&H00450D17}Automation{\c&H00FFF3F5\3c&H00140508}\Nand Research Club of MPSTME.
+Dialogue: 0,00:00:23.27,00:00:23.45,Sub,,0,0,0,,{\an5\pos(540,1390)}the Smart Process Automation\N{\c&H00FF4CB4\3c&H00450D17}and{\c&H00FFF3F5\3c&H00140508} Research Club of MPSTME.
+Dialogue: 0,00:00:23.45,00:00:23.91,Sub,,0,0,0,,{\an5\pos(540,1390)}the Smart Process Automation\Nand {\c&H00FF4CB4\3c&H00450D17}Research{\c&H00FFF3F5\3c&H00140508} Club of MPSTME.
+Dialogue: 0,00:00:23.91,00:00:24.26,Sub,,0,0,0,,{\an5\pos(540,1390)}the Smart Process Automation\Nand Research {\c&H00FF4CB4\3c&H00450D17}Club{\c&H00FFF3F5\3c&H00140508} of MPSTME.
+Dialogue: 0,00:00:24.26,00:00:24.43,Sub,,0,0,0,,{\an5\pos(540,1390)}the Smart Process Automation\Nand Research Club {\c&H00FF4CB4\3c&H00450D17}of{\c&H00FFF3F5\3c&H00140508} MPSTME.
+Dialogue: 0,00:00:24.43,00:00:26.44,Sub,,0,0,0,,{\an5\pos(540,1390)}the Smart Process Automation\Nand Research Club of {\c&H00FF4CB4\3c&H00450D17}MPSTME.{\c&H00FFF3F5\3c&H00140508}
+Dialogue: 0,00:00:26.98,00:00:27.37,Sub,,0,0,0,,{\an5\pos(540,1390)\fad(90,0)}{\c&H00FF4CB4\3c&H00450D17}From{\c&H00FFF3F5\3c&H00140508} workflow automation
+Dialogue: 0,00:00:27.37,00:00:27.87,Sub,,0,0,0,,{\an5\pos(540,1390)}From {\c&H00FF4CB4\3c&H00450D17}workflow{\c&H00FFF3F5\3c&H00140508} automation
+Dialogue: 0,00:00:27.87,00:00:28.54,Sub,,0,0,0,,{\an5\pos(540,1390)}From workflow {\c&H00FF4CB4\3c&H00450D17}automation{\c&H00FFF3F5\3c&H00140508}
+Dialogue: 0,00:00:28.55,00:00:28.81,Sub,,0,0,0,,{\an5\pos(540,1390)\fad(90,0)}{\c&H00FF4CB4\3c&H00450D17}and{\c&H00FFF3F5\3c&H00140508} AI to smart systems\Nand hands-on workshops.
+Dialogue: 0,00:00:28.81,00:00:29.24,Sub,,0,0,0,,{\an5\pos(540,1390)}and {\c&H00FF4CB4\3c&H00450D17}AI{\c&H00FFF3F5\3c&H00140508} to smart systems\Nand hands-on workshops.
+Dialogue: 0,00:00:29.24,00:00:29.40,Sub,,0,0,0,,{\an5\pos(540,1390)}and AI {\c&H00FF4CB4\3c&H00450D17}to{\c&H00FFF3F5\3c&H00140508} smart systems\Nand hands-on workshops.
+Dialogue: 0,00:00:29.40,00:00:29.78,Sub,,0,0,0,,{\an5\pos(540,1390)}and AI to {\c&H00FF4CB4\3c&H00450D17}smart{\c&H00FFF3F5\3c&H00140508} systems\Nand hands-on workshops.
+Dialogue: 0,00:00:29.78,00:00:30.32,Sub,,0,0,0,,{\an5\pos(540,1390)}and AI to smart {\c&H00FF4CB4\3c&H00450D17}systems{\c&H00FFF3F5\3c&H00140508}\Nand hands-on workshops.
+Dialogue: 0,00:00:30.32,00:00:30.45,Sub,,0,0,0,,{\an5\pos(540,1390)}and AI to smart systems\N{\c&H00FF4CB4\3c&H00450D17}and{\c&H00FFF3F5\3c&H00140508} hands-on workshops.
+Dialogue: 0,00:00:30.45,00:00:30.94,Sub,,0,0,0,,{\an5\pos(540,1390)}and AI to smart systems\Nand {\c&H00FF4CB4\3c&H00450D17}hands-on{\c&H00FFF3F5\3c&H00140508} workshops.
+Dialogue: 0,00:00:30.94,00:00:31.96,Sub,,0,0,0,,{\an5\pos(540,1390)}and AI to smart systems\Nand hands-on {\c&H00FF4CB4\3c&H00450D17}workshops.{\c&H00FFF3F5\3c&H00140508}
+Dialogue: 0,00:00:32.21,00:00:32.65,Sub,,0,0,0,,{\an5\pos(540,1390)\fad(90,0)}{\c&H00FF4CB4\3c&H00450D17}Coding{\c&H00FFF3F5\3c&H00140508} enthusiast, aspiring\Nengineer or simply curious?
+Dialogue: 0,00:00:32.65,00:00:33.50,Sub,,0,0,0,,{\an5\pos(540,1390)}Coding {\c&H00FF4CB4\3c&H00450D17}enthusiast,{\c&H00FFF3F5\3c&H00140508} aspiring\Nengineer or simply curious?
+Dialogue: 0,00:00:33.50,00:00:34.12,Sub,,0,0,0,,{\an5\pos(540,1390)}Coding enthusiast, {\c&H00FF4CB4\3c&H00450D17}aspiring{\c&H00FFF3F5\3c&H00140508}\Nengineer or simply curious?
+Dialogue: 0,00:00:34.12,00:00:34.79,Sub,,0,0,0,,{\an5\pos(540,1390)}Coding enthusiast, aspiring\N{\c&H00FF4CB4\3c&H00450D17}engineer{\c&H00FFF3F5\3c&H00140508} or simply curious?
+Dialogue: 0,00:00:34.79,00:00:34.99,Sub,,0,0,0,,{\an5\pos(540,1390)}Coding enthusiast, aspiring\Nengineer {\c&H00FF4CB4\3c&H00450D17}or{\c&H00FFF3F5\3c&H00140508} simply curious?
+Dialogue: 0,00:00:34.99,00:00:35.38,Sub,,0,0,0,,{\an5\pos(540,1390)}Coding enthusiast, aspiring\Nengineer or {\c&H00FF4CB4\3c&H00450D17}simply{\c&H00FFF3F5\3c&H00140508} curious?
+Dialogue: 0,00:00:35.38,00:00:36.35,Sub,,0,0,0,,{\an5\pos(540,1390)}Coding enthusiast, aspiring\Nengineer or simply {\c&H00FF4CB4\3c&H00450D17}curious?{\c&H00FFF3F5\3c&H00140508}
+Dialogue: 0,00:00:36.41,00:00:36.62,Sub,,0,0,0,,{\an5\pos(540,1390)\fad(90,0)}{\c&H00FF4CB4\3c&H00450D17}There's{\c&H00FFF3F5\3c&H00140508} a place for you here.
+Dialogue: 0,00:00:36.62,00:00:36.71,Sub,,0,0,0,,{\an5\pos(540,1390)}There's {\c&H00FF4CB4\3c&H00450D17}a{\c&H00FFF3F5\3c&H00140508} place for you here.
+Dialogue: 0,00:00:36.71,00:00:37.11,Sub,,0,0,0,,{\an5\pos(540,1390)}There's a {\c&H00FF4CB4\3c&H00450D17}place{\c&H00FFF3F5\3c&H00140508} for you here.
+Dialogue: 0,00:00:37.11,00:00:37.25,Sub,,0,0,0,,{\an5\pos(540,1390)}There's a place {\c&H00FF4CB4\3c&H00450D17}for{\c&H00FFF3F5\3c&H00140508} you here.
+Dialogue: 0,00:00:37.25,00:00:37.41,Sub,,0,0,0,,{\an5\pos(540,1390)}There's a place for {\c&H00FF4CB4\3c&H00450D17}you{\c&H00FFF3F5\3c&H00140508} here.
+Dialogue: 0,00:00:37.41,00:00:38.17,Sub,,0,0,0,,{\an5\pos(540,1390)}There's a place for you {\c&H00FF4CB4\3c&H00450D17}here.{\c&H00FFF3F5\3c&H00140508}

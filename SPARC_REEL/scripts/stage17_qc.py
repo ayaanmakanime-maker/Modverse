@@ -17,6 +17,8 @@ import numpy as np
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
+import yaml
+DUR = yaml.safe_load((ROOT / "configuration/sparc.yaml").read_text())["video"]["target_duration_s"]
 OUT = ROOT / "output"
 WM = json.loads((ROOT / "reports/watermark.json").read_text())
 FILES = {"final": OUT / "SPARC_PURPLE_FINAL.mp4", "no_subtitles": OUT / "SPARC_NO_SUBTITLES.mp4"}
@@ -84,7 +86,7 @@ def main():
             "fps_30": v["r_frame_rate"] == "30/1",
             "h264_yuv420p": v["codec_name"] == "h264" and v["pix_fmt"] == "yuv420p",
             "aac_48k_stereo": bool(a) and a["codec_name"] == "aac" and a["sample_rate"] == "48000" and a["channels"] == 2,
-            "duration_60_75": 60 <= r["probe"]["format"]["duration"] <= 75,
+            f"duration_{DUR[0]}_{DUR[1]}": DUR[0] <= r["probe"]["format"]["duration"] <= DUR[1],
             "av_duration_match_<0.1s": bool(a) and abs(float(v["duration"]) - float(a["duration"])) < 0.1,
             "loudness_-14±0.5": abs(r["loudness"]["integrated_lufs"] + 14) <= 0.5,
             "true_peak_<=-1": r["loudness"]["true_peak_dbtp"] <= -1.0,
@@ -94,12 +96,8 @@ def main():
     f = FILES["final"]
     qc["black_frames"] = detect(f, "blackdetect=d=0.1:pic_th=0.98", "black_start")
     qc["frozen"] = detect(f, "freezedetect=n=0.001:d=1.2", "freeze_start")
-    FINAL_S = qc["files"]["final"]["probe"]["format"]["duration"]
     # A check may be waived only with a written reason; the strict result is kept beside the waived one.
-    WAIVERS = {
-        "duration_60_75": "Over the 60-75 s brief on purpose: the user asked for a soothing voice and then for slower pacing; "
-                          f"the calm read of the exact script runs {FINAL_S:.1f} s. Speeding it up to fit would undo the request.",
-    }
+    WAIVERS: dict[str, str] = {}  # a failed check may be waived only with a written reason
     qc["waivers"] = {k: v for k, v in WAIVERS.items() if any(not r["checks"].get(k, True) for r in qc["files"].values())}
     qc["all_pass_strict"] = all(all(r["checks"].values()) for r in qc["files"].values())
     qc["all_pass"] = all(ok for r in qc["files"].values() for k, ok in r["checks"].items() if k not in qc["waivers"])
