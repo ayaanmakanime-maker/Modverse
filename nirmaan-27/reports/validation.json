@@ -1,0 +1,221 @@
+{
+  "file": "renders/NIRMAAN_27_FINAL_1080x1920.mp4",
+  "url": "https://unstop.com/p/nirmaan-27-mukesh-patel-school-of-technology-management-and-engineering-nmims-mumbai-1844726?lb=L6XnlXkV&utm_medium=Share&utm_source=adityran9600&utm_campaign=Online_coding_challenge",
+  "passed": false,
+  "n_checks": 33,
+  "n_fail": 7,
+  "results": [
+    {
+      "check": "file exists",
+      "status": "PASS",
+      "value": "NIRMAAN_27_FINAL_1080x1920.mp4",
+      "expected": ""
+    },
+    {
+      "check": "video codec",
+      "status": "PASS",
+      "value": "h264",
+      "expected": "h264"
+    },
+    {
+      "check": "resolution",
+      "status": "PASS",
+      "value": "1080x1920",
+      "expected": "1080x1920"
+    },
+    {
+      "check": "r_frame_rate",
+      "status": "PASS",
+      "value": "60/1",
+      "expected": "60/1"
+    },
+    {
+      "check": "avg_frame_rate",
+      "status": "PASS",
+      "value": "60/1",
+      "expected": "60/1"
+    },
+    {
+      "check": "pixel format",
+      "status": "PASS",
+      "value": "yuv420p",
+      "expected": "yuv420p"
+    },
+    {
+      "check": "BT.709 colour tags",
+      "status": "PASS",
+      "value": "bt709/bt709/bt709",
+      "expected": "bt709/bt709/bt709"
+    },
+    {
+      "check": "frame count",
+      "status": "PASS",
+      "value": 2640,
+      "expected": 2640
+    },
+    {
+      "check": "constant frame rate (pts spacing)",
+      "status": "PASS",
+      "value": "min 0.01667s max 0.01667s",
+      "expected": "0.01667s"
+    },
+    {
+      "check": "video duration",
+      "status": "PASS",
+      "value": "44.000s",
+      "expected": "44.000s"
+    },
+    {
+      "check": "scene windows sum",
+      "status": "PASS",
+      "value": 2640,
+      "expected": 2640
+    },
+    {
+      "check": "audio stream",
+      "status": "PASS",
+      "value": "aac 48000 Hz 2 ch",
+      "expected": "aac 48000 Hz 2 ch"
+    },
+    {
+      "check": "audio duration",
+      "status": "PASS",
+      "value": "44.000s",
+      "expected": "44.000s"
+    },
+    {
+      "check": "faststart (moov before mdat)",
+      "status": "PASS",
+      "value": "moov in first 4 KiB",
+      "expected": ""
+    },
+    {
+      "check": "final: integrated loudness",
+      "status": "PASS",
+      "value": "-14.0 LUFS",
+      "expected": "-14 +/- 0.5 LUFS"
+    },
+    {
+      "check": "final: true peak",
+      "status": "PASS",
+      "value": "-1.5 dBTP",
+      "expected": "<= -1.0 dBTP"
+    },
+    {
+      "check": "final: no clipped samples",
+      "status": "PASS",
+      "value": "peak sample -1.51 dBFS",
+      "expected": ""
+    },
+    {
+      "check": "music-only: integrated loudness",
+      "status": "PASS",
+      "value": "-14.0 LUFS",
+      "expected": "-14 +/- 0.5 LUFS"
+    },
+    {
+      "check": "music-only: true peak",
+      "status": "PASS",
+      "value": "-1.3 dBTP",
+      "expected": "<= -1.0 dBTP"
+    },
+    {
+      "check": "music-only: no clipped samples",
+      "status": "PASS",
+      "value": "peak sample -1.34 dBFS",
+      "expected": ""
+    },
+    {
+      "check": "music-only has the identical picture stream",
+      "status": "PASS",
+      "value": "bc4255158e0f",
+      "expected": ""
+    },
+    {
+      "check": "no black frames",
+      "status": "FAIL",
+      "value": [
+        [
+          "0",
+          "0.2"
+        ]
+      ],
+      "expected": ""
+    },
+    {
+      "check": "freeze holds >= 1 s (informational)",
+      "status": "INFO",
+      "value": "none",
+      "expected": ""
+    },
+    {
+      "check": "QR decode frame 2280 @ 1080x1920",
+      "status": "PASS",
+      "value": "https://unstop.com/p/nirmaan-27-mukesh-patel-school-of-techn…",
+      "expected": "exact registration URL"
+    },
+    {
+      "check": "QR decode frame 2280 @ 540x960 (phone thumbnail)",
+      "status": "FAIL",
+      "value": "no decode",
+      "expected": "exact registration URL"
+    },
+    {
+      "check": "QR decode frame 2280 @ 360x640",
+      "status": "FAIL",
+      "value": "no decode",
+      "expected": "exact registration URL"
+    },
+    {
+      "check": "QR decode frame 2460 @ 1080x1920",
+      "status": "PASS",
+      "value": "https://unstop.com/p/nirmaan-27-mukesh-patel-school-of-techn…",
+      "expected": "exact registration URL"
+    },
+    {
+      "check": "QR decode frame 2460 @ 540x960 (phone thumbnail)",
+      "status": "FAIL",
+      "value": "no decode",
+      "expected": "exact registration URL"
+    },
+    {
+      "check": "QR decode frame 2460 @ 360x640",
+      "status": "FAIL",
+      "value": "no decode",
+      "expected": "exact registration URL"
+    },
+    {
+      "check": "QR decode frame 2639 @ 1080x1920",
+      "status": "PASS",
+      "value": "https://unstop.com/p/nirmaan-27-mukesh-patel-school-of-techn…",
+      "expected": "exact registration URL"
+    },
+    {
+      "check": "QR decode frame 2639 @ 540x960 (phone thumbnail)",
+      "status": "FAIL",
+      "value": "no decode",
+      "expected": "exact registration URL"
+    },
+    {
+      "check": "QR decode frame 2639 @ 360x640",
+      "status": "FAIL",
+      "value": "no decode",
+      "expected": "exact registration URL"
+    },
+    {
+      "check": "mid-scene mean luminance (informational)",
+      "status": "INFO",
+      "value": {
+        "hook": 18.6,
+        "reveal": 46.1,
+        "hackathon": 32.0,
+        "challenge": 42.0,
+        "rewards": 25.9,
+        "timeline": 27.6,
+        "eligibility": 25.7,
+        "cta": 42.1
+      },
+      "expected": ""
+    }
+  ]
+}

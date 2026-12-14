@@ -18,7 +18,7 @@ import { SCENES } from "../config/timeline";
 import { COLORS, FONTS } from "../config/theme";
 
 const D = SCENES.cta.dur; // 360
-const QR_X = 150, QR_Y = 990, QR_S = 360;
+const QR_X = 130, QR_Y = 972, QR_S = 424;
 
 export const CallToAction: React.FC = () => {
   const f = useCurrentFrame();
@@ -73,29 +73,29 @@ export const CallToAction: React.FC = () => {
       </div>
 
       {/* registration column (right of the QR) */}
-      <div style={{ position: "absolute", left: QR_X + QR_S + 40, top: QR_Y + 4, width: 920 - (QR_X + QR_S + 40), display: "flex", flexDirection: "column", gap: 0 }}>
-        <div style={{ alignSelf: "flex-start", display: "flex", alignItems: "center", gap: 12, padding: "10px 18px", borderRadius: 40, background: "rgba(255,135,79,0.16)", border: "1.5px solid rgba(255,135,79,0.75)", ...rise(4, 16) }}>
+      <div style={{ position: "absolute", left: QR_X + QR_S + 34, top: QR_Y + 10, width: 920 - (QR_X + QR_S + 34), display: "flex", flexDirection: "column", gap: 0 }}>
+        <div style={{ alignSelf: "flex-start", display: "flex", alignItems: "center", gap: 12, padding: "9px 16px", borderRadius: 40, background: "rgba(255,135,79,0.16)", border: "1.5px solid rgba(255,135,79,0.75)", ...rise(4, 16) }}>
           <div style={{ width: 12, height: 12, borderRadius: 6, background: COLORS.orange, boxShadow: `0 0 ${6 + 10 * pulse}px ${COLORS.orange}` }} />
-          <div style={{ fontFamily: FONTS.sans, fontWeight: 700, fontSize: 21, letterSpacing: "0.12em", color: "#FFD2B8" }}>REGISTRATIONS OPEN</div>
+          <div style={{ fontFamily: FONTS.sans, fontWeight: 700, fontSize: 19, letterSpacing: "0.1em", color: "#FFD2B8" }}>REGISTRATIONS OPEN</div>
         </div>
         <div style={{ marginTop: 26, ...rise(8, 18) }}>
-          <div style={{ fontFamily: FONTS.sans, fontWeight: 800, fontSize: 40, lineHeight: 1.05, color: COLORS.white }}>REGISTER ON</div>
-          <div style={{ fontFamily: FONTS.sans, fontWeight: 900, fontSize: 64, lineHeight: 1.05, letterSpacing: "-0.01em", ...gradText("gold") }}>UNSTOP</div>
+          <div style={{ fontFamily: FONTS.sans, fontWeight: 800, fontSize: 38, lineHeight: 1.05, color: COLORS.white }}>REGISTER ON</div>
+          <div style={{ fontFamily: FONTS.sans, fontWeight: 900, fontSize: 60, lineHeight: 1.05, letterSpacing: "-0.01em", ...gradText("gold") }}>UNSTOP</div>
         </div>
         <div style={{ marginTop: 26, ...rise(12, 18) }}>
           <div style={{ fontFamily: FONTS.sans, fontWeight: 700, fontSize: 22, letterSpacing: "0.16em", color: "rgba(255,192,154,0.95)" }}>DEADLINE:</div>
-          <div style={{ fontFamily: FONTS.sans, fontWeight: 800, fontSize: 35, color: COLORS.white, whiteSpace: "nowrap", marginTop: 4 }}>{EVENT.dates.deadline.when}</div>
+          <div style={{ fontFamily: FONTS.sans, fontWeight: 800, fontSize: 31, color: COLORS.white, whiteSpace: "nowrap", marginTop: 4 }}>{EVENT.dates.deadline.when}</div>
         </div>
         <div style={{ marginTop: 30, fontFamily: FONTS.mono, fontWeight: 700, fontSize: 21, letterSpacing: "0.08em", color: COLORS.gold, ...rise(16, 18) }}>← SCAN TO REGISTER</div>
       </div>
 
       {/* partners */}
-      <div style={{ position: "absolute", top: 1408, width: 1080, display: "flex", flexDirection: "column", alignItems: "center", gap: 18, ...rise(20, 22) }}>
+      <div style={{ position: "absolute", top: 1438, width: 1080, display: "flex", flexDirection: "column", alignItems: "center", gap: 18, ...rise(20, 22) }}>
         <div style={{ fontFamily: FONTS.sans, fontWeight: 600, fontSize: 18, letterSpacing: "0.3em", color: "rgba(248,245,255,0.7)" }}>PARTNERS</div>
         <div style={{ display: "flex", alignItems: "center", gap: 36 }}>
-          <Logo id="unstop" height={56} at={22} glint={false} />
+          <Logo id="unstop" height={52} at={22} glint={false} />
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
-            <Logo id="notion" height={54} at={24} glint={false} />
+            <Logo id="notion" height={50} at={24} glint={false} />
             <Logo id="notionNote" height={14} at={26} glint={false} />
           </div>
           <Logo id="drrashel" height={46} at={26} glint={false} />

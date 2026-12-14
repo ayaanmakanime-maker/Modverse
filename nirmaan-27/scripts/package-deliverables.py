@@ -70,7 +70,7 @@ def main():
         return ImageFont.load_default(size=size)
     f_title, f_small = font(24, True), font(17)
     scenes = P["scenes"]
-    pad, head = 14, 64
+    pad, head = 14, 100
     W = len(scenes) * (tw + pad) + pad
     H = head + 3 * (th + 30) + pad + 40
     sheet = Image.new("RGB", (W, H), (16, 9, 31))

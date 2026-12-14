@@ -55,6 +55,7 @@ under the same licence.
 | edge-tts | 7.4.2 | LGPL-3.0 and MIT |
 | faster-whisper (word timings and the intelligibility check) | 1.2.1 | MIT. Model `small.en` (MIT, OpenAI Whisper weights). |
 | OpenCV (`opencv-python-headless`) | 5.1.0 | Apache-2.0. Logo inpainting and QR decoding. |
+| zxing-cpp | — | Apache-2.0. Second QR decoder for the phone-size checks. |
 | NumPy / SciPy / soundfile / Pillow / pyloudnorm | — | BSD / BSD / BSD-3 / MIT-CMU / MIT |
 | OpenMontage (`lib/slideshow_risk.py`, read-only, from the earlier SPARC project) | — | AGPL-3.0. Run as a separate tool to score `storyboard/shot_plan.json`. None of its code is included in this project. |
 

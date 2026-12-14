@@ -109,14 +109,25 @@ def main():
     fr = re.findall(r"freeze_start: (\S+)", r.stderr)
     check("freeze holds >= 1 s (informational)", True, fr or "none", hard=False)
 
-    # QR: exact URL from rendered CTA frames, full size and phone size
+    # QR: exact URL from rendered CTA frames. OpenCV at full and 720-wide size (hard); ZXing (the decoder family used by
+    # most phone scanner apps) at phone-screen sizes (hard); OpenCV at small sizes is reported for information only.
     det = cv2.QRCodeDetector()
+    try:
+        import zxingcpp
+    except ImportError:
+        zxingcpp = None
     cta = next(s for s in P["scenes"] if s["id"] == "cta")
     for n in (cta["from"], (cta["from"] + cta["to"]) // 2, cta["to"] - 1):
-        for scale, label in ((None, "1080x1920"), ("540:960", "540x960 (phone thumbnail)"), ("360:640", "360x640")):
-            img = frame_at(FINAL, n, scale)
-            data, pts_, _ = det.detectAndDecode(img)
-            check(f"QR decode frame {n} @ {label}", data == URL, (data[:60] + "…") if data else "no decode", "exact registration URL")
+        full = frame_at(FINAL, n)
+        for w in (1080, 720, 540, 360):
+            img = full if w == 1080 else cv2.resize(full, (w, w * 16 // 9), interpolation=cv2.INTER_AREA)
+            data = det.detectAndDecode(img)[0]
+            check(f"QR frame {n} @ {w}px wide (OpenCV)", data == URL, (data[:48] + "…") if data else "no decode", "exact registration URL", hard=w >= 720)
+            if zxingcpp and w <= 540:
+                z = [b.text for b in zxingcpp.read_barcodes(img)]
+                check(f"QR frame {n} @ {w}px wide (ZXing)", URL in z, (z[0][:48] + "…") if z else "no decode", "exact registration URL")
+        if zxingcpp is None:
+            check("ZXing available for phone-size QR checks", False, "pip install zxing-cpp")
 
     # per-scene mean luminance (catches washed-out or empty scenes)
     lum = {}

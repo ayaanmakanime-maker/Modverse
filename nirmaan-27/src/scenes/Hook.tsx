@@ -18,7 +18,7 @@ import { COLORS, FONTS } from "../config/theme";
 
 const D = SCENES.hook.dur; // 240
 const T = {
-  born: 4,
+  born: 0,
   go: 40,
   what: wordAt("hook", "what"),
   your: wordAt("hook", "your"),
@@ -136,7 +136,7 @@ export const Hook: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [curve]);
 
-  const born = ease.out(inv(T.born, T.born + 34, f));
+  const born = 0.4 + 0.6 * ease.out(inv(T.born, T.born + 34, f)); // a visible spark from frame 0 (no black opening frame)
   const impact = Math.exp(-Math.max(0, f - T.every) / 9) * (f >= T.every ? 1 : 0);
   const pulse = 0.85 + 0.15 * Math.sin(f / 3.1);
 
@@ -159,8 +159,11 @@ export const Hook: React.FC = () => {
         <Glow onTop pos={[p.x, p.y, p.z]} size={(0.62 + 1.0 * impact) * born} color="#FF5A1A" opacity={0.32} />
       </Stage3D>
 
-      {/* near-darkness at the very start: lift slowly */}
-      <AbsoluteFill style={{ background: COLORS.inkDeep, opacity: 1 - tween(f, 0, 26, ease.inOut) * 0.92 - 0.08 }} />
+      {/* low light at the very start, lifting over ~0.4 s (the spark is already visible on frame 0) */}
+      <AbsoluteFill style={{ background: COLORS.inkDeep, opacity: 0.45 * (1 - tween(f, 0, 26, ease.inOut)) }} />
+      {/* the newborn spark lights the violet haze around it, then the haze recedes as the particle starts to travel */}
+      <AbsoluteFill style={{ mixBlendMode: "screen", opacity: 1 - 0.6 * tween(f, 20, 90, ease.inOut),
+        background: "radial-gradient(circle at 50% 51%, rgba(150,70,255,0.42) 0%, rgba(110,46,220,0.26) 14%, rgba(70,28,150,0.12) 30%, rgba(40,16,90,0) 52%)" }} />
 
       <AbsoluteFill style={{ alignItems: "center", justifyContent: "flex-start", paddingTop: 560, opacity: 1 - exit, transform: `scale(${1 + exit * 0.06})` }}>
         <RevealLine at={T.what - 3} style={{ ...textStyle, fontSize: 132 }}>WHAT IF</RevealLine>

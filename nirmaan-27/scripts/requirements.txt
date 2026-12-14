@@ -6,3 +6,4 @@ pillow
 opencv-python-headless
 pyloudnorm
 faster-whisper
+zxing-cpp

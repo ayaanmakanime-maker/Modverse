@@ -107,9 +107,9 @@ export const Divider: React.FC<{ height: number; at?: number; color?: string }> 
   return <div style={{ width: 2, height: height * p, background: color, alignSelf: "center", borderRadius: 1 }} />;
 };
 
-/** QR code (qrcode library, error correction M) drawn as crisp SVG modules on a white plate with a quiet zone. Static. */
+/** QR code (qrcode library, error correction L: the long URL then fits version 9 = 53 modules, larger modules than M) drawn as crisp SVG modules on a white plate with a quiet zone. Static. */
 export const QR: React.FC<{ url: string; size: number }> = ({ url, size }) => {
-  const qr = useMemo(() => QRCodeLib.create(url, { errorCorrectionLevel: "M" }), [url]);
+  const qr = useMemo(() => QRCodeLib.create(url, { errorCorrectionLevel: "L" }), [url]);
   const n = qr.modules.size;
   const quiet = 4;
   const total = n + 2 * quiet;
