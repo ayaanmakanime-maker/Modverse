@@ -107,7 +107,7 @@ safe box on the final frame, which shows every element, and measured the bright 
 
 - **First check failed.** The निर्माण ’27 group spanned x 110–927, so the ’27 was 7 px past the right margin.
 - **Fix.** The group is now centred on the safe area (x 500) rather than at x 516, and the title art is 670 px wide
-  rather than 680. I then re-rendered and measured again (result below).
+  rather than 680. I then re-rendered and measured again. The group now spans x 99–906, inside the margins.
 
 All the other elements sit well inside the box: the NMIMS plate starts at y 212, and the partner row ends far above
 y 1570. The ribbons and particles may cross the margins; they are background.
@@ -123,5 +123,4 @@ y 1570. The ribbons and particles may cross the margins; they are background.
   i-FOC's tiny tagline is soft.
 - **"(Documentation Partner)" under Notion is left out.** The brief limits on-screen text to the approved lines. It
   can be added back in `JanuaryAnnouncement.tsx` if the organisers want it.
-- **Rendering used software WebGL** (SwiftShader / ANGLE) in headless Chromium at concurrency 3 on 4 CPUs. The full
-  render took 3 min 43 s.
+- **Rendering used software WebGL** (SwiftShader / ANGLE) in headless Chromium at concurrency 3 on 4 CPUs. A full render takes about 4 minutes.

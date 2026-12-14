@@ -1,0 +1,169 @@
+{
+  "file": "renders/NIRMAAN_27_TEASER_FINAL.mp4",
+  "passed": true,
+  "n_checks": 26,
+  "n_fail": 0,
+  "results": [
+    {
+      "check": "file exists",
+      "status": "PASS",
+      "value": "NIRMAAN_27_TEASER_FINAL.mp4",
+      "expected": ""
+    },
+    {
+      "check": "container",
+      "status": "PASS",
+      "value": "mov,mp4,m4a,3gp,3g2,mj2",
+      "expected": "mp4"
+    },
+    {
+      "check": "video codec",
+      "status": "PASS",
+      "value": "h264",
+      "expected": "h264"
+    },
+    {
+      "check": "resolution",
+      "status": "PASS",
+      "value": "1080x1920",
+      "expected": "1080x1920"
+    },
+    {
+      "check": "aspect ratio 9:16",
+      "status": "PASS",
+      "value": "SAR 1:1, DAR 9:16",
+      "expected": "SAR 1:1, DAR 9:16"
+    },
+    {
+      "check": "r_frame_rate",
+      "status": "PASS",
+      "value": "60/1",
+      "expected": "60/1"
+    },
+    {
+      "check": "avg_frame_rate",
+      "status": "PASS",
+      "value": "60/1",
+      "expected": "60/1"
+    },
+    {
+      "check": "pixel format",
+      "status": "PASS",
+      "value": "yuv420p",
+      "expected": "yuv420p"
+    },
+    {
+      "check": "BT.709 colour tags",
+      "status": "PASS",
+      "value": "bt709/bt709/bt709",
+      "expected": "bt709/bt709/bt709"
+    },
+    {
+      "check": "frame count",
+      "status": "PASS",
+      "value": 600,
+      "expected": 600
+    },
+    {
+      "check": "constant frame rate (pts spacing)",
+      "status": "PASS",
+      "value": "min 0.01667s max 0.01667s",
+      "expected": "0.01667s"
+    },
+    {
+      "check": "video duration",
+      "status": "PASS",
+      "value": "10.000s",
+      "expected": "10.000s"
+    },
+    {
+      "check": "scene windows sum",
+      "status": "PASS",
+      "value": 600,
+      "expected": 600
+    },
+    {
+      "check": "audio stream",
+      "status": "PASS",
+      "value": "aac 48000 Hz 2 ch",
+      "expected": "aac 48000 Hz 2 ch"
+    },
+    {
+      "check": "audio duration",
+      "status": "PASS",
+      "value": "10.000s",
+      "expected": "10.000s"
+    },
+    {
+      "check": "faststart (moov before mdat)",
+      "status": "PASS",
+      "value": "moov in first 4 KiB",
+      "expected": ""
+    },
+    {
+      "check": "integrated loudness",
+      "status": "PASS",
+      "value": "-14.1 LUFS",
+      "expected": "-14 +/- 0.5 LUFS"
+    },
+    {
+      "check": "true peak",
+      "status": "PASS",
+      "value": "-1.3 dBTP",
+      "expected": "<= -1.0 dBTP"
+    },
+    {
+      "check": "no clipped samples",
+      "status": "PASS",
+      "value": "peak sample -1.34 dBFS",
+      "expected": ""
+    },
+    {
+      "check": "audio impact on frame 240",
+      "status": "PASS",
+      "value": "4.0021s",
+      "expected": "4.000s +/- 1 frame"
+    },
+    {
+      "check": "near-silence before the reveal",
+      "status": "PASS",
+      "value": "-55.5 dBFS RMS (3.83-3.94 s)",
+      "expected": "< -40 dBFS"
+    },
+    {
+      "check": "visual light burst on frame 240",
+      "status": "PASS",
+      "value": "mean luma f238..241 = [9.9, 8.9, 179.3, 178.9]",
+      "expected": "f240 > 3x f239"
+    },
+    {
+      "check": "no black frames",
+      "status": "PASS",
+      "value": "none",
+      "expected": ""
+    },
+    {
+      "check": "first frame has content and motion",
+      "status": "PASS",
+      "value": "mean 22.5, change over 0.1 s 0.87",
+      "expected": ""
+    },
+    {
+      "check": "freeze holds >= 1 s (informational)",
+      "status": "INFO",
+      "value": "none",
+      "expected": ""
+    },
+    {
+      "check": "mid-scene mean luminance (informational)",
+      "status": "INFO",
+      "value": {
+        "mystery": 21.9,
+        "buildup": 51.2,
+        "reveal": 16.6,
+        "january": 23.0
+      },
+      "expected": ""
+    }
+  ]
+}
