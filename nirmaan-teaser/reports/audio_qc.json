@@ -1,0 +1,44 @@
+{
+  "integrated_lufs": -14.1,
+  "lra_lu": 5.2,
+  "true_peak_dbtp": -1.4,
+  "duration_s": 10.0,
+  "sample_rate": 48000,
+  "channels": 2,
+  "pass_loudness": true,
+  "pass_true_peak": true,
+  "windows_dbfs_rms": {
+    "0.0-0.5 rumble": -14.9,
+    "3.3-3.8 riser": -11.8,
+    "3.83-3.94 near-silence": -55.5,
+    "4.0-4.3 impact": -8.0,
+    "6.5-9.0 resolve": -17.7,
+    "9.5-10.0 echo": -19.2
+  },
+  "impact_onset_s": 4.002,
+  "cues_s": {
+    "rumble": 0.0,
+    "texture": 0.5,
+    "pulse": 1.5,
+    "whoosh": 2.0,
+    "riser": 2.5,
+    "silence": 3.8,
+    "impact": 4.0,
+    "shimmer": 4.2,
+    "resolve": 6.5,
+    "echo": 9.5
+  },
+  "stem_gains_db": {
+    "rumble": -11,
+    "electrical": -21,
+    "pulse": -12,
+    "whoosh": -11,
+    "riser": -16,
+    "impact": 0,
+    "shimmer": -11,
+    "bed": -17,
+    "resolve": -13,
+    "echo": -16
+  },
+  "file": "assets/audio/teaser_mix.wav"
+}

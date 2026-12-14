@@ -1,0 +1,17 @@
+{
+  "source": "assets/originals/nirmaan27_event_poster.jpg",
+  "poster_box": [
+    150,
+    120,
+    1160,
+    480
+  ],
+  "method": "2x Lanczos, inpainted background, difference matting with un-premultiplied colour; orange/yellow background leaks and tiny islands removed",
+  "output": "public/title/nirmaan_title_original.png",
+  "size_px": [
+    1965,
+    665
+  ],
+  "recomposite_mean_abs_error": 2.03,
+  "recomposite_p99_abs_error": 25.73
+}

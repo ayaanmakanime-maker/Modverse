@@ -1,0 +1,24 @@
+{
+  "fps": 60,
+  "width": 1080,
+  "height": 1920,
+  "durationInFrames": 600,
+  "scenes": [
+    { "id": "mystery", "name": "Mystery", "from": 0, "to": 120 },
+    { "id": "buildup", "name": "BuildUp", "from": 120, "to": 240 },
+    { "id": "reveal", "name": "NirmaanReveal", "from": 240, "to": 390 },
+    { "id": "january", "name": "JanuaryAnnouncement", "from": 390, "to": 600 }
+  ],
+  "cues": {
+    "rumble": 0,
+    "texture": 30,
+    "pulse": 90,
+    "whoosh": 120,
+    "riser": 150,
+    "silence": 228,
+    "impact": 240,
+    "shimmer": 252,
+    "resolve": 390,
+    "echo": 570
+  }
+}

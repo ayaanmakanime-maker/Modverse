@@ -1,0 +1,222 @@
+{
+  "method": "crop -> 2x Lanczos -> difference matting over an inpainted background; white ink kept white, coloured ink keeps its original colour",
+  "logos": {
+    "nmims": {
+      "poster_box": [
+        26,
+        18,
+        206,
+        92
+      ],
+      "mean_abs_error": 1.75,
+      "p99_abs_error": 13.58,
+      "ink_pixels": 12203,
+      "output": "assets/logos/nmims.png",
+      "size_px": [
+        339,
+        128
+      ],
+      "pass": true
+    },
+    "mpstme": {
+      "poster_box": [
+        222,
+        12,
+        556,
+        92
+      ],
+      "mean_abs_error": 3.3,
+      "p99_abs_error": 24.05,
+      "ink_pixels": 15983,
+      "output": "assets/logos/mpstme.png",
+      "size_px": [
+        636,
+        150
+      ],
+      "pass": true
+    },
+    "sparc_poster": {
+      "poster_box": [
+        892,
+        10,
+        1060,
+        118
+      ],
+      "mean_abs_error": 2.52,
+      "p99_abs_error": 13.55,
+      "ink_pixels": 13216,
+      "output": "assets/logos/sparc_poster.png",
+      "size_px": [
+        317,
+        206
+      ],
+      "pass": true
+    },
+    "shebuilds": {
+      "poster_box": [
+        1072,
+        4,
+        1252,
+        114
+      ],
+      "mean_abs_error": 1.91,
+      "p99_abs_error": 10.77,
+      "ink_pixels": 31816,
+      "output": "assets/logos/shebuilds.png",
+      "size_px": [
+        340,
+        211
+      ],
+      "pass": true
+    },
+    "unstop": {
+      "poster_box": [
+        26,
+        600,
+        200,
+        676
+      ],
+      "mean_abs_error": 1.05,
+      "p99_abs_error": 10.11,
+      "ink_pixels": 18281,
+      "output": "assets/logos/unstop.png",
+      "size_px": [
+        332,
+        142
+      ],
+      "pass": true
+    },
+    "notion": {
+      "poster_box": [
+        250,
+        584,
+        446,
+        652
+      ],
+      "mean_abs_error": 1.41,
+      "p99_abs_error": 10.68,
+      "ink_pixels": 15235,
+      "output": "assets/logos/notion.png",
+      "size_px": [
+        365,
+        136
+      ],
+      "pass": true
+    },
+    "notion_docpartner": {
+      "poster_box": [
+        243,
+        672,
+        448,
+        696
+      ],
+      "mean_abs_error": 2.12,
+      "p99_abs_error": 12.33,
+      "ink_pixels": 2042,
+      "output": "assets/logos/notion_docpartner.png",
+      "size_px": [
+        394,
+        42
+      ],
+      "pass": true
+    },
+    "drrashel": {
+      "poster_box": [
+        770,
+        604,
+        1022,
+        668
+      ],
+      "mean_abs_error": 1.19,
+      "p99_abs_error": 7.53,
+      "ink_pixels": 14145,
+      "output": "assets/logos/drrashel.png",
+      "size_px": [
+        483,
+        111
+      ],
+      "pass": true
+    },
+    "ifoc": {
+      "poster_box": [
+        1056,
+        609,
+        1248,
+        670
+      ],
+      "mean_abs_error": 1.62,
+      "p99_abs_error": 14.72,
+      "ink_pixels": 13914,
+      "output": "assets/logos/ifoc.png",
+      "size_px": [
+        372,
+        114
+      ],
+      "pass": true
+    },
+    "sparc_official": {
+      "source": "assets/originals/sparc_logo_official.jpg",
+      "method": "white page keyed out; colours untouched",
+      "size_px": [
+        1295,
+        837
+      ]
+    },
+    "nmims_mpstme_plate": {
+      "source": "assets/originals/nmims_mpstme_lockup_official.png (vector page of the official MPSTME brochure, rendered at 600 dpi)",
+      "method": "full-colour official lockup on a white rounded plate; scaled only",
+      "size_px": [
+        1800,
+        328
+      ]
+    },
+    "unstop_hd": {
+      "source": "assets/originals/unstop_logo_official.svg (https://d8it4huxumps7.cloudfront.net/uploads/images/unstop/svg/unstop-logo.svg)",
+      "method": "official vector, reversed as on the poster (white roundel + dark 'un', white 'stop')",
+      "size_px": [
+        1400,
+        557
+      ]
+    },
+    "notion_hd": {
+      "source": "assets/originals/notion_lockup_official.svg + notion_block_sticker_official.svg (notion.com/front-static/shared/logos/)",
+      "method": "official sticker cube + official wordmark set in white for the dark background",
+      "size_px": [
+        1832,
+        556
+      ]
+    },
+    "sparc_white_hd": {
+      "source": "assets/originals/sparc_logo_official.jpg",
+      "method": "official art keyed off its white page, shown in white as on the poster",
+      "size_px": [
+        2578,
+        1655
+      ]
+    },
+    "shebuilds_hd": {
+      "source": "assets/logos/shebuilds.png (poster cut-out)",
+      "method": "3x premultiplied Lanczos + edge tightening (smoothstep 0.22-0.78); nothing redrawn",
+      "size_px": [
+        994,
+        607
+      ]
+    },
+    "drrashel_hd": {
+      "source": "assets/logos/drrashel.png (poster cut-out)",
+      "method": "3x premultiplied Lanczos + edge tightening (smoothstep 0.12-0.66); nothing redrawn",
+      "size_px": [
+        1431,
+        315
+      ]
+    },
+    "ifoc_hd": {
+      "source": "assets/logos/ifoc.png (poster cut-out)",
+      "method": "3x premultiplied Lanczos + edge tightening (smoothstep 0.06-0.56); nothing redrawn",
+      "size_px": [
+        1090,
+        335
+      ]
+    }
+  }
+}
