@@ -32,7 +32,7 @@ export type LogoId = keyof typeof LOGOS;
 export const LAYOUT = {
   institution: { top: 212, height: 86 },
   organiser: { top: 330, height: 96 }, // SPARC × SheBuilds
-  title: { width: 680, revealTop: 845, top: 500 }, // title art width; top of the art during the reveal and on the poster
+  title: { width: 670, revealTop: 845, top: 500 }, // title art width; top of the art during the reveal and on the poster
   partners: { top: 1410, height: 50, gap: 46 },
   announce: { top: 944 },
 } as const;

@@ -8,7 +8,7 @@ import { Img, staticFile, useCurrentFrame } from "remotion";
 import { ease } from "../animations/easing";
 import { clamp, env, inv, lerp, tween } from "../animations/interp";
 import { LAYOUT, TEXT, TITLE_ART } from "../config/brand";
-import { COLORS, CX, FONTS } from "../config/theme";
+import { COLORS, CX, FONTS, SAFE } from "../config/theme";
 import { T } from "../config/timeline";
 import { MetallicText } from "./MetallicText";
 
@@ -28,7 +28,7 @@ export const TitleLockup: React.FC = () => {
   const H = (TITLE_ART.h / TITLE_ART.w) * W;
   const tickW = 104;
   const groupW = W + 8 + tickW;
-  const left = 516 - groupW / 2; // the निर्माण ’27 group, kept inside the right-hand safe margin
+  const left = (SAFE.left + SAFE.W - SAFE.right) / 2 - groupW / 2; // centred on the safe area, so ’27 stays inside the right margin
   const top = titleTop(f);
 
   const k = f - T.impact;
