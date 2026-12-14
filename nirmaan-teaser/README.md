@@ -93,7 +93,7 @@ The picture is rendered muted and the mastered audio is muxed in by `package`, s
 
 How long a full render takes:
 
-- **This build machine** (4 CPUs, software WebGL, concurrency 2): about 7 minutes.
+- **This build machine** (4 CPUs, software WebGL, concurrency 2): about 5½ minutes.
 - **A MacBook Air:** expect a similar or shorter time with hardware WebGL. If WebGL misbehaves there, set
   `REMOTION_GL=swangle`.
 

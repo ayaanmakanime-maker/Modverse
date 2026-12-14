@@ -61,8 +61,8 @@
     {
       "check": "frame count",
       "status": "PASS",
-      "value": 600,
-      "expected": 600
+      "value": 960,
+      "expected": 960
     },
     {
       "check": "constant frame rate (pts spacing)",
@@ -73,14 +73,14 @@
     {
       "check": "video duration",
       "status": "PASS",
-      "value": "10.000s",
-      "expected": "10.000s"
+      "value": "16.000s",
+      "expected": "16.000s"
     },
     {
       "check": "scene windows sum",
       "status": "PASS",
-      "value": 600,
-      "expected": 600
+      "value": 960,
+      "expected": 960
     },
     {
       "check": "audio stream",
@@ -91,8 +91,8 @@
     {
       "check": "audio duration",
       "status": "PASS",
-      "value": "10.000s",
-      "expected": "10.000s"
+      "value": "16.000s",
+      "expected": "16.000s"
     },
     {
       "check": "faststart (moov before mdat)",
@@ -103,38 +103,38 @@
     {
       "check": "integrated loudness",
       "status": "PASS",
-      "value": "-14.1 LUFS",
+      "value": "-14.3 LUFS",
       "expected": "-14 +/- 0.5 LUFS"
     },
     {
       "check": "true peak",
       "status": "PASS",
-      "value": "-1.3 dBTP",
+      "value": "-1.2 dBTP",
       "expected": "<= -1.0 dBTP"
     },
     {
       "check": "no clipped samples",
       "status": "PASS",
-      "value": "peak sample -1.34 dBFS",
+      "value": "peak sample -1.28 dBFS",
       "expected": ""
     },
     {
-      "check": "audio impact on frame 240",
+      "check": "audio impact on frame 450",
       "status": "PASS",
-      "value": "4.0021s",
-      "expected": "4.000s +/- 1 frame"
+      "value": "7.5021s",
+      "expected": "7.500s +/- 1 frame"
     },
     {
       "check": "near-silence before the reveal",
       "status": "PASS",
-      "value": "-55.5 dBFS RMS (3.83-3.94 s)",
+      "value": "-69.9 dBFS RMS (7.23-7.44 s)",
       "expected": "< -40 dBFS"
     },
     {
-      "check": "visual light burst on frame 240",
+      "check": "visual light burst on frame 450",
       "status": "PASS",
-      "value": "mean luma f238..241 = [9.9, 8.9, 179.3, 178.9]",
-      "expected": "f240 > 3x f239"
+      "value": "mean luma f448..451 = [9.7, 8.9, 179.3, 178.9]",
+      "expected": "f450 > 3x f449"
     },
     {
       "check": "no black frames",
@@ -145,7 +145,7 @@
     {
       "check": "first frame has content and motion",
       "status": "PASS",
-      "value": "mean 22.5, change over 0.1 s 0.87",
+      "value": "mean 22.5, change over 0.1 s 0.31",
       "expected": ""
     },
     {
@@ -158,8 +158,8 @@
       "check": "mid-scene mean luminance (informational)",
       "status": "INFO",
       "value": {
-        "mystery": 21.9,
-        "buildup": 51.2,
+        "mystery": 16.3,
+        "buildup": 51.3,
         "reveal": 16.6,
         "january": 23.0
       },
