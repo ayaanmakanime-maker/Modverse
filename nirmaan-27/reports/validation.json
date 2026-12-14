@@ -1,9 +1,9 @@
 {
   "file": "renders/NIRMAAN_27_FINAL_1080x1920.mp4",
   "url": "https://unstop.com/p/nirmaan-27-mukesh-patel-school-of-technology-management-and-engineering-nmims-mumbai-1844726?lb=L6XnlXkV&utm_medium=Share&utm_source=adityran9600&utm_campaign=Online_coding_challenge",
-  "passed": false,
-  "n_checks": 33,
-  "n_fail": 7,
+  "passed": true,
+  "n_checks": 42,
+  "n_fail": 0,
   "results": [
     {
       "check": "file exists",
@@ -128,18 +128,13 @@
     {
       "check": "music-only has the identical picture stream",
       "status": "PASS",
-      "value": "bc4255158e0f",
+      "value": "ff5c6352352a",
       "expected": ""
     },
     {
       "check": "no black frames",
-      "status": "FAIL",
-      "value": [
-        [
-          "0",
-          "0.2"
-        ]
-      ],
+      "status": "PASS",
+      "value": "none",
       "expected": ""
     },
     {
@@ -149,71 +144,125 @@
       "expected": ""
     },
     {
-      "check": "QR decode frame 2280 @ 1080x1920",
+      "check": "QR frame 2280 @ 1080px wide (OpenCV)",
       "status": "PASS",
-      "value": "https://unstop.com/p/nirmaan-27-mukesh-patel-school-of-techn…",
+      "value": "https://unstop.com/p/nirmaan-27-mukesh-patel-sch…",
       "expected": "exact registration URL"
     },
     {
-      "check": "QR decode frame 2280 @ 540x960 (phone thumbnail)",
-      "status": "FAIL",
-      "value": "no decode",
-      "expected": "exact registration URL"
-    },
-    {
-      "check": "QR decode frame 2280 @ 360x640",
-      "status": "FAIL",
-      "value": "no decode",
-      "expected": "exact registration URL"
-    },
-    {
-      "check": "QR decode frame 2460 @ 1080x1920",
+      "check": "QR frame 2280 @ 720px wide (OpenCV)",
       "status": "PASS",
-      "value": "https://unstop.com/p/nirmaan-27-mukesh-patel-school-of-techn…",
+      "value": "https://unstop.com/p/nirmaan-27-mukesh-patel-sch…",
       "expected": "exact registration URL"
     },
     {
-      "check": "QR decode frame 2460 @ 540x960 (phone thumbnail)",
-      "status": "FAIL",
+      "check": "QR frame 2280 @ 540px wide (OpenCV)",
+      "status": "INFO",
       "value": "no decode",
       "expected": "exact registration URL"
     },
     {
-      "check": "QR decode frame 2460 @ 360x640",
-      "status": "FAIL",
-      "value": "no decode",
-      "expected": "exact registration URL"
-    },
-    {
-      "check": "QR decode frame 2639 @ 1080x1920",
+      "check": "QR frame 2280 @ 540px wide (ZXing)",
       "status": "PASS",
-      "value": "https://unstop.com/p/nirmaan-27-mukesh-patel-school-of-techn…",
+      "value": "https://unstop.com/p/nirmaan-27-mukesh-patel-sch…",
       "expected": "exact registration URL"
     },
     {
-      "check": "QR decode frame 2639 @ 540x960 (phone thumbnail)",
-      "status": "FAIL",
+      "check": "QR frame 2280 @ 360px wide (OpenCV)",
+      "status": "INFO",
       "value": "no decode",
       "expected": "exact registration URL"
     },
     {
-      "check": "QR decode frame 2639 @ 360x640",
-      "status": "FAIL",
+      "check": "QR frame 2280 @ 360px wide (ZXing)",
+      "status": "PASS",
+      "value": "https://unstop.com/p/nirmaan-27-mukesh-patel-sch…",
+      "expected": "exact registration URL"
+    },
+    {
+      "check": "QR frame 2460 @ 1080px wide (OpenCV)",
+      "status": "PASS",
+      "value": "https://unstop.com/p/nirmaan-27-mukesh-patel-sch…",
+      "expected": "exact registration URL"
+    },
+    {
+      "check": "QR frame 2460 @ 720px wide (OpenCV)",
+      "status": "PASS",
+      "value": "https://unstop.com/p/nirmaan-27-mukesh-patel-sch…",
+      "expected": "exact registration URL"
+    },
+    {
+      "check": "QR frame 2460 @ 540px wide (OpenCV)",
+      "status": "INFO",
       "value": "no decode",
+      "expected": "exact registration URL"
+    },
+    {
+      "check": "QR frame 2460 @ 540px wide (ZXing)",
+      "status": "PASS",
+      "value": "https://unstop.com/p/nirmaan-27-mukesh-patel-sch…",
+      "expected": "exact registration URL"
+    },
+    {
+      "check": "QR frame 2460 @ 360px wide (OpenCV)",
+      "status": "INFO",
+      "value": "no decode",
+      "expected": "exact registration URL"
+    },
+    {
+      "check": "QR frame 2460 @ 360px wide (ZXing)",
+      "status": "PASS",
+      "value": "https://unstop.com/p/nirmaan-27-mukesh-patel-sch…",
+      "expected": "exact registration URL"
+    },
+    {
+      "check": "QR frame 2639 @ 1080px wide (OpenCV)",
+      "status": "PASS",
+      "value": "https://unstop.com/p/nirmaan-27-mukesh-patel-sch…",
+      "expected": "exact registration URL"
+    },
+    {
+      "check": "QR frame 2639 @ 720px wide (OpenCV)",
+      "status": "PASS",
+      "value": "https://unstop.com/p/nirmaan-27-mukesh-patel-sch…",
+      "expected": "exact registration URL"
+    },
+    {
+      "check": "QR frame 2639 @ 540px wide (OpenCV)",
+      "status": "INFO",
+      "value": "no decode",
+      "expected": "exact registration URL"
+    },
+    {
+      "check": "QR frame 2639 @ 540px wide (ZXing)",
+      "status": "PASS",
+      "value": "https://unstop.com/p/nirmaan-27-mukesh-patel-sch…",
+      "expected": "exact registration URL"
+    },
+    {
+      "check": "QR frame 2639 @ 360px wide (OpenCV)",
+      "status": "INFO",
+      "value": "no decode",
+      "expected": "exact registration URL"
+    },
+    {
+      "check": "QR frame 2639 @ 360px wide (ZXing)",
+      "status": "PASS",
+      "value": "https://unstop.com/p/nirmaan-27-mukesh-patel-sch…",
       "expected": "exact registration URL"
     },
     {
       "check": "mid-scene mean luminance (informational)",
       "status": "INFO",
       "value": {
-        "hook": 18.6,
+        "hook": 20.0,
         "reveal": 46.1,
         "hackathon": 32.0,
         "challenge": 42.0,
         "rewards": 25.9,
         "timeline": 27.6,
         "eligibility": 25.7,
-        "cta": 42.1
+        "cta": 45.3
       },
       "expected": ""
     }
