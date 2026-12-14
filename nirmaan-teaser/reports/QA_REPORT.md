@@ -123,4 +123,4 @@ y 1570. The ribbons and particles may cross the margins; they are background.
   i-FOC's tiny tagline is soft.
 - **"(Documentation Partner)" under Notion is left out.** The brief limits on-screen text to the approved lines. It
   can be added back in `JanuaryAnnouncement.tsx` if the organisers want it.
-- **Rendering used software WebGL** (SwiftShader / ANGLE) in headless Chromium at concurrency 3 on 4 CPUs. A full render takes about 4 minutes.
+- **Rendering used software WebGL** (SwiftShader / ANGLE) in headless Chromium (`npm run render:final`, concurrency 2) on 4 CPUs. A full render takes about 4 minutes.
