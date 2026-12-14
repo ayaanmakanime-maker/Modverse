@@ -215,6 +215,102 @@ if lock_src.exists():
                                              "method": "full-colour official lockup on a white rounded plate; scaled only", "size_px": list(plate.size)}
     print(f"{'nmims_mpstme_plate':18s} {plate.size}")
 
+# ---------------------------------------------------------------------------------------------------------------
+# Sharp ("HD") logo versions. The poster's logos are only 60-180 px wide, so on a 1080 px canvas they look soft.
+# Where an official vector or larger original exists it replaces the poster crop; otherwise the poster cut-out is
+# upscaled and only its edges are tightened. Nothing is redrawn, re-lettered or re-proportioned; colours follow the
+# treatment the poster itself uses on the dark background (white / reversed artwork).
+import subprocess
+
+
+def rasterise_svg(svg_text: str, width: int) -> Image.Image:
+    """SVG -> RGBA via sharp (librsvg), already a project dependency."""
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        sp, pp = Path(td) / "in.svg", Path(td) / "out.png"
+        sp.write_text(svg_text)
+        import re
+        vb_w = float(re.search(r'viewBox="[\d.\s-]+?\s([\d.]+)\s[\d.]+"', svg_text).group(1))
+        density = 72.0 * width / vb_w * 1.25  # rasterise slightly above the target, then Lanczos down
+        js = "require('sharp')(process.argv[1],{density:+process.argv[4]}).resize({width:+process.argv[3]}).png().toFile(process.argv[2]).catch(e=>{console.error(e);process.exit(1)})"
+        subprocess.run(["node", "-e", js, str(sp), str(pp), str(width), f"{density:.2f}"], check=True, cwd=ROOT)
+        return Image.open(pp).convert("RGBA").copy()
+
+
+def trim(img: Image.Image, pad: int = 6) -> Image.Image:
+    a = np.asarray(img)[..., 3]
+    ys, xs = np.nonzero(a > 4)
+    return img.crop((max(0, xs.min() - pad), max(0, ys.min() - pad), min(img.width, xs.max() + pad + 1), min(img.height, ys.max() + pad + 1)))
+
+
+def save_hd(name: str, img: Image.Image, info: dict):
+    img = trim(img)
+    for d in (OUT, PUB):
+        img.save(d / f"{name}.png", optimize=True)
+    report["logos"][name] = {**info, "size_px": list(img.size)}
+    print(f"{name:18s} {img.size}  (sharp)")
+
+
+# Unstop: official SVG (unstop.com CDN). The poster shows it reversed for a dark background: white roundel with dark
+# "un", white "stop". The roundel's "un" is cut out of the circle, so a dark disc behind the circle gives exactly that.
+uns = (ORIG / "unstop_logo_official.svg").read_text()
+uns = uns.replace("fill:#1C4980", "fill:#FFFFFF").replace("<g>", '<g><circle cx="397.6" cy="398" r="384" fill="#0A0A0C"/>', 1)
+save_hd("unstop_hd", rasterise_svg(uns, 1400), {"source": "assets/originals/unstop_logo_official.svg (https://d8it4huxumps7.cloudfront.net/uploads/images/unstop/svg/unstop-logo.svg)",
+                                              "method": "official vector, reversed as on the poster (white roundel + dark 'un', white 'stop')"})
+
+# Notion: official block sticker (the white-outlined cube Notion publishes for dark backgrounds) + the official
+# lockup's wordmark in white, laid out with the lockup's own spacing and vertical alignment.
+K = 2  # render scale vs the lockup's 892x254 viewBox
+lock = rasterise_svg((ORIG / "notion_lockup_official.svg").read_text().replace('fill="#000"', 'fill="#fff"'), 892 * K)
+word = lock.crop((300 * K, 0, lock.width, lock.height))  # cube occupies x < 245 in the viewBox, the wordmark starts at ~315
+cube_h = int(254 * K * 278 / 254 * 1.0)  # sticker drawn so its inner cube matches the lockup cube height
+stick = rasterise_svg((ORIG / "notion_block_sticker_official.svg").read_text(), round(cube_h * 269 / 278))
+gap = 300 * K - 245 * K
+canvas = Image.new("RGBA", (stick.width + gap + word.width, max(stick.height, lock.height)), (0, 0, 0, 0))
+cy = canvas.height // 2
+canvas.alpha_composite(stick, (0, cy - stick.height // 2))
+canvas.alpha_composite(word, (stick.width + gap - (300 * K - 300 * K), cy - lock.height // 2))
+save_hd("notion_hd", canvas, {"source": "assets/originals/notion_lockup_official.svg + notion_block_sticker_official.svg (notion.com/front-static/shared/logos/)",
+                              "method": "official sticker cube + official wordmark set in white for the dark background"})
+
+# SPARC: white version (the poster's treatment) built from the official full-resolution art instead of the 168 px
+# poster crop. Alpha = how far each pixel is from the white page; shapes are exactly the official ones.
+sp_src = Image.open(ORIG / "sparc_logo_official.jpg").convert("RGB")
+sp_up = np.asarray(sp_src.resize((sp_src.width * 2, sp_src.height * 2), Image.LANCZOS)).astype(np.float32)
+sp_a = np.clip(((255.0 - sp_up.min(-1)) - 18.0) / 60.0, 0, 1)
+n, lab, st, _ = cv2.connectedComponentsWithStats((sp_a > 0.3).astype(np.uint8), connectivity=8)
+keep = np.zeros(n, bool)
+keep[1:] = st[1:, cv2.CC_STAT_AREA] >= 40  # drop isolated JPEG specks on the page
+sp_a = np.where(keep[lab] | (sp_a > 0.9), sp_a, 0.0) * (cv2.dilate(keep[lab].astype(np.uint8), np.ones((5, 5), np.uint8)) > 0)
+sp_rgba = np.dstack([np.full(sp_a.shape + (3,), 255, np.float32), sp_a * 255]).round().astype(np.uint8)
+save_hd("sparc_white_hd", Image.fromarray(sp_rgba, "RGBA"), {"source": "assets/originals/sparc_logo_official.jpg",
+                                                              "method": "official art keyed off its white page, shown in white as on the poster"})
+
+
+# No official high-resolution source found (SheBuilds' own site serves a 124 px file, smaller than the poster's;
+# Dr. Rashel and i-FOC have no official site to source from): the poster cut-out is upscaled 3x more (Lanczos,
+# premultiplied) and its alpha edge is tightened with a smoothstep. No shapes are added or redrawn.
+def refine(name: str, factor: int = 3, lo: float = 0.22, hi: float = 0.78, sharpen: float = 0.0):
+    im = np.asarray(Image.open(OUT / f"{name}.png").convert("RGBA")).astype(np.float32) / 255
+    a = im[..., 3:4]
+    pm = np.dstack([im[..., :3] * a, a])
+    H, W = pm.shape[:2]
+    up = cv2.resize(pm, (W * factor, H * factor), interpolation=cv2.INTER_LANCZOS4).clip(0, 1)
+    ua = up[..., 3]
+    rgb = up[..., :3] / np.maximum(ua[..., None], 1e-4)
+    if sharpen > 0:
+        rgb = (rgb + sharpen * (rgb - cv2.GaussianBlur(rgb, (0, 0), factor * 0.9))).clip(0, 1)
+    t = np.clip((ua - lo) / (hi - lo), 0, 1)
+    na = t * t * (3 - 2 * t)
+    out = np.dstack([rgb, na]) * 255
+    save_hd(f"{name}_hd", Image.fromarray(out.round().clip(0, 255).astype(np.uint8), "RGBA"),
+            {"source": f"assets/logos/{name}.png (poster cut-out)", "method": f"{factor}x premultiplied Lanczos + edge tightening (smoothstep {lo}-{hi}); nothing redrawn"})
+
+
+refine("shebuilds", sharpen=0.5)
+refine("drrashel", lo=0.12, hi=0.66)
+refine("ifoc", lo=0.06, hi=0.56)
+
 # fonts (SIL OFL 1.1) from @fontsource
 FONTS = {
     "cinzel": ["cinzel-latin-500-normal", "cinzel-latin-600-normal", "cinzel-latin-700-normal"],

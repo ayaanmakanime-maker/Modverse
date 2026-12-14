@@ -36,12 +36,12 @@ export const LOGOS = {
   nmimsMpstme: { src: "logos/nmims_mpstme_plate.png", w: 1800, h: 328 },
   nmims: { src: "logos/nmims.png", w: 339, h: 128 },
   mpstme: { src: "logos/mpstme.png", w: 636, h: 150 },
-  sparc: { src: "logos/sparc_poster.png", w: 317, h: 206 }, // white variant from the poster, for dark backgrounds
+  sparc: { src: "logos/sparc_white_hd.png", w: 2578, h: 1655 }, // white treatment (as on the poster), built from the official full-res art
   sparcOfficial: { src: "logos/sparc_official.png", w: 1295, h: 837 }, // official navy/red art, shown on a light plate
-  shebuilds: { src: "logos/shebuilds.png", w: 340, h: 211 },
-  unstop: { src: "logos/unstop.png", w: 332, h: 142 },
-  notion: { src: "logos/notion.png", w: 365, h: 136 },
+  shebuilds: { src: "logos/shebuilds_hd.png", w: 994, h: 607 }, // poster cut-out, upscaled + edge-tightened (no larger official file exists)
+  unstop: { src: "logos/unstop_hd.png", w: 1400, h: 557 }, // official vector, reversed as on the poster
+  notion: { src: "logos/notion_hd.png", w: 1832, h: 556 }, // official sticker cube + official wordmark in white
   notionNote: { src: "logos/notion_docpartner.png", w: 394, h: 42 },
-  drrashel: { src: "logos/drrashel.png", w: 483, h: 111 },
-  ifoc: { src: "logos/ifoc.png", w: 372, h: 114 },
+  drrashel: { src: "logos/drrashel_hd.png", w: 1431, h: 315 }, // poster cut-out, upscaled + edge-tightened
+  ifoc: { src: "logos/ifoc_hd.png", w: 1090, h: 335 }, // poster cut-out, upscaled + edge-tightened
 } as const;

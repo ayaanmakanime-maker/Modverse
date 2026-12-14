@@ -90,13 +90,13 @@ export const CallToAction: React.FC = () => {
       {/* partners */}
       <div style={{ position: "absolute", top: 1438, width: 1080, display: "flex", flexDirection: "column", alignItems: "center", gap: 18, ...rise(20, 22) }}>
         <div style={{ fontFamily: FONTS.sans, fontWeight: 600, fontSize: 18, letterSpacing: "0.3em", color: "rgba(248,245,255,0.7)" }}>PARTNERS</div>
-        <div style={{ display: "flex", alignItems: "center", gap: 36 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 26 }}>
           <Logo id="unstop" height={52} at={22} glint={false} />
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
             <Logo id="notion" height={50} at={24} glint={false} />
-            <Logo id="notionNote" height={14} at={26} glint={false} />
+            <div style={{ fontFamily: FONTS.sans, fontWeight: 500, fontSize: 16, letterSpacing: "0.02em", color: "rgba(248,245,255,0.88)", whiteSpace: "nowrap", ...rise(26, 18) }}>(Documentation Partner)</div>
           </div>
-          <Logo id="drrashel" height={46} at={26} glint={false} />
+          <Logo id="drrashel" height={42} at={26} glint={false} />
           <Logo id="ifoc" height={52} at={28} glint={false} />
         </div>
       </div>

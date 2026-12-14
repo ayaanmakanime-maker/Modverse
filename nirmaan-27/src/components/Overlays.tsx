@@ -132,7 +132,7 @@ export const QR: React.FC<{ url: string; size: number }> = ({ url, size }) => {
   );
 };
 
-/** Subtle persistent SPARC mark (poster's white logo) for the middle of the reel. */
+/** Subtle persistent SPARC mark (white treatment of the official logo) for the middle of the reel. */
 export const SparcBadge: React.FC<{ from: number; to: number; x?: number; y?: number; height?: number; opacity?: number }> = ({ from, to, x = 80, y = 200, height = 64, opacity = 0.78 }) => {
   const f = useCurrentFrame();
   const a = env(f, from, from + 24, to - 18, to);

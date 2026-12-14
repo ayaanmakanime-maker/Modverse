@@ -169,6 +169,54 @@
         1800,
         328
       ]
+    },
+    "unstop_hd": {
+      "source": "assets/originals/unstop_logo_official.svg (https://d8it4huxumps7.cloudfront.net/uploads/images/unstop/svg/unstop-logo.svg)",
+      "method": "official vector, reversed as on the poster (white roundel + dark 'un', white 'stop')",
+      "size_px": [
+        1400,
+        557
+      ]
+    },
+    "notion_hd": {
+      "source": "assets/originals/notion_lockup_official.svg + notion_block_sticker_official.svg (notion.com/front-static/shared/logos/)",
+      "method": "official sticker cube + official wordmark set in white for the dark background",
+      "size_px": [
+        1832,
+        556
+      ]
+    },
+    "sparc_white_hd": {
+      "source": "assets/originals/sparc_logo_official.jpg",
+      "method": "official art keyed off its white page, shown in white as on the poster",
+      "size_px": [
+        2578,
+        1655
+      ]
+    },
+    "shebuilds_hd": {
+      "source": "assets/logos/shebuilds.png (poster cut-out)",
+      "method": "3x premultiplied Lanczos + edge tightening (smoothstep 0.22-0.78); nothing redrawn",
+      "size_px": [
+        994,
+        607
+      ]
+    },
+    "drrashel_hd": {
+      "source": "assets/logos/drrashel.png (poster cut-out)",
+      "method": "3x premultiplied Lanczos + edge tightening (smoothstep 0.12-0.66); nothing redrawn",
+      "size_px": [
+        1431,
+        315
+      ]
+    },
+    "ifoc_hd": {
+      "source": "assets/logos/ifoc.png (poster cut-out)",
+      "method": "3x premultiplied Lanczos + edge tightening (smoothstep 0.06-0.56); nothing redrawn",
+      "size_px": [
+        1090,
+        335
+      ]
     }
   }
 }
