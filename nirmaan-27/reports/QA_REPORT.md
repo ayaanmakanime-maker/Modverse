@@ -80,7 +80,8 @@ speech) does not mask the narration.
   - **"(Documentation Partner)"** is now live text.
   - **SheBuilds, Dr. Rashel and i-FOC** have no larger official source, so they are the poster cut-outs upscaled with
     tightened edges. Nothing is redrawn.
-  - I inspected them on full-size stills of the reveal (frame 520), the CTA (frame 2600) and the cover.
+  - I inspected them on full-size stills of the reveal (frame 520), the CTA (frame 2600) and the cover, and again on
+    frames 520, 900 and 2600 decoded from the final MP4.
   - No logo sits over foreground text, and the partner row stays inside the safe zones.
 - **SPARC presence:** large in the reveal and the CTA. A subtle white SPARC mark sits top-left from 9.3 s to 37.9 s.
 - **No people:** there are no humans, faces, avatars, mascots, stock footage or AI imagery. Eligibility uses abstract

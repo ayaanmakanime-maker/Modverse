@@ -2,7 +2,7 @@
   "file": "renders/NIRMAAN_27_FINAL_1080x1920.mp4",
   "url": "https://unstop.com/p/nirmaan-27-mukesh-patel-school-of-technology-management-and-engineering-nmims-mumbai-1844726?lb=L6XnlXkV&utm_medium=Share&utm_source=adityran9600&utm_campaign=Online_coding_challenge",
   "passed": true,
-  "n_checks": 42,
+  "n_checks": 43,
   "n_fail": 0,
   "results": [
     {
@@ -22,6 +22,12 @@
       "status": "PASS",
       "value": "1080x1920",
       "expected": "1080x1920"
+    },
+    {
+      "check": "aspect ratio (Instagram Reels 9:16)",
+      "status": "PASS",
+      "value": "SAR 1:1, DAR 9:16",
+      "expected": "SAR 1:1, DAR 9:16"
     },
     {
       "check": "r_frame_rate",
@@ -128,7 +134,7 @@
     {
       "check": "music-only has the identical picture stream",
       "status": "PASS",
-      "value": "ff5c6352352a",
+      "value": "d42de6bf4e1a",
       "expected": ""
     },
     {
@@ -256,13 +262,13 @@
       "status": "INFO",
       "value": {
         "hook": 20.0,
-        "reveal": 46.1,
-        "hackathon": 32.0,
+        "reveal": 54.2,
+        "hackathon": 32.1,
         "challenge": 42.0,
-        "rewards": 25.9,
-        "timeline": 27.6,
-        "eligibility": 25.7,
-        "cta": 45.3
+        "rewards": 26.0,
+        "timeline": 27.7,
+        "eligibility": 25.8,
+        "cta": 50.2
       },
       "expected": ""
     }
