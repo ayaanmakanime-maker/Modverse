@@ -1,0 +1,157 @@
+{
+  "id": "gurudev_artofliving",
+  "name": "ClipFarm x Gurudev — Art of Living (3 podcast episodes)",
+  "enabled": true,
+  "creator": {
+    "name": "Gurudev Sri Sri Ravi Shankar · Art of Living",
+    "credit": "@gurudev",
+    "credit_line": "Gurudev Sri Sri Ravi Shankar (@gurudev on Instagram and YouTube, @Gurudev on X)"
+  },
+  "rules_url": null,
+  "_rules_note": "Terms from the ClipFarm Gurudev PDF brief and the campaign screenshot you shared on 2026-12-14 (questions: discord.gg/clipfarm). Submissions go through Whop. Only the three episodes you linked (Dropbox); the share links are not stored here.",
+  "submit_url": null,
+  "permission": {
+    "confirmed": true,
+    "checked_on": "2026-12-14",
+    "evidence": "Brief: 'Use ONLY these episodes' (Mayim Bialik's Breakdown, The Human Upgrade #1020, Finding Mastery — The Psychology of Stress); 'Do NOT use any clip from outside these 3 episodes.'"
+  },
+  "creator_eligibility": {
+    "countries": [
+      "worldwide"
+    ],
+    "confirmed": true,
+    "evidence": "The ClipFarm brief names no creator-country restriction (only the 50%+ US/UK/CA/AU audience rule)."
+  },
+  "sources": [
+    {
+      "platform": "library",
+      "path": "/tmp/claude-0/s/317762102182/scratchpad/gurudev/src",
+      "manifest": null,
+      "enabled": true,
+      "note": "The three episodes from the Dropbox links you sent (mayim.mp4, dave.mp4, gervais.mp4)."
+    }
+  ],
+  "approved_sources": {
+    "youtube_handles": [],
+    "kick_channels": [],
+    "instagram_users": [],
+    "tiktok_users": [],
+    "twitch_logins": [],
+    "drive_folders": [],
+    "direct_hosts": []
+  },
+  "publish_platforms": [
+    "instagram",
+    "youtube",
+    "x"
+  ],
+  "platforms_disabled": {},
+  "payout": {
+    "rate_per_1k_usd": 1.25,
+    "min_payout_usd": 1.25,
+    "min_payout_youtube_usd": 2.5,
+    "max_payout_usd": 250,
+    "min_views": 1000
+  },
+  "audience": {
+    "eligible_countries": [
+      "US",
+      "GB",
+      "CA",
+      "AU"
+    ],
+    "min_share": 0.4,
+    "target_share": 0.5,
+    "worldwide": false,
+    "_note": "Brief: '40%+ of views from US · UK · Canada · Australia'."
+  },
+  "retention_days": 30,
+  "caption": {
+    "required_text": "Gurudev Sri Sri Gurudev Sri Sri Ravi Shankar",
+    "_required_text_note": "From the campaign screenshot: 'Use caption \"Gurudev Sri Sri Gurudev Sri Sri Ravi Shankar\". The text goes in the caption, not a comment.'",
+    "required_hashtags": [
+      "#artofliving",
+      "#Gurudev",
+      "#SriSri"
+    ],
+    "host_hashtags": {
+      "mayim": "#mayimbialik",
+      "dave": "#daveasprey",
+      "gervais": "#michaelgervais"
+    },
+    "credit": "@gurudev",
+    "credit_by_platform": {
+      "instagram": "@gurudev",
+      "youtube": "@gurudev",
+      "x": "@Gurudev"
+    },
+    "names_by_platform": {
+      "instagram": [
+        "Gurudev",
+        "Sri Sri"
+      ],
+      "youtube": [
+        "Gurudev",
+        "Sri Sri"
+      ],
+      "x": [
+        "Sri Sri"
+      ]
+    },
+    "banned": [
+      "http://",
+      "https://",
+      "www.",
+      "cure",
+      "heals you",
+      "fixes anxiety"
+    ]
+  },
+  "watermark": null,
+  "logos_allowed": false,
+  "edit": {
+    "no_face_layout": "center",
+    "screen_layout": "full",
+    "hide_cam_overlay": false,
+    "face_panel": false
+  },
+  "highlights": {
+    "min_face_presence": 0.0
+  },
+  "duration": {
+    "min": 15,
+    "max": 60
+  },
+  "budget": {
+    "total_usd": null,
+    "remaining_usd": null,
+    "as_of": "2026-12-14"
+  },
+  "expires": null,
+  "submit_within_minutes": null,
+  "audio": {
+    "music_enabled": true,
+    "sfx_enabled": false
+  },
+  "_audio_note": "You asked (2026-12-14) for motivational music that appeals globally. Calm CC0 piano tracks (assets/music/calm/), human-made, kept about 13 dB under his voice and ducked further while he speaks: the brief bans loud hype edits and meme sounds.",
+  "account_requirements": [
+    "a podcast-style, interview or advice-niche page (brief: 'Podcast style relevant, interview style, advice niche pages')",
+    "Instagram Reels, YouTube Shorts and X",
+    "likes visible; at least 0.50% engagement",
+    "40%+ of views from US, UK, Canada, Australia; submit account/video demographics",
+    "post stays up at least 30 days",
+    "never the TJR Vault, The Cut, Dune/gaming or Lauren pages; never comment on or DM Gurudev or Art of Living pages"
+  ],
+  "content_rules": [
+    "ONLY the three linked episodes",
+    "Gurudev on screen at least 50% of the clip",
+    "one idea per clip; makes sense on its own; clean start and clean end; ~15-45 s",
+    "keep his meaning and context; nothing negative about Gurudev or Art of Living; no awkward moments",
+    "no ad reads, sponsor parts, other brands/products or competitors",
+    "calm and respectful: no loud hype edits, fast cuts or meme sounds; b-roll optional (max 1 per 7 s, must match his words)",
+    "caption: own words, short, calm, not ad-like; his name (X: Sri Sri / Gurudev Sri Sri Ravi Shankar); tag @gurudev; #artofliving #Gurudev #SriSri + the episode's host hashtag; the exact line 'Gurudev Sri Sri Gurudev Sri Sri Ravi Shankar'",
+    "no health claims (no 'this fixes anxiety', 'this heals you')",
+    "one person = one edit; no spam reposts; no paid boosting, bots or fake views"
+  ],
+  "_expires_note": "Wave 2 runs Dec 11 to Dec 31. Dune: Part Three is in cinemas Dec 18 (Dec 16 in some countries)."
+}

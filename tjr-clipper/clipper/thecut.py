@@ -335,7 +335,7 @@ def render(source: Path, cand: dict, words: list[dict], out_mp4: Path, cover: Pa
             cards.append((at, c.get("for", 2.6), c["text"]))
     shown = write_ass(words, ass, dur, cand.get("hook", ""), y_for_time, set(cand.get("emphasis", [])),
                       context=cand.get("context", ""), cards=cards,
-                      hook_seconds=cand.get("hook_seconds", HOOK_SECONDS))
+                      hook_seconds=cand.get("hook_seconds", HOOK_SECONDS), label=cand.get("label"))
     fonts = TOOL_DIR / "assets"
     vgraph = f"[0:v]ass='{_esc(ass)}':fontsdir='{_esc(fonts)}',format=yuv420p[v]"
     agraph = f"[1:a]{_loudnorm_filter(inter, -14)},aresample=48000[a]"

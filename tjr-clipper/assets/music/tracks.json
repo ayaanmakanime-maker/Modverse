@@ -225,6 +225,45 @@
    "start": 0.0,
    "duration": 96.0,
    "fits": "slow and ominous: a storm closing in"
+  },
+  {
+   "file": "vaporware-calm-piano.m4a",
+   "mood": "calm",
+   "title": "Vaporware (Calm Piano 1)",
+   "author": "cynicmusic (The Cynic Project)",
+   "license": "CC0 1.0 (public domain dedication)",
+   "source": "https://opengameart.org/content/calm-piano-1-vaporware",
+   "download": "https://opengameart.org/sites/default/files/003_Vaporware_2.mp3",
+   "sha256": "1697fa1b7ed6f3fe1eca4daa4f9d1a2eb3db8fe40a0f3c283529ab47e57b5b38",
+   "start": 0.0,
+   "duration": 165.0,
+   "note": "Human-made (OpenGameArt page names the composer and tools); calm, uplifting piano for wisdom/podcast clips."
+  },
+  {
+   "file": "lifewave-2k.m4a",
+   "mood": "calm",
+   "title": "Lifewave 2k (Calm Ambient 3)",
+   "author": "cynicmusic (The Cynic Project)",
+   "license": "CC0 1.0 (public domain dedication)",
+   "source": "https://opengameart.org/content/calm-ambient-3-lifewave-2k",
+   "download": "https://opengameart.org/sites/default/files/006_lifeWave2k_0.mp3",
+   "sha256": "f6a796483aee743d72fd9abd44002694246bb3a7977239abbace2a56a0d344ce",
+   "start": 0.0,
+   "duration": 187.3,
+   "note": "Human-made (OpenGameArt page names the composer and tools); calm, uplifting piano for wisdom/podcast clips."
+  },
+  {
+   "file": "elevate-soft-piano.m4a",
+   "mood": "calm",
+   "title": "Elevate (soft piano version)",
+   "author": "Fupi",
+   "license": "CC0 1.0 (public domain dedication)",
+   "source": "https://opengameart.org/content/elevate-instrument-tracks",
+   "download": "https://opengameart.org/sites/default/files/elevatesoftpiano_1.ogg",
+   "sha256": "994c8d5315b3d888c155716233b1c3087244d7c5764e5a4ebdbe0e519949f2f1",
+   "start": 0.0,
+   "duration": 158.6,
+   "note": "Human-made (OpenGameArt page names the composer and tools); calm, uplifting piano for wisdom/podcast clips."
   }
  ]
 }
