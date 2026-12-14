@@ -318,6 +318,14 @@ def render(source: Path, cand: dict, words: list[dict], out_mp4: Path, cover: Pa
     for k, v in (cand.get("segment_layouts") or {}).items():
         a, b = int(starts[int(k)]), int(starts[int(k) + 1])
         lay[a:min(b, n)] = [v] * (min(b, n) - a)
+    # per-shot override in source seconds, e.g. [[695.82, 701.66, "fit"], [687.0, 695.82, "x0.58"]]:
+    # "x0.58" = a fixed 9:16 crop centred at 58% of the frame width (a guest the face tracker misses)
+    for s0, e0, v in cand.get("layout_spans", []):
+        for k, (ss, ee) in enumerate(cand["segments"]):
+            lo, hi = max(s0, ss), min(e0, ee)
+            if hi > lo:
+                a, b = int(starts[k] + (lo - ss) * fnum), int(starts[k] + (hi - ss) * fnum)
+                lay[a:min(b, n)] = [v] * (max(0, min(b, n) - a))
 
     fb = fplan["face_bottom_p90"]
     y_track = int(min(SAFE["bottom"] - 50, max(1220, (fb or 1150) + 110)))
@@ -360,6 +368,11 @@ def render(source: Path, cand: dict, words: list[dict], out_mp4: Path, cover: Pa
                 out = reframe.compose(frame, ins, OW, OH)
             elif lay[i] == "full":
                 out = _full_frame(frame)
+            elif lay[i].startswith("x"):
+                Hh, Ww = frame.shape[:2]
+                cw = Hh * OW / OH
+                x0 = float(np.clip(float(lay[i][1:]) * Ww - cw / 2, 0, Ww - cw))
+                out = reframe.compose(frame, ("center", (x0, 0.0, cw, float(Hh))), OW, OH)
             elif lay[i] == "wide":
                 Hh, Ww = frame.shape[:2]
                 cw = Hh * OW / OH
@@ -382,7 +395,8 @@ def render(source: Path, cand: dict, words: list[dict], out_mp4: Path, cover: Pa
         proc.wait()
     if proc.returncode != 0:
         raise RuntimeError("encode failed: " + err[-800:])
-    return {"frames": i, "duration_s": round(dur, 2), "layouts": {k: lay.count(k) for k in ("track", "wide", "fit", "full")},
+    return {"frames": i, "duration_s": round(dur, 2), "layouts": {**{k: lay.count(k) for k in ("track", "wide", "fit", "full")},
+                                                     "fixed": sum(x.startswith("x") for x in lay)},
             "subtitle_phrases": shown, "cover_frame": max(sharp)[1] if sharp else 0}
 
 

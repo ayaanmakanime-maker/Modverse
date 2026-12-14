@@ -83,6 +83,243 @@
    ],
    "music": "calm/lifewave-2k.m4a",
    "host": "gervais"
+  },
+  {
+   "id": "m01_mental_hygiene",
+   "episode": "mayim",
+   "source": "/tmp/claude-0/s/317762102182/scratchpad/gurudev/src/mayim.mp4",
+   "words": "campaigns/gurudev/transcripts/mayim_words.json",
+   "context": "MAYIM BIALIK'S BREAKDOWN",
+   "host": "mayim",
+   "hook": "Your Mind Needs Daily Hygiene Too",
+   "segments": [
+    [
+     1192.75,
+     1218.5
+    ],
+    [
+     1225.0,
+     1243.3
+    ]
+   ],
+   "keep": [
+    1211.45,
+    1240.25
+   ],
+   "drop": [],
+   "emphasis": [
+    "vibrations",
+    "lonely.",
+    "hygiene."
+   ],
+   "music": "calm/lifewave-2k.m4a"
+  },
+  {
+   "id": "m02_ten_percent_physical",
+   "episode": "mayim",
+   "source": "/tmp/claude-0/s/317762102182/scratchpad/gurudev/src/mayim.mp4",
+   "words": "campaigns/gurudev/transcripts/mayim_words.json",
+   "context": "MAYIM BIALIK'S BREAKDOWN",
+   "host": "mayim",
+   "hook": "Only One Tenth of Reality Is Physical?",
+   "segments": [
+    [
+     687.15,
+     713.6
+    ],
+    [
+     723.75,
+     732.4
+    ]
+   ],
+   "keep": [
+    687.22
+   ],
+   "drop": [
+    704.44,
+    704.52,
+    705.72
+   ],
+   "emphasis": [
+    "division",
+    "tenth",
+    "matter."
+   ],
+   "music": "calm/vaporware-calm-piano.m4a",
+   "layout_spans": [
+    [
+     686.0,
+     695.82,
+     "x0.58"
+    ],
+    [
+     695.82,
+     701.66,
+     "full"
+    ],
+    [
+     701.66,
+     712.21,
+     "x0.73"
+    ],
+    [
+     712.21,
+     733.0,
+     "x0.58"
+    ]
+   ],
+   "_layout_note": "Medium shots with Gurudev right of centre (the face tracker locked onto the orchids), a wide shot, then a split screen with Gurudev on the right."
+  },
+  {
+   "id": "m03_intuition",
+   "episode": "mayim",
+   "source": "/tmp/claude-0/s/317762102182/scratchpad/gurudev/src/mayim.mp4",
+   "words": "campaigns/gurudev/transcripts/mayim_words.json",
+   "context": "MAYIM BIALIK'S BREAKDOWN",
+   "host": "mayim",
+   "hook": "Why Your Intuition Stays Quiet",
+   "segments": [
+    [
+     1766.2,
+     1770.45
+    ],
+    [
+     1797.6,
+     1834.35
+    ]
+   ],
+   "keep": [
+    1797.69,
+    1803.53,
+    1827.53
+   ],
+   "drop": [
+    1830.33
+   ],
+   "emphasis": [
+    "nurture",
+    "cluttered",
+    "shy"
+   ],
+   "music": "calm/elevate-soft-piano.m4a"
+  },
+  {
+   "id": "d01_curiosity_vs_fear",
+   "episode": "dave",
+   "source": "/tmp/claude-0/s/317762102182/scratchpad/gurudev/src/dave.mp4",
+   "words": "campaigns/gurudev/transcripts/dave_words.json",
+   "context": "THE HUMAN UPGRADE PODCAST",
+   "host": "dave",
+   "hook": "The Antidote to Fear of the Unknown",
+   "segments": [
+    [
+     1541.7,
+     1546.3
+    ],
+    [
+     1569.35,
+     1578.35
+    ],
+    [
+     1592.5,
+     1596.35
+    ]
+   ],
+   "keep": [
+    1572.37,
+    1592.63,
+    1594.83
+   ],
+   "drop": [],
+   "emphasis": [
+    "curiosity",
+    "unknown.",
+    "fear"
+   ],
+   "music": "calm/elevate-soft-piano.m4a"
+  },
+  {
+   "id": "d02_head_is_a_computer",
+   "episode": "dave",
+   "source": "/tmp/claude-0/s/317762102182/scratchpad/gurudev/src/dave.mp4",
+   "words": "campaigns/gurudev/transcripts/dave_words.json",
+   "context": "THE HUMAN UPGRADE PODCAST",
+   "host": "dave",
+   "hook": "You Don't Need a Chip in Your Head",
+   "segments": [
+    [
+     1251.05,
+     1254.4
+    ],
+    [
+     1256.5,
+     1277.6
+    ]
+   ],
+   "keep": [
+    1251.13,
+    1264.51,
+    1270.55
+   ],
+   "drop": [
+    1256.27
+   ],
+   "emphasis": [
+    "computer.",
+    "delete",
+    "password"
+   ],
+   "music": "calm/lifewave-2k.m4a",
+   "layout_spans": [
+    [
+     1247.0,
+     1251.5,
+     "full"
+    ]
+   ]
+  },
+  {
+   "id": "d03_bored_or_in_love",
+   "episode": "dave",
+   "source": "/tmp/claude-0/s/317762102182/scratchpad/gurudev/src/dave.mp4",
+   "words": "campaigns/gurudev/transcripts/dave_words.json",
+   "context": "THE HUMAN UPGRADE PODCAST",
+   "host": "dave",
+   "hook": "Bored\u2026 or in Love?",
+   "segments": [
+    [
+     1776.1,
+     1778.55
+    ],
+    [
+     1780.8,
+     1786.75
+    ],
+    [
+     1788.3,
+     1804.5
+    ]
+   ],
+   "keep": [
+    1798.86,
+    1803.4
+   ],
+   "drop": [
+    1784.28
+   ],
+   "emphasis": [
+    "repetition,",
+    "love",
+    "latter"
+   ],
+   "music": "calm/vaporware-calm-piano.m4a",
+   "layout_spans": [
+    [
+     1774.0,
+     1781.0,
+     "full"
+    ]
+   ]
   }
  ]
 }
