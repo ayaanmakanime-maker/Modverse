@@ -1,8 +1,15 @@
 /**
- * Timing (frames at 60 fps). Scene windows and the audio/visual sync cues live in timeline.json, which the audio
- * generator (scripts/generate-audio.py) reads too, so picture and sound can never drift apart.
- * Every other animation time is in T below, in absolute frames.
+ * Timing at 60 fps. Two clocks:
+ *  - real frames: what the viewer sees and hears. Scene windows and the audio/visual sync cues in timeline.json are
+ *    real frames, and the audio generator (scripts/generate-audio.py) reads the same file, so picture and sound
+ *    stay locked.
+ *  - story frames: the animation's design clock. Every animation time in T below is a story frame. timeline.json's
+ *    storyMap maps real -> story piecewise-linearly: a slow dark opening (the first 1.6 s plays about 5x slower),
+ *    each scene stretched about 1.5x so every element has time to arrive, and the 0.5 s impact kept at 1:1 so it
+ *    still lands hard.
+ * Components read the story clock with useStoryFrame(); film grain keeps the real frame.
  */
+import { useCurrentFrame } from "remotion";
 import tl from "./timeline.json";
 
 export const FPS = tl.fps;
@@ -14,9 +21,28 @@ export const SCENES = Object.fromEntries(tl.scenes.map((s) => [s.id, { ...s, dur
   SceneId,
   { id: SceneId; name: string; from: number; to: number; dur: number }
 >;
+/** Sync cues, in real frames. */
 export const CUE = tl.cues;
 
-/** Animation timings (absolute frames). */
+const MAP = tl.storyMap as [number, number][];
+function pw(x: number, from: 0 | 1, to: 0 | 1) {
+  if (x <= MAP[0][from]) return MAP[0][to] + (x - MAP[0][from]);
+  for (let i = 1; i < MAP.length; i++) {
+    const a = MAP[i - 1], b = MAP[i];
+    if (x <= b[from]) return a[to] + ((x - a[from]) / (b[from] - a[from])) * (b[to] - a[to]);
+  }
+  const l = MAP[MAP.length - 1];
+  return l[to] + (x - l[from]);
+}
+/** real frame -> story frame (fractional) */
+export const toStory = (real: number) => pw(real, 0, 1);
+/** story frame -> real frame (fractional) */
+export const toReal = (story: number) => pw(story, 1, 0);
+/** The story clock: use this instead of useCurrentFrame() for every animation. */
+export const useStoryFrame = () => toStory(useCurrentFrame());
+const S = (realCue: number) => Math.round(toStory(realCue));
+
+/** Animation timings (story frames). */
 export const T = {
   // Scene 1: something is coming
   line1: 22, // "SOMETHING BIG" emerges
@@ -29,10 +55,10 @@ export const T = {
   presentsOut: 212,
   shardsIn: 150,
   converge: 214, // ribbons and fragments rush to the centre
-  dark: CUE.silence, // near-silence and near-darkness
+  dark: S(CUE.silence), // near-silence and near-darkness
   // Scene 3: the reveal
-  impact: CUE.impact,
-  sweep: CUE.shimmer, // light sweep across the title, with the metallic shimmer
+  impact: S(CUE.impact),
+  sweep: S(CUE.shimmer), // light sweep across the title, with the metallic shimmer
   tick: 258, // ’27
   nameEn: 292, // NIRMAAN ’27
   tagline: 312, // BUILD BEYOND BOUNDARIES
@@ -44,6 +70,6 @@ export const T = {
   logosTop: 398,
   logosCollab: 408,
   partners: 418,
-  allIn: 444, // everything fully visible (7.4 s)
-  echo: CUE.echo, // final glint with the echo
+  allIn: 444, // everything fully visible (real 12.3 s)
+  echo: S(CUE.echo), // final glint with the echo
 } as const;

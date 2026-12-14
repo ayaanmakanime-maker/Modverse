@@ -1,18 +1,17 @@
 /**
- * Scene 2 (2.00-4.00 s): the build-up. The source opens into two ribbons that spiral around each other and tighten
+ * Scene 2 (4.50-7.50 s): the build-up. The source opens into two ribbons that spiral around each other and tighten
  * towards the centre while metallic fragments glint through them (3D, World.tsx). SPARC PRESENTS, small and refined:
- * SPARC is the organiser, not the attraction. At 3.8 s light and sound drop to near-nothing.
+ * SPARC is the organiser, not the attraction. At 7.2 s light and sound drop to near-nothing.
  */
 import React from "react";
-import { useCurrentFrame } from "remotion";
 import { ease } from "../animations/easing";
 import { env, inv, lerp } from "../animations/interp";
 import { TEXT } from "../config/brand";
 import { COLORS, CX, FONTS } from "../config/theme";
-import { T } from "../config/timeline";
+import { T, useStoryFrame } from "../config/timeline";
 
 export const BuildUp: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useStoryFrame();
   if (f < T.ribbonsIn || f >= T.impact) return null;
   const p = ease.out(inv(T.presents, T.presents + 40, f));
   const q = ease.in(inv(T.presentsOut, T.presentsOut + 14, f));

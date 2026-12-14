@@ -40,16 +40,22 @@ under the same licence.
 
 | Element | Source | Licence |
 |---|---|---|
-| Whole soundscape | `scripts/generate-audio.py` + `scripts/audio/sfx.py` | Original work made for this teaser |
+| Whole score (music + sound design) | `scripts/generate-audio.py` + `scripts/audio/sfx.py` | Original work made for this teaser |
 
-Everything in it is synthesised from oscillators and noise in numpy/scipy:
+The score is an original, mysterious cinematic piece in D minor. Every element is synthesised from oscillators and
+noise in numpy/scipy:
 
-- rumble, electrical texture, pulse, whoosh and riser
-- the bass impact, metallic shimmer and Cmaj9 resolve pad
-- the ping-pong echo
+- the low drone and the dark string ensemble (detuned saws through a moving filter)
+- the celesta / music-box motif (D A F E | D A B♭ A), written for this teaser
+- the clock tick, heartbeat, whoosh and tremolo riser
+- the impact with its low D "braam", and the metallic shimmer
+- the title theme on a soft piano-like tone, the B♭maj9 → Dsus2 ending with its arpeggio, and the ping-pong echo
 
-There are no samples, loops, commercial music or voices. Mastering was done with FFmpeg (EBU R128 loudnorm plus a
-true-peak limiter).
+There are no samples, loops, commercial music or voices. Mastering was done with FFmpeg: a static gain to
+−14 LUFS (EBU R128) plus a true-peak limiter.
+
+If you want to use a specific commercial track instead, add it in Instagram's own audio picker, which licenses
+it for the platform. Do not burn it into this file.
 
 ## Software
 

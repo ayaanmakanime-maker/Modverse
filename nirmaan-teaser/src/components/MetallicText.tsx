@@ -4,10 +4,10 @@
  * (Chromium + HarfBuzz), so Devanagari conjuncts and the reph in निर्माण are always correct.
  */
 import React from "react";
-import { useCurrentFrame } from "remotion";
 import { ease } from "../animations/easing";
 import { clamp, inv } from "../animations/interp";
 import { COLORS } from "../config/theme";
+import { useStoryFrame } from "../config/timeline";
 
 type Props = {
   text: string;
@@ -29,7 +29,7 @@ type Props = {
 export const MetallicText: React.FC<Props> = ({
   text, font, size, weight = 400, sweepAt = 0, sweepDur = 70, every, depth = Math.max(3, size / 26), tracking = "0", lineHeight = 1.25, glow = 0.55, tone = "gold", style,
 }) => {
-  const f = useCurrentFrame();
+  const f = useStoryFrame();
   const local = every ? ((f - sweepAt) % every + every) % every : f - sweepAt;
   const s = ease.inOut(inv(0, sweepDur, local)); // sweep position 0..1
   const sweepOn = local >= 0 && local <= sweepDur;

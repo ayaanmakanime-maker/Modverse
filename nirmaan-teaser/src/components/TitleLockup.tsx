@@ -4,12 +4,12 @@
  * radial reveal mask, a bloom halo, a specular sweep (masked to the letterforms) and a slow push.
  */
 import React from "react";
-import { Img, staticFile, useCurrentFrame } from "remotion";
+import { Img, staticFile } from "remotion";
 import { ease } from "../animations/easing";
 import { clamp, env, inv, lerp, tween } from "../animations/interp";
 import { LAYOUT, TEXT, TITLE_ART } from "../config/brand";
 import { COLORS, CX, FONTS, SAFE } from "../config/theme";
-import { T } from "../config/timeline";
+import { T, useStoryFrame } from "../config/timeline";
 import { MetallicText } from "./MetallicText";
 
 const mask = (src: string): React.CSSProperties => ({
@@ -22,7 +22,7 @@ export function titleTop(f: number) {
 }
 
 export const TitleLockup: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useStoryFrame();
   if (f < T.impact) return null;
   const W = LAYOUT.title.width;
   const H = (TITLE_ART.h / TITLE_ART.w) * W;

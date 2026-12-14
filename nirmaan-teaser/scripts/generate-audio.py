@@ -1,16 +1,26 @@
 #!/usr/bin/env python3
 """
-Original cinematic electronic soundscape for the NIRMAAN '27 teaser (no narration, no samples, no licensed music):
-every sound is synthesised here from noise and oscillators (scripts/audio/sfx.py), so it is original and licence-free.
+Original mysterious cinematic score for the NIRMAAN '27 teaser (16 s). No narration, no samples, no licensed music:
+every note and sound is synthesised here from oscillators and noise (scripts/audio/sfx.py), so the music is
+original and licence-free.
 
-The cue times come from src/config/timeline.json, the same file the animation reads, so picture and sound stay locked:
-  0.0 s  deep atmospheric rumble              2.5 s  accelerating riser (ends hard at 3.8 s)
-  0.5 s  mysterious electrical texture        3.8 s  near-silence (the breath before the reveal)
-  1.5 s  low cinematic pulse                  4.0 s  bass impact (sample-exact at 192000) + golden light
-  2.0 s  transition whoosh                    4.2 s  metallic shimmer with the light sweep on the title
-  6.5 s  tonal resolve (warm Cmaj9)           9.5 s  mysterious echo (ping-pong delay)
+The music is in D minor. Cue times come from src/config/timeline.json, the file the animation reads, so picture and
+sound stay locked. Times below are real seconds.
 
-Master: two-pass EBU R128 loudnorm to -14 LUFS integrated + true-peak limiter at -1.5 dBTP (target <= -1 dBTP).
+   0.0 s   low D drone + dark strings (Dm add9 -> Bbmaj7#11 -> Gm add9 -> A7b9), slow filter opening, clock tick
+   1.67 s  the celesta motif D A F E | D A Bb A, entering with "SOMETHING BIG"
+   3.6 s   heartbeat, accelerating with the tension
+   4.5 s   whoosh as the ribbons open; the motif turns into an accelerating ostinato
+   5.5 s   string tremolo + riser, cut hard at 7.2 s
+   7.2 s   near-silence (the breath before the reveal)
+   7.5 s   the impact: sub drop + boom + a low D "braam" (sample-exact at 360000) + golden light
+   7.7 s   metallic shimmer with the light sweep on the title
+   9.0 s   the motif again, low and slow, under NIRMAAN '27
+  11.0 s   resolve: Bbmaj9 -> open Dsus2 (unresolved, mysterious), glittering arpeggio with JANUARY
+  15.28 s  final echo of the motif (ping-pong delay), ringing out at 16.000 s
+
+Master: static gain to -14 LUFS integrated (EBU R128) + true-peak limiter at -1.5 dBTP (target <= -1 dBTP),
+keeping the score's dynamics: a crescendo from the opening into the silence, then the impact as the loudest moment.
 Outputs: assets/audio/teaser_mix.wav (+ public/audio copy), assets/audio/stems/*.wav, reports/audio_qc.json
 
 Run: .venv/bin/python scripts/generate-audio.py
@@ -31,11 +41,11 @@ from scipy import signal
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts/audio"))
 import sfx  # noqa: E402
-from sfx import SR, add_verb, butter, env, impact, norm, pan, pink, riser, shimmer, stereo, whoosh  # noqa: E402
+from sfx import SR, add_verb, butter, impact, pan, pink, riser, shimmer, stereo, whoosh  # noqa: E402
 
 TL = json.loads((ROOT / "src/config/timeline.json").read_text())
 FPS = TL["fps"]
-TOTAL = TL["durationInFrames"] / FPS  # 10.000 s
+TOTAL = TL["durationInFrames"] / FPS  # 16.000 s
 N = int(round(TOTAL * SR))
 CUE = {k: v / FPS for k, v in TL["cues"].items()}  # seconds
 AUD = ROOT / "assets/audio"
@@ -46,6 +56,14 @@ for d in (AUD, STEMS, REP, ROOT / "public/audio", ROOT / ".cache"):
 MASTER = {"lufs": -14.0, "tp": -1.0}
 t = np.arange(N) / SR
 rng = np.random.default_rng(2027)
+
+# note frequencies (A4 = 440)
+NOTE = {n: 440.0 * 2 ** ((i - 57) / 12) for i, n in enumerate(
+    f"{p}{o}" for o in range(0, 8) for p in ("C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"))}
+
+
+def hz(*names: str) -> list[float]:
+    return [NOTE[n] for n in names]
 
 
 def at(buf: np.ndarray, x: np.ndarray, start_s: float, gain_db: float = 0.0):
@@ -62,173 +80,258 @@ def ramp(a: float, b: float, e: float = 1.0) -> np.ndarray:
     return np.clip((t - a) / max(b - a, 1e-6), 0, 1) ** e
 
 
-def fade_out_at(x: np.ndarray, t0: float, dur: float) -> np.ndarray:
-    g = 1 - np.clip((t - t0) / dur, 0, 1)
+def window(a: float, b: float, xf: float) -> np.ndarray:
+    """1 between a and b with raised-cosine crossfades of xf seconds centred on each edge."""
+    up = np.clip((t - (a - xf / 2)) / xf, 0, 1)
+    dn = np.clip(((b + xf / 2) - t) / xf, 0, 1)
+    return (0.5 - 0.5 * np.cos(np.pi * up)) * (0.5 - 0.5 * np.cos(np.pi * dn))
+
+
+def silence_gate(x: np.ndarray, residual_db: float = -60.0) -> np.ndarray:
+    """The breath before the reveal: everything that belongs to the build-up stops at the silence cue (25 ms fade)."""
+    g = 1 - np.clip((t - CUE["silence"]) / 0.025, 0, 1)
+    g = np.maximum(g, (10 ** (residual_db / 20)) * ((t >= CUE["silence"]) & (t < CUE["impact"])))
+    g[t >= CUE["impact"]] = 0
     return x * g[:, None]
 
 
-def silence_gate(x: np.ndarray, residual_db: float = -38.0) -> np.ndarray:
-    """The breath before the reveal: everything that belongs to the build-up stops at 3.8 s (25 ms fade)."""
-    return fade_out_at(x, CUE["silence"], 0.025) + x * (10 ** (residual_db / 20)) * ((t >= CUE["silence"]) & (t < CUE["impact"]))[:, None]
+def end_tail(x: np.ndarray, dur: float = 0.6) -> np.ndarray:
+    g = np.ones(N)
+    m = t > TOTAL - dur
+    g[m] = np.linspace(1, 0, m.sum()) ** 1.5  # ring out exactly at the last frame
+    return x * g[:, None]
+
+
+def unit(x: np.ndarray) -> np.ndarray:
+    return x / (np.abs(x).max() + 1e-9)
+
+
+# ---------------------------------------------------------------------------------------------------- instruments
+def strings(chords: list[tuple[float, float, list[float]]], xf: float, cutoff: np.ndarray, vib: float = 0.004) -> np.ndarray:
+    """Bowed string ensemble: three detuned saws per note, slow vibrato, a soft time-varying low-pass."""
+    y = np.zeros(N)
+    vibr = 1 + vib * np.sin(2 * np.pi * 5.1 * t) * ramp(0, 1.5)
+    for a, b, notes in chords:
+        w = window(a, b, xf)
+        seg = np.zeros(N)
+        for i, f in enumerate(notes):
+            for d in (-0.0045, 0.0, 0.0045):
+                ph = 2 * np.pi * np.cumsum(f * (1 + d) * vibr) / SR + 1.7 * i + 13 * d
+                seg += signal.sawtooth(ph) * (1.25 if i == 0 else 1.0)
+        y += seg * w
+    y = sfx.lowpass_sweep(y, cutoff, 0.5)
+    y = butter(y, "highpass", 45)
+    return unit(y)
+
+
+def bell(f: float, dur: float = 2.6, bright: float = 1.0) -> np.ndarray:
+    """Celesta / music-box tone: struck sine with a quick inharmonic partial and a soft metallic tick."""
+    n = int(dur * SR)
+    tt = np.arange(n) / SR
+    y = np.sin(2 * np.pi * f * tt) * np.exp(-tt / 0.9)
+    y += 0.35 * bright * np.sin(2 * np.pi * f * 2.0 * tt) * np.exp(-tt / 0.35)
+    y += 0.18 * bright * np.sin(2 * np.pi * f * 4.07 * tt) * np.exp(-tt / 0.08)
+    y += 0.08 * bright * np.sin(2 * np.pi * f * 6.93 * tt) * np.exp(-tt / 0.03)
+    return y * np.minimum(1, tt / 0.002)
+
+
+def soft_piano(f: float, dur: float = 3.0) -> np.ndarray:
+    """A low, soft felt-piano-like tone for the motif's second statement."""
+    n = int(dur * SR)
+    tt = np.arange(n) / SR
+    y = sum((0.6 ** k) * np.sin(2 * np.pi * f * (k + 1) * (1 + 0.0004 * k * k) * tt) * np.exp(-tt / (1.4 / (k + 1)))
+            for k in range(6))
+    return butter(y * np.minimum(1, tt / 0.006), "lowpass", 2400)
 
 
 # ---------------------------------------------------------------------------------------------------- layers
-def rumble() -> np.ndarray:
-    """Deep atmospheric rumble: drifting sub partials + brown noise below 140 Hz, swelling with the build-up."""
-    sub = 0.55 * np.sin(2 * np.pi * 36.7 * t + 0.4 * np.sin(2 * np.pi * 0.11 * t)) + 0.35 * np.sin(2 * np.pi * 55.0 * t + 1.1)
+def drone() -> np.ndarray:
+    """Low D drone (D1 + A1, slowly beating) + brown-noise rumble + high air, audible from the first frame."""
+    sub = 0.6 * np.sin(2 * np.pi * NOTE["D1"] * t + 0.4 * np.sin(2 * np.pi * 0.09 * t))
+    sub += 0.35 * np.sin(2 * np.pi * NOTE["A1"] * 1.002 * t + 1.1) + 0.25 * np.sin(2 * np.pi * NOTE["D2"] * 0.998 * t)
     br = np.cumsum(rng.standard_normal(N))
-    br = butter(br - butter(br, "lowpass", 2), "bandpass", [24, 140], 2)
-    br /= np.abs(br).max() + 1e-9
-    y = sub + 0.8 * br
-    lvl = 0.45 + 0.55 * ramp(0, CUE["silence"], 1.4)
-    y *= lvl * np.minimum(1, t / 0.12)  # audible from the first frame, no click
-    air = butter(pink(N, rng), "bandpass", [2500, 9000]) * 0.05 * (0.5 + 0.5 * ramp(0, 3.8))
-    return silence_gate(stereo(y, 0.4) + stereo(air, 0.8))
+    br = butter(br - butter(br, "lowpass", 2), "bandpass", [24, 150], 2)
+    y = sub + 0.7 * unit(br)
+    y *= (0.6 + 0.4 * ramp(0, CUE["silence"], 1.8)) * np.minimum(1, t / 0.15)  # swells towards the silence
+    air = butter(pink(N, rng), "bandpass", [2500, 9000]) * 0.05 * (0.4 + 0.6 * ramp(0, CUE["silence"]))
+    return silence_gate(stereo(y, 0.4) + stereo(air, 0.9))
 
 
-def electrical() -> np.ndarray:
-    """Mysterious electrical texture from 0.5 s: sparse band-passed crackle over a faint modulated 120 Hz buzz."""
-    imp = np.zeros(N)
-    k = rng.random(N) < 0.0009 * (0.4 + 1.6 * ramp(CUE["texture"], CUE["silence"]))
-    imp[k] = rng.uniform(-1, 1, k.sum())
-    crack = butter(imp, "bandpass", [1800, 7000], 2)
-    crack = signal.fftconvolve(crack, np.exp(-np.arange(int(0.004 * SR)) / (0.0012 * SR)))[:N]
-    crack /= np.abs(crack).max() + 1e-9
-    buzz = signal.sawtooth(2 * np.pi * 120 * t) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.7 * t)) ** 3
-    buzz = butter(buzz, "bandpass", [200, 2400], 2)
-    buzz /= np.abs(buzz).max() + 1e-9
-    y = 0.8 * crack + 0.18 * buzz
-    y *= ramp(CUE["texture"], CUE["texture"] + 0.8) * (0.6 + 0.4 * ramp(CUE["texture"], CUE["silence"]))
-    return silence_gate(pan(y, 0.55 * np.sin(2 * np.pi * 0.23 * t)))
+def strings_build() -> np.ndarray:
+    """Dark strings under the mystery and the build-up: Dm(add9) -> Bbmaj7#11 -> Gm(add9) -> A7b9 (tension)."""
+    s = CUE["silence"]
+    chords = [
+        (-1.0, 2.6, hz("D2", "D3", "F3", "A3", "E4")),
+        (2.6, 4.5, hz("Bb1", "Bb2", "F3", "A3", "E4")),
+        (4.5, 6.0, hz("G1", "G2", "D3", "Bb3", "A4")),
+        (6.0, s + 0.5, hz("A1", "A2", "E3", "G3", "Bb3", "C#4")),
+    ]
+    cut = 260 + 900 * ramp(0, 5.0, 1.2) + 2200 * ramp(5.0, s, 2.0)
+    y = strings(chords, 0.7, cut) * (0.45 + 0.55 * ramp(0, s, 1.7))  # crescendo across the mystery and the build-up
+    y *= np.minimum(1, t / 0.6)
+    return silence_gate(add_verb(stereo(y, 0.85), wet=0.35, dur=2.6, seed=11)[:N])
 
 
-def pulse() -> np.ndarray:
-    """Low cinematic pulse from 1.5 s: a sub thump on every beat (120 BPM), getting closer as the tension rises."""
-    y = np.zeros(N)
-    beat = 0.5
-    k = 0
-    while CUE["pulse"] + k * beat < CUE["silence"] - 0.2:
-        s = CUE["pulse"] + k * beat
-        n = int(0.42 * SR)
-        tt = np.arange(n) / SR
-        f = 44 + 40 * np.exp(-tt / 0.03)
-        th = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt / 0.16)
-        click = butter(rng.standard_normal(n), "bandpass", [600, 3000]) * np.exp(-tt / 0.004) * 0.15
-        g = 0.45 + 0.55 * min(1, k / 8)
-        at(y, (th + click) * g, s)
+def motif() -> np.ndarray:
+    """The celesta motif: D5 A4 F5 E5 | D5 A4 Bb4 A4, then an accelerating D5 A4 F5 A4 ostinato into the riser."""
+    buf = np.zeros((N, 2))
+    m0 = CUE["motif"]
+    phrase = [("D5", 0.0), ("A4", 0.5), ("F5", 1.0), ("E5", 1.5), ("D5", 2.0), ("A4", 2.5), ("Bb4", 3.0), ("A4", 3.5)]
+    for i, (n, dt) in enumerate(phrase):
+        at(buf, pan(bell(NOTE[n], 2.8), -0.25 + 0.5 * (i % 2)), m0 + dt, -3)
+    # ostinato: starts after the phrase, gaps shrink 0.30 -> 0.12 s, quieter, under the riser
+    k, x = 0, m0 + 4.2
+    pat = ["D5", "A4", "F5", "A4"]
+    while x < CUE["silence"] - 0.05:
+        prog = (x - (m0 + 4.2)) / (CUE["silence"] - (m0 + 4.2))
+        at(buf, pan(bell(NOTE[pat[k % 4]], 1.2, 0.7), 0.45 * np.sin(k * 1.3)), x, -9 + 3 * prog)
+        x += 0.30 - 0.18 * prog ** 0.8
         k += 1
-    return silence_gate(stereo(y, 0.2))
+    out = add_verb(buf, wet=0.5, dur=2.8, seed=21)[:N]
+    # a quarter-note-ish stereo delay for the "music box in an empty hall" feel
+    d = int(0.375 * SR)
+    out[d:, 0] += 0.28 * out[:-d, 1]
+    out[d:, 1] += 0.28 * out[:-d, 0]
+    return silence_gate(out)
+
+
+def clock() -> np.ndarray:
+    """A faint clock tick-tock from 0.5 s until the ribbons open (time is running out)."""
+    buf = np.zeros((N, 2))
+    x, k = 0.5, 0
+    while x < CUE["whoosh"] + 0.4:
+        n = int(0.05 * SR)
+        tt = np.arange(n) / SR
+        f = 3100 if k % 2 == 0 else 2500
+        tk = butter(rng.standard_normal(n), "bandpass", [f * 0.8, f * 1.25]) * np.exp(-tt / 0.006)
+        tk += 0.4 * np.sin(2 * np.pi * f * 0.5 * tt) * np.exp(-tt / 0.01)
+        at(buf, pan(tk, -0.3 if k % 2 == 0 else 0.3), x, -2 * (x > CUE["whoosh"]))
+        x += 0.5
+        k += 1
+    return silence_gate(add_verb(buf, wet=0.3, dur=1.2, seed=31)[:N])
+
+
+def heartbeat() -> np.ndarray:
+    """Heartbeat (lub-dub) from 3.6 s, accelerating 64 -> 132 BPM and getting closer until the silence."""
+    buf = np.zeros(N)
+    s0, s1 = CUE["heartbeat"], CUE["silence"]
+    x = s0
+    while x < s1 - 0.12:
+        p = (x - s0) / (s1 - s0)
+        bpm = 64 + 68 * p ** 1.6
+        for off, g in ((0.0, 1.0), (0.17 - 0.06 * p, 0.62)):
+            n = int(0.35 * SR)
+            tt = np.arange(n) / SR
+            f = 48 + 34 * np.exp(-tt / 0.025)
+            th = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt / 0.11)
+            at(buf, th * g * (0.45 + 0.55 * p), x + off)
+        x += 60 / bpm
+    return silence_gate(stereo(buf, 0.15))
 
 
 def whoosh_layer() -> np.ndarray:
     buf = np.zeros((N, 2))
-    w = whoosh(dur=0.9, f0=260, f1=2400, f2=600, peak=0.62, width=0.9, direction=1, seed=21, body=0.4)
-    at(buf, w, CUE["whoosh"] - 0.62 * 0.9)  # the whoosh peaks on the cut into the ribbons
+    w = whoosh(dur=1.2, f0=220, f1=2200, f2=520, peak=0.62, width=0.9, direction=1, seed=41, body=0.45)
+    at(buf, w, CUE["whoosh"] - 0.62 * 1.2)  # the whoosh peaks as the energy source opens into the ribbons
     return silence_gate(buf)
 
 
 def riser_layer() -> np.ndarray:
-    """Accelerating riser 2.5 -> 3.8 s: filtered noise + a rising tone with an accelerating tremolo, cut hard into silence."""
+    """String tremolo crescendo (A4/Bb4/C#5 cluster) + filtered-noise riser, cut hard into the silence."""
     buf = np.zeros((N, 2))
-    dur = CUE["silence"] - CUE["riser"]
-    r = riser(dur=dur + 0.02, f0=260, f1=7500, seed=33, tone=True)
-    n = len(r)
+    a, s = CUE["riser"], CUE["silence"]
+    dur = s - a
+    r = riser(dur=dur + 0.03, f0=220, f1=7000, seed=51, tone=True)
+    at(buf, r, a, -3)
+    n = int((dur + 0.03) * SR)
     tt = np.arange(n) / SR
-    rate = 4 + 18 * (tt / dur) ** 2  # tremolo accelerates
-    trem = 0.65 + 0.35 * np.sin(2 * np.pi * np.cumsum(rate) / SR)
-    at(buf, r * trem[:, None], CUE["riser"])
-    # a pitched layer: two detuned saws gliding up an octave
-    ph = 2 * np.pi * np.cumsum(np.geomspace(110, 220, n)) / SR
-    saw = signal.sawtooth(ph) + signal.sawtooth(ph * 1.006)
-    saw = butter(saw, "lowpass", 2200) * (tt / dur) ** 2.2 * 0.25
-    at(buf, stereo(saw, 0.6), CUE["riser"])
-    return silence_gate(buf, residual_db=-60)
+    rate = 7 + 17 * (tt / dur) ** 2  # tremolo bowing accelerates
+    trem = 0.5 + 0.5 * np.sin(2 * np.pi * np.cumsum(rate) / SR)
+    cl = sum(signal.sawtooth(2 * np.pi * f * (1 + d) * tt + i) for i, f in enumerate(hz("A4", "Bb4", "C#5", "A3")) for d in (-0.004, 0.004))
+    cl = butter(cl, "lowpass", 4200) * trem * (tt / dur) ** 2.4
+    at(buf, add_verb(stereo(unit(cl), 0.7), wet=0.25, dur=1.2, seed=52)[:n], a, -4)
+    return silence_gate(buf)
 
 
 def impact_layer() -> np.ndarray:
-    """4.000 s: the strongest sound in the film. Sub drop + boom + transient + long hall tail."""
+    """7.500 s: the strongest sound in the film. Sub drop + boom + a low D braam + transient + long hall tail."""
     buf = np.zeros((N, 2))
-    hit = impact(dur=4.2, sub_hz=(64, 30), seed=40, bright=0.9, verb=0.42)
-    at(buf, hit, CUE["impact"])
+    at(buf, impact(dur=4.5, sub_hz=(62, 29), seed=60, bright=0.9, verb=0.42), CUE["impact"])
     n = int(5.0 * SR)
     tt = np.arange(n) / SR
-    boom = np.sin(2 * np.pi * np.cumsum(38 + 30 * np.exp(-tt / 0.12)) / SR) * np.exp(-tt / 1.6)
+    boom = np.sin(2 * np.pi * np.cumsum(37 + 30 * np.exp(-tt / 0.12)) / SR) * np.exp(-tt / 1.7)
     at(buf, stereo(boom, 0.2), CUE["impact"], -3)
-    # mid-range body (what the ear reads as "big" on a phone speaker): a tuned A hit + a dark noise slam
-    nb = int(2.6 * SR)
+    # braam: low brassy D (D1 D2 A2 D3) with a filter that slams open then closes slowly
+    nb = int(3.6 * SR)
     tb = np.arange(nb) / SR
-    tone = sum(signal.sawtooth(2 * np.pi * f * tb * (1 + d)) for f in (110.0, 164.81, 220.0) for d in (-0.004, 0.004))
-    tone = butter(tone, "lowpass", 900) * np.exp(-tb / 0.5) / 6
+    br = sum(signal.sawtooth(2 * np.pi * f * tb * (1 + d)) for f in hz("D1", "D2", "A2", "D3") for d in (-0.005, 0.0, 0.005))
+    br = sfx.lowpass_sweep(br, 180 + 1400 * np.exp(-tb / 0.35), 0.45)
+    br = np.tanh(2.2 * unit(br)) * np.exp(-tb / 1.25) * np.minimum(1, tb / 0.008)
     slam = butter(rng.standard_normal(nb), "bandpass", [90, 1400]) * np.exp(-tb / 0.07)
-    slam /= np.abs(slam).max() + 1e-9
-    body = add_verb(stereo(tone + 0.7 * slam, 0.5), wet=0.5, dur=2.2, seed=47)[:nb]
-    at(buf, body / (np.abs(body).max() + 1e-9), CUE["impact"], -2)
-    # a reversed swell that leads into the hit by 60 ms, so the impact blooms out of the silence
-    pre = sfx.suck(dur=0.5, seed=44)
+    body = add_verb(stereo(unit(br) + 0.6 * unit(slam), 0.5), wet=0.45, dur=2.4, seed=61)[:nb]
+    at(buf, unit(body), CUE["impact"], -1.5)
+    pre = sfx.suck(dur=0.5, seed=62)  # a 60 ms reversed swell, so the hit blooms out of the silence
     at(buf, pre[-int(0.06 * SR):] * np.linspace(0, 1, int(0.06 * SR))[:, None] ** 3, CUE["impact"] - 0.06, -22)
-    # glue: soft saturation lowers the crest factor, so the hit is dense and loud rather than one spiky peak
-    buf /= np.abs(buf).max() + 1e-9
-    return np.tanh(buf * 1.7) / np.tanh(1.7)
+    buf = unit(buf)
+    return np.tanh(buf * 1.7) / np.tanh(1.7)  # glue: dense and loud rather than one spiky peak
 
 
 def shimmer_layer() -> np.ndarray:
     buf = np.zeros((N, 2))
-    at(buf, shimmer(dur=3.2, root_hz=1318.5, seed=52, partials=(1, 1.5, 2, 2.52, 3, 4.01)), CUE["shimmer"], -5)
-    at(buf, shimmer(dur=2.6, root_hz=659.25, seed=53, partials=(1, 2, 3.01, 4.2)), CUE["shimmer"] + 0.05, -10)
+    at(buf, shimmer(dur=3.4, root_hz=NOTE["D6"], seed=70, partials=(1, 1.5, 2, 2.52, 3, 4.01)), CUE["shimmer"], -5)
+    at(buf, shimmer(dur=2.8, root_hz=NOTE["A5"], seed=71, partials=(1, 2, 3.01, 4.2)), CUE["shimmer"] + 0.05, -10)
     return buf
 
 
-def bed_after() -> np.ndarray:
-    """Low drone that carries the reveal (A) and opens into the resolve."""
-    a = 55.0
-    y = sum(np.sin(2 * np.pi * a * m * t * (1 + d) + m) for m in (1, 1.5, 2) for d in (-0.002, 0.002))
-    y = butter(y, "lowpass", 400) / 6
-    g = ramp(CUE["impact"], CUE["impact"] + 0.4) * (1 - 0.6 * ramp(CUE["resolve"], CUE["resolve"] + 1.2))
-    return stereo(y * g, 0.5)
+def reveal_bed() -> np.ndarray:
+    """Under the title: a dark Dm(add9) string bed + low D, and the motif again, low and slow, on a soft piano."""
+    i, r = CUE["impact"], CUE["resolve"]
+    chords = [(i - 0.2, r + 0.4, hz("D2", "A2", "D3", "F3", "A3", "E4"))]
+    cut = 300 + 1100 * (1 - np.exp(-np.clip(t - i, 0, None) / 1.5))
+    y = strings(chords, 0.6, cut) * ramp(i + 0.05, i + 1.2, 1.4)
+    out = add_verb(stereo(y, 0.85), wet=0.35, dur=2.6, seed=81)[:N]
+    pb = np.zeros((N, 2))
+    m0 = i + 1.5  # 9.0 s: under NIRMAAN '27 / BUILD BEYOND BOUNDARIES
+    for k, (n, dt) in enumerate([("D4", 0.0), ("A3", 0.55), ("F4", 1.1), ("E4", 1.65)]):
+        at(pb, pan(soft_piano(NOTE[n], 3.0), -0.2 + 0.4 * (k % 2)), m0 + dt, -2)
+    pb = add_verb(pb, wet=0.45, dur=2.6, seed=82)[:N]
+    return 0.85 * unit(out) + 0.55 * unit(pb)
 
 
 def resolve_layer() -> np.ndarray:
-    """6.5 s: a warm Cmaj9 pad (C3 G3 B3 D4 E4) over a C2 root, slow attack, filter opening; carries to the end."""
-    notes = [65.41, 130.81, 196.0, 246.94, 293.66, 329.63]
-    s0 = CUE["resolve"]
-    m = t >= s0 - 0.01
-    tt = np.clip(t - s0, 0, None)
-    y = np.zeros(N)
-    for i, f in enumerate(notes):
-        for d in (-0.0035, 0.0, 0.0035):
-            y += signal.sawtooth(2 * np.pi * f * (1 + d) * tt + i) * (0.55 if i == 0 else 1.0)
-    cut = 300 + 1500 * (1 - np.exp(-tt / 1.2))
-    y = sfx.lowpass_sweep(y * m, cut, 0.55)
-    y *= np.clip(tt / 0.9, 0, 1) ** 1.6 * m
-    y /= np.abs(y).max() + 1e-9
-    out = add_verb(stereo(y, 0.8), wet=0.35, dur=2.4, seed=61)[:N]
-    tail = np.ones(N)
-    tail[t > TOTAL - 0.35] = np.linspace(1, 0, (t > TOTAL - 0.35).sum()) ** 1.5  # ring out exactly at 10.000 s
-    return out * tail[:, None]
+    """11.0 s (JANUARY): Bbmaj9 -> open Dsus2, the filter opening, plus a glittering rising arpeggio; to the end."""
+    r = CUE["resolve"]
+    chords = [
+        (r - 0.3, 13.2, hz("Bb1", "Bb2", "F3", "A3", "C4", "D4")),
+        (13.2, TOTAL + 1, hz("D2", "A2", "E3", "A3", "D4", "E4")),
+    ]
+    tt = np.clip(t - r, 0, None)
+    cut = 420 + 2000 * (1 - np.exp(-tt / 1.4))
+    y = strings(chords, 0.9, cut) * ramp(r - 0.3, r + 0.9, 1.5)
+    out = add_verb(stereo(y, 0.85), wet=0.38, dur=2.8, seed=91)[:N]
+    arp = np.zeros((N, 2))
+    for k, n in enumerate(["D5", "F5", "A5", "C6", "E6", "A6"]):
+        at(arp, pan(bell(NOTE[n], 2.4, 0.8), -0.5 + 0.2 * k), r + 0.12 + 0.11 * k, -4 - k)
+    arp = add_verb(arp, wet=0.5, dur=2.6, seed=92)[:N]
+    return end_tail(0.85 * unit(out) + 0.4 * unit(arp))
 
 
 def echo_layer() -> np.ndarray:
-    """9.5 s: a single glassy E5 ping with a ping-pong delay (dotted-eighth at 120 BPM) and a dark hall."""
+    """15.28 s: the motif's first two notes (D5, A4) one last time, with a ping-pong delay into the dark."""
     buf = np.zeros((N, 2))
-    n = int(0.9 * SR)
-    tt = np.arange(n) / SR
-    f = 659.25
-    note = (np.sin(2 * np.pi * f * tt) + 0.3 * np.sin(2 * np.pi * f * 2.01 * tt) * np.exp(-tt / 0.15)) * np.exp(-tt / 0.32)
-    note *= np.minimum(1, tt / 0.004)
     delay = 0.1875
-    for k in range(5):
-        p = -0.6 if k % 2 == 0 else 0.6
-        at(buf, pan(butter(note, "lowpass", 5000 - 800 * k) * (0.62 ** k), p), CUE["echo"] + k * delay)
-    out = add_verb(buf, wet=0.4, dur=1.8, seed=71)[:N]
-    tail = np.ones(N)
-    tail[t > TOTAL - 0.35] = np.linspace(1, 0, (t > TOTAL - 0.35).sum()) ** 1.5
-    return out * tail[:, None]
+    for j, (n, dt) in enumerate([("D5", 0.0), ("A4", 0.28)]):
+        note = bell(NOTE[n], 1.2, 0.8)
+        for k in range(4):
+            p = -0.6 if (k + j) % 2 == 0 else 0.6
+            at(buf, pan(butter(note, "lowpass", 5200 - 900 * k) * (0.6 ** k), p), CUE["echo"] + dt + k * delay)
+    return end_tail(add_verb(buf, wet=0.45, dur=1.8, seed=99)[:N])
 
 
 # ---------------------------------------------------------------------------------------------------- mix
 STEM_GAINS_DB = {  # relative levels before mastering; the impact is the loudest moment by design
-    "rumble": -11, "electrical": -21, "pulse": -12, "whoosh": -11, "riser": -16, "impact": 0,
-    "shimmer": -11, "bed": -17, "resolve": -13, "echo": -16,
+    "drone": -12, "strings": -13, "motif": -15, "clock": -27, "heartbeat": -10, "whoosh": -13, "riser": -6,
+    "impact": 0, "shimmer": -12, "reveal_bed": -10, "resolve": -7.5, "echo": -12,
 }
 
 
@@ -249,11 +352,10 @@ def ebur(path: Path) -> dict:
 def master(pre: Path, out: Path) -> dict:
     tp = MASTER["tp"] - 0.5
     lim = f"alimiter=limit={10 ** ((tp) / 20):.4f}:attack=1:release=80:level=false"
-    p = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(pre), "-af", f"loudnorm=I={MASTER['lufs']}:TP={tp}:LRA=14:print_format=json", "-f", "null", "-"], capture_output=True, text=True)
-    m = json.loads(re.findall(r"\{[^{}]*\"input_i\"[^{}]*\}", p.stderr, re.S)[-1])
-    lin = (f"loudnorm=I={MASTER['lufs']}:TP={tp}:LRA=14:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
-           f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
-    run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(pre), "-af", f"{lin},{lim},aresample=48000", "-t", f"{TOTAL:.3f}", "-c:a", "pcm_s24le", str(out)])
+    # static gain + true-peak limiter (not loudnorm: when its linear mode cannot reach the target it silently falls
+    # back to dynamic mode, which would flatten the crescendo into the silence)
+    q0 = ebur(pre)
+    run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(pre), "-af", f"volume={MASTER['lufs'] - q0['integrated_lufs']:.2f}dB,{lim},aresample=48000", "-t", f"{TOTAL:.3f}", "-c:a", "pcm_s24le", str(out)])
     q = ebur(out)
     for _ in range(4):  # the limiter can pull the integrated level down a little: nudge and re-limit
         if abs(q["integrated_lufs"] - MASTER["lufs"]) <= 0.2 and q["true_peak_dbtp"] <= MASTER["tp"]:
@@ -270,9 +372,13 @@ def master(pre: Path, out: Path) -> dict:
 
 def main():
     layers = {
-        "rumble": rumble(), "electrical": electrical(), "pulse": pulse(), "whoosh": whoosh_layer(), "riser": riser_layer(),
-        "impact": impact_layer(), "shimmer": shimmer_layer(), "bed": bed_after(), "resolve": resolve_layer(), "echo": echo_layer(),
+        "drone": drone(), "strings": strings_build(), "motif": motif(), "clock": clock(), "heartbeat": heartbeat(),
+        "whoosh": whoosh_layer(), "riser": riser_layer(), "impact": impact_layer(), "shimmer": shimmer_layer(),
+        "reveal_bed": reveal_bed(), "resolve": resolve_layer(), "echo": echo_layer(),
     }
+    for old in STEMS.glob("*.wav"):  # stems from the earlier soundscape
+        if old.stem not in layers:
+            old.unlink()
     mix = np.zeros((N, 2))
     for k, x in layers.items():
         x = x[:N]
@@ -286,11 +392,14 @@ def main():
     # measure the windows the storyboard cares about (short-term RMS in dBFS)
     y, _ = sf.read(out, always_2d=True)
     win = lambda a, b: round(float(20 * np.log10(np.sqrt(np.mean(y[int(a * SR): int(b * SR)] ** 2)) + 1e-12)), 1)
-    q["windows_dbfs_rms"] = {"0.0-0.5 rumble": win(0, 0.5), "3.3-3.8 riser": win(3.3, 3.8), "3.83-3.94 near-silence": win(3.83, 3.94),
-                             "4.0-4.3 impact": win(4.0, 4.3), "6.5-9.0 resolve": win(6.5, 9.0), "9.5-10.0 echo": win(9.5, 10.0)}
-    pk = np.abs(y[int((CUE["impact"] - 0.05) * SR): int((CUE["impact"] + 0.4) * SR)]).max(1)
-    q["impact_onset_s"] = round(CUE["impact"] - 0.05 + int(np.argmax(pk > 0.25 * pk.max())) / SR, 4)
-    q["cues_s"] = CUE
+    s, i = CUE["silence"], CUE["impact"]
+    q["windows_dbfs_rms"] = {
+        "0.0-1.5 opening drone": win(0, 1.5), "1.7-3.6 motif": win(1.7, 3.6), "6.7-7.2 riser": win(s - 0.5, s),
+        f"{s + 0.03:.2f}-{i - 0.06:.2f} near-silence": win(s + 0.03, i - 0.06), f"{i:.1f}-{i + 0.3:.1f} impact": win(i, i + 0.3),
+        "9.0-11.0 title theme": win(9.0, 11.0), "11.0-15.0 resolve": win(11.0, 15.0), "15.3-16.0 echo": win(15.3, 16.0)}
+    pk = np.abs(y[int((i - 0.05) * SR): int((i + 0.4) * SR)]).max(1)
+    q["impact_onset_s"] = round(i - 0.05 + int(np.argmax(pk > 0.25 * pk.max())) / SR, 4)
+    q["cues_s"] = {k: round(v, 3) for k, v in CUE.items()}
     q["stem_gains_db"] = STEM_GAINS_DB
     q["file"] = str(out.relative_to(ROOT))
     shutil.copy(out, ROOT / "public/audio/teaser_mix.wav")

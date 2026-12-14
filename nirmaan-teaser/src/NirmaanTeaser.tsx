@@ -1,7 +1,7 @@
 /**
- * NIRMAAN ’27 - The Reveal. 10 s, 1080 x 1920, 60 fps, 600 frames. One continuous shot: the 3D world (ribbons,
+ * NIRMAAN ’27 - The Reveal. 16 s, 1080 x 1920, 60 fps, 960 frames. One continuous shot: the 3D world (ribbons,
  * fragments, particles, energy source) runs underneath the whole film; the four scenes add their typography and
- * light on top, each gated by absolute frame. Mystery -> curiosity -> suspense -> reveal -> anticipation.
+ * light on top, each gated by story frame (see timeline.ts). Mystery -> curiosity -> suspense -> reveal -> anticipation.
  */
 import React from "react";
 import { AbsoluteFill, Audio, staticFile, useCurrentFrame } from "remotion";

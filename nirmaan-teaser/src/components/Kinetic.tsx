@@ -3,10 +3,10 @@
  * (SVG Gaussian blur along the axis of travel, scaled by the element's velocity).
  */
 import React, { useId } from "react";
-import { useCurrentFrame } from "remotion";
 import { ease, Ease } from "../animations/easing";
 import { clamp, inv, lerp } from "../animations/interp";
 import { COLORS, FONTS } from "../config/theme";
+import { useStoryFrame } from "../config/timeline";
 
 /** Directional motion blur. bx / by are blur radii in px along x / y. */
 export const MotionBlur: React.FC<{ bx?: number; by?: number; children: React.ReactNode; style?: React.CSSProperties }> = ({ bx = 0, by = 0, children, style }) => {
@@ -40,7 +40,7 @@ type RevealProps = {
 
 /** A line rises out of a mask (its own box), with motion blur while moving; exits upward. */
 export const RevealLine: React.FC<RevealProps> = ({ at, dur = 26, out, outDur = 16, from = "below", e = ease.outExpo, children, style, blur = 14 }) => {
-  const f = useCurrentFrame();
+  const f = useStoryFrame();
   const p = e(inv(at, at + dur, f));
   const q = out !== undefined ? ease.in(inv(out, out + outDur, f)) : 0;
   const dir = from === "below" ? 1 : -1;
@@ -66,7 +66,7 @@ export const Letters: React.FC<{
   letterStyle?: (i: number) => React.CSSProperties;
   rise?: number;
 }> = ({ text, at, stagger = 1.6, dur = 22, style, letterStyle, rise = 0.45 }) => {
-  const f = useCurrentFrame();
+  const f = useStoryFrame();
   return (
     <span style={{ display: "inline-block", whiteSpace: "pre", ...style }}>
       {[...text].map((ch, i) => {
@@ -94,7 +94,7 @@ export const Letters: React.FC<{
 export const Label: React.FC<{ text: string; at: number; color?: string; size?: number; track?: number; style?: React.CSSProperties; dur?: number; weight?: number; font?: string }> = ({
   text, at, color = COLORS.gold, size = 26, track = 0.42, style, dur = 34, weight = 600, font = FONTS.sans,
 }) => {
-  const f = useCurrentFrame();
+  const f = useStoryFrame();
   const p = ease.out(inv(at, at + dur, f));
   return (
     <div

@@ -2,23 +2,24 @@
   "fps": 60,
   "width": 1080,
   "height": 1920,
-  "durationInFrames": 600,
+  "durationInFrames": 960,
+  "storyMap": [[0, 0], [96, 18], [270, 120], [449, 239], [450, 240], [480, 270], [660, 390], [960, 600]],
   "scenes": [
-    { "id": "mystery", "name": "Mystery", "from": 0, "to": 120 },
-    { "id": "buildup", "name": "BuildUp", "from": 120, "to": 240 },
-    { "id": "reveal", "name": "NirmaanReveal", "from": 240, "to": 390 },
-    { "id": "january", "name": "JanuaryAnnouncement", "from": 390, "to": 600 }
+    { "id": "mystery", "name": "Mystery", "from": 0, "to": 270 },
+    { "id": "buildup", "name": "BuildUp", "from": 270, "to": 450 },
+    { "id": "reveal", "name": "NirmaanReveal", "from": 450, "to": 660 },
+    { "id": "january", "name": "JanuaryAnnouncement", "from": 660, "to": 960 }
   ],
   "cues": {
-    "rumble": 0,
-    "texture": 30,
-    "pulse": 90,
-    "whoosh": 120,
-    "riser": 150,
-    "silence": 228,
-    "impact": 240,
-    "shimmer": 252,
-    "resolve": 390,
-    "echo": 570
+    "drone": 0,
+    "motif": 100,
+    "heartbeat": 216,
+    "whoosh": 270,
+    "riser": 330,
+    "silence": 432,
+    "impact": 450,
+    "shimmer": 462,
+    "resolve": 660,
+    "echo": 917
   }
 }

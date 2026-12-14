@@ -2,11 +2,12 @@
 
     .venv/bin/python scripts/validate-video.py [renders/NIRMAAN_27_TEASER_FINAL.mp4]
 
-Hard checks: H.264 MP4, 1080x1920 (SAR 1:1, DAR 9:16), 60/1 constant frame rate, exactly 600 frames, 10.000 s,
-yuv420p, BT.709 tags, AAC 48 kHz stereo of the same length, faststart, integrated loudness -14 +/- 0.5 LUFS,
-true peak <= -1.0 dBTP, no clipped samples, no black frames, the first frame is not a static black frame,
-the audio impact lands on frame 240 (4.000 s +/- 1 frame) together with the visual light burst, the near-silence
-at 3.8-4.0 s, and the scene windows sum to 600 frames.
+Hard checks: H.264 MP4, 1080x1920 (SAR 1:1, DAR 9:16), 60/1 constant frame rate, exactly the frame count in
+src/config/timeline.json (960 frames, 16.000 s), yuv420p, BT.709 tags, AAC 48 kHz stereo of the same length, faststart,
+integrated loudness -14 +/- 0.5 LUFS, true peak <= -1.0 dBTP, no clipped samples, no black frames, the first frame
+is not a static black frame, the audio impact lands on the impact cue frame (450 = 7.500 s, +/- 1 frame) together
+with the visual light burst, the near-silence between the silence and impact cues (7.2-7.5 s), and the scene
+windows sum to the frame count.
 Info: freeze detection, per-scene luminance, and the loudness of each storyboard moment.
 Writes reports/validation.json.
 """
@@ -93,12 +94,13 @@ def main():
     i0, i1 = int((CUE["impact"] / FPS - 0.1) * sr), int((CUE["impact"] / FPS + 0.3) * sr)
     win = m[i0:i1]
     onset = (i0 + int(np.argmax(win > 0.3 * win.max()))) / sr
-    check("audio impact on frame 240", abs(onset - CUE["impact"] / FPS) <= 1 / FPS, f"{onset:.4f}s", f"{CUE['impact'] / FPS:.3f}s +/- 1 frame")
+    check(f"audio impact on frame {CUE['impact']}", abs(onset - CUE["impact"] / FPS) <= 1 / FPS, f"{onset:.4f}s", f"{CUE['impact'] / FPS:.3f}s +/- 1 frame")
     rms = lambda a_, b_: 20 * np.log10(np.sqrt(np.mean(x[int(a_ * sr): int(b_ * sr)] ** 2)) + 1e-12)
     gap = rms(CUE["silence"] / FPS + 0.03, CUE["impact"] / FPS - 0.06)
-    check("near-silence before the reveal", gap < -40, f"{gap:.1f} dBFS RMS (3.83-3.94 s)", "< -40 dBFS")
+    check("near-silence before the reveal", gap < -40, f"{gap:.1f} dBFS RMS ({CUE['silence'] / FPS + 0.03:.2f}-{CUE['impact'] / FPS - 0.06:.2f} s)", "< -40 dBFS")
     lum = [float(cv2.cvtColor(frame_at(n, "270:480"), cv2.COLOR_BGR2GRAY).mean()) for n in (CUE["impact"] - 2, CUE["impact"] - 1, CUE["impact"], CUE["impact"] + 1)]
-    check("visual light burst on frame 240", lum[2] > 3 * max(lum[0], lum[1], 1), f"mean luma f238..241 = {[round(v_, 1) for v_ in lum]}", "f240 > 3x f239")
+    i_ = CUE["impact"]
+    check(f"visual light burst on frame {i_}", lum[2] > 3 * max(lum[0], lum[1], 1), f"mean luma f{i_ - 2}..{i_ + 1} = {[round(v_, 1) for v_ in lum]}", f"f{i_} > 3x f{i_ - 1}")
 
     # black frames, first frame, freezes
     r = sh(["ffmpeg", "-hide_banner", "-i", FINAL, "-vf", "blackdetect=d=0.05:pix_th=0.06:pic_th=0.98", "-an", "-f", "null", "-"])

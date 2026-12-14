@@ -3,12 +3,14 @@
     .venv/bin/python scripts/package-deliverables.py [renders/parts/picture_full.mp4]
 
 Writes to renders/:
-  NIRMAAN_27_TEASER_FINAL.mp4     1080x1920, 60 fps, 600 frames, H.264 (picture stream copied, never re-encoded)
+  NIRMAAN_27_TEASER_FINAL.mp4     1080x1920, 60 fps, 960 frames (16 s), H.264 (picture stream copied, never re-encoded)
                                   + AAC 320 kb/s 48 kHz stereo, +faststart
   NIRMAAN_27_TEASER_PREVIEW.mp4   540x960 lightweight preview with the same audio
   NIRMAAN_27_TEASER_COVER.png     the final frame (designed to work as the poster), 1080x1920
   NIRMAAN_27_STORYBOARD.png       3 frames from each of the 4 scenes, pulled from the FINAL file
-and the QA frames at 1, 3, 4.5, 6 and 8.5 s to reports/qa_frames/ (full size + a 390 px-wide phone-size copy).
+and the QA frames to reports/qa_frames/ (full size + a 390 px-wide phone-size copy). The brief's QA moments (1, 3, 4.5,
+6 and 8.5 s of the original 10 s cut) are mapped through the story clock (timeline.json storyMap) to the same
+moments of the 16 s cut: about 2.8, 6.0, 8.0, 10.25 and 13.86 s.
 """
 from __future__ import annotations
 
@@ -27,7 +29,18 @@ OUT = ROOT / "renders"
 PIC = Path(sys.argv[1]) if len(sys.argv) > 1 else OUT / "parts/picture_full.mp4"
 AUDIO = ROOT / "assets/audio/teaser_mix.wav"
 FINAL = OUT / "NIRMAAN_27_TEASER_FINAL.mp4"
-QA_TIMES = [1.0, 3.0, 4.5, 6.0, 8.5]
+MAP = TL["storyMap"]
+
+
+def to_real(story: float) -> float:
+    for (ra, sa), (rb, sb) in zip(MAP, MAP[1:]):
+        if story <= sb:
+            return ra + (story - sa) / (sb - sa) * (rb - ra)
+    return MAP[-1][0] + story - MAP[-1][1]
+
+
+# the brief's QA moments in the original 10 s design (story frames at 60 fps), as real seconds in this cut
+QA_TIMES = [round(to_real(s_ * 60) / 60, 2) for s_ in (1.0, 3.0, 4.5, 6.0, 8.5)]
 
 
 def run(cmd):
@@ -69,6 +82,8 @@ def main():
     # QA frames: full size and phone size
     qa = ROOT / "reports/qa_frames"
     qa.mkdir(parents=True, exist_ok=True)
+    for old in qa.glob("*.png"):  # frames from an earlier cut
+        old.unlink()
     for s in QA_TIMES:
         n = int(round(s * FPS))
         p = qa / f"t{s:04.1f}s_f{n:03d}.png"

@@ -7,10 +7,11 @@
  *  GlowLines     batched line segments with a travelling "activation front" (circuits, networks)
  */
 import { useMemo } from "react";
-import { useCurrentFrame, useVideoConfig } from "remotion";
+import { useVideoConfig } from "remotion";
 import * as THREE from "three";
 import { rng } from "../animations/interp";
 import { useGlowTexture } from "./Stage3D";
+import { useStoryFrame } from "../config/timeline";
 
 export type V3 = [number, number, number];
 
@@ -92,7 +93,7 @@ export const Ribbon: React.FC<{
   opacity?: number;
   speed?: number;
 }> = ({ pts, width = 0.4, twist = 2, colors, head = 1, tail = 0, glow = 1, opacity = 1, speed = 1 }) => {
-  const f = useCurrentFrame();
+  const f = useStoryFrame();
   const { fps } = useVideoConfig();
   const geo = useRibbonGeometry(pts, width, twist);
   const mat = useMemo(
@@ -152,7 +153,7 @@ export const Particles: React.FC<{
   opacity?: number;
   seed?: number;
 }> = ({ count = 400, box = [10, 10, 10], center = [0, 0, 0], color = "#C9A8FF", color2 = "#773AFF", size = 6, drift = 0.25, opacity = 0.8, seed = 3 }) => {
-  const f = useCurrentFrame();
+  const f = useStoryFrame();
   const { fps } = useVideoConfig();
   const geo = useMemo(() => {
     const r = rng(seed);

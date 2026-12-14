@@ -9,12 +9,11 @@
  */
 import { useThree } from "@react-three/fiber";
 import React, { useMemo } from "react";
-import { useCurrentFrame } from "remotion";
 import * as THREE from "three";
 import { ease } from "../animations/easing";
 import { env, inv, lerp, rng, tween } from "../animations/interp";
 import { COLORS } from "../config/theme";
-import { T } from "../config/timeline";
+import { T, useStoryFrame } from "../config/timeline";
 import { Glow, Particles } from "./fx3d";
 import { useGlowTexture } from "./Stage3D";
 import { camAt, CamKey, Stage3D } from "./Stage3D";
@@ -50,12 +49,12 @@ function ribbonState(f: number) {
 
 /** Accumulated spin angle (angular speed changes over time, so integrate it frame by frame). */
 function spinAt(f: number) {
+  // integrates angular speed over story frames; f is fractional on the story clock, so add the partial last step
+  const w = (i: number) => (i < T.impact ? lerp(0.9, 3.4, ease.in(inv(T.ribbonsIn, T.dark, i))) : lerp(1.6, 0.32, ease.out(inv(T.impact, T.settle + 40, i))));
+  const whole = Math.floor(Math.max(0, f));
   let a = 0;
-  for (let i = 0; i < f; i++) {
-    const w = i < T.impact ? lerp(0.9, 3.4, ease.in(inv(T.ribbonsIn, T.dark, i))) : lerp(1.6, 0.32, ease.out(inv(T.impact, T.settle + 40, i)));
-    a += w / 60;
-  }
-  return a;
+  for (let i = 0; i < whole; i++) a += w(i) / 60;
+  return a + (Math.max(0, f) - whole) * (w(whole) / 60);
 }
 
 /* -------------------------------------------------------------------------------------------- ribbons */
@@ -96,7 +95,7 @@ const frag = /* glsl */ `
   }`;
 
 const Ribbon: React.FC<{ phase: number; colors: [string, string, string]; hi: string; sideSign: number }> = ({ phase, colors, hi, sideSign }) => {
-  const f = useCurrentFrame();
+  const f = useStoryFrame();
   const { geo, pos, nrm } = useMemo(() => {
     const g = new THREE.BufferGeometry();
     const pos = new Float32Array((SEG + 1) * 2 * 3);
@@ -186,7 +185,7 @@ function useShards(n = 26): Shard[] {
 }
 
 const Fragments: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useStoryFrame();
   const shards = useShards();
   const arcs = useMemo(() => [1.2, 1.7, 2.2, 2.7].map((a) => new THREE.TorusGeometry(0.3, 0.032, 8, 40, a)), []);
   const bar = useMemo(() => new THREE.BoxGeometry(0.7, 0.055, 0.05), []);
@@ -212,7 +211,7 @@ const Fragments: React.FC = () => {
 
 /* -------------------------------------------------------------------------------------- energy source */
 const EnergySource: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useStoryFrame();
   const t = f / 60;
   const pulse = 0.85 + 0.15 * Math.sin(t * 5.2) + 0.06 * Math.sin(t * 13.7);
   const grow = lerp(0.75, 1.15, tween(f, 0, T.sourceFlare, ease.inOut));
@@ -252,7 +251,7 @@ const EnergySource: React.FC = () => {
 
 /* ------------------------------------------------------------------------------------------ camera */
 const Rig: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useStoryFrame();
   const { camera } = useThree();
   const k = camAt(f, CAM);
   const shake = env(f, T.impact, T.impact + 1, T.impact + 3, T.impact + 22, ease.out, ease.out) * 0.09;
@@ -271,7 +270,7 @@ const Rig: React.FC = () => {
 };
 
 export const World: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useStoryFrame();
   const dust = lerp(0.55, 0.95, tween(f, 0, 200)) * (1 - 0.6 * env(f, T.dark - 2, T.dark + 6, T.impact - 1, T.impact));
   return (
     <Stage3D cam={CAM} bg={COLORS.ink} fog={[COLORS.ink, 22, 60]} exposure={1.0} fx={{ bloom: 0.85, threshold: 0.6, radius: 0.7, vignette: 0.5 }}>

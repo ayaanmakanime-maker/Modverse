@@ -1,14 +1,13 @@
 /**
- * Scene 3 (4.00-6.50 s): the surprise reveal. On the 4.000 s bass impact a controlled expansion of golden light
+ * Scene 3 (7.50-11.00 s): the surprise reveal. On the 7.500 s bass impact a controlled expansion of golden light
  * fills the frame, the ribbons are thrown apart (World.tsx) and the original metallic निर्माण title emerges from the
  * light (TitleLockup.tsx) with a specular sweep timed to the metallic shimmer at 4.2 s, then NIRMAAN ’27 and
  * BUILD BEYOND BOUNDARIES. This file holds the light: flash, shock ring and drifting embers.
  */
 import React from "react";
-import { useCurrentFrame } from "remotion";
 import { ease } from "../animations/easing";
 import { clamp, env, inv, rng } from "../animations/interp";
-import { T } from "../config/timeline";
+import { T, useStoryFrame } from "../config/timeline";
 
 const EMBERS = (() => {
   const r = rng(41);
@@ -16,7 +15,7 @@ const EMBERS = (() => {
 })();
 
 export const NirmaanReveal: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useStoryFrame();
   if (f < T.impact - 1 || f > T.settle + 60) return null;
   const k = f - T.impact;
   const flash = env(f, T.impact - 1, T.impact, T.impact + 2, T.impact + 20, ease.out, ease.out);

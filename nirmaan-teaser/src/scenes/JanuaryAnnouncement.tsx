@@ -1,16 +1,15 @@
 /**
- * Scene 4 (6.50-10.00 s): January 2027. The title glides into its poster position (TitleLockup.tsx); COMING THIS /
+ * Scene 4 (11.00-16.00 s): January 2027. The title glides into its poster position (TitleLockup.tsx); COMING THIS /
  * JANUARY / 2027 rises beneath it, JANUARY in metallic champagne gold; the institution, the organiser and the
  * collaborator settle into the upper band and the partners into a compact row below. Everything is fully visible by
  * 7.3 s and holds, readable, to the last frame (which doubles as the poster / cover).
  */
 import React from "react";
-import { useCurrentFrame } from "remotion";
 import { ease } from "../animations/easing";
 import { inv } from "../animations/interp";
 import { LAYOUT, LogoId, TEXT } from "../config/brand";
 import { COLORS, CX, FONTS } from "../config/theme";
-import { T } from "../config/timeline";
+import { T, useStoryFrame } from "../config/timeline";
 import { RevealLine } from "../components/Kinetic";
 import { MetallicText } from "../components/MetallicText";
 import { Logo } from "../components/Overlays";
@@ -20,7 +19,7 @@ const Row: React.FC<{ top: number; gap: number; children: React.ReactNode }> = (
 );
 
 export const JanuaryAnnouncement: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useStoryFrame();
   if (f < T.settle) return null;
   const A = LAYOUT.announce.top;
   const x = ease.out(inv(T.logosCollab + 8, T.logosCollab + 26, f));

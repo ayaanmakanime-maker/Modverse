@@ -5,6 +5,7 @@ import { ease } from "../animations/easing";
 import { clamp, env, inv, lerp } from "../animations/interp";
 import { LOGOS } from "../config/brand";
 import { COLORS } from "../config/theme";
+import { useStoryFrame } from "../config/timeline";
 
 export const Fill: React.FC<{ children?: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => (
   <div style={{ position: "absolute", inset: 0, ...style }}>{children}</div>
@@ -30,7 +31,7 @@ export const Vignette: React.FC<{ strength?: number }> = ({ strength = 0.6 }) =>
 
 /** Expanding energy shockwave from a point: ring + bright core + colour fill. p: 0..1 */
 export const EnergyWave: React.FC<{ at: number; dur?: number; cx?: number; cy?: number; fadeOut?: number; color?: string }> = ({ at, dur = 30, cx = 540, cy = 960, fadeOut = 0, color = COLORS.orange }) => {
-  const f = useCurrentFrame();
+  const f = useStoryFrame();
   const p = inv(at, at + dur, f);
   if (p <= 0) return null;
   const r = ease.in(p) * 2400 + 20;
@@ -78,7 +79,7 @@ export const Logo: React.FC<{
   style?: React.CSSProperties;
   glint?: boolean;
 }> = ({ id, height, at = 0, dur = 30, out, style, glint = true }) => {
-  const f = useCurrentFrame();
+  const f = useStoryFrame();
   const L = LOGOS[id];
   const w = (L.w / L.h) * height;
   const p = ease.out(inv(at, at + dur, f));
@@ -101,7 +102,7 @@ export const Logo: React.FC<{
 
 /** Thin vertical divider used between logos. */
 export const Divider: React.FC<{ height: number; at?: number; color?: string }> = ({ height, at = 0, color = "rgba(248,245,255,0.55)" }) => {
-  const f = useCurrentFrame();
+  const f = useStoryFrame();
   const p = ease.out(inv(at, at + 24, f));
   return <div style={{ width: 2, height: height * p, background: color, alignSelf: "center", borderRadius: 1 }} />;
 };

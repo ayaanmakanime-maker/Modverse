@@ -14,11 +14,11 @@ import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { FXAAShader } from "three/examples/jsm/shaders/FXAAShader.js";
 import { ThreeCanvas } from "@remotion/three";
 import React, { useEffect, useMemo } from "react";
-import { useCurrentFrame } from "remotion";
 import * as THREE from "three";
 import { ease, Ease } from "../animations/easing";
 import { lerp } from "../animations/interp";
 import { COLORS } from "../config/theme";
+import { useStoryFrame } from "../config/timeline";
 
 export type V3 = [number, number, number];
 export type CamKey = { f: number; pos: V3; at: V3; fov?: number; roll?: number; e?: Ease };
@@ -38,7 +38,7 @@ export function camAt(frame: number, keys: CamKey[]) {
 }
 
 const CamRig: React.FC<{ keys: CamKey[] }> = ({ keys }) => {
-  const f = useCurrentFrame();
+  const f = useStoryFrame();
   const { camera } = useThree();
   const k = camAt(f, keys);
   const cam = camera as THREE.PerspectiveCamera;

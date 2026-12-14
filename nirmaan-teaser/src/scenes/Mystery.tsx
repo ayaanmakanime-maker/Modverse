@@ -1,19 +1,18 @@
 /**
- * Scene 1 (0.00-2.00 s): something is coming. A distant golden energy source in a dark violet space (3D, World.tsx);
+ * Scene 1 (0.00-4.50 s): something is coming. A distant golden energy source in a dark violet space (3D, World.tsx);
  * soft volumetric shafts; SOMETHING BIG / IS COMING. emerges out of the darkness: a band of light travels across each
  * line, carving it out of a soft mask while the blur and the tracking settle. As the camera pushes on, the words are
  * absorbed into the light.
  */
 import React from "react";
-import { useCurrentFrame } from "remotion";
 import { ease } from "../animations/easing";
 import { clamp, inv, lerp } from "../animations/interp";
 import { TEXT } from "../config/brand";
 import { COLORS, CX, FONTS } from "../config/theme";
-import { T } from "../config/timeline";
+import { T, useStoryFrame } from "../config/timeline";
 
 const EmergeLine: React.FC<{ text: string; at: number; size: number; weight?: number; gold?: boolean }> = ({ text, at, size, weight = 600, gold }) => {
-  const f = useCurrentFrame();
+  const f = useStoryFrame();
   const p = ease.out(inv(at, at + 40, f)); // overall emergence
   const band = inv(at - 4, at + 34, f); // the light band crossing the line
   const x = lerp(-30, 130, band);
@@ -33,7 +32,7 @@ const EmergeLine: React.FC<{ text: string; at: number; size: number; weight?: nu
 };
 
 export const Mystery: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useStoryFrame();
   if (f >= T.sourceFlare + 12) return null;
   const out = ease.in(inv(T.textOut, T.sourceFlare + 8, f));
   return (
@@ -47,7 +46,7 @@ export const Mystery: React.FC = () => {
 
 /** Atmosphere over the whole opening: a violet haze around the source and slow volumetric light shafts. */
 export const Atmosphere: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useStoryFrame();
   const a = 1 - 0.75 * ease.inOut(inv(130, 240, f));
   if (a <= 0.01) return null;
   const t = f / 60;
