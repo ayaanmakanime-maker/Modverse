@@ -73,9 +73,15 @@ speech) does not mask the narration.
   - It is shown full colour on a white plate, as NMIMS does on its dark covers, and is never recoloured or redrawn.
   - It is sharp at every size it appears: 127 px tall in the reveal, 96 px in the CTA, 116 px on the cover.
   - The earlier poster crop was blurry and had orange bleed under NMIMS; it is no longer used.
-- **Other logos:** SPARC, SheBuilds, Unstop, Notion (Documentation Partner), Dr. Rashel and I-Foc are cut from the
-  supplied poster and only scaled, never redrawn. Each has a recomposite check in `reports/logo_fidelity.json`. No logo
-  sits over foreground text.
+- **Other logos (sharpened):**
+  - **Unstop and Notion** now come from the official vector files published by Unstop and Notion, shown as the poster
+    shows them on a dark background.
+  - **SPARC**'s white mark is built from the official full-resolution logo instead of the 168 px poster crop.
+  - **"(Documentation Partner)"** is now live text.
+  - **SheBuilds, Dr. Rashel and i-FOC** have no larger official source, so they are the poster cut-outs upscaled with
+    tightened edges. Nothing is redrawn.
+  - I inspected them on full-size stills of the reveal (frame 520), the CTA (frame 2600) and the cover.
+  - No logo sits over foreground text, and the partner row stays inside the safe zones.
 - **SPARC presence:** large in the reveal and the CTA. A subtle white SPARC mark sits top-left from 9.3 s to 37.9 s.
 - **No people:** there are no humans, faces, avatars, mascots, stock footage or AI imagery. Eligibility uses abstract
   hexagonal modules. No watermark and no credits after the CTA.
@@ -125,10 +131,12 @@ check only.
   spelling.
 - **The voice is Microsoft Edge neural TTS** (`en-IN-NeerjaExpressiveNeural`), not a recorded person. See the licence
   caveat in `ATTRIBUTION_AND_LICENSES.md`. A recorded take can be dropped in through `assets/audio/vo_override/`.
-- **Low-resolution logo source (partners).** The partner logos come from a 1265 × 729 poster and are upscaled 2×. The
-  i-FOC tagline was already blurry in the source, so it stays soft. The NMIMS | MPSTME lockup now comes from vector
-  art and is sharp. Higher-resolution
-  originals from the partners would sharpen them: replace the PNGs in `public/logos`.
+- **Low-resolution logo source (three logos).** NMIMS | MPSTME, Unstop and Notion are now vector-sharp, and SPARC comes
+  from its official full-resolution file. SheBuilds, Dr. Rashel and i-FOC still come from the 1265 × 729 poster, with
+  cleaner edges than before. i-FOC's tiny "Impressive Feel of Comfort" tagline stays soft because the poster has too
+  few pixels for it.
+  - Official high-resolution files from those three partners would fix this. Put them in `assets/originals/` and point
+    `LOGOS` in `src/config/event.ts` at them.
 - **Software WebGL rendering.** Rendering ran in headless Chromium with SwiftShader/ANGLE at concurrency 3 on 4 CPUs,
   about 21 minutes for 2640 frames. A MacBook Air at the default concurrency of 2 will take longer.
 - **Two first-pass deliverables are still in branch history.** The first-pass MP4s and a failing `validation.json`

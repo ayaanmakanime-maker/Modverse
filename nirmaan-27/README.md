@@ -4,8 +4,8 @@ A 44-second, 1080×1920, 60 fps reel for NIRMAAN ’27. It is a national-level A
 SPARC (MPSTME, NMIMS Mumbai), in collaboration with SheBuilds.
 
 The film is entirely procedural: React/Remotion kinetic typography, three.js scenes and GLSL shaders. There is no
-stock footage and no people, and no generated or third-party imagery beyond the official logos, which were cut from the
-supplied poster. The score and every sound effect are synthesised in `scripts/audio`.
+stock footage and no people, and no generated or third-party imagery beyond the official logos. These come from official vector or full-resolution files where they exist (NMIMS | MPSTME,
+Unstop, Notion, SPARC), and otherwise from the supplied poster. The score and every sound effect are synthesised in `scripts/audio`.
 
 | Deliverable | File |
 |---|---|
@@ -22,8 +22,8 @@ supplied poster. The score and every sound effect are synthesised in `scripts/au
 
 ```
 nirmaan-27/
-  assets/originals/   poster + official SPARC logo as supplied (never modified)
-  assets/logos/       logos cut from the poster (scripts/prepare-assets.py); also copied to public/logos
+  assets/originals/   poster, official SPARC logo, official NMIMS/MPSTME, Unstop and Notion artwork (never modified)
+  assets/logos/       logos built by scripts/prepare-assets.py (*_hd = sharp versions used in the reel); also copied to public/logos
   assets/fonts/       OFL fonts used (also copied to public/fonts)
   assets/audio/       voiceover.wav, mix_final.wav, mix_music_only.wav (+ regenerable intermediates)
   public/             files served to Remotion (fonts, logos)
@@ -40,7 +40,7 @@ nirmaan-27/
                              CallToAction, Cover
     NirmaanReel.tsx, Root.tsx, index.ts
   scripts/
-    prepare-assets.py        logo extraction from the poster + fidelity check, font copy
+    prepare-assets.py        logos (official vectors, poster cut-outs + fidelity check, sharp versions), font copy
     generate-audio.py        vo | music | sfx | mix | all
     audio/sfx.py, score.py   synthesised SFX library and the original score
     render.ts                Remotion renderer CLI (stills / video)
