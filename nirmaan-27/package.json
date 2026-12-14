@@ -1,0 +1,52 @@
+{
+  "name": "nirmaan-27",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NIRMAAN '27 - Build Beyond Boundaries. Instagram reel, 1080x1920, 60 fps, 44 s. Remotion master composition.",
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "assets": ".venv/bin/python scripts/prepare-assets.py",
+    "audio": ".venv/bin/python scripts/generate-audio.py all",
+    "stills": "tsx scripts/render.ts stills",
+    "render:preview": "tsx scripts/render.ts video renders/parts/picture_preview.mp4 --scale 0.5 --crf 24",
+    "render:final": "tsx scripts/render.ts video renders/parts/picture_full.mp4 --crf 12 --concurrency 2",
+    "package": ".venv/bin/python scripts/package-deliverables.py",
+    "validate": ".venv/bin/python scripts/validate-video.py"
+  },
+  "devDependencies": {
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.1.10",
+    "@types/react-dom": "19.1",
+    "@types/three": "^0.180.0",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2"
+  },
+  "dependencies": {
+    "@fontsource/cinzel": "^5.3.1",
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/noto-sans-devanagari": "^5.3.2",
+    "@fontsource/noto-serif-devanagari": "^5.3.1",
+    "@fontsource/rozha-one": "^5.3.1",
+    "@fontsource/tiro-devanagari-hindi": "^5.3.1",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@react-three/postprocessing": "^3.2.2",
+    "@remotion/bundler": "^4.0.548",
+    "@remotion/cli": "^4.0.548",
+    "@remotion/renderer": "^4.0.548",
+    "@remotion/three": "^4.0.548",
+    "gsap": "^3.15.1",
+    "lucide-react": "^1.91.0",
+    "motion": "^15.0.2",
+    "postprocessing": "^6.39.6",
+    "qrcode": "^1.5.4",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "remotion": "^4.0.548",
+    "sharp": "^0.35.6",
+    "three": "^0.180.0"
+  }
+}

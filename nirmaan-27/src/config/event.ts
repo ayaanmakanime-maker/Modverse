@@ -1,0 +1,45 @@
+/**
+ * Official event information for NIRMAAN '27. Every date, rule and reward shown in the reel and written in the
+ * caption comes from here. Do not invent figures: there are deliberately no prize amounts.
+ */
+export const EVENT = {
+  name: "NIRMAAN ’27",
+  nameDevanagari: "निर्माण",
+  year: "’27",
+  tagline: "BUILD BEYOND BOUNDARIES",
+  type: "National-level AI & Workflow Automation Hackathon",
+  organizer: { short: "SPARC", full: "Smart Process Automation & Research Club" },
+  institution: { school: "Mukesh Patel School of Technology Management & Engineering", short: "MPSTME", university: "NMIMS", city: "Mumbai" },
+  collaborator: "SheBuilds",
+  dates: {
+    round1: { label: "ROUND 1 — ONLINE QUALIFIER", when: "1–23 JANUARY 2027" },
+    deadline: { label: "REGISTRATION DEADLINE", when: "21 JANUARY 2027" },
+    results: { label: "ROUND 1 RESULTS", when: "24 JANUARY 2027" },
+    finale: { label: "ROUND 2 — ON-CAMPUS GRAND FINALE", when: "30 JANUARY 2027", time: "10:00 AM ONWARDS" },
+  },
+  team: { size: "1–3 MEMBERS", solo: "SOLO PARTICIPATION ALLOWED", crossCollege: "CROSS-COLLEGE TEAMS ALLOWED", eligibility: "ALL COLLEGES ACROSS INDIA", skill: "ALL SKILL LEVELS WELCOME" },
+  rewards: ["CASH PRIZES", "IN-KIND PRIZES", "INTERNSHIP OPPORTUNITIES", "SWAG FROM NOTION & UNSTOP"],
+  registrationUrl:
+    "https://unstop.com/p/nirmaan-27-mukesh-patel-school-of-technology-management-and-engineering-nmims-mumbai-1844726?lb=L6XnlXkV&utm_medium=Share&utm_source=adityran9600&utm_campaign=Online_coding_challenge",
+  whatsapp: "https://chat.whatsapp.com/JUhBayMIVYO00mb2YuXuA7",
+  email: "sparc.mpstme@outlook.com",
+  partners: {
+    platform: "Unstop",
+    documentation: "Notion",
+    others: ["Dr. Rashel", "I-Foc"],
+  },
+} as const;
+
+/** Logo files (cut from the supplied poster by scripts/prepare-assets.py; never redrawn). Width/height in px. */
+export const LOGOS = {
+  nmims: { src: "logos/nmims.png", w: 339, h: 128 },
+  mpstme: { src: "logos/mpstme.png", w: 636, h: 150 },
+  sparc: { src: "logos/sparc_poster.png", w: 317, h: 206 }, // white variant from the poster, for dark backgrounds
+  sparcOfficial: { src: "logos/sparc_official.png", w: 1295, h: 837 }, // official navy/red art, shown on a light plate
+  shebuilds: { src: "logos/shebuilds.png", w: 340, h: 211 },
+  unstop: { src: "logos/unstop.png", w: 332, h: 142 },
+  notion: { src: "logos/notion.png", w: 365, h: 136 },
+  notionNote: { src: "logos/notion_docpartner.png", w: 394, h: 42 },
+  drrashel: { src: "logos/drrashel.png", w: 483, h: 111 },
+  ifoc: { src: "logos/ifoc.png", w: 372, h: 114 },
+} as const;

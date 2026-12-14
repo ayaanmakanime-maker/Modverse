@@ -1,0 +1,32 @@
+{
+  "settings": {
+    "duck_db": 9.0,
+    "music_db": -4.0,
+    "sfx_db": -1.0,
+    "voice_db": 0.0,
+    "lufs": -14.0,
+    "tp": -1.0
+  },
+  "mix_final": {
+    "integrated_lufs": -14.0,
+    "lra_lu": 2.9,
+    "true_peak_dbtp": -1.5,
+    "file": "assets/audio/mix_final.wav",
+    "duration_s": 44.0,
+    "sample_rate": 48000,
+    "channels": 2,
+    "pass_loudness": true,
+    "pass_true_peak": true
+  },
+  "mix_music_only": {
+    "integrated_lufs": -14.0,
+    "lra_lu": 3.0,
+    "true_peak_dbtp": -1.4,
+    "file": "assets/audio/mix_music_only.wav",
+    "duration_s": 44.0,
+    "sample_rate": 48000,
+    "channels": 2,
+    "pass_loudness": true,
+    "pass_true_peak": true
+  }
+}

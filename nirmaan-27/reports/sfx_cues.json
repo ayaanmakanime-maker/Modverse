@@ -1,0 +1,695 @@
+[
+ {
+  "t": 0.0,
+  "sound": "impact",
+  "gain_db": -13,
+  "align": "start",
+  "note": "cold open sub",
+  "kw": {
+   "sub_hz": [
+    55,
+    30
+   ],
+   "bright": 0.25,
+   "verb": 0.4,
+   "seed": 1
+  }
+ },
+ {
+  "t": 0.0,
+  "sound": "swell",
+  "gain_db": -16,
+  "align": "start",
+  "note": "tension bed",
+  "kw": {
+   "dur": 3.4,
+   "root_hz": 55.0,
+   "seed": 2
+  }
+ },
+ {
+  "t": 0.667,
+  "sound": "whoosh",
+  "gain_db": -17,
+  "align": "start",
+  "note": "particle launches through the network",
+  "kw": {
+   "dur": 1.3,
+   "f0": 260,
+   "f1": 2200,
+   "f2": 600,
+   "seed": 3
+  }
+ },
+ {
+  "t": 0.5,
+  "sound": "swish",
+  "gain_db": -21,
+  "align": "start",
+  "note": "text: what",
+  "kw": {
+   "seed": 4
+  }
+ },
+ {
+  "t": 0.817,
+  "sound": "swish",
+  "gain_db": -21,
+  "align": "start",
+  "note": "text: your",
+  "kw": {
+   "seed": 5
+  }
+ },
+ {
+  "t": 1.517,
+  "sound": "swish",
+  "gain_db": -21,
+  "align": "start",
+  "note": "text: could",
+  "kw": {
+   "seed": 6
+  }
+ },
+ {
+  "t": 1.983,
+  "sound": "pop",
+  "gain_db": -18,
+  "align": "start",
+  "note": "EVERYTHING lands",
+  "kw": {
+   "pitch": 520
+  }
+ },
+ {
+  "t": 3.433,
+  "sound": "riser",
+  "gain_db": -15,
+  "align": "end",
+  "note": "into the energy wave",
+  "kw": {
+   "dur": 1.4,
+   "f0": 250,
+   "f1": 5000,
+   "seed": 8
+  }
+ },
+ {
+  "t": 3.467,
+  "sound": "impact",
+  "gain_db": -6,
+  "align": "start",
+  "note": "bass impact + energy wave",
+  "kw": {
+   "sub_hz": [
+    62,
+    30
+   ],
+   "bright": 0.8,
+   "verb": 0.3,
+   "seed": 9
+  }
+ },
+ {
+  "t": 4.033,
+  "sound": "whoosh",
+  "gain_db": -16,
+  "align": "start",
+  "note": "ribbons draw",
+  "kw": {
+   "dur": 1.3,
+   "f0": 300,
+   "f1": 2600,
+   "f2": 800,
+   "seed": 10
+  }
+ },
+ {
+  "t": 5.3,
+  "sound": "shimmer",
+  "gain_db": -18,
+  "align": "start",
+  "note": "ribbons meet: infinity",
+  "kw": {
+   "dur": 1.8,
+   "root_hz": 880.0,
+   "seed": 11
+  }
+ },
+ {
+  "t": 4.25,
+  "sound": "tick",
+  "gain_db": -22,
+  "align": "start",
+  "note": "SPARC PRESENTS",
+  "kw": {
+   "pitch": 4200
+  }
+ },
+ {
+  "t": 6.183,
+  "sound": "pop",
+  "gain_db": -24,
+  "align": "start",
+  "note": "SheBuilds logo",
+  "kw": {
+   "pitch": 900
+  }
+ },
+ {
+  "t": 6.917,
+  "sound": "impact",
+  "gain_db": -9,
+  "align": "start",
+  "note": "title: निर्माण ’27",
+  "kw": {
+   "sub_hz": [
+    70,
+    34
+   ],
+   "bright": 0.9,
+   "verb": 0.35,
+   "seed": 12
+  }
+ },
+ {
+  "t": 7.017,
+  "sound": "shimmer",
+  "gain_db": -16,
+  "align": "start",
+  "note": "metallic sweep",
+  "kw": {
+   "dur": 2.0,
+   "root_hz": 1318.5,
+   "seed": 13
+  }
+ },
+ {
+  "t": 8.467,
+  "sound": "whoosh",
+  "gain_db": -14,
+  "align": "start",
+  "note": "exit flare",
+  "kw": {
+   "dur": 0.7,
+   "seed": 14
+  }
+ },
+ {
+  "t": 9.0,
+  "sound": "suck",
+  "gain_db": -18,
+  "align": "start",
+  "note": "land on the board",
+  "kw": {
+   "dur": 0.5,
+   "seed": 15
+  }
+ },
+ {
+  "t": 9.517,
+  "sound": "ticks",
+  "gain_db": -22,
+  "align": "start",
+  "note": "label",
+  "kw": {
+   "n": 10,
+   "dur": 0.5,
+   "seed": 16
+  }
+ },
+ {
+  "t": 10.15,
+  "sound": "impact",
+  "gain_db": -11,
+  "align": "start",
+  "note": "AI",
+  "kw": {
+   "sub_hz": [
+    80,
+    40
+   ],
+   "bright": 0.6,
+   "verb": 0.2,
+   "seed": 17
+  }
+ },
+ {
+  "t": 10.983,
+  "sound": "rise_pops",
+  "gain_db": -20,
+  "align": "start",
+  "note": "energy reaches the workflow nodes",
+  "kw": {
+   "n": 6,
+   "dur": 0.5,
+   "seed": 18
+  }
+ },
+ {
+  "t": 11.417,
+  "sound": "rise_pops",
+  "gain_db": -20,
+  "align": "start",
+  "note": "",
+  "kw": {
+   "n": 8,
+   "dur": 0.6,
+   "f0": 640,
+   "f1": 1280,
+   "seed": 19
+  }
+ },
+ {
+  "t": 13.98,
+  "sound": "riser",
+  "gain_db": -15,
+  "align": "end",
+  "note": "zoom into the node",
+  "kw": {
+   "dur": 1.0,
+   "seed": 20
+  }
+ },
+ {
+  "t": 12.933,
+  "sound": "whoosh",
+  "gain_db": -14,
+  "align": "start",
+  "note": "camera dive",
+  "kw": {
+   "dur": 1.1,
+   "f0": 200,
+   "f1": 3200,
+   "f2": 500,
+   "seed": 21
+  }
+ },
+ {
+  "t": 14.0,
+  "sound": "shimmer",
+  "gain_db": -18,
+  "align": "start",
+  "note": "flare out of the node",
+  "kw": {
+   "dur": 1.2,
+   "root_hz": 1174.7,
+   "seed": 22
+  }
+ },
+ {
+  "t": 14.183,
+  "sound": "toggle",
+  "gain_db": -16,
+  "align": "start",
+  "note": "SOLVE",
+  "kw": {
+   "seed": 23
+  }
+ },
+ {
+  "t": 14.183,
+  "sound": "swish",
+  "gain_db": -20,
+  "align": "start",
+  "note": "",
+  "kw": {
+   "seed": 30
+  }
+ },
+ {
+  "t": 15.967,
+  "sound": "toggle",
+  "gain_db": -16,
+  "align": "start",
+  "note": "BUILD",
+  "kw": {
+   "seed": 24
+  }
+ },
+ {
+  "t": 15.967,
+  "sound": "swish",
+  "gain_db": -20,
+  "align": "start",
+  "note": "",
+  "kw": {
+   "seed": 31
+  }
+ },
+ {
+  "t": 17.583,
+  "sound": "toggle",
+  "gain_db": -16,
+  "align": "start",
+  "note": "AUTOMATE",
+  "kw": {
+   "seed": 25
+  }
+ },
+ {
+  "t": 17.583,
+  "sound": "swish",
+  "gain_db": -20,
+  "align": "start",
+  "note": "",
+  "kw": {
+   "seed": 32
+  }
+ },
+ {
+  "t": 14.667,
+  "sound": "ticks",
+  "gain_db": -26,
+  "align": "start",
+  "note": "data packets between panels",
+  "kw": {
+   "n": 24,
+   "dur": 4.5,
+   "f_lo": 2500,
+   "f_hi": 6000,
+   "seed": 33
+  }
+ },
+ {
+  "t": 19.467,
+  "sound": "swish",
+  "gain_db": -14,
+  "align": "start",
+  "note": "light-sweep exit",
+  "kw": {
+   "dur": 0.5,
+   "seed": 34
+  }
+ },
+ {
+  "t": 20.167,
+  "sound": "swell",
+  "gain_db": -16,
+  "align": "start",
+  "note": "trophy rises",
+  "kw": {
+   "dur": 1.6,
+   "root_hz": 110.0,
+   "seed": 35
+  }
+ },
+ {
+  "t": 20.4,
+  "sound": "impact",
+  "gain_db": -9,
+  "align": "start",
+  "note": "WIN BIG.",
+  "kw": {
+   "sub_hz": [
+    66,
+    33
+   ],
+   "bright": 1.0,
+   "verb": 0.4,
+   "seed": 36
+  }
+ },
+ {
+  "t": 20.52,
+  "sound": "shimmer",
+  "gain_db": -15,
+  "align": "start",
+  "note": "gold glint",
+  "kw": {
+   "dur": 1.8,
+   "root_hz": 1568.0,
+   "seed": 37
+  }
+ },
+ {
+  "t": 20.567,
+  "sound": "chime",
+  "gain_db": -24,
+  "align": "start",
+  "note": "reward card: cash",
+  "kw": {
+   "notes": [
+    1046.5,
+    1568.0
+   ],
+   "gap": 0.05,
+   "dur": 0.6,
+   "seed": 38
+  }
+ },
+ {
+  "t": 21.75,
+  "sound": "chime",
+  "gain_db": -24,
+  "align": "start",
+  "note": "reward card: internships",
+  "kw": {
+   "notes": [
+    1172.0800000000002,
+    1568.0
+   ],
+   "gap": 0.05,
+   "dur": 0.6,
+   "seed": 39
+  }
+ },
+ {
+  "t": 22.733,
+  "sound": "chime",
+  "gain_db": -24,
+  "align": "start",
+  "note": "reward card: in",
+  "kw": {
+   "notes": [
+    1297.66,
+    1568.0
+   ],
+   "gap": 0.05,
+   "dur": 0.6,
+   "seed": 40
+  }
+ },
+ {
+  "t": 23.733,
+  "sound": "chime",
+  "gain_db": -24,
+  "align": "start",
+  "note": "reward card: exclusive",
+  "kw": {
+   "notes": [
+    1423.2399999999998,
+    1568.0
+   ],
+   "gap": 0.05,
+   "dur": 0.6,
+   "seed": 41
+  }
+ },
+ {
+  "t": 25.0,
+  "sound": "riser",
+  "gain_db": -16,
+  "align": "end",
+  "note": "beam climbs",
+  "kw": {
+   "dur": 0.9,
+   "seed": 42
+  }
+ },
+ {
+  "t": 25.0,
+  "sound": "whoosh",
+  "gain_db": -17,
+  "align": "start",
+  "note": "light path",
+  "kw": {
+   "dur": 0.8,
+   "f0": 500,
+   "f1": 3000,
+   "f2": 900,
+   "seed": 43
+  }
+ },
+ {
+  "t": 25.3,
+  "sound": "click",
+  "gain_db": -20,
+  "align": "start",
+  "note": "ROUND 1 card",
+  "kw": {}
+ },
+ {
+  "t": 26.183,
+  "sound": "toggle",
+  "gain_db": -16,
+  "align": "start",
+  "note": "DEADLINE card (orange pulse)",
+  "kw": {
+   "seed": 44
+  }
+ },
+ {
+  "t": 27.433,
+  "sound": "click",
+  "gain_db": -20,
+  "align": "start",
+  "note": "RESULTS card",
+  "kw": {
+   "seed": 45
+  }
+ },
+ {
+  "t": 29.167,
+  "sound": "impact",
+  "gain_db": -12,
+  "align": "start",
+  "note": "GRAND FINALE card",
+  "kw": {
+   "sub_hz": [
+    74,
+    37
+   ],
+   "bright": 0.7,
+   "verb": 0.35,
+   "seed": 46
+  }
+ },
+ {
+  "t": 29.317,
+  "sound": "chime",
+  "gain_db": -17,
+  "align": "start",
+  "note": "",
+  "kw": {
+   "notes": [
+    1318.5,
+    1760.0
+   ],
+   "seed": 47
+  }
+ },
+ {
+  "t": 33.217,
+  "sound": "pop",
+  "gain_db": -18,
+  "align": "start",
+  "note": "solo module lights",
+  "kw": {
+   "pitch": 640
+  }
+ },
+ {
+  "t": 33.8,
+  "sound": "whoosh",
+  "gain_db": -17,
+  "align": "start",
+  "note": "modules glide in",
+  "kw": {
+   "dur": 0.9,
+   "seed": 48
+  }
+ },
+ {
+  "t": 34.633,
+  "sound": "click",
+  "gain_db": -14,
+  "align": "start",
+  "note": "modules lock",
+  "kw": {
+   "tone_hz": 1600
+  }
+ },
+ {
+  "t": 34.733,
+  "sound": "shimmer",
+  "gain_db": -21,
+  "align": "start",
+  "note": "",
+  "kw": {
+   "dur": 1.2,
+   "root_hz": 987.8,
+   "seed": 49
+  }
+ },
+ {
+  "t": 36.45,
+  "sound": "shimmer",
+  "gain_db": -21,
+  "align": "start",
+  "note": "",
+  "kw": {
+   "dur": 1.2,
+   "root_hz": 1318.5,
+   "seed": 50
+  }
+ },
+ {
+  "t": 37.433,
+  "sound": "riser",
+  "gain_db": -13,
+  "align": "end",
+  "note": "into the energy wave",
+  "kw": {
+   "dur": 1.5,
+   "seed": 51
+  }
+ },
+ {
+  "t": 37.467,
+  "sound": "impact",
+  "gain_db": -8,
+  "align": "start",
+  "note": "energy wave",
+  "kw": {
+   "sub_hz": [
+    60,
+    30
+   ],
+   "bright": 0.8,
+   "verb": 0.35,
+   "seed": 52
+  }
+ },
+ {
+  "t": 38.0,
+  "sound": "shimmer",
+  "gain_db": -17,
+  "align": "start",
+  "note": "call to action resolves",
+  "kw": {
+   "dur": 2.0,
+   "root_hz": 880.0,
+   "seed": 53
+  }
+ },
+ {
+  "t": 42.4,
+  "sound": "swish",
+  "gain_db": -15,
+  "align": "start",
+  "note": "closing light sweep",
+  "kw": {
+   "dur": 0.9,
+   "f0": 900,
+   "f1": 5200,
+   "seed": 54
+  }
+ },
+ {
+  "t": 42.0,
+  "sound": "impact",
+  "gain_db": -8,
+  "align": "start",
+  "note": "final resolve (on the bar)",
+  "kw": {
+   "sub_hz": [
+    65,
+    32
+   ],
+   "bright": 0.7,
+   "verb": 0.5,
+   "seed": 55
+  }
+ }
+]

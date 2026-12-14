@@ -1,0 +1,146 @@
+{
+  "voice": "en-IN-NeerjaExpressiveNeural",
+  "lines": [
+    {
+      "scene": "hook",
+      "text": "What if your next idea could change everything?",
+      "said": "What if your next idea could change everything?",
+      "rate": "+10%",
+      "start_s": 0.55,
+      "end_s": 2.762,
+      "duration_ffprobe_s": 2.212,
+      "scene_window_s": [
+        0.0,
+        4.0
+      ],
+      "room_s": 3.25,
+      "fits": true,
+      "asr": "What if your next idea could change everything?",
+      "wer": 0.0
+    },
+    {
+      "scene": "reveal",
+      "text": "SPARC, MPSTME and SheBuilds present Nirmaan '27.",
+      "said": "Spark M P S T M E and She Builds present Nirmaan twenty-seven.",
+      "rate": "+8%",
+      "start_s": 4.25,
+      "end_s": 8.316,
+      "duration_ffprobe_s": 4.066,
+      "scene_window_s": [
+        4.0,
+        9.0
+      ],
+      "room_s": 4.55,
+      "fits": true,
+      "asr": "Spark MPSDME and she builds present Nirmant 27.",
+      "wer": 0.643
+    },
+    {
+      "scene": "hackathon",
+      "text": "A national-level AI and workflow automation hackathon.",
+      "said": "A national-level AI and workflow automation hackathon.",
+      "rate": "+10%",
+      "start_s": 9.45,
+      "end_s": 12.82,
+      "duration_ffprobe_s": 3.37,
+      "scene_window_s": [
+        9.0,
+        14.0
+      ],
+      "room_s": 4.35,
+      "fits": true,
+      "asr": "a national -level AI and workflow automation hackathon.",
+      "wer": 0.0
+    },
+    {
+      "scene": "challenge",
+      "text": "Solve real-world challenges, build working prototypes, and compete with innovators across India.",
+      "said": "Solve real-world challenges, build working prototypes, and compete with innovators across India.",
+      "rate": "+13%",
+      "start_s": 14.25,
+      "end_s": 19.793,
+      "duration_ffprobe_s": 5.543,
+      "scene_window_s": [
+        14.0,
+        20.0
+      ],
+      "room_s": 5.55,
+      "fits": true,
+      "asr": "Solve real -world challenges, build working prototypes, and compete with innovators across India.",
+      "wer": 0.0
+    },
+    {
+      "scene": "rewards",
+      "text": "Unlock cash prizes, internships, in-kind rewards and exclusive swag.",
+      "said": "Unlock cash prizes, internships, in-kind rewards and exclusive swag.",
+      "rate": "+10%",
+      "start_s": 20.25,
+      "end_s": 24.725,
+      "duration_ffprobe_s": 4.475,
+      "scene_window_s": [
+        20.0,
+        25.0
+      ],
+      "room_s": 4.55,
+      "fits": true,
+      "asr": "Unlock cash prizes, internships, in -kind rewards and exclusive swag.",
+      "wer": 0.0
+    },
+    {
+      "scene": "timeline",
+      "text": "Register by January 21st, and compete for a place at the grand finale on January 30th.",
+      "said": "Register by January twenty-first, and compete for a place at the grand finale on January thirtieth.",
+      "rate": "+10%",
+      "start_s": 25.6,
+      "end_s": 31.258,
+      "duration_ffprobe_s": 5.658,
+      "scene_window_s": [
+        25.0,
+        33.0
+      ],
+      "room_s": 7.2,
+      "fits": true,
+      "asr": "Register by January 21 and compete for a place at the Grand Final on January 30.",
+      "wer": 0.235
+    },
+    {
+      "scene": "eligibility",
+      "text": "Go solo or team up; all colleges across India and all skill levels are welcome.",
+      "said": "Go solo or team up; all colleges across India and all skill levels are welcome.",
+      "rate": "+13%",
+      "start_s": 33.05,
+      "end_s": 37.78,
+      "duration_ffprobe_s": 4.73,
+      "scene_window_s": [
+        33.0,
+        38.0
+      ],
+      "room_s": 4.75,
+      "fits": true,
+      "asr": "Go solo or team up. All colleges across India and all skill levels are welcome.",
+      "wer": 0.0
+    },
+    {
+      "scene": "cta",
+      "text": "One hackathon, endless possibilities. Register now on Unstop.",
+      "said": "One hackathon, endless possibilities. Register now, on Unstop.",
+      "rate": "+8%",
+      "start_s": 38.35,
+      "end_s": 43.594,
+      "duration_ffprobe_s": 5.244,
+      "scene_window_s": [
+        38.0,
+        44.0
+      ],
+      "room_s": 5.45,
+      "fits": true,
+      "asr": "One Hackathon. Endless possibilities. Register now or non -stop.",
+      "wer": 0.375
+    }
+  ],
+  "stem": {
+    "integrated_lufs": -16.1,
+    "lra_lu": 3.3,
+    "true_peak_dbtp": -2.0
+  }
+}

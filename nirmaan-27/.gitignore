@@ -1,0 +1,13 @@
+node_modules/
+.venv/
+.cache/
+renders/parts/
+renders/stills/
+assets/audio/vo_takes/
+assets/audio/stems/
+assets/audio/vo_raw.wav
+assets/audio/score.wav
+assets/audio/sfx.wav
+public/audio/
+__pycache__/
+*.pyc

@@ -1,0 +1,8 @@
+edge-tts>=7.0
+numpy
+scipy
+soundfile
+pillow
+opencv-python-headless
+pyloudnorm
+faster-whisper

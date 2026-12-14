@@ -1,0 +1,114 @@
+{
+  "_comment": "Single source of truth for timing and narration, read by the Remotion project (src/config/timeline.ts) and by scripts/generate-audio.py. Frames at 60 fps.",
+  "fps": 60,
+  "width": 1080,
+  "height": 1920,
+  "durationInFrames": 2640,
+  "bpm": 120,
+  "scenes": [
+    {
+      "id": "hook",
+      "name": "Hook",
+      "from": 0,
+      "to": 240
+    },
+    {
+      "id": "reveal",
+      "name": "EventReveal",
+      "from": 240,
+      "to": 540
+    },
+    {
+      "id": "hackathon",
+      "name": "Hackathon",
+      "from": 540,
+      "to": 840
+    },
+    {
+      "id": "challenge",
+      "name": "Challenge",
+      "from": 840,
+      "to": 1200
+    },
+    {
+      "id": "rewards",
+      "name": "Rewards",
+      "from": 1200,
+      "to": 1500
+    },
+    {
+      "id": "timeline",
+      "name": "Timeline",
+      "from": 1500,
+      "to": 1980
+    },
+    {
+      "id": "eligibility",
+      "name": "Eligibility",
+      "from": 1980,
+      "to": 2280
+    },
+    {
+      "id": "cta",
+      "name": "CallToAction",
+      "from": 2280,
+      "to": 2640
+    }
+  ],
+  "voice": {
+    "engine": "edge-tts",
+    "voice": "en-IN-NeerjaExpressiveNeural",
+    "rate": "+10%",
+    "margin_s": 0.2,
+    "_note": "Each line is synthesised on its own, trimmed, measured with ffprobe and placed at scene start + offset_s. It must end at least margin_s before its scene ends. `say` is the spelling sent to the TTS; `text` is what the line means / how it is written.",
+    "max_rate": "+16%"
+  },
+  "lines": [
+    {
+      "scene": "hook",
+      "offset_s": 0.55,
+      "text": "What if your next idea could change everything?"
+    },
+    {
+      "scene": "reveal",
+      "offset_s": 0.25,
+      "text": "SPARC, MPSTME and SheBuilds present Nirmaan '27.",
+      "say": "Spark M P S T M E and She Builds present Nirmaan twenty-seven.",
+      "rate": "+8%"
+    },
+    {
+      "scene": "hackathon",
+      "offset_s": 0.45,
+      "text": "A national-level AI and workflow automation hackathon."
+    },
+    {
+      "scene": "challenge",
+      "offset_s": 0.25,
+      "text": "Solve real-world challenges, build working prototypes, and compete with innovators across India."
+    },
+    {
+      "scene": "rewards",
+      "offset_s": 0.25,
+      "text": "Unlock cash prizes, internships, in-kind rewards and exclusive swag."
+    },
+    {
+      "scene": "timeline",
+      "offset_s": 0.6,
+      "text": "Register by January 21st, and compete for a place at the grand finale on January 30th.",
+      "say": "Register by January twenty-first, and compete for a place at the grand finale on January thirtieth."
+    },
+    {
+      "scene": "eligibility",
+      "offset_s": 0.05,
+      "text": "Go solo or team up; all colleges across India and all skill levels are welcome.",
+      "rate": "+10%"
+    },
+    {
+      "scene": "cta",
+      "offset_s": 0.35,
+      "text": "One hackathon, endless possibilities. Register now on Unstop.",
+      "say": "One hackathon, endless possibilities. Register now, on Unstop.",
+      "rate": "+8%"
+    }
+  ]
+}
