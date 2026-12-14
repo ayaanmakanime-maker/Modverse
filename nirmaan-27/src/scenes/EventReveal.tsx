@@ -12,7 +12,7 @@ import { BackdropQuad } from "../components/FlowBackdrop";
 import { Particles, Ribbon, V3 } from "../components/fx3d";
 import { Label, RevealLine } from "../components/Kinetic";
 import { MetallicText } from "../components/MetallicText";
-import { Divider, Flare, Grain, Logo } from "../components/Overlays";
+import { Flare, Grain, Logo } from "../components/Overlays";
 import { Stage3D } from "../components/Stage3D";
 import { EVENT } from "../config/event";
 import { SCENES, wordAt } from "../config/timeline";
@@ -80,9 +80,8 @@ export const EventReveal: React.FC = () => {
 
       {/* institution row */}
       <div style={{ position: "absolute", top: 214, left: 0, width: 1080, display: "flex", justifyContent: "center", alignItems: "center", gap: 26 }}>
-        <Logo id="nmims" height={92} at={T.mpstme - 6} />
-        <Divider height={84} at={T.mpstme} />
-        <Logo id="mpstme" height={90} at={T.mpstme + 4} />
+        {/* official NMIMS | MPSTME lockup, shown as NMIMS does on dark covers: full colour on a white plate */}
+        <Logo id="nmimsMpstme" height={127} at={T.mpstme - 6} dur={28} glint={false} style={{ filter: "drop-shadow(0 8px 22px rgba(6,2,18,0.55))" }} />
       </div>
 
       {/* SPARC PRESENTS */}

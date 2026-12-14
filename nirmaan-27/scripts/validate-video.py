@@ -62,6 +62,8 @@ def main():
     a = next((s for s in info["streams"] if s["codec_type"] == "audio"), None)
     check("video codec", v["codec_name"] == "h264", v["codec_name"], "h264")
     check("resolution", (v["width"], v["height"]) == (W, H), f"{v['width']}x{v['height']}", f"{W}x{H}")
+    sar, dar = v.get("sample_aspect_ratio", "1:1"), v.get("display_aspect_ratio", "")
+    check("aspect ratio (Instagram Reels 9:16)", sar in ("1:1", "0:1") and dar in ("9:16", "") and W * 16 == H * 9, f"SAR {sar}, DAR {dar or 'n/a'}", "SAR 1:1, DAR 9:16")
     check("r_frame_rate", v["r_frame_rate"] == f"{FPS}/1", v["r_frame_rate"], f"{FPS}/1")
     check("avg_frame_rate", v["avg_frame_rate"] == f"{FPS}/1", v["avg_frame_rate"], f"{FPS}/1")
     check("pixel format", v["pix_fmt"] == "yuv420p", v["pix_fmt"], "yuv420p")

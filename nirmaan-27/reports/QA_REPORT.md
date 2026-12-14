@@ -8,7 +8,7 @@
 | Check | Result |
 |---|---|
 | Codec / pixel format / colour | H.264, yuv420p, BT.709 primaries, transfer and matrix tags |
-| Resolution | 1080 × 1920 (9:16) |
+| Resolution / aspect | 1080 × 1920, square pixels (SAR 1:1), display aspect 9:16: the Instagram Reels format |
 | Frame rate | 60/1 for both r_frame_rate and avg_frame_rate; every packet timestamp step is 1/60 s, so constant frame rate |
 | Frames / duration | **2640 frames, 44.000 s** (scene windows in `production.json` sum to 2640) |
 | Audio | AAC 320 kb/s, 48 kHz, stereo, 44.000 s |
@@ -68,9 +68,14 @@ speech) does not mask the narration.
     none are invented.
 - **Devanagari:** निर्माण is set in Tiro Devanagari Hindi and shaped by Chromium/HarfBuzz. The reph on र्मा and the
   conjunct render correctly; I inspected it at full size in Scene 2 and the CTA.
-- **Logos:** NMIMS, MPSTME, SPARC, SheBuilds, Unstop, Notion (Documentation Partner), Dr. Rashel and I-Foc were cut
-  from the supplied poster and are only scaled, never redrawn. Each logo has a recomposite check in
-  `reports/logo_fidelity.json`. No logo sits over foreground text.
+- **NMIMS | MPSTME lockup:** this is NMIMS's official vector artwork, taken from MPSTME's own 2025-26 brochure and
+  rendered at 600 dpi.
+  - It is shown full colour on a white plate, as NMIMS does on its dark covers, and is never recoloured or redrawn.
+  - It is sharp at every size it appears: 127 px tall in the reveal, 96 px in the CTA, 116 px on the cover.
+  - The earlier poster crop was blurry and had orange bleed under NMIMS; it is no longer used.
+- **Other logos:** SPARC, SheBuilds, Unstop, Notion (Documentation Partner), Dr. Rashel and I-Foc are cut from the
+  supplied poster and only scaled, never redrawn. Each has a recomposite check in `reports/logo_fidelity.json`. No logo
+  sits over foreground text.
 - **SPARC presence:** large in the reveal and the CTA. A subtle white SPARC mark sits top-left from 9.3 s to 37.9 s.
 - **No people:** there are no humans, faces, avatars, mascots, stock footage or AI imagery. Eligibility uses abstract
   hexagonal modules. No watermark and no credits after the CTA.
@@ -120,8 +125,9 @@ check only.
   spelling.
 - **The voice is Microsoft Edge neural TTS** (`en-IN-NeerjaExpressiveNeural`), not a recorded person. See the licence
   caveat in `ATTRIBUTION_AND_LICENSES.md`. A recorded take can be dropped in through `assets/audio/vo_override/`.
-- **Low-resolution logo source.** The logos come from a 1265 × 729 poster and are upscaled 2×. The i-FOC tagline and
-  the small NMIMS line under the crest were already blurry in the source, so they stay soft. Higher-resolution
+- **Low-resolution logo source (partners).** The partner logos come from a 1265 × 729 poster and are upscaled 2×. The
+  i-FOC tagline was already blurry in the source, so it stays soft. The NMIMS | MPSTME lockup now comes from vector
+  art and is sharp. Higher-resolution
   originals from the partners would sharpen them: replace the PNGs in `public/logos`.
 - **Software WebGL rendering.** Rendering ran in headless Chromium with SwiftShader/ANGLE at concurrency 3 on 4 CPUs,
   about 21 minutes for 2640 frames. A MacBook Air at the default concurrency of 2 will take longer.

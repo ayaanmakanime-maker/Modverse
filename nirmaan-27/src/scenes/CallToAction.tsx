@@ -12,7 +12,7 @@ import { clamp, inv, tween } from "../animations/interp";
 import { FlowBackdrop } from "../components/FlowBackdrop";
 import { gradText, Label, RevealLine } from "../components/Kinetic";
 import { MetallicText } from "../components/MetallicText";
-import { Divider, Flare, Grain, LightSweep, Logo, QR } from "../components/Overlays";
+import { Flare, Grain, LightSweep, Logo, QR } from "../components/Overlays";
 import { EVENT } from "../config/event";
 import { SCENES } from "../config/timeline";
 import { COLORS, FONTS } from "../config/theme";
@@ -35,10 +35,8 @@ export const CallToAction: React.FC = () => {
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(16,9,31,0.62) 0%, rgba(16,9,31,0.35) 30%, rgba(16,9,31,0.55) 48%, rgba(16,9,31,0.82) 62%, rgba(16,9,31,0.9) 100%)" }} />
 
       {/* institution */}
-      <div style={{ position: "absolute", top: 212, width: 1080, display: "flex", justifyContent: "center", alignItems: "center", gap: 34 }}>
-        <Logo id="nmims" height={70} at={0} dur={20} glint={false} />
-        <Divider height={62} at={2} />
-        <Logo id="mpstme" height={68} at={4} dur={20} glint={false} />
+      <div style={{ position: "absolute", top: 206, width: 1080, display: "flex", justifyContent: "center", alignItems: "center", gap: 34 }}>
+        <Logo id="nmimsMpstme" height={96} at={0} dur={18} glint={false} style={{ filter: "drop-shadow(0 8px 22px rgba(6,2,18,0.55))" }} />
       </div>
 
       {/* wordmark */}

@@ -32,6 +32,8 @@ export const EVENT = {
 
 /** Logo files (cut from the supplied poster by scripts/prepare-assets.py; never redrawn). Width/height in px. */
 export const LOGOS = {
+  // official NMIMS | MPSTME lockup (vector art from MPSTME's brochure) on a white plate: sharp at every size
+  nmimsMpstme: { src: "logos/nmims_mpstme_plate.png", w: 1800, h: 328 },
   nmims: { src: "logos/nmims.png", w: 339, h: 128 },
   mpstme: { src: "logos/mpstme.png", w: 636, h: 150 },
   sparc: { src: "logos/sparc_poster.png", w: 317, h: 206 }, // white variant from the poster, for dark backgrounds

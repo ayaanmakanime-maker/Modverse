@@ -7,7 +7,7 @@ import { AbsoluteFill } from "remotion";
 import { FlowBackdrop } from "../components/FlowBackdrop";
 import { gradText } from "../components/Kinetic";
 import { MetallicText } from "../components/MetallicText";
-import { Divider, Grain, Logo } from "../components/Overlays";
+import { Grain, Logo } from "../components/Overlays";
 import { EVENT } from "../config/event";
 import { COLORS, FONTS } from "../config/theme";
 
@@ -15,10 +15,8 @@ export const Cover: React.FC = () => (
   <AbsoluteFill style={{ background: COLORS.ink }}>
     <FlowBackdrop warm={1.1} cool={1} dim={1} zoom={1} shift={[0.05, 0.2]} />
     <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(16,9,31,0.6) 0%, rgba(16,9,31,0.2) 30%, rgba(16,9,31,0.25) 55%, rgba(16,9,31,0.85) 80%, rgba(16,9,31,0.92) 100%)" }} />
-    <div style={{ position: "absolute", top: 230, width: 1080, display: "flex", justifyContent: "center", alignItems: "center", gap: 34 }}>
-      <Logo id="nmims" height={76} at={-100} glint={false} />
-      <Divider height={66} at={-100} />
-      <Logo id="mpstme" height={74} at={-100} glint={false} />
+    <div style={{ position: "absolute", top: 222, width: 1080, display: "flex", justifyContent: "center", alignItems: "center", gap: 34 }}>
+      <Logo id="nmimsMpstme" height={116} at={-100} glint={false} style={{ filter: "drop-shadow(0 8px 22px rgba(6,2,18,0.55))" }} />
     </div>
     <div style={{ position: "absolute", top: 400, width: 1080, display: "flex", justifyContent: "center" }}>
       <div style={{ fontFamily: FONTS.sans, fontWeight: 600, fontSize: 28, letterSpacing: "0.5em", color: COLORS.gold }}>SPARC PRESENTS</div>

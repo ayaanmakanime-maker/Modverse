@@ -161,6 +161,14 @@
         1295,
         837
       ]
+    },
+    "nmims_mpstme_plate": {
+      "source": "assets/originals/nmims_mpstme_lockup_official.png (vector page of the official MPSTME brochure, rendered at 600 dpi)",
+      "method": "full-colour official lockup on a white rounded plate; scaled only",
+      "size_px": [
+        1800,
+        328
+      ]
     }
   }
 }

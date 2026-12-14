@@ -177,6 +177,44 @@ size = save_rgba("sparc_official", np.clip(fg, 0, 255), alpha)
 report["logos"]["sparc_official"] = {"source": "assets/originals/sparc_logo_official.jpg", "method": "white page keyed out; colours untouched", "size_px": list(size)}
 print(f"{'sparc_official':18s} {size}")
 
+# Official NMIMS | MPSTME lockup (vector art from MPSTME's own 2025-26 placement brochure, page 1, downloaded from
+# https://engineering.nmims.edu/wp-content/uploads/2025/08/Engineering-Placement-Brochure-29.pdf). The poster's copy of
+# this lockup is only ~180 px wide and comes with orange bleed from the poster gradient, so the reel uses this sharp
+# original instead. It is shown exactly as NMIMS shows it on its own dark covers: full colour on a white rounded plate.
+# Nothing is recoloured or redrawn: the lockup is only scaled (Lanczos) and composited onto white.
+lock_src = ORIG / "nmims_mpstme_lockup_official.png"
+pdf = ORIG / "mpstme_placement_brochure_2025-26.pdf"
+if not lock_src.exists() and pdf.exists() and shutil.which("pdftoppm"):
+    import subprocess, tempfile
+    with tempfile.TemporaryDirectory() as td:
+        subprocess.run(["pdftoppm", "-f", "1", "-l", "1", "-r", "600", "-x", "0", "-y", "300", "-W", "3200", "-H", "600", "-png", str(pdf), f"{td}/p"], check=True)
+        pg = Image.open(f"{td}/p-01.png").convert("RGB")
+        a = np.asarray(pg).astype(int)
+        m = a.min(2) < 235
+        m[:, 2990:] = False  # right of the white plate is cover artwork
+        ys, xs = np.nonzero(m)
+        pg.crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)).save(lock_src)
+if lock_src.exists():
+    lk = Image.open(lock_src).convert("RGB")
+    lw, lh = lk.size
+    px, py = int(0.30 * lh), int(0.24 * lh)  # clear space around the lockup
+    W0, H0 = lw + 2 * px, lh + 2 * py
+    plate = Image.new("RGBA", (W0, H0), (0, 0, 0, 0))
+    mask = Image.new("L", (W0, H0), 0)
+    from PIL import ImageDraw
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, W0 - 1, H0 - 1), radius=int(0.26 * lh), fill=255)
+    white = Image.new("RGBA", (W0, H0), (255, 255, 255, 255))
+    plate.paste(white, (0, 0), mask)
+    plate.paste(lk, (px, py))
+    plate.putalpha(mask)
+    target_w = 1800  # ~2.5x the largest on-screen width (700 px), so it stays crisp after scaling
+    plate = plate.resize((target_w, round(H0 * target_w / W0)), Image.LANCZOS)
+    for d in (ROOT / "assets/logos", ROOT / "public/logos"):
+        plate.save(d / "nmims_mpstme_plate.png", optimize=True)
+    report["logos"]["nmims_mpstme_plate"] = {"source": "assets/originals/nmims_mpstme_lockup_official.png (vector page of the official MPSTME brochure, rendered at 600 dpi)",
+                                             "method": "full-colour official lockup on a white rounded plate; scaled only", "size_px": list(plate.size)}
+    print(f"{'nmims_mpstme_plate':18s} {plate.size}")
+
 # fonts (SIL OFL 1.1) from @fontsource
 FONTS = {
     "cinzel": ["cinzel-latin-500-normal", "cinzel-latin-600-normal", "cinzel-latin-700-normal"],
