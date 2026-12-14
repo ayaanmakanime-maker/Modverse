@@ -1,7 +1,7 @@
 {
   "file": "renders/NIRMAAN_27_TEASER_FINAL.mp4",
   "passed": true,
-  "n_checks": 26,
+  "n_checks": 27,
   "n_fail": 0,
   "results": [
     {
@@ -103,50 +103,56 @@
     {
       "check": "integrated loudness",
       "status": "PASS",
-      "value": "-14.3 LUFS",
+      "value": "-14.0 LUFS",
       "expected": "-14 +/- 0.5 LUFS"
     },
     {
       "check": "true peak",
       "status": "PASS",
-      "value": "-1.2 dBTP",
+      "value": "-1.3 dBTP",
       "expected": "<= -1.0 dBTP"
     },
     {
       "check": "no clipped samples",
       "status": "PASS",
-      "value": "peak sample -1.28 dBFS",
+      "value": "peak sample -1.44 dBFS",
       "expected": ""
     },
     {
       "check": "audio impact on frame 450",
       "status": "PASS",
-      "value": "7.5021s",
+      "value": "7.5025s",
       "expected": "7.500s +/- 1 frame"
     },
     {
       "check": "near-silence before the reveal",
       "status": "PASS",
-      "value": "-69.9 dBFS RMS (7.23-7.44 s)",
+      "value": "-136.3 dBFS RMS (7.23-7.44 s)",
       "expected": "< -40 dBFS"
     },
     {
       "check": "visual light burst on frame 450",
       "status": "PASS",
-      "value": "mean luma f448..451 = [9.7, 8.9, 179.3, 178.9]",
+      "value": "mean luma f448..451 = [13.5, 14.2, 179.3, 178.9]",
       "expected": "f450 > 3x f449"
     },
     {
-      "check": "no black frames",
+      "check": "no black frames after the opening darkness",
       "status": "PASS",
-      "value": "none",
-      "expected": ""
+      "value": "opening dark 0.00-0.82 s (intended), none elsewhere",
+      "expected": "black only before 0.80 s"
     },
     {
-      "check": "first frame has content and motion",
+      "check": "the light ignites on frame 48",
       "status": "PASS",
-      "value": "mean 22.5, change over 0.1 s 0.31",
-      "expected": ""
+      "value": "mean luma f46 4.8 -> f56 23.0",
+      "expected": "f56 > 3x f46"
+    },
+    {
+      "check": "audio ignition strike on frame 48",
+      "status": "PASS",
+      "value": "0.8031s",
+      "expected": "0.800s +/- 1 frame"
     },
     {
       "check": "freeze holds >= 1 s (informational)",
@@ -158,10 +164,10 @@
       "check": "mid-scene mean luminance (informational)",
       "status": "INFO",
       "value": {
-        "mystery": 16.3,
-        "buildup": 51.3,
+        "mystery": 24.5,
+        "buildup": 44.4,
         "reveal": 16.6,
-        "january": 23.0
+        "january": 22.9
       },
       "expected": ""
     }
