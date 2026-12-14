@@ -1,0 +1,88 @@
+{
+ "_note": "Gurudev answers only, whole sentences. 'keep' = low-confidence words both cross-check models confirmed; 'drop' = words the models disagreed on (left out of the subtitles, never guessed). Sources live in the scratchpad (from the campaign Dropbox); links are not stored.",
+ "clips": [
+  {
+   "id": "g01_proud_of_failure",
+   "episode": "gervais",
+   "source": "/tmp/claude-0/s/317762102182/scratchpad/gurudev/src/gervais.mp4",
+   "words": "campaigns/gurudev/transcripts/gervais_words.json",
+   "hook": "Why You Should Be Proud of Every Failure",
+   "context": "FINDING MASTERY PODCAST",
+   "segments": [
+    [
+     511.2,
+     539.95
+    ]
+   ],
+   "keep": [
+    536.66
+   ],
+   "drop": [
+    528.32,
+    528.56
+   ],
+   "emphasis": [
+    "proud",
+    "limit.",
+    "revolutionary"
+   ],
+   "music": "calm/elevate-soft-piano.m4a",
+   "host": "gervais"
+  },
+  {
+   "id": "g02_pinch_of_salt",
+   "episode": "gervais",
+   "source": "/tmp/claude-0/s/317762102182/scratchpad/gurudev/src/gervais.mp4",
+   "words": "campaigns/gurudev/transcripts/gervais_words.json",
+   "hook": "How Much Stress Is Actually Healthy?",
+   "context": "FINDING MASTERY PODCAST",
+   "segments": [
+    [
+     1139.7,
+     1166.85
+    ]
+   ],
+   "keep": [
+    1159.8
+   ],
+   "drop": [],
+   "emphasis": [
+    "salt",
+    "unconsumable.",
+    "toll"
+   ],
+   "music": "calm/vaporware-calm-piano.m4a",
+   "host": "gervais"
+  },
+  {
+   "id": "g03_no_time_to_meditate",
+   "episode": "gervais",
+   "source": "/tmp/claude-0/s/317762102182/scratchpad/gurudev/src/gervais.mp4",
+   "words": "campaigns/gurudev/transcripts/gervais_words.json",
+   "hook": "\"I Don't Have Time to Meditate\"",
+   "context": "FINDING MASTERY PODCAST",
+   "segments": [
+    [
+     625.1,
+     647.4
+    ],
+    [
+     688.6,
+     695.45
+    ]
+   ],
+   "keep": [],
+   "drop": [
+    629.86,
+    694.54
+   ],
+   "emphasis": [
+    "excuse.",
+    "invest?",
+    "restless,"
+   ],
+   "music": "calm/lifewave-2k.m4a",
+   "host": "gervais"
+  }
+ ]
+}

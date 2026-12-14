@@ -66,27 +66,40 @@ def check_caption(text: str, platform: str, host: str, camp: dict | None = None)
     return errs
 
 
-def gurudev_share(mp4: Path, every: int = 6) -> float:
-    """Share of frames where Gurudev is visible: his white robe fills the lower part of the frame
-    (close-ups) or shows as a clear white block (wide shots). Hosts wear dark clothes in all three
-    episodes. A heuristic, checked against contact sheets before delivery."""
+def classify_shot(frame) -> str:
+    """'guest' (Gurudev close-up: his white robe fills the lower middle of the frame), 'host'
+    (close-up of a host: the hosts wear dark clothes in all three episodes) or 'wide' (both people
+    in the shot). Checked on the episodes' contact sheets."""
     import cv2
-    cap = cv2.VideoCapture(str(mp4))
-    hits = tot = i = 0
-    while True:
-        ok, f = cap.read()
-        if not ok:
-            break
-        if i % every == 0:
-            h = f.shape[0]
-            roi = f[int(h * 0.30):int(h * 0.80)]  # the picture area, under the title and above the subtitles
-            hsv = cv2.cvtColor(roi, cv2.COLOR_BGR2HSV)
-            white = ((hsv[..., 2] > 185) & (hsv[..., 1] < 40)).mean()
-            hits += white > 0.07
-            tot += 1
-        i += 1
+    h, w = frame.shape[:2]
+    hsv = cv2.cvtColor(frame[int(h * 0.6):, int(w * 0.3):int(w * 0.7)], cv2.COLOR_BGR2HSV)
+    white = ((hsv[..., 2] > 170) & (hsv[..., 1] < 50)).mean()
+    dark = (hsv[..., 2] < 80).mean()
+    if white > 0.4:
+        return "guest"
+    if dark > 0.5 and white < 0.05:
+        return "host"
+    return "wide"
+
+
+def gurudev_share(source: Path, segments: list, step: float = 0.5) -> dict:
+    """How much of the clip shows Gurudev, from the source shots inside the segments: his
+    close-ups plus the wide two-shots (he is in those too). The brief asks for at least 50%."""
+    import cv2
+    cap = cv2.VideoCapture(str(source))
+    counts = {"guest": 0, "host": 0, "wide": 0}
+    for s, e in segments:
+        t = s
+        while t < e:
+            cap.set(cv2.CAP_PROP_POS_MSEC, t * 1000)
+            ok, f = cap.read()
+            if ok:
+                counts[classify_shot(f)] += 1
+            t += step
     cap.release()
-    return hits / max(1, tot)
+    tot = max(1, sum(counts.values()))
+    return {"visible": round((counts["guest"] + counts["wide"]) / tot, 3),
+            "close_up": round(counts["guest"] / tot, 3), "host_close_up": round(counts["host"] / tot, 3)}
 
 
 def _mix_music(video: Path, track: Path, out: Path, level_lufs: float = -27.0) -> dict:
@@ -116,14 +129,16 @@ def render_clip(clip: dict, out_dir: Path, work: Path) -> dict:
     drop = {round(t, 2) for t in clip.get("drop", [])}  # words the cross-check could not confirm: left out
     words = [w for w in words if round(w["s"], 2) not in drop]
     cw = thecut.clip_words(words, clip["segments"], keep=clip.get("keep", []))
-    cand = {**clip, "label": "GURUDEV SRI SRI RAVI SHANKAR"}
+    # Gurudev sits high in every shot: the hook goes under his beard and the captions on his robe;
+    # wide two-shots show as a fitted panel (a centred 9:16 crop there showed only legs)
+    cand = {"layout": "auto", "hook_y": 1250, "caption_y": 1430, **clip, "label": "GURUDEV SRI SRI RAVI SHANKAR"}
     silent = work / f"{clip['id']}_voice.mp4"
     info = thecut.render(Path(clip["source"]), cand, cw, silent, out_dir / f"{clip['id']}_cover.jpg", work,
                          fps=FPS[ep])
     out = out_dir / f"{clip['id']}.mp4"
     info["music"] = _mix_music(silent, ROOT / "assets" / "music" / clip["music"], out, clip.get("music_lufs", -27.0))
     silent.unlink(missing_ok=True)
-    info["gurudev_on_screen"] = round(gurudev_share(out), 3)
+    info["gurudev_on_screen"] = gurudev_share(Path(clip["source"]), clip["segments"])
     return info
 
 
@@ -148,7 +163,7 @@ def main(argv=None) -> int:
         if a.ids and clip["id"] not in a.ids:
             continue
         info = render_clip(clip, out, CLIP_DIR / "work")
-        print(clip["id"], info["duration_s"], "s | Gurudev on screen", f"{info['gurudev_on_screen']:.0%}",
+        print(clip["id"], info["duration_s"], "s | Gurudev on screen", info["gurudev_on_screen"],
               "|", info["layouts"], "|", " / ".join(info["subtitle_phrases"]), flush=True)
     return 0
 

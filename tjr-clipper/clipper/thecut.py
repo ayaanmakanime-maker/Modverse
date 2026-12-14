@@ -321,6 +321,8 @@ def render(source: Path, cand: dict, words: list[dict], out_mp4: Path, cover: Pa
 
     fb = fplan["face_bottom_p90"]
     y_track = int(min(SAFE["bottom"] - 50, max(1220, (fb or 1150) + 110)))
+    if cand.get("caption_y"):  # e.g. a guest framed high in the shot: captions on the chest, not the face
+        y_track = int(cand["caption_y"])
 
     def y_for_time(tt: float) -> int:
         k = lay[min(n - 1, max(0, int(tt * fnum)))]
@@ -335,7 +337,8 @@ def render(source: Path, cand: dict, words: list[dict], out_mp4: Path, cover: Pa
             cards.append((at, c.get("for", 2.6), c["text"]))
     shown = write_ass(words, ass, dur, cand.get("hook", ""), y_for_time, set(cand.get("emphasis", [])),
                       context=cand.get("context", ""), cards=cards,
-                      hook_seconds=cand.get("hook_seconds", HOOK_SECONDS), label=cand.get("label"))
+                      hook_seconds=cand.get("hook_seconds", HOOK_SECONDS), label=cand.get("label"),
+                      hook_y=cand.get("hook_y"))
     fonts = TOOL_DIR / "assets"
     vgraph = f"[0:v]ass='{_esc(ass)}':fontsdir='{_esc(fonts)}',format=yuv420p[v]"
     agraph = f"[1:a]{_loudnorm_filter(inter, -14)},aresample=48000[a]"
