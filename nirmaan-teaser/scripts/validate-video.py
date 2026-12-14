@@ -4,8 +4,8 @@
 
 Hard checks: H.264 MP4, 1080x1920 (SAR 1:1, DAR 9:16), 60/1 constant frame rate, exactly the frame count in
 src/config/timeline.json (960 frames, 16.000 s), yuv420p, BT.709 tags, AAC 48 kHz stereo of the same length, faststart,
-integrated loudness -14 +/- 0.5 LUFS, true peak <= -1.0 dBTP, no clipped samples, no black frames, the first frame
-is not a static black frame, the audio impact lands on the impact cue frame (450 = 7.500 s, +/- 1 frame) together
+integrated loudness -14 +/- 0.5 LUFS, true peak <= -1.0 dBTP, no clipped samples, no black frames except the intended opening darkness
+(before the ignition cue, 0.8 s), the light and the anvil strike both land on the ignition frame, the audio impact lands on the impact cue frame (450 = 7.500 s, +/- 1 frame) together
 with the visual light burst, the near-silence between the silence and impact cues (7.2-7.5 s), and the scene
 windows sum to the frame count.
 Info: freeze detection, per-scene luminance, and the loudness of each storyboard moment.
@@ -104,10 +104,20 @@ def main():
 
     # black frames, first frame, freezes
     r = sh(["ffmpeg", "-hide_banner", "-i", FINAL, "-vf", "blackdetect=d=0.05:pix_th=0.06:pic_th=0.98", "-an", "-f", "null", "-"])
-    blacks = re.findall(r"black_start:(\S+) black_end:(\S+)", r.stderr)
-    check("no black frames", not blacks, blacks or "none")
-    f0, f1 = frame_at(0).astype(np.float32), frame_at(6).astype(np.float32)
-    check("first frame has content and motion", f0.mean() > 8 and np.abs(f1 - f0).mean() > 0.3, f"mean {f0.mean():.1f}, change over 0.1 s {np.abs(f1 - f0).mean():.2f}")
+    blacks = [(float(a_), float(b_)) for a_, b_ in re.findall(r"black_start:(\S+) black_end:(\S+)", r.stderr)]
+    ig = CUE["ignite"] / FPS
+    # the film deliberately opens in darkness until the light ignites; black anywhere else is a defect
+    stray = [b_ for b_ in blacks if not (b_[0] < 0.02 and b_[1] <= ig + 0.15)]
+    check("no black frames after the opening darkness", not stray, f"opening dark {blacks[0][0]:.2f}-{blacks[0][1]:.2f} s (intended), none elsewhere" if blacks and not stray else (stray or "none"), f"black only before {ig:.2f} s")
+    ig_f = CUE["ignite"]
+    dark, lit = [float(cv2.cvtColor(frame_at(n), cv2.COLOR_BGR2GRAY).mean()) for n in (ig_f - 2, ig_f + 8)]
+    check(f"the light ignites on frame {ig_f}", lit > 3 * max(dark, 1) and lit > 12, f"mean luma f{ig_f - 2} {dark:.1f} -> f{ig_f + 8} {lit:.1f}", f"f{ig_f + 8} > 3x f{ig_f - 2}")
+    sr_ = 48000
+    m_ = np.abs(x).max(1)
+    j0 = int((ig - 0.05) * sr_)
+    w_ = m_[j0: int((ig + 0.2) * sr_)]
+    on = (j0 + int(np.argmax(w_ > 0.5 * w_.max()))) / sr_
+    check(f"audio ignition strike on frame {ig_f}", abs(on - ig) <= 1 / FPS, f"{on:.4f}s", f"{ig:.3f}s +/- 1 frame")
     r = sh(["ffmpeg", "-hide_banner", "-i", FINAL, "-vf", "freezedetect=n=0.0008:d=1.0", "-an", "-f", "null", "-"])
     check("freeze holds >= 1 s (informational)", True, re.findall(r"freeze_start: (\S+)", r.stderr) or "none", hard=False)
     lumi = {s["id"]: round(float(cv2.cvtColor(frame_at((s["from"] + s["to"]) // 2, "270:480"), cv2.COLOR_BGR2GRAY).mean()), 1) for s in TL["scenes"]}

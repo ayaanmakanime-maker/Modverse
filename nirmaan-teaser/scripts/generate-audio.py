@@ -1,26 +1,33 @@
 #!/usr/bin/env python3
 """
-Original mysterious cinematic score for the NIRMAAN '27 teaser (16 s). No narration, no samples, no licensed music:
-every note and sound is synthesised here from oscillators and noise (scripts/audio/sfx.py), so the music is
-original and licence-free.
+Original score for the NIRMAAN '27 teaser (16 s): the sound of something being built. No narration, no samples, no
+licensed music: every note and sound is synthesised here from oscillators and noise, so the music is original and
+licence-free.
 
-The music is in D minor. Cue times come from src/config/timeline.json, the file the animation reads, so picture and
-sound stay locked. Times below are real seconds.
+निर्माण means construction, creation, building, formation, and the score is built the same way the picture is.
+It is in D minor. Cue times come from src/config/timeline.json, which the animation reads too, so picture and sound
+stay locked; the tower's lock events ("locks") are shared beat for beat. Times below are real seconds.
 
-   0.0 s   low D drone + dark strings (Dm add9 -> Bbmaj7#11 -> Gm add9 -> A7b9), slow filter opening, clock tick
-   1.67 s  the celesta motif D A F E | D A Bb A, entering with "SOMETHING BIG"
-   3.6 s   heartbeat, accelerating with the tension
-   4.5 s   whoosh as the ribbons open; the motif turns into an accelerating ostinato
-   5.5 s   string tremolo + riser, cut hard at 7.2 s
-   7.2 s   near-silence (the breath before the reveal)
-   7.5 s   the impact: sub drop + boom + a low D "braam" (sample-exact at 360000) + golden light
+   0.0 s   darkness: a sub breath, a glassy whisper, the strike's own ring reversed, sucking into...
+   0.8 s   IGNITION: one huge anvil strike as the light ignites; it rings across the opening
+   1.0 s   compass scribing; dark strings and a low drone rise out of the ring
+   1.67 s  the motif on struck steel beams: D A F E | D A Bb A
+   2.4 s   pencil strokes as the blueprint sketches itself
+   3.0 s   distant pile-driving, getting closer
+   4.5 s   whoosh: the ribbons open, the building starts
+   4.55 s  THE TOWER PLAYS ITSELF: every ring that locks rings the next note of a rising D minor scale on steel
+           (D3 E3 F3 G3 A3 Bb3 C4 D4) with a drum; every storey between is a pile-driver hit + clamps + hydraulics;
+           the bass climbs with the rings; a Shepard-Risset glissando rises endlessly underneath, accelerating
+   6.83 s  the keystone: a bright high strike, then the whole machine TAPE-STOPS (pitch and speed dive) into...
+   7.2 s   silence
+   7.5 s   the impact: sub drop + boom + low D braam + every note of the tower struck at once + a choir answers
    7.7 s   metallic shimmer with the light sweep on the title
-   9.0 s   the motif again, low and slow, under NIRMAAN '27
-  11.0 s   resolve: Bbmaj9 -> open Dsus2 (unresolved, mysterious), glittering arpeggio with JANUARY
-  15.28 s  final echo of the motif (ping-pong delay), ringing out at 16.000 s
+   9.0 s   the motif again, low, on a soft piano-like tone, over the choir
+  11.0 s   JANUARY: choir + strings Bbmaj9 -> open Dsus2, a rising steel arpeggio
+  15.28 s  the opening anvil strike returns as an echo: the film ends where it began
 
 Master: static gain to -14 LUFS integrated (EBU R128) + true-peak limiter at -1.5 dBTP (target <= -1 dBTP),
-keeping the score's dynamics: a crescendo from the opening into the silence, then the impact as the loudest moment.
+keeping the score's dynamics.
 Outputs: assets/audio/teaser_mix.wav (+ public/audio copy), assets/audio/stems/*.wav, reports/audio_qc.json
 
 Run: .venv/bin/python scripts/generate-audio.py
@@ -144,113 +151,296 @@ def soft_piano(f: float, dur: float = 3.0) -> np.ndarray:
     return butter(y * np.minimum(1, tt / 0.006), "lowpass", 2400)
 
 
+LOCKS = [x / FPS for x in TL["locks"]]  # the construction's lock events (seconds), shared with Construction.tsx
+SCALE = hz("D3", "E3", "F3", "G3", "A3", "Bb3", "C4", "D4")  # ring k of the tower plays SCALE[k]
+
+
+# ---------------------------------------------------------------------------------------------------- instruments
+def steel(f: float, dur: float = 2.0, bright: float = 1.0, decay: float = 1.0) -> np.ndarray:
+    """A struck steel beam: free-free bar partials (1, 2.756, 5.404, 8.933) with a hard mallet transient and a little
+    beating, so it rings like metal rather than a bell."""
+    n = int(dur * SR)
+    tt = np.arange(n) / SR
+    y = np.zeros(n)
+    for m, a, d in ((1.0, 1.0, 1.5), (2.756, 0.55 * bright, 0.55), (5.404, 0.3 * bright, 0.22), (8.933, 0.14 * bright, 0.09)):
+        for det in (-0.0018, 0.0018):
+            y += a * np.sin(2 * np.pi * f * m * (1 + det) * tt + 3 * m) * np.exp(-tt / (d * decay))
+    click = butter(rng.standard_normal(n), "highpass", 2500) * np.exp(-tt / 0.0025) * 0.6 * bright
+    return (y / 2 + click) * np.minimum(1, tt / 0.0008)
+
+
+def anvil(f0: float = NOTE["D5"], dur: float = 4.5) -> np.ndarray:
+    """A big anvil / steel-plate strike: inharmonic plate modes, a long singing ring, a low body and a sub thump."""
+    n = int(dur * SR)
+    tt = np.arange(n) / SR
+    y = np.zeros(n)
+    for m, a, d in ((1.0, 1.0, 2.6), (1.47, 0.45, 1.6), (2.09, 0.5, 1.2), (2.56, 0.3, 0.8), (2.98, 0.25, 0.6), (3.59, 0.18, 0.4), (4.21, 0.12, 0.25)):
+        y += a * np.sin(2 * np.pi * f0 * m * tt + m) * np.exp(-tt / d) * (1 + 0.08 * np.sin(2 * np.pi * (2.1 + m) * tt))
+    body = np.sin(2 * np.pi * NOTE["D3"] * tt) * np.exp(-tt / 0.5) * 0.6
+    sub = np.sin(2 * np.pi * np.cumsum(46 + 60 * np.exp(-tt / 0.02)) / SR) * np.exp(-tt / 0.28) * 0.9
+    click = butter(rng.standard_normal(n), "bandpass", [1500, 9000]) * np.exp(-tt / 0.004)
+    return (y / 2.2 + body + sub + 0.7 * click) * np.minimum(1, tt / 0.0006)
+
+
+def taiko(f_hi: float = 120, f_lo: float = 52, dur: float = 0.9) -> np.ndarray:
+    """A deep drum / pile-driver thump: a pitch-dropping membrane + skin noise."""
+    n = int(dur * SR)
+    tt = np.arange(n) / SR
+    th = np.sin(2 * np.pi * np.cumsum(f_lo + (f_hi - f_lo) * np.exp(-tt / 0.03)) / SR) * np.exp(-tt / 0.32)
+    skin = butter(rng.standard_normal(n), "bandpass", [150, 1200]) * np.exp(-tt / 0.025) * 0.5
+    return (th + skin) * np.minimum(1, tt / 0.001)
+
+
+def clank(f: float = 880, dur: float = 0.35) -> np.ndarray:
+    """A short metallic clank: a bolt or a clamp snapping shut."""
+    n = int(dur * SR)
+    tt = np.arange(n) / SR
+    y = sum(a * np.sin(2 * np.pi * f * m * tt + m) * np.exp(-tt / d) for m, a, d in ((1, 1, 0.09), (1.83, 0.7, 0.06), (2.71, 0.5, 0.04), (3.9, 0.35, 0.025)))
+    return (y + butter(rng.standard_normal(n), "highpass", 3000) * np.exp(-tt / 0.003)) * np.minimum(1, tt / 0.0005)
+
+
+def hiss(dur: float = 0.22) -> np.ndarray:
+    """A hydraulic hiss."""
+    n = int(dur * SR)
+    tt = np.arange(n) / SR
+    return butter(rng.standard_normal(n), "bandpass", [2200, 7500]) * np.minimum(1, tt / 0.01) * np.exp(-tt / 0.07)
+
+
+def choir(chords: list[tuple[float, float, list[float]]], xf: float) -> np.ndarray:
+    """A synthesised "aah" choir: vibrato-ed glottal sources through the formants of the vowel 'a'."""
+    src = np.zeros(N)
+    for a, b, notes in chords:
+        w = window(a, b, xf)
+        for i, f in enumerate(notes):
+            for v in range(3):
+                det = (v - 1) * 0.0045 + 0.001 * i
+                vib = 1 + 0.004 * np.sin(2 * np.pi * (5.2 + 0.3 * v) * t + v + i) + 0.0015 * np.sin(2 * np.pi * 0.7 * t + v)
+                src += signal.sawtooth(2 * np.pi * np.cumsum(f * (1 + det) * vib) / SR, 0.98) * w
+    src = butter(src, "lowpass", 3800)
+    y = sum(g * butter(src, "bandpass", [fc * 0.86, fc * 1.14]) for fc, g in ((730, 1.0), (1090, 0.55), (2440, 0.25), (3300, 0.1)))
+    y += 0.02 * butter(pink(N, rng), "bandpass", [1500, 6000]) * (np.abs(src) > 0).astype(float)  # breath
+    return unit(y)
+
+
+def tapestop(x: np.ndarray, t0: float, t1: float) -> np.ndarray:
+    """The tape-stop: from t0 the playback slows to a halt at t1 (pitch and speed dive together), then nothing."""
+    s0, s1 = int(t0 * SR), int(t1 * SR)
+    out = x.copy()
+    n = s1 - s0
+    u = np.arange(n) / n
+    speed = (1 - u) ** 1.6
+    pos = s0 + np.cumsum(speed)
+    for c in range(x.shape[1]):
+        out[s0:s1, c] = np.interp(pos, np.arange(len(x)), x[:, c]) * (1 - u ** 6)
+    out[s1:] = 0
+    return out
+
+
+def pre_impact(x: np.ndarray) -> np.ndarray:
+    """Everything before the reveal goes through the tape-stop at the keystone, then the silence gate."""
+    return silence_gate(tapestop(x, CUE["keystone"] + 0.03, CUE["silence"]))
+
+
 # ---------------------------------------------------------------------------------------------------- layers
+def darkness() -> np.ndarray:
+    """0-0.8 s: the dark. A sub breath, a faint glassy whisper, and a reversed metal ring that sucks into the ignition."""
+    buf = np.zeros((N, 2))
+    g = CUE["ignite"]
+    breath = np.sin(2 * np.pi * 31 * t + 0.6 * np.sin(2 * np.pi * 0.4 * t)) * np.clip(t / g, 0, 1) ** 1.5 * (t < g + 0.05)
+    glass = np.sin(2 * np.pi * NOTE["D7"] * t) * (0.5 + 0.5 * np.sin(2 * np.pi * 6.3 * t)) * 0.08 * np.clip(t / g, 0, 1) * (t < g)
+    buf += stereo(breath, 0.2) + stereo(glass, 0.9)
+    rev = anvil(NOTE["D5"], 1.2)[::-1][-int(0.7 * SR):]  # the strike's own ring, reversed
+    rev = rev * np.linspace(0, 1, len(rev)) ** 2.5
+    at(buf, stereo(rev, 0.6), g - 0.7, -6)
+    return pre_impact(buf)
+
+
+def ignition() -> np.ndarray:
+    """0.8 s: the light ignites with one huge anvil strike that rings out across the opening."""
+    buf = np.zeros((N, 2))
+    at(buf, add_verb(stereo(anvil(NOTE["D5"], 4.5), 0.5), wet=0.55, dur=3.2, seed=5)[: int(4.5 * SR)], CUE["ignite"])
+    return pre_impact(buf)
+
+
 def drone() -> np.ndarray:
-    """Low D drone (D1 + A1, slowly beating) + brown-noise rumble + high air, audible from the first frame."""
+    """A low D drone that rises out of the strike's ring and swells to the keystone."""
     sub = 0.6 * np.sin(2 * np.pi * NOTE["D1"] * t + 0.4 * np.sin(2 * np.pi * 0.09 * t))
     sub += 0.35 * np.sin(2 * np.pi * NOTE["A1"] * 1.002 * t + 1.1) + 0.25 * np.sin(2 * np.pi * NOTE["D2"] * 0.998 * t)
     br = np.cumsum(rng.standard_normal(N))
     br = butter(br - butter(br, "lowpass", 2), "bandpass", [24, 150], 2)
-    y = sub + 0.7 * unit(br)
-    y *= (0.6 + 0.4 * ramp(0, CUE["silence"], 1.8)) * np.minimum(1, t / 0.15)  # swells towards the silence
-    air = butter(pink(N, rng), "bandpass", [2500, 9000]) * 0.05 * (0.4 + 0.6 * ramp(0, CUE["silence"]))
-    return silence_gate(stereo(y, 0.4) + stereo(air, 0.9))
+    y = (sub + 0.6 * unit(br)) * ramp(CUE["ignite"] + 0.3, 3.0, 1.2) * (0.55 + 0.45 * ramp(3.0, CUE["keystone"], 1.5))
+    air = butter(pink(N, rng), "bandpass", [2500, 9000]) * 0.05 * ramp(CUE["ignite"], CUE["keystone"])
+    return pre_impact(stereo(y, 0.4) + stereo(air, 0.9))
 
 
 def strings_build() -> np.ndarray:
-    """Dark strings under the mystery and the build-up: Dm(add9) -> Bbmaj7#11 -> Gm(add9) -> A7b9 (tension)."""
-    s = CUE["silence"]
-    chords = [
-        (-1.0, 2.6, hz("D2", "D3", "F3", "A3", "E4")),
-        (2.6, 4.5, hz("Bb1", "Bb2", "F3", "A3", "E4")),
-        (4.5, 6.0, hz("G1", "G2", "D3", "Bb3", "A4")),
-        (6.0, s + 0.5, hz("A1", "A2", "E3", "G3", "Bb3", "C#4")),
-    ]
-    cut = 260 + 900 * ramp(0, 5.0, 1.2) + 2200 * ramp(5.0, s, 2.0)
-    y = strings(chords, 0.7, cut) * (0.45 + 0.55 * ramp(0, s, 1.7))  # crescendo across the mystery and the build-up
-    y *= np.minimum(1, t / 0.6)
-    return silence_gate(add_verb(stereo(y, 0.85), wet=0.35, dur=2.6, seed=11)[:N])
+    """Dark strings under the drafting: Dm(add9) -> Bbmaj7#11, then they step aside for the machine."""
+    chords = [(CUE["ignite"] + 0.4, 2.8, hz("D2", "D3", "F3", "A3", "E4")), (2.8, 4.7, hz("Bb1", "Bb2", "F3", "A3", "E4"))]
+    cut = 300 + 900 * ramp(1.0, 4.5, 1.2)
+    y = strings(chords, 0.8, cut) * ramp(CUE["ignite"] + 0.2, 2.2, 1.5)
+    return pre_impact(add_verb(stereo(y, 0.85), wet=0.35, dur=2.6, seed=11)[:N])
 
 
 def motif() -> np.ndarray:
-    """The celesta motif: D5 A4 F5 E5 | D5 A4 Bb4 A4, then an accelerating D5 A4 F5 A4 ostinato into the riser."""
+    """The motif on struck steel beams: D5 A4 F5 E5 | D5 A4 Bb4 A4, out of the strike's ring."""
     buf = np.zeros((N, 2))
     m0 = CUE["motif"]
-    phrase = [("D5", 0.0), ("A4", 0.5), ("F5", 1.0), ("E5", 1.5), ("D5", 2.0), ("A4", 2.5), ("Bb4", 3.0), ("A4", 3.5)]
-    for i, (n, dt) in enumerate(phrase):
-        at(buf, pan(bell(NOTE[n], 2.8), -0.25 + 0.5 * (i % 2)), m0 + dt, -3)
-    # ostinato: starts after the phrase, gaps shrink 0.30 -> 0.12 s, quieter, under the riser
-    k, x = 0, m0 + 4.2
-    pat = ["D5", "A4", "F5", "A4"]
-    while x < CUE["silence"] - 0.05:
-        prog = (x - (m0 + 4.2)) / (CUE["silence"] - (m0 + 4.2))
-        at(buf, pan(bell(NOTE[pat[k % 4]], 1.2, 0.7), 0.45 * np.sin(k * 1.3)), x, -9 + 3 * prog)
-        x += 0.30 - 0.18 * prog ** 0.8
-        k += 1
+    for i, (n, dt) in enumerate([("D5", 0.0), ("A4", 0.5), ("F5", 1.0), ("E5", 1.5), ("D5", 2.0), ("A4", 2.5), ("Bb4", 3.0), ("A4", 3.5)]):
+        at(buf, pan(steel(NOTE[n], 2.4, 0.8, 1.3), -0.3 + 0.6 * (i % 2)), m0 + dt, -1 if i % 4 == 0 else -4)
     out = add_verb(buf, wet=0.5, dur=2.8, seed=21)[:N]
-    # a quarter-note-ish stereo delay for the "music box in an empty hall" feel
     d = int(0.375 * SR)
-    out[d:, 0] += 0.28 * out[:-d, 1]
-    out[d:, 1] += 0.28 * out[:-d, 0]
-    return silence_gate(out)
+    out[d:, 0] += 0.25 * out[:-d, 1]
+    out[d:, 1] += 0.25 * out[:-d, 0]
+    return pre_impact(out)
 
 
-def clock() -> np.ndarray:
-    """A faint clock tick-tock from 0.5 s until the ribbons open (time is running out)."""
+def drafting() -> np.ndarray:
+    """Compass and pencil: a scribing whisper as the circles draw, then pencil strokes as the blueprint sketches."""
     buf = np.zeros((N, 2))
-    x, k = 0.5, 0
-    while x < CUE["whoosh"] + 0.4:
-        n = int(0.05 * SR)
+    def stroke(dur, f_lo, f_hi):
+        n = int(dur * SR)
         tt = np.arange(n) / SR
-        f = 3100 if k % 2 == 0 else 2500
-        tk = butter(rng.standard_normal(n), "bandpass", [f * 0.8, f * 1.25]) * np.exp(-tt / 0.006)
-        tk += 0.4 * np.sin(2 * np.pi * f * 0.5 * tt) * np.exp(-tt / 0.01)
-        at(buf, pan(tk, -0.3 if k % 2 == 0 else 0.3), x, -2 * (x > CUE["whoosh"]))
+        grain = (rng.random(n) < 0.08).astype(float) * rng.uniform(0.3, 1, n)
+        y = butter(rng.standard_normal(n) * 0.4 + signal.lfilter([1], [1, -0.6], grain), "bandpass", [f_lo, f_hi])
+        return y * np.sin(np.pi * tt / dur) ** 0.7
+    at(buf, pan(stroke(1.1, 3000, 9000), -0.3), 1.0, -6)  # the compass circles
+    at(buf, pan(stroke(1.0, 3000, 9000), 0.3), 1.35, -9)
+    x, k = CUE["blueprint"], 0
+    while x < 4.45:  # the blueprint, line by line
+        d = 0.16 + 0.12 * rng.random()
+        at(buf, pan(stroke(d, 2200, 7000), np.sin(k * 1.7) * 0.6), x, -4 - 3 * rng.random())
+        x += d + 0.05
+        k += 1
+    return pre_impact(add_verb(buf, wet=0.25, dur=1.0, seed=24)[:N])
+
+
+def pile() -> np.ndarray:
+    """3.0-4.5 s: distant pile-driving, getting closer: something is being built."""
+    buf = np.zeros((N, 2))
+    x, k = 3.0, 0
+    while x < CUE["whoosh"] - 0.05:
+        p = (x - 3.0) / (CUE["whoosh"] - 3.0)
+        hit = butter(taiko(100, 45, 0.9), "lowpass", 600 + 2000 * p)
+        at(buf, stereo(hit, 0.3), x, -14 + 12 * p)
+        at(buf, pan(clank(620 + 40 * (k % 2), 0.3), 0.4 * (-1) ** k), x + 0.01, -22 + 12 * p)
         x += 0.5
         k += 1
-    return silence_gate(add_verb(buf, wet=0.3, dur=1.2, seed=31)[:N])
-
-
-def heartbeat() -> np.ndarray:
-    """Heartbeat (lub-dub) from 3.6 s, accelerating 64 -> 132 BPM and getting closer until the silence."""
-    buf = np.zeros(N)
-    s0, s1 = CUE["heartbeat"], CUE["silence"]
-    x = s0
-    while x < s1 - 0.12:
-        p = (x - s0) / (s1 - s0)
-        bpm = 64 + 68 * p ** 1.6
-        for off, g in ((0.0, 1.0), (0.17 - 0.06 * p, 0.62)):
-            n = int(0.35 * SR)
-            tt = np.arange(n) / SR
-            f = 48 + 34 * np.exp(-tt / 0.025)
-            th = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt / 0.11)
-            at(buf, th * g * (0.45 + 0.55 * p), x + off)
-        x += 60 / bpm
-    return silence_gate(stereo(buf, 0.15))
+    return pre_impact(add_verb(buf, wet=0.4, dur=2.0, seed=31)[:N])
 
 
 def whoosh_layer() -> np.ndarray:
     buf = np.zeros((N, 2))
     w = whoosh(dur=1.2, f0=220, f1=2200, f2=520, peak=0.62, width=0.9, direction=1, seed=41, body=0.45)
-    at(buf, w, CUE["whoosh"] - 0.62 * 1.2)  # the whoosh peaks as the energy source opens into the ribbons
-    return silence_gate(buf)
+    at(buf, w, CUE["whoosh"] - 0.62 * 1.2)
+    return pre_impact(buf)
 
 
-def riser_layer() -> np.ndarray:
-    """String tremolo crescendo (A4/Bb4/C#5 cluster) + filtered-noise riser, cut hard into the silence."""
+def build() -> np.ndarray:
+    """The tower plays itself. Every lock event is a beat: rings ring out the next note of a rising D minor scale on
+    struck steel (with a drum), the storeys between them are pile-driver hits + clamps + hydraulic hiss. The bass
+    climbs with the rings, and everything ducks a little on each hit so the machine breathes."""
     buf = np.zeros((N, 2))
-    a, s = CUE["riser"], CUE["silence"]
-    dur = s - a
-    r = riser(dur=dur + 0.03, f0=220, f1=7000, seed=51, tone=True)
-    at(buf, r, a, -3)
-    n = int((dur + 0.03) * SR)
-    tt = np.arange(n) / SR
-    rate = 7 + 17 * (tt / dur) ** 2  # tremolo bowing accelerates
-    trem = 0.5 + 0.5 * np.sin(2 * np.pi * np.cumsum(rate) / SR)
-    cl = sum(signal.sawtooth(2 * np.pi * f * (1 + d) * tt + i) for i, f in enumerate(hz("A4", "Bb4", "C#5", "A3")) for d in (-0.004, 0.004))
-    cl = butter(cl, "lowpass", 4200) * trem * (tt / dur) ** 2.4
-    at(buf, add_verb(stereo(unit(cl), 0.7), wet=0.25, dur=1.2, seed=52)[:n], a, -4)
-    return silence_gate(buf)
+    bass = np.zeros(N)
+    for e, x in enumerate(LOCKS):
+        if e % 2 == 0:  # a ring locks: the next note of the scale
+            k = e // 2
+            f = SCALE[k]
+            at(buf, pan(steel(f, 2.0, 1.0, 0.9), 0.35 * np.sin(k * 1.9)), x, -1)
+            at(buf, pan(steel(f * 2, 1.4, 0.8, 0.6), -0.35 * np.sin(k * 1.9)), x, -9)
+            at(buf, stereo(taiko(140, 55, 0.8), 0.2), x, -3)
+            nxt = LOCKS[e + 2] if e + 2 < len(LOCKS) else CUE["keystone"]
+            bass += np.sin(2 * np.pi * (f / 2) * t) * window(x, nxt, 0.02) + 0.4 * signal.sawtooth(2 * np.pi * (f / 2) * t) * window(x, nxt, 0.02)
+        else:  # a storey: pillars driven in, clamps, hydraulics
+            at(buf, stereo(taiko(95, 40, 0.8), 0.3), x, -2)
+            at(buf, pan(clank(900 + 60 * (e % 3), 0.3), -0.5), x + 0.012, -8)
+            at(buf, pan(clank(1250, 0.25), 0.5), x + 0.03, -12)
+            at(buf, pan(hiss(0.2), 0.6 * (-1) ** e), x + 0.04, -14)
+    bass = butter(bass, "lowpass", 380)
+    duck = np.ones(N)
+    for x in LOCKS:
+        m = (t >= x) & (t < x + 0.25)
+        duck[m] = 1 - 0.45 * np.exp(-(t[m] - x) / 0.09)
+    y = buf + stereo(unit(bass) * 0.5 * duck, 0.2)
+    return pre_impact(add_verb(y, wet=0.22, dur=1.6, seed=51)[:N])
+
+
+def shepard() -> np.ndarray:
+    """A Shepard-Risset glissando under the construction: a rise that never stops rising, speeding up to the keystone."""
+    a, b = LOCKS[2], CUE["keystone"]
+    m = (t >= a - 0.4) & (t < b + 0.4)
+    tt = t[m] - (a - 0.4)
+    dur = b - a + 0.4
+    rate = 0.18 + 1.1 * (np.clip(tt / dur, 0, 1)) ** 2  # octaves per second
+    ph = np.cumsum(rate) / SR
+    y = np.zeros(m.sum())
+    K = 7
+    for k in range(K):
+        o = (k + ph) % K  # octave position of this partial
+        fr = 55 * 2 ** o
+        amp = np.exp(-0.5 * ((o - 3.2) / 1.3) ** 2)
+        y += amp * np.sin(2 * np.pi * np.cumsum(fr) / SR)
+    y *= np.clip(tt / dur, 0, 1) ** 1.6
+    out = np.zeros(N)
+    out[m] = y
+    return pre_impact(stereo(out, 0.7))
+
+
+def keystone() -> np.ndarray:
+    """The keystone locks: a bright high strike (it rides down the tape-stop with everything else)."""
+    buf = np.zeros((N, 2))
+    k = CUE["keystone"]
+    at(buf, stereo(steel(NOTE["D6"], 1.5, 1.0, 0.8) + 0.6 * steel(NOTE["A5"], 1.5, 0.8, 0.8), 0.4), k, 0)
+    at(buf, stereo(taiko(160, 60, 0.6), 0.2), k, -2)
+    at(buf, stereo(clank(1500, 0.2), 0.3), k + 0.005, -6)
+    return pre_impact(add_verb(buf, wet=0.3, dur=1.4, seed=61)[:N])
+
+
+def structure_chord() -> np.ndarray:
+    """On the impact the whole structure rings at once: every note of the tower struck together."""
+    buf = np.zeros((N, 2))
+    for i, n in enumerate(["D3", "A3", "D4", "F4", "A4", "E5"]):
+        at(buf, pan(steel(NOTE[n], 4.0, 0.9, 2.2), -0.6 + 0.24 * i), CUE["impact"] + 0.004 * i, -2 * (i > 2))
+    return add_verb(buf, wet=0.5, dur=3.2, seed=71)[:N]
+
+
+def choir_layer() -> np.ndarray:
+    """A choir answers the impact (Dm add9), carries the title, and opens into Bbmaj9 -> Dsus2 with JANUARY."""
+    i, r = CUE["impact"], CUE["resolve"]
+    y = choir([(i - 0.1, r, hz("D3", "A3", "D4", "F4", "E5")), (r, 13.2, hz("Bb2", "F3", "D4", "A4", "C5")), (13.2, TOTAL + 1, hz("D3", "A3", "E4", "A4", "D5"))], 0.7)
+    g = ramp(i, i + 0.5, 1.2) * (0.85 + 0.15 * ramp(r - 0.4, r + 0.6))
+    return end_tail(add_verb(stereo(y * g, 0.85), wet=0.45, dur=3.0, seed=72)[:N])
+
+
+def title_theme() -> np.ndarray:
+    """9.0 s: the motif again under NIRMAAN '27, low and slow on a soft piano-like tone."""
+    pb = np.zeros((N, 2))
+    m0 = CUE["impact"] + 1.5
+    for k, (n, dt) in enumerate([("D4", 0.0), ("A3", 0.55), ("F4", 1.1), ("E4", 1.65)]):
+        at(pb, pan(soft_piano(NOTE[n], 3.0), -0.2 + 0.4 * (k % 2)), m0 + dt, -2)
+    return add_verb(pb, wet=0.45, dur=2.6, seed=82)[:N]
+
+
+def resolve_layer() -> np.ndarray:
+    """11.0 s (JANUARY): strings Bbmaj9 -> Dsus2 under the choir + a rising arpeggio on steel."""
+    r = CUE["resolve"]
+    chords = [(r - 0.3, 13.2, hz("Bb1", "Bb2", "F3", "A3", "C4", "D4")), (13.2, TOTAL + 1, hz("D2", "A2", "E3", "A3", "D4", "E4"))]
+    tt = np.clip(t - r, 0, None)
+    y = strings(chords, 0.9, 420 + 2000 * (1 - np.exp(-tt / 1.4))) * ramp(r - 0.3, r + 0.9, 1.5)
+    out = add_verb(stereo(y, 0.85), wet=0.38, dur=2.8, seed=91)[:N]
+    arp = np.zeros((N, 2))
+    for k, n in enumerate(["D5", "F5", "A5", "C6", "E6", "A6"]):
+        at(arp, pan(steel(NOTE[n], 2.4, 0.7, 1.2), -0.5 + 0.2 * k), r + 0.12 + 0.11 * k, -4 - k)
+    arp = add_verb(arp, wet=0.5, dur=2.6, seed=92)[:N]
+    return end_tail(0.85 * unit(out) + 0.45 * unit(arp))
+
+
+def echo_layer() -> np.ndarray:
+    """15.28 s: the opening anvil strike returns, softer, with a ping-pong delay: the film ends where it began."""
+    buf = np.zeros((N, 2))
+    note = anvil(NOTE["D5"], 1.6)
+    for k in range(4):
+        at(buf, pan(butter(note, "lowpass", 6000 - 1100 * k) * (0.58 ** k), -0.6 if k % 2 == 0 else 0.6), CUE["echo"] + k * 0.1875)
+    return end_tail(add_verb(buf, wet=0.45, dur=1.8, seed=99)[:N])
 
 
 def impact_layer() -> np.ndarray:
@@ -283,55 +473,11 @@ def shimmer_layer() -> np.ndarray:
     return buf
 
 
-def reveal_bed() -> np.ndarray:
-    """Under the title: a dark Dm(add9) string bed + low D, and the motif again, low and slow, on a soft piano."""
-    i, r = CUE["impact"], CUE["resolve"]
-    chords = [(i - 0.2, r + 0.4, hz("D2", "A2", "D3", "F3", "A3", "E4"))]
-    cut = 300 + 1100 * (1 - np.exp(-np.clip(t - i, 0, None) / 1.5))
-    y = strings(chords, 0.6, cut) * ramp(i + 0.05, i + 1.2, 1.4)
-    out = add_verb(stereo(y, 0.85), wet=0.35, dur=2.6, seed=81)[:N]
-    pb = np.zeros((N, 2))
-    m0 = i + 1.5  # 9.0 s: under NIRMAAN '27 / BUILD BEYOND BOUNDARIES
-    for k, (n, dt) in enumerate([("D4", 0.0), ("A3", 0.55), ("F4", 1.1), ("E4", 1.65)]):
-        at(pb, pan(soft_piano(NOTE[n], 3.0), -0.2 + 0.4 * (k % 2)), m0 + dt, -2)
-    pb = add_verb(pb, wet=0.45, dur=2.6, seed=82)[:N]
-    return 0.85 * unit(out) + 0.55 * unit(pb)
-
-
-def resolve_layer() -> np.ndarray:
-    """11.0 s (JANUARY): Bbmaj9 -> open Dsus2, the filter opening, plus a glittering rising arpeggio; to the end."""
-    r = CUE["resolve"]
-    chords = [
-        (r - 0.3, 13.2, hz("Bb1", "Bb2", "F3", "A3", "C4", "D4")),
-        (13.2, TOTAL + 1, hz("D2", "A2", "E3", "A3", "D4", "E4")),
-    ]
-    tt = np.clip(t - r, 0, None)
-    cut = 420 + 2000 * (1 - np.exp(-tt / 1.4))
-    y = strings(chords, 0.9, cut) * ramp(r - 0.3, r + 0.9, 1.5)
-    out = add_verb(stereo(y, 0.85), wet=0.38, dur=2.8, seed=91)[:N]
-    arp = np.zeros((N, 2))
-    for k, n in enumerate(["D5", "F5", "A5", "C6", "E6", "A6"]):
-        at(arp, pan(bell(NOTE[n], 2.4, 0.8), -0.5 + 0.2 * k), r + 0.12 + 0.11 * k, -4 - k)
-    arp = add_verb(arp, wet=0.5, dur=2.6, seed=92)[:N]
-    return end_tail(0.85 * unit(out) + 0.4 * unit(arp))
-
-
-def echo_layer() -> np.ndarray:
-    """15.28 s: the motif's first two notes (D5, A4) one last time, with a ping-pong delay into the dark."""
-    buf = np.zeros((N, 2))
-    delay = 0.1875
-    for j, (n, dt) in enumerate([("D5", 0.0), ("A4", 0.28)]):
-        note = bell(NOTE[n], 1.2, 0.8)
-        for k in range(4):
-            p = -0.6 if (k + j) % 2 == 0 else 0.6
-            at(buf, pan(butter(note, "lowpass", 5200 - 900 * k) * (0.6 ** k), p), CUE["echo"] + dt + k * delay)
-    return end_tail(add_verb(buf, wet=0.45, dur=1.8, seed=99)[:N])
-
-
 # ---------------------------------------------------------------------------------------------------- mix
 STEM_GAINS_DB = {  # relative levels before mastering; the impact is the loudest moment by design
-    "drone": -12, "strings": -13, "motif": -15, "clock": -27, "heartbeat": -10, "whoosh": -13, "riser": -6,
-    "impact": 0, "shimmer": -12, "reveal_bed": -10, "resolve": -7.5, "echo": -12,
+    "darkness": -18, "ignition": -4, "drone": -14, "strings": -16, "motif": -12, "drafting": -20, "pile": -12,
+    "whoosh": -14, "build": -1, "shepard": -13, "keystone": -6, "impact": 0, "structure": -6, "shimmer": -14,
+    "choir": -6, "title_theme": -12, "resolve": -10, "echo": -7,
 }
 
 
@@ -372,11 +518,12 @@ def master(pre: Path, out: Path) -> dict:
 
 def main():
     layers = {
-        "drone": drone(), "strings": strings_build(), "motif": motif(), "clock": clock(), "heartbeat": heartbeat(),
-        "whoosh": whoosh_layer(), "riser": riser_layer(), "impact": impact_layer(), "shimmer": shimmer_layer(),
-        "reveal_bed": reveal_bed(), "resolve": resolve_layer(), "echo": echo_layer(),
+        "darkness": darkness(), "ignition": ignition(), "drone": drone(), "strings": strings_build(), "motif": motif(),
+        "drafting": drafting(), "pile": pile(), "whoosh": whoosh_layer(), "build": build(), "shepard": shepard(),
+        "keystone": keystone(), "impact": impact_layer(), "structure": structure_chord(), "shimmer": shimmer_layer(),
+        "choir": choir_layer(), "title_theme": title_theme(), "resolve": resolve_layer(), "echo": echo_layer(),
     }
-    for old in STEMS.glob("*.wav"):  # stems from the earlier soundscape
+    for old in STEMS.glob("*.wav"):  # stems from an earlier score
         if old.stem not in layers:
             old.unlink()
     mix = np.zeros((N, 2))
@@ -392,14 +539,19 @@ def main():
     # measure the windows the storyboard cares about (short-term RMS in dBFS)
     y, _ = sf.read(out, always_2d=True)
     win = lambda a, b: round(float(20 * np.log10(np.sqrt(np.mean(y[int(a * SR): int(b * SR)] ** 2)) + 1e-12)), 1)
-    s, i = CUE["silence"], CUE["impact"]
+    g, ks, s, i = CUE["ignite"], CUE["keystone"], CUE["silence"], CUE["impact"]
     q["windows_dbfs_rms"] = {
-        "0.0-1.5 opening drone": win(0, 1.5), "1.7-3.6 motif": win(1.7, 3.6), "6.7-7.2 riser": win(s - 0.5, s),
+        f"0.00-{g - 0.05:.2f} darkness": win(0, g - 0.05), f"{g:.2f}-{g + 0.6:.2f} ignition strike": win(g, g + 0.6),
+        "1.7-3.6 motif + drafting": win(1.7, 3.6), f"{LOCKS[0]:.2f}-{ks:.2f} the tower plays itself": win(LOCKS[0], ks),
+        f"{ks + 0.03:.2f}-{s:.2f} tape-stop": win(ks + 0.03, s),
         f"{s + 0.03:.2f}-{i - 0.06:.2f} near-silence": win(s + 0.03, i - 0.06), f"{i:.1f}-{i + 0.3:.1f} impact": win(i, i + 0.3),
         "9.0-11.0 title theme": win(9.0, 11.0), "11.0-15.0 resolve": win(11.0, 15.0), "15.3-16.0 echo": win(15.3, 16.0)}
     pk = np.abs(y[int((i - 0.05) * SR): int((i + 0.4) * SR)]).max(1)
     q["impact_onset_s"] = round(i - 0.05 + int(np.argmax(pk > 0.25 * pk.max())) / SR, 4)
+    pk = np.abs(y[int((g - 0.05) * SR): int((g + 0.2) * SR)]).max(1)
+    q["ignition_onset_s"] = round(g - 0.05 + int(np.argmax(pk > 0.5 * pk.max())) / SR, 4)
     q["cues_s"] = {k: round(v, 3) for k, v in CUE.items()}
+    q["locks_s"] = [round(x, 3) for x in LOCKS]
     q["stem_gains_db"] = STEM_GAINS_DB
     q["file"] = str(out.relative_to(ROOT))
     shutil.copy(out, ROOT / "public/audio/teaser_mix.wav")

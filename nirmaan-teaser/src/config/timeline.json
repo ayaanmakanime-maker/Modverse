@@ -5,21 +5,22 @@
   "durationInFrames": 960,
   "storyMap": [[0, 0], [96, 18], [270, 120], [449, 239], [450, 240], [480, 270], [660, 390], [960, 600]],
   "scenes": [
-    { "id": "mystery", "name": "Mystery", "from": 0, "to": 270 },
-    { "id": "buildup", "name": "BuildUp", "from": 270, "to": 450 },
-    { "id": "reveal", "name": "NirmaanReveal", "from": 450, "to": 660 },
-    { "id": "january", "name": "JanuaryAnnouncement", "from": 660, "to": 960 }
+    {"id": "mystery", "name": "Mystery", "from": 0, "to": 270},
+    {"id": "buildup", "name": "BuildUp", "from": 270, "to": 450},
+    {"id": "reveal", "name": "NirmaanReveal", "from": 450, "to": 660},
+    {"id": "january", "name": "JanuaryAnnouncement", "from": 660, "to": 960}
   ],
   "cues": {
-    "drone": 0,
+    "ignite": 48,
     "motif": 100,
-    "heartbeat": 216,
+    "blueprint": 144,
     "whoosh": 270,
-    "riser": 330,
+    "keystone": 410,
     "silence": 432,
     "impact": 450,
     "shimmer": 462,
     "resolve": 660,
     "echo": 917
-  }
+  },
+  "locks": [273, 286, 297, 309, 320, 330, 340, 349, 358, 367, 374, 381, 388, 394, 400]
 }

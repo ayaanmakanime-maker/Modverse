@@ -4,15 +4,32 @@ A cinematic Instagram Reels teaser that builds suspense and then reveals the NIR
 January 2027 without saying what the event is.
 
 - **Format:** 1080 × 1920 (9:16), 60 fps, exactly 960 frames (16.000 s), H.264 MP4 with AAC stereo.
-- **Story:** Mystery (0–4.5 s, with a slow dark opening before any text) → Build-up (4.5–7.5 s) → Surprise reveal
-  on a bass impact at exactly 7.500 s (7.5–11 s) → January 2027 (11–16 s, with a long hold on the final poster).
+- **Concept:** निर्माण means construction, creation, building and formation, and the teaser shows exactly that.
+  1. **Darkness.** The film opens in the dark.
+  2. **The light.** At 0.8 s a golden light ignites with an anvil strike.
+  3. **Drafting.** A compass draws construction circles around the light, a straightedge draws guide lines, and the
+     blueprint of a twisting tower sketches itself under SOMETHING BIG / IS COMING.
+  4. **Building.** Gold steel beams fly in and lock onto the blueprint, floor by floor, with weld sparks. The tower
+     plays its own music as it rises.
+  5. **Formation.** The keystone tops it off, and a pulse of light runs up the structure.
+  6. **Darkness again, then the reveal.** On the impact the structure becomes the light out of which निर्माण appears.
+- **Story:** Mystery (0–4.5 s: darkness, ignition, drafting) → Build-up (4.5–7.5 s: construction, keystone at
+  6.83 s, silence at 7.2 s) → Surprise reveal on a bass impact at exactly 7.500 s (7.5–11 s) → January 2027
+  (11–16 s, with a long hold on the final poster).
 - **Pacing:** the first cut was 10 s. It was lengthened on request so every element has time to arrive. The
   animation is designed on a "story clock" that `timeline.json`'s `storyMap` maps to real time:
   - the first 1.6 s plays about 5× slower;
   - each scene is stretched about 1.5×;
   - the half-second impact stays at 1:1, so it still hits hard.
-- **Music:** an original, mysterious cinematic score in D minor, synthesised from scratch. It runs drone, dark
-  strings and a celesta motif, then a heartbeat and riser, silence, the impact, the title theme and an open ending.
+- **Music:** an original score in D minor, synthesised from scratch, that is built the way the tower is:
+  - It opens with a reversed ring sucking into a huge anvil strike at the ignition.
+  - Under the drafting come a steel-beam motif, pencil strokes and distant pile-driving.
+  - Then the tower plays itself. Each ring that locks sounds the next note of a rising D minor scale, the storeys
+    between are pile-driver hits, clamps and hydraulics, and a Shepard-Risset glissando rises endlessly underneath.
+  - At the keystone the whole machine tape-stops into silence.
+  - The impact strikes every note of the tower at once, and a choir answers.
+  - The opening strike returns as the final echo.
+  - The lock times live in `timeline.json` (`locks`), which the picture and the music both read.
 - **How it's made:** procedural motion graphics in Remotion (React + TypeScript), three.js / React Three Fiber,
   custom GLSL ribbons, Motion easing and springs, and FFmpeg. Every value is a function of the frame, so renders are
   deterministic.
@@ -54,7 +71,8 @@ nirmaan-teaser/
     config/brand.ts       ALL on-screen text, logo files, final layout positions
     config/timeline.json  frame count, scene windows and sync cues (real frames), plus storyMap (real -> story clock)
     config/timeline.ts    every animation time (T), in story frames; toStory/toReal; useStoryFrame()
-    components/World.tsx         the continuous 3D world: energy source, ribbons, metallic fragments, particles, camera
+    components/World.tsx         the continuous 3D world: energy source, ribbons, particles, camera
+    components/Construction.tsx  compass circles + guide lines, the tower blueprint, beams locking, keystone
     components/TitleLockup.tsx   the hero lockup built on the original title artwork
     components/                  Stage3D (canvas + bloom/vignette/FXAA), fx3d, MetallicText, Kinetic, Overlays, fonts
     scenes/Mystery.tsx  BuildUp.tsx  NirmaanReveal.tsx  JanuaryAnnouncement.tsx
@@ -106,8 +124,10 @@ How long a full render takes:
   - Animation times are in `T` (`src/config/timeline.ts`), in story frames.
   - Overall pacing is controlled by `storyMap` in `timeline.json`: pairs of [real frame, story frame]. For example,
     move a knot later to give a scene more time.
-  - Audio-synced moments are in `cues` in `timeline.json`, in real frames: drone, motif, heartbeat, whoosh, riser,
-    silence, impact, shimmer, resolve and echo.
+  - Audio-synced moments are in `cues` in `timeline.json`, in real frames: ignite, motif, blueprint, whoosh,
+    keystone, silence, impact, shimmer, resolve and echo.
+  - The construction's beam-lock beats are in `locks`, also in real frames. The tower has 15 lock events, one for
+    each ring and each storey. Every one is also a note in the score.
   - If you move the impact, keep a knot one frame before it, so the frame before the flash stays dark.
   - After changing a cue or the map, rerun `npm run audio` so the music follows.
 - **Colours and fonts:** `src/config/theme.ts`.

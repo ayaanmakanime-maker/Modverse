@@ -41,10 +41,18 @@ export const toReal = (story: number) => pw(story, 1, 0);
 /** The story clock: use this instead of useCurrentFrame() for every animation. */
 export const useStoryFrame = () => toStory(useCurrentFrame());
 const S = (realCue: number) => Math.round(toStory(realCue));
+/** The construction's lock events (a beam group snaps into place), as story frames. Each one is also a note in the
+ * score: scripts/generate-audio.py reads the same list from timeline.json. */
+export const LOCKS: number[] = tl.locks.map((r) => toStory(r));
 
 /** Animation timings (story frames). */
 export const T = {
-  // Scene 1: something is coming
+  // Scene 1: something is coming (opens in darkness)
+  ignite: S(CUE.ignite), // the light ignites out of the dark, with a metal strike (real 0.8 s)
+  compass: 11, // a compass draws construction circles around the light
+  guides: 14, // straightedge guide lines through the light
+  blueprint: S(CUE.blueprint), // the tower's blueprint sketches itself, bottom up (real 2.4 s)
+  blueprintEnd: 116,
   line1: 22, // "SOMETHING BIG" emerges
   line2: 46, // "IS COMING."
   textOut: 100, // absorbed into the light as the camera pushes on
@@ -55,6 +63,7 @@ export const T = {
   presentsOut: 212,
   shardsIn: 150,
   converge: 214, // ribbons and fragments rush to the centre
+  keystone: toStory(CUE.keystone), // the last piece locks; a light pulse runs up the finished structure
   dark: S(CUE.silence), // near-silence and near-darkness
   // Scene 3: the reveal
   impact: S(CUE.impact),

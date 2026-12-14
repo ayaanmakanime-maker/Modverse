@@ -1,5 +1,6 @@
 /**
- * Scene 1 (0.00-4.50 s): something is coming. A distant golden energy source in a dark violet space (3D, World.tsx);
+ * Scene 1 (0.00-4.50 s): something is coming. Darkness; at 0.8 s a golden light ignites (3D, World.tsx) and a compass
+ * and straightedge start to draw construction geometry around it, then the blueprint of a tower (Construction.tsx);
  * soft volumetric shafts; SOMETHING BIG / IS COMING. emerges out of the darkness: a band of light travels across each
  * line, carving it out of a soft mask while the blur and the tracking settle. As the camera pushes on, the words are
  * absorbed into the light.
@@ -47,7 +48,7 @@ export const Mystery: React.FC = () => {
 /** Atmosphere over the whole opening: a violet haze around the source and slow volumetric light shafts. */
 export const Atmosphere: React.FC = () => {
   const f = useStoryFrame();
-  const a = 1 - 0.75 * ease.inOut(inv(130, 240, f));
+  const a = (1 - 0.75 * ease.inOut(inv(130, 240, f))) * ease.inOut(inv(T.ignite, T.ignite + 14, f)); // dark until the light ignites
   if (a <= 0.01) return null;
   const t = f / 60;
   return (

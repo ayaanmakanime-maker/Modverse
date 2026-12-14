@@ -42,14 +42,18 @@ under the same licence.
 |---|---|---|
 | Whole score (music + sound design) | `scripts/generate-audio.py` + `scripts/audio/sfx.py` | Original work made for this teaser |
 
-The score is an original, mysterious cinematic piece in D minor. Every element is synthesised from oscillators and
-noise in numpy/scipy:
+The score is an original piece in D minor about something being built. Every element is synthesised from
+oscillators and noise in numpy/scipy:
 
-- the low drone and the dark string ensemble (detuned saws through a moving filter)
-- the celesta / music-box motif (D A F E | D A B♭ A), written for this teaser
-- the clock tick, heartbeat, whoosh and tremolo riser
-- the impact with its low D "braam", and the metallic shimmer
-- the title theme on a soft piano-like tone, the B♭maj9 → Dsus2 ending with its arpeggio, and the ping-pong echo
+- the opening sub breath and glassy whisper, the reversed ring and the anvil / steel-plate strike (inharmonic plate
+  modes)
+- the struck-steel-beam motif (free-free bar partials; D A F E | D A B♭ A, written for this teaser), pencil and
+  compass strokes, and distant pile-driving
+- the construction groove: steel notes on a rising D minor scale, drums, clamps, hydraulic hiss and a climbing bass
+- a Shepard-Risset glissando, and the tape-stop
+- the impact with its low D "braam", the struck structure chord, the metallic shimmer, and a choir (sawtooth voices
+  through the formants of the vowel "a")
+- the title theme on a soft piano-like tone, the strings' B♭maj9 → Dsus2, and the final anvil echo
 
 There are no samples, loops, commercial music or voices. Mastering was done with FFmpeg: a static gain to
 −14 LUFS (EBU R128) plus a true-peak limiter.

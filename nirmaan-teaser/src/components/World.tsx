@@ -1,9 +1,10 @@
 /**
- * The continuous 3D world behind all four scenes (one ThreeCanvas, one camera move, frames 0-599):
- *  - a distant golden energy source with an anamorphic streak (scene 1)
+ * The continuous 3D world behind all four scenes (one ThreeCanvas, one camera move):
+ *  - darkness, then a golden energy source that ignites with an anamorphic streak (scene 1)
+ *  - construction (Construction.tsx): compass circles and guide lines, the blueprint of a twisting tower, then gold
+ *    beams that lock into it floor by floor, the keystone and a pulse of light up the finished structure
  *  - two procedural silk ribbons, electric violet and orange-to-champagne-gold, that spiral around each other,
  *    tighten towards the centre, part dramatically on the impact and then flow slowly as a frame (scenes 2-4)
- *  - metallic champagne-gold fragments (arcs and bars that hint at letter strokes, never readable letters)
  *  - drifting violet and orange particles
  * Everything is a pure function of the Remotion frame.
  */
@@ -11,9 +12,10 @@ import { useThree } from "@react-three/fiber";
 import React, { useMemo } from "react";
 import * as THREE from "three";
 import { ease } from "../animations/easing";
-import { env, inv, lerp, rng, tween } from "../animations/interp";
+import { env, inv, lerp, tween } from "../animations/interp";
 import { COLORS } from "../config/theme";
 import { T, useStoryFrame } from "../config/timeline";
+import { Construction, Drafting } from "./Construction";
 import { Glow, Particles } from "./fx3d";
 import { useGlowTexture } from "./Stage3D";
 import { camAt, CamKey, Stage3D } from "./Stage3D";
@@ -23,10 +25,11 @@ type V3 = [number, number, number];
 /* ----------------------------------------------------------------------------------------- choreography */
 const CAM: CamKey[] = [
   { f: 0, pos: [0, -0.35, 24], at: [0, -0.55, 0], fov: 30 },
-  { f: 118, pos: [0, -0.2, 11.5], at: [0, -0.35, 0], fov: 30, e: ease.inOut },
-  { f: 172, pos: [1.7, 0.35, 10.2], at: [0, 0, 0], fov: 30, roll: 0.05 },
-  { f: 226, pos: [-0.9, -0.2, 8.3], at: [0, 0, 0], fov: 30, roll: -0.03 },
-  { f: 239, pos: [0, 0, 7.7], at: [0, 0, 0], fov: 30, e: ease.in },
+  { f: 118, pos: [0, 0.1, 13.6], at: [0, 0.25, 0], fov: 30, e: ease.inOut }, // the whole blueprint in frame
+  { f: 172, pos: [2.3, 0.7, 12.9], at: [0, 0.45, 0], fov: 30, roll: 0.04 }, // slow orbit: the tower rises in 3D
+  { f: 213, pos: [-1.5, 0.3, 12.3], at: [0, 0.45, 0], fov: 30, roll: -0.03 }, // keystone
+  { f: 228, pos: [0, 0.25, 10.2], at: [0, 0.3, 0], fov: 30, e: ease.inOut },
+  { f: 239, pos: [0, 0, 7.7], at: [0, 0, 0], fov: 30, e: ease.in }, // rush into the heart of the structure
   { f: 250, pos: [0, 0.05, 10.6], at: [0, 0.05, 0], fov: 30, e: ease.outExpo },
   { f: 599, pos: [0, 0.05, 9.5], at: [0, 0.05, 0], fov: 30, e: ease.linear },
 ];
@@ -34,7 +37,7 @@ const CAM: CamKey[] = [
 /** Ribbon state: spiral radius, lateral separation, how much is drawn, brightness, opacity. */
 function ribbonState(f: number) {
   const reach = ease.out(inv(T.ribbonsIn, T.ribbonsIn + 46, f));
-  let R = lerp(1.55, 0.95, tween(f, 120, T.converge, ease.inOut));
+  let R = lerp(1.75, 1.35, tween(f, 120, T.converge, ease.inOut)); // wraps around the tower while it is built
   R = lerp(R, 0.16, ease.in(inv(T.converge, T.impact - 2, f)));
   const part = ease.outExpo(inv(T.impact, T.impact + 40, f)); // the impact throws them apart
   R = lerp(R, 1.05, part);
@@ -43,7 +46,7 @@ function ribbonState(f: number) {
   glow *= 1 - 0.85 * env(f, T.dark - 2, T.dark + 6, T.impact - 1, T.impact);
   glow = f >= T.impact ? lerp(1.6, 0.72, ease.out(inv(T.impact, T.impact + 50, f))) : glow;
   glow = lerp(glow, 0.5, tween(f, T.settle, T.settle + 60));
-  const opacity = f >= T.impact ? lerp(0.9, 0.55, tween(f, T.settle, T.settle + 50)) : 1;
+  const opacity = f >= T.impact ? lerp(0.9, 0.55, tween(f, T.settle, T.settle + 50)) : lerp(1, 0.6, tween(f, T.ribbonsIn + 20, T.ribbonsIn + 50)); // the structure leads during the build
   return { reach, R, side, glow, opacity };
 }
 
@@ -165,70 +168,29 @@ const Ribbon: React.FC<{ phase: number; colors: [string, string, string]; hi: st
   return <mesh geometry={geo} material={mat} frustumCulled={false} />;
 };
 
-/* ------------------------------------------------------------------------------------------ fragments */
-type Shard = { kind: 0 | 1; r: number; a0: number; y: number; z: number; size: number; arc: number; spin: V3; tilt: V3 };
-function useShards(n = 26): Shard[] {
-  return useMemo(() => {
-    const r = rng(27);
-    return Array.from({ length: n }, () => ({
-      kind: (r() < 0.6 ? 0 : 1) as 0 | 1,
-      r: lerp(0.9, 2.4, r()),
-      a0: r() * Math.PI * 2,
-      y: lerp(-1.9, 1.9, r()),
-      z: lerp(-0.8, 0.8, r()),
-      size: lerp(0.55, 1.1, r()),
-      arc: lerp(1.1, 2.7, r()),
-      spin: [lerp(-2, 2, r()), lerp(-2, 2, r()), lerp(-2, 2, r())] as V3,
-      tilt: [r() * 6.28, r() * 6.28, r() * 6.28] as V3,
-    }));
-  }, [n]);
-}
-
-const Fragments: React.FC = () => {
-  const f = useStoryFrame();
-  const shards = useShards();
-  const arcs = useMemo(() => [1.2, 1.7, 2.2, 2.7].map((a) => new THREE.TorusGeometry(0.3, 0.032, 8, 40, a)), []);
-  const bar = useMemo(() => new THREE.BoxGeometry(0.7, 0.055, 0.05), []);
-  const mat = useMemo(() => new THREE.MeshStandardMaterial({ color: COLORS.gold, metalness: 1, roughness: 0.22, emissive: new THREE.Color("#8a5a2a"), emissiveIntensity: 0.15 }), []);
-  const vis = ease.out(inv(T.shardsIn, T.shardsIn + 30, f)) * (f < T.impact ? 1 : 0);
-  if (vis <= 0) return null;
-  const pull = ease.in(inv(T.converge + 4, T.impact - 1, f)); // rush into the centre before the impact
-  const t = f / 60;
-  mat.emissiveIntensity = 0.15 + 0.6 * pull;
-  return (
-    <group>
-      {shards.map((s, i) => {
-        const ang = s.a0 + t * (0.5 + 0.25 * (i % 3)) + pull * 2.4;
-        const rr = s.r * (1 - 0.94 * pull);
-        const p: V3 = [Math.cos(ang) * rr, s.y * (1 - 0.92 * pull), s.z + Math.sin(ang) * rr * 0.6];
-        const sc = s.size * vis * (1 - 0.6 * pull);
-        const rot: V3 = [s.tilt[0] + s.spin[0] * t, s.tilt[1] + s.spin[1] * t, s.tilt[2] + s.spin[2] * t];
-        return <mesh key={i} geometry={s.kind === 0 ? arcs[i % arcs.length] : bar} material={mat} position={p} rotation={rot} scale={sc} />;
-      })}
-    </group>
-  );
-};
-
 /* -------------------------------------------------------------------------------------- energy source */
 const EnergySource: React.FC = () => {
   const f = useStoryFrame();
+  const tex = useGlowTexture(128);
+  if (f < T.ignite) return null; // the film opens in darkness
   const t = f / 60;
   const pulse = 0.85 + 0.15 * Math.sin(t * 5.2) + 0.06 * Math.sin(t * 13.7);
-  const grow = lerp(0.75, 1.15, tween(f, 0, T.sourceFlare, ease.inOut));
+  const ign = ease.outExpo(inv(T.ignite, T.ignite + 5, f)); // a spark that blooms into the light
+  const igFlash = env(f, T.ignite, T.ignite + 0.5, T.ignite + 1.2, T.ignite + 7, ease.out, ease.out);
+  const grow = lerp(0.8, 1.15, tween(f, T.ignite, T.sourceFlare, ease.inOut)) * ign;
   const flare = env(f, T.sourceFlare - 6, T.sourceFlare + 4, T.sourceFlare + 8, T.sourceFlare + 30, ease.in, ease.out);
-  const tex = useGlowTexture(128);
   const s1 = f < T.sourceFlare + 34 ? 1 : 0;
-  // during the build-up the source shrinks to a hot core at the centre of the spiral, which swells with tension
+  // during the build-up the source shrinks to a hot core at the heart of the tower, which swells with tension
   const core = f >= T.sourceFlare && f < T.impact ? lerp(0.15, 0.45, tween(f, 140, T.dark, ease.in)) * (1 - 0.8 * env(f, T.dark - 2, T.dark + 6, T.impact - 1, T.impact)) : 0;
   const burst = env(f, T.impact - 1, T.impact, T.impact + 2, T.impact + 18, ease.out, ease.out);
   return (
     <group>
       {s1 > 0 && (
         <>
-          <Glow pos={[0, 0, 0]} size={(0.9 + 1.8 * flare) * grow * pulse} color="#FFF3D6" />
-          <Glow pos={[0, 0, 0]} size={(2.6 + 3 * flare) * grow * pulse} color={COLORS.orange} opacity={0.55} />
-          <Glow pos={[0, 0, -0.2]} size={(6 + 4 * flare) * grow} color={COLORS.violet} opacity={0.35} />
-          <sprite position={[0, 0, 0.05]} scale={[(4.5 + 10 * flare) * grow, 0.16 + 0.3 * flare, 1]}>
+          <Glow pos={[0, 0, 0]} size={(1.55 + 1.8 * flare + 2.2 * igFlash) * grow * pulse} color="#FFF3D6" />
+          <Glow pos={[0, 0, 0]} size={(4.4 + 3 * flare + 3 * igFlash) * grow * pulse} color={COLORS.orange} opacity={0.55} />
+          <Glow pos={[0, 0, -0.2]} size={(10 + 4 * flare) * grow} color={COLORS.violet} opacity={0.35} />
+          <sprite position={[0, 0, 0.05]} scale={[(7.5 + 10 * flare + 9 * igFlash) * grow, 0.24 + 0.3 * flare + 0.2 * igFlash, 1]}>
             <spriteMaterial map={tex} color="#FFD9A6" transparent opacity={0.7 * pulse} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
           </sprite>
         </>
@@ -271,7 +233,8 @@ const Rig: React.FC = () => {
 
 export const World: React.FC = () => {
   const f = useStoryFrame();
-  const dust = lerp(0.55, 0.95, tween(f, 0, 200)) * (1 - 0.6 * env(f, T.dark - 2, T.dark + 6, T.impact - 1, T.impact));
+  const lit = lerp(0.12, 1, ease.inOut(inv(T.ignite, T.ignite + 12, f))); // only a few faint motes before the light
+  const dust = lit * lerp(0.55, 0.95, tween(f, 0, 200)) * (1 - 0.6 * env(f, T.dark - 2, T.dark + 6, T.impact - 1, T.impact));
   return (
     <Stage3D cam={CAM} bg={COLORS.ink} fog={[COLORS.ink, 22, 60]} exposure={1.0} fx={{ bloom: 0.85, threshold: 0.6, radius: 0.7, vignette: 0.5 }}>
       <Rig />
@@ -280,7 +243,8 @@ export const World: React.FC = () => {
       <EnergySource />
       <Ribbon phase={0} colors={[COLORS.royal, COLORS.violet, "#C9A9FF"]} hi="#E9DBFF" sideSign={-1} />
       <Ribbon phase={Math.PI} colors={[COLORS.orange, "#FFB06A", COLORS.gold]} hi="#FFF1D0" sideSign={1} />
-      <Fragments />
+      <Drafting />
+      <Construction />
       <Particles count={380} box={[18, 28, 10]} center={[0, 0, -5]} color="#D9C2FF" color2={COLORS.violet} size={3.4} drift={0.35} opacity={0.75 * dust} seed={5} />
       <Particles count={180} box={[14, 24, 10]} center={[0, 0, -5]} color="#FFD2A8" color2={COLORS.orange} size={3.6} drift={0.3} opacity={0.6 * dust} seed={9} />
     </Stage3D>
