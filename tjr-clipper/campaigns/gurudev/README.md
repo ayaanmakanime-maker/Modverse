@@ -31,7 +31,10 @@ Clips from the three episodes in the campaign Dropbox, and nothing else:
   and reincarnation segments.
 - **Music:** calm CC0 piano at about -27 LUFS under his voice, ducked while he speaks; the clip is
   mastered at -14 LUFS. Track credits are in `assets/music/tracks.json`.
-- **Layout:** close shots follow his face. The hook sits under his beard and the captions on his robe.
+- **Title:** a persistent title (the `title` field; *stars* mark the orange word) sits in a dark band
+  above the picture for the whole clip, with his name and the podcast under it, so no text ever covers
+  his face (asked for on 2026-12-15).
+- **Layout:** close shots follow his face, and the captions sit on his robe.
   Wide shots use a fitted or full-width frame. For the medium shots the face tracker misses, use
   `layout_spans` with a fixed crop.
 
