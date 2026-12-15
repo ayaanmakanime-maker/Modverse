@@ -117,7 +117,8 @@ def write_ass(words: list[dict], path: Path, duration: float, hook: str, y_for_t
               emphasis: set[str] | None = None, font: str = "Montserrat", context: str = "",
               cards: list[tuple[float, float, str]] = (), hook_seconds: float = HOOK_SECONDS,
               label: str | None = None, label_y: int = LABEL_Y, chip_y: int = CHIP_Y, hook_y: int | None = None,
-              cap_size: int = 74, max_words: int = 4, max_chars: int = 22) -> list[str]:
+              cap_size: int = 74, max_words: int = 4, max_chars: int = 22, title: str = "",
+              title_y: int = 300, title_size: int = 70) -> list[str]:
     """Captions (max 2 lines, 1 keyword in orange), the persistent label, and the hook.
     For viewers who have never seen the show: an optional context chip under the label for the
     whole clip (the stakes), and story cards (who is who, what just changed) in the hook slot."""
@@ -136,6 +137,7 @@ Style: Cap,{font},{cap_size},{W},{W},{C},&H50000000,-1,0,0,0,100,100,0,0,1,6,1.2
 Style: Label,{font},34,{W},{W},{_ass_color(CHARCOAL, 0x20)},{_ass_color(CHARCOAL, 0x20)},-1,0,0,0,100,100,2,0,3,12,0,5,60,60,0,1
 Style: Hook,{font},66,{W},{W},{_ass_color(CHARCOAL, 0x18)},{_ass_color(CHARCOAL, 0x18)},-1,0,0,0,100,100,0,0,3,18,0,5,90,170,0,1
 Style: Chip,{font},32,{W},{W},{_ass_color(ORANGE, 0x10)},{_ass_color(ORANGE, 0x10)},-1,0,0,0,100,100,1,0,3,10,0,5,60,60,0,1
+Style: Title,{font},{title_size},{W},{W},{C},&H00000000,-1,0,0,0,100,100,0,0,1,0,0,5,70,70,0,1
 Style: Card,{font},42,{W},{W},{_ass_color(CHARCOAL, 0x18)},{_ass_color(CHARCOAL, 0x18)},-1,0,0,0,100,100,1,0,3,14,0,5,90,170,0,1
 
 [Events]
@@ -175,6 +177,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                         f"{{\\an5\\pos({cx},{hook_y})\\fad(80,200)}}{wrap_headline(hook, width=20)}")
     if context:
         lines.insert(1, f"Dialogue: 2,{t(0)},{t(duration)},Chip,,0,0,0,,{{\\an5\\pos({cx},{chip_y})}}{context}")
+    if title:  # persistent title for the whole clip (in the title band above the picture)
+        from .subtitles import wrap_headline as _wrap
+        ttl = re.sub(r"\*([^*]+)\*", lambda m: f"{{\\c{O}}}{m.group(1)}{{\\c{W}}}", _wrap(title, width=22))
+        lines.insert(0, f"Dialogue: 3,{t(0)},{t(duration)},Title,,0,0,0,,{{\\an5\\pos({OW // 2},{title_y})}}{ttl}")
     for at, dur, text in cards:
         if at < duration:
             lines.append(f"Dialogue: 2,{t(at)},{t(min(at + dur, duration))},Card,,0,0,0,,"
@@ -196,6 +202,22 @@ def _fit_frame(frame: np.ndarray, cam_x: float, bg_cache: dict) -> np.ndarray:
     bg = (bg.astype(np.float32) * 0.28 + char * 0.72).astype(np.uint8)
     bg[FIT_TOP:FIT_TOP + FIT_H] = panel
     return bg
+
+
+def _band_frame(frame: np.ndarray, cx: float, band: int, square: bool = False) -> np.ndarray:
+    """Title-band layout: a charcoal band on top for the title, the picture under it, so no text
+    ever sits on a face. Close shots fill the space under the band (a crop following `cx`); wide
+    shots ("fit") show a square window, also following `cx`."""
+    import cv2
+    H, W = frame.shape[:2]
+    canvas = np.empty((OH, OW, 3), np.uint8)
+    canvas[:] = (0x22, 0x1F, 0x1E)
+    ph = OW if square else OH - band
+    cw = min(W, H * OW / ph)
+    x0 = int(np.clip(cx - cw / 2, 0, W - cw))
+    panel = cv2.resize(frame[:, x0:x0 + int(cw)], (OW, ph), interpolation=cv2.INTER_AREA)
+    canvas[band:band + ph] = panel
+    return canvas
 
 
 def _full_frame(frame: np.ndarray) -> np.ndarray:
@@ -327,6 +349,7 @@ def render(source: Path, cand: dict, words: list[dict], out_mp4: Path, cover: Pa
                 a, b = int(starts[k] + (lo - ss) * fnum), int(starts[k] + (hi - ss) * fnum)
                 lay[a:min(b, n)] = [v] * (max(0, min(b, n) - a))
 
+    band = int(cand.get("title_band", 0))  # px of title band above the picture (0 = none)
     fb = fplan["face_bottom_p90"]
     y_track = int(min(SAFE["bottom"] - 50, max(1220, (fb or 1150) + 110)))
     if cand.get("caption_y"):  # e.g. a guest framed high in the shot: captions on the chest, not the face
@@ -334,6 +357,8 @@ def render(source: Path, cand: dict, words: list[dict], out_mp4: Path, cover: Pa
 
     def y_for_time(tt: float) -> int:
         k = lay[min(n - 1, max(0, int(tt * fnum)))]
+        if band:
+            return y_track
         return FIT_CAP_Y if k == "fit" else (FULL_CAP_Y if k == "full" else y_track)
 
     dur = n / fnum
@@ -346,7 +371,9 @@ def render(source: Path, cand: dict, words: list[dict], out_mp4: Path, cover: Pa
     shown = write_ass(words, ass, dur, cand.get("hook", ""), y_for_time, set(cand.get("emphasis", [])),
                       context=cand.get("context", ""), cards=cards,
                       hook_seconds=cand.get("hook_seconds", HOOK_SECONDS), label=cand.get("label"),
-                      hook_y=cand.get("hook_y"))
+                      hook_y=cand.get("hook_y"), label_y=cand.get("label_y", LABEL_Y),
+                      chip_y=cand.get("chip_y", CHIP_Y), title=cand.get("title", ""),
+                      title_y=cand.get("title_y", 300), title_size=cand.get("title_size", 70))
     fonts = TOOL_DIR / "assets"
     vgraph = f"[0:v]ass='{_esc(ass)}':fontsdir='{_esc(fonts)}',format=yuv420p[v]"
     agraph = f"[1:a]{_loudnorm_filter(inter, -14)},aresample=48000[a]"
@@ -364,7 +391,16 @@ def render(source: Path, cand: dict, words: list[dict], out_mp4: Path, cover: Pa
             if not ok:
                 break
             ins = fplan["frames"][i]
-            if lay[i] == "track":
+            if band and lay[i] in ("track", "wide", "fit") or band and lay[i].startswith("x"):
+                if lay[i] == "wide":
+                    cxs = wide[i]
+                elif lay[i].startswith("x"):
+                    cxs = float(lay[i][1:]) * frame.shape[1]
+                else:
+                    x, _, w, _ = ins[1]
+                    cxs = x + w / 2
+                out = _band_frame(frame, cxs, band, square=lay[i] == "fit")
+            elif lay[i] == "track":
                 out = reframe.compose(frame, ins, OW, OH)
             elif lay[i] == "full":
                 out = _full_frame(frame)

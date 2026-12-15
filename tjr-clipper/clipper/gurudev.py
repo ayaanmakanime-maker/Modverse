@@ -129,9 +129,13 @@ def render_clip(clip: dict, out_dir: Path, work: Path) -> dict:
     drop = {round(t, 2) for t in clip.get("drop", [])}  # words the cross-check could not confirm: left out
     words = [w for w in words if round(w["s"], 2) not in drop]
     cw = thecut.clip_words(words, clip["segments"], keep=clip.get("keep", []))
-    # Gurudev sits high in every shot: the hook goes under his beard and the captions on his robe;
+    # Gurudev sits high in every shot: text never goes on his face (hook under the beard, or a title band);
     # wide two-shots show as a fitted panel (a centred 9:16 crop there showed only legs)
     cand = {"layout": "auto", "hook_y": 1250, "caption_y": 1430, **clip, "label": "GURUDEV SRI SRI RAVI SHANKAR"}
+    if clip.get("title"):  # you asked (2026-12-15): a title on top for the whole clip, never over his face.
+        # A charcoal band holds the title, his name and the podcast; the picture sits under it.
+        cand.update({"title_band": 560, "title_y": 305, "title_size": 80, "label_y": 462, "chip_y": 516, "caption_y": 1480,
+                     "hook": ""})
     silent = work / f"{clip['id']}_voice.mp4"
     info = thecut.render(Path(clip["source"]), cand, cw, silent, out_dir / f"{clip['id']}_cover.jpg", work,
                          fps=FPS[ep])
