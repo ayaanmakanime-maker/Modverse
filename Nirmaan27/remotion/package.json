@@ -1,0 +1,33 @@
+{
+  "name": "nirmaan27-cinematic",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NIRMAAN '27 cinematic promotional reel: 3D orbiting-panel commercial (Remotion + React Three Fiber).",
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "stills": "tsx scripts/render.ts stills",
+    "render": "tsx scripts/render.ts video"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.10",
+    "@types/react-dom": "19.1",
+    "@types/three": "^0.180.0",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2"
+  },
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.2.8",
+    "@fontsource/inter": "^5.2.8",
+    "@react-three/fiber": "^9.8.2",
+    "@remotion/bundler": "^4.0.548",
+    "@remotion/cli": "^4.0.548",
+    "@remotion/renderer": "^4.0.548",
+    "@remotion/three": "^4.0.548",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "remotion": "^4.0.548",
+    "three": "^0.180.0"
+  }
+}

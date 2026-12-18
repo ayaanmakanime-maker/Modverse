@@ -1,0 +1,50 @@
+{
+ "nirmaan27_reel_22s": {
+  "integrated_lufs": -14.1,
+  "lra_lu": 6.5,
+  "true_peak_dbtp": -2.6,
+  "duration_s": 22.0,
+  "sample_rate": 48000,
+  "channels": 2,
+  "windows_dbfs_rms": {
+   "0-2.5 macro": -20.8,
+   "5.0-5.4 reveal impact": -12.1,
+   "6.5-15.5 orbit": -12.4,
+   "17.2-17.4 bass impact": -8.7,
+   "17.42-17.5 near-silence": -38.2,
+   "17.5-20 celestial": -18.2
+  },
+  "panel_whoosh_s": [
+   7.34,
+   8.84,
+   10.34,
+   11.84,
+   13.34,
+   14.84
+  ]
+ },
+ "nirmaan27_extended_27s": {
+  "integrated_lufs": -14.1,
+  "lra_lu": 5.6,
+  "true_peak_dbtp": -2.7,
+  "duration_s": 27.0,
+  "sample_rate": 48000,
+  "channels": 2,
+  "windows_dbfs_rms": {
+   "0-2.5 macro": -20.4,
+   "5.0-5.4 reveal impact": -11.8,
+   "6.5-15.5 orbit": -12.1,
+   "17.2-17.4 bass impact": -8.6,
+   "17.42-17.5 near-silence": -37.8,
+   "17.5-20 celestial": -18.6
+  },
+  "panel_whoosh_s": [
+   7.34,
+   8.84,
+   10.34,
+   11.84,
+   13.34,
+   14.84
+  ]
+ }
+}

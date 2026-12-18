@@ -1,0 +1,100 @@
+{
+ "reel": {
+  "codec": "h264",
+  "profile": "High",
+  "pix_fmt": "yuv420p",
+  "width": 1080,
+  "height": 1920,
+  "fps": "30/1",
+  "frames": 660,
+  "duration_s": 22.0,
+  "color_space": "bt709",
+  "color_primaries": "bt709",
+  "color_transfer": "bt709",
+  "audio_codec": "aac",
+  "audio_rate": "48000",
+  "audio_channels": 2,
+  "audio_bitrate": "312065",
+  "faststart_moov_before_mdat": true,
+  "size_mb": 68.57,
+  "integrated_lufs": -14.1,
+  "true_peak_dbtp": -2.7,
+  "lra_lu": 6.5,
+  "plays_full_decode_ok": true,
+  "black_segments_s": [
+   [
+    17.3667,
+    17.6667
+   ]
+  ]
+ },
+ "extended": {
+  "codec": "h264",
+  "profile": "High",
+  "pix_fmt": "yuv420p",
+  "width": 1080,
+  "height": 1920,
+  "fps": "30/1",
+  "frames": 810,
+  "duration_s": 27.0,
+  "color_space": "bt709",
+  "color_primaries": "bt709",
+  "color_transfer": "bt709",
+  "audio_codec": "aac",
+  "audio_rate": "48000",
+  "audio_channels": 2,
+  "audio_bitrate": "301231",
+  "faststart_moov_before_mdat": true,
+  "size_mb": 76.22,
+  "integrated_lufs": -14.1,
+  "true_peak_dbtp": -2.7,
+  "lra_lu": 5.7,
+  "plays_full_decode_ok": true,
+  "black_segments_s": [
+   [
+    17.3667,
+    17.6667
+   ]
+  ]
+ },
+ "landscape": {
+  "codec": "h264",
+  "profile": "High",
+  "pix_fmt": "yuv420p",
+  "width": 1920,
+  "height": 1080,
+  "fps": "30/1",
+  "frames": 660,
+  "duration_s": 22.0,
+  "color_space": "bt709",
+  "color_primaries": "bt709",
+  "color_transfer": "bt709",
+  "audio_codec": "aac",
+  "audio_rate": "48000",
+  "audio_channels": 2,
+  "audio_bitrate": "312065",
+  "faststart_moov_before_mdat": true,
+  "size_mb": 68.94,
+  "integrated_lufs": -14.1,
+  "true_peak_dbtp": -2.7,
+  "lra_lu": 6.5,
+  "plays_full_decode_ok": true,
+  "black_segments_s": [
+   [
+    17.3667,
+    17.8
+   ]
+  ]
+ },
+ "qr": {
+  "url": "https://unstop.com/p/nirmaan-27-mukesh-patel-school-of-technology-management-and-engineering-nmims-mumbai-1844726",
+  "decodes_to_exact_url": {
+   "23.3s": true,
+   "24.0s": true,
+   "25.0s": true,
+   "26.0s": true,
+   "26.9s": true
+  },
+  "max_corner_drift_px": 0.0
+ }
+}

@@ -1,0 +1,8 @@
+.venv/
+remotion/node_modules/
+remotion/out/
+previews/frames/
+blender/renders/tmp/
+*.wav.tmp
+exports/work/
+*.blend1
