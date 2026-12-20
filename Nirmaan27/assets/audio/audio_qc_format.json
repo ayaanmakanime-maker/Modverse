@@ -1,0 +1,34 @@
+{
+ "nirmaan27_format_22s": {
+  "integrated_lufs": -14.0,
+  "lra_lu": 5.3,
+  "true_peak_dbtp": -2.8,
+  "duration_s": 22.0,
+  "sample_rate": 48000,
+  "channels": 2,
+  "windows_dbfs_rms": {
+   "0-3.5 keyboard": -19.9,
+   "3.5-5 product": -17.4,
+   "5-7 macro": -16.6,
+   "7-15 orbit": -12.1,
+   "15-19 laptop": -18.3,
+   "19-21.5 lockup": -18.5
+  }
+ },
+ "nirmaan27_format_extended_27s": {
+  "integrated_lufs": -14.1,
+  "lra_lu": 6.5,
+  "true_peak_dbtp": -2.7,
+  "duration_s": 27.0,
+  "sample_rate": 48000,
+  "channels": 2,
+  "windows_dbfs_rms": {
+   "0-3.5 keyboard": -19.4,
+   "3.5-5 product": -16.9,
+   "5-7 macro": -16.1,
+   "7-15 orbit": -11.7,
+   "15-19 laptop": -17.8,
+   "19-21.5 lockup": -18.0
+  }
+ }
+}

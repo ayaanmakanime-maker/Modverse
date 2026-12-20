@@ -28,3 +28,9 @@ export const rgba = (hex: string, a: number) => {
   const n = parseInt(hex.slice(1), 16);
   return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
 };
+
+/** Reference-format cut (shot order and timing of the user-supplied reference, NIRMAAN content). */
+export const FMT = raw.format;
+type FmtShot = keyof typeof raw.format.shots;
+export const FS = Object.fromEntries(Object.entries(raw.format.shots).map(([k, v]) => [k, { from: v[0], to: v[1] }])) as Record<FmtShot, { from: number; to: number }>;
+export const fmtShot = (f: number): FmtShot => (Object.keys(FS) as FmtShot[]).find((k) => f >= FS[k].from && f < FS[k].to) ?? "endcard";

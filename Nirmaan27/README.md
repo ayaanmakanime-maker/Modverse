@@ -25,6 +25,42 @@ SheBuilds. There is also a 27-second registration cut with a QR end card, and a 
 | `Nirmaan27_Source.zip` | Everything needed to rebuild: config, Remotion source, scripts, Blender script, assets (no `node_modules`) |
 | `QA_RESULTS.json` | Machine-checked results: ffprobe, loudness, full decode, black segments, QR decode and drift |
 
+## Reference-format cut (`exports/format/`)
+
+This cut follows the shot order, timing and framing of the reference reel you supplied. The reference is 16:9,
+21.8 s, and your copy had no sound. Only its structure is reused: every word, logo, object and note here is
+NIRMAAN's own, and none of the reference's branding, text, footage or audio is used. **16:9 is the main version**,
+like the reference; a 9:16 version is also provided. Each has a 22 s cut and a 27 s registration cut ending on the
+verified QR end card.
+
+| Time | Reference shot | This cut |
+|---|---|---|
+| 0–3.5 s | Top-down macro of a dark keyboard; keys light up to spell a phrase | The backlight dims, then keys light one by one, each with a press and a bell note, until they read **NIRMAAN / 2027** |
+| 3.5–5 s | Product still life, "Calling all *…*" | Gold trophy, silver AI chip and a cut crystal on a dark glossy surface, with "Calling all *Builders*" |
+| 5–7 s | Glasses macro with the screen reflected in the lens; a big word changes 3 times | The film's glasses macro, with CALLING ALL BUILDERS → **DEVELOPERS → DESIGNERS → INNOVATORS** |
+| 7–15 s | Locked-off wide shot: a person at a desk with a warm lamp, tall cards circling them | The six NIRMAAN panels glide round the student and rest with him framed between two of them. One panel every 1.33 s, beat locked to it, whooshes panned right to left. |
+| 15–18 s | Angled laptop close-up; the dashboard on screen becomes the product name | The editor and workflow graph become **NIRMAAN ’27**, with National-Level AI & Workflow Automation *Hackathon.* |
+| 18–19 s | Big italic tagline on the screen | Build Beyond *Boundaries* |
+| 19–22 s | Brand lockup, call to action, web address, fade to black | निर्माण wordmark, January 2027 · Build Beyond *Boundaries*, **Register Now**, unstop.com · @sparc_mpstme, SPARC × SheBuilds and NMIMS MPSTME logos |
+
+| File | What it is |
+|---|---|
+| `Nirmaan27_Format_16x9.mp4` | 1920×1080, 30 fps, 660 frames (22.0 s) |
+| `Nirmaan27_Format_16x9_Registration.mp4` | The same cut plus the 5 s QR end card: 810 frames (27.0 s) |
+| `Nirmaan27_Format_9x16.mp4` / `…_9x16_Registration.mp4` | 1080×1920 versions with the framing redone for vertical |
+| `Nirmaan27_Format_Cover.png`, `…_ContactSheet_16x9.png`, `…_ContactSheet_9x16.png`, `QA_RESULTS_FORMAT.json` | Cover, QA sheets and measured results |
+
+How it is built:
+- `remotion/compositions/Format.tsx` re-times the film's existing shots by remapping frames for their subtree
+  (Sequence / Freeze).
+- The new sets are `components/Keyboard.tsx` (keyboard) and `components/Product.tsx` (still life). The screen sequence
+  is in `components/formatScreen.ts` and the type in `components/FormatOverlays.tsx`.
+- `components/mode.ts` switches the camera (`camFormat`) and the orbit to the format cut's timing. That timing lives in
+  `config/nirmaan27.json → format`.
+- The score is `scripts/generate_audio_format.py`. Packaging and checks are `scripts/package_format.py`.
+
+FORMAT_QA_PLACEHOLDER
+
 ## The film
 
 | # | Shot | Time | Frames | What happens |

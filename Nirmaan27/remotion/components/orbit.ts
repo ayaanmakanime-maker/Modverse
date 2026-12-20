@@ -4,7 +4,8 @@
  * the student), dwells there while the camera racks focus to it, then hands over to the next. Six steps = one full
  * revolution relative to the camera, while the camera itself travels the other way around the ring.
  */
-import { ORBIT, SHOT } from "../src/config/cfg";
+import { FMT, FS, ORBIT, SHOT } from "../src/config/cfg";
+import { MODE } from "./mode";
 import { clamp, ease, inv, lerp, smooth, V3 } from "../src/lib/anim";
 import { ORBIT_C, SCREEN_C, SCREEN_N } from "./layout";
 
@@ -19,12 +20,19 @@ const R = ORBIT.radius;
 
 /** Camera azimuth around the ring (0 = directly behind the student). It moves against the panels. */
 export function orbitCamAzimuth(f: number) {
+  if (MODE.format) return -0.3; // locked-off camera
   const t = inv(SHOT.reveal.from, O1, f);
   return lerp(0.42, -0.62, ease.sine(t));
 }
 
 /** Stair phase in units of panel steps: 0 at the start of the orbit, 6 at its end. Keeps moving slowly outside it. */
 export function stair(f: number) {
+  if (MODE.format) {
+    // carousel: glide, then rest with the student framed between two panels
+    const u = (f - FS.orbit.from - 4) / FMT.framesPerPanel;
+    const k = Math.floor(u), s = u - k;
+    return k + 0.22 * s + 0.78 * smooth(0.5, 1, s);
+  }
   const u = (f - O0) / SEG;
   if (u < 0) return u * 0.3;
   if (u > N) return N + (u - N) * 0.3;
@@ -33,10 +41,17 @@ export function stair(f: number) {
 }
 
 /** Relative angle of panel i: panel k reaches HERO when stair = k. */
-export const rel = (i: number, f: number) => HERO - i * STEP + stair(f) * STEP;
+export const rel = (i: number, f: number) => (MODE.format ? HERO_F + i * STEP - stair(f) * STEP : HERO - i * STEP + stair(f) * STEP);
+/** Format cut: panels cross in front of the student from right to left, centred just right of his head. */
+const HERO_F = Math.PI / 6 + 0.04;
 const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
 
 export function ringPos(i: number, f: number): V3 {
+  if (MODE.format) {
+    const th = orbitCamAzimuth(f) + rel(i, f);
+    const bob = ORBIT.bob * 0.8 * Math.sin(2 * th + i * 1.7 + f * 0.035);
+    return [ORBIT_C[0] + Math.sin(th) * FMT.orbitRadius, ORBIT_C[1] + 0.02 + bob, ORBIT_C[2] + Math.cos(th) * FMT.orbitRadius];
+  }
   // reveal: the panels open out on the far side of the ring, then sweep round to their places (same direction as the orbit)
   const th = orbitCamAzimuth(f) + rel(i, f) - Math.PI * (1 - ease.inOut(inv(SHOT.reveal.from, O0 + 20, f)));
   const bob = ORBIT.bob * Math.sin(2 * th + i * 1.7 + f * 0.035);
@@ -51,7 +66,7 @@ export function heroInfo(f: number) {
     const d = Math.abs(wrap(rel(i, f) - HERO));
     if (d < bd) { bd = d; best = i; }
   }
-  return { index: best, pos: ringPos(best, f), dwell: smooth(0.5, 0.15, bd), delta: bd };
+  return { index: best, pos: ringPos(best, f), dwell: MODE.format ? 0 : smooth(0.5, 0.15, bd), delta: bd };
 }
 
 /** Where the particle outline forms at 4.3 s (it becomes the first panel at the 5.0 s impact). */
@@ -61,6 +76,10 @@ export type PanelState = { pos: V3; scale: number; fold: number; opacity: number
 
 /** Where panel i is at frame f, from the screen (reveal) through the orbit to the stream back into the screen (collapse). */
 export function panelState(i: number, f: number): PanelState {
+  if (MODE.format) {
+    const local = f - (FS.orbit.from + 14 + i * FMT.framesPerPanel) + 22;
+    return { pos: ringPos(i, f), scale: FMT.panelScale, fold: 0, opacity: 1, stream: 0, visible: f >= FS.orbit.from && f < FS.laptop.from, local, facing: 1 };
+  }
   const ring = ringPos(i, f);
   // local animation clock for the panel's mini animation: starts as it approaches the hero spot
   const local = f - (O0 + i * SEG) + 22;

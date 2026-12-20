@@ -6,6 +6,9 @@ import { SHOT, ORBIT } from "../src/config/cfg";
 import { clamp, ease, inv, lerp, noise1, tween, V3, v3lerp } from "../src/lib/anim";
 import { GLASSES, HEAD, ORBIT_C, SCREEN_C, SCREEN_N, screenPoint } from "./layout";
 import { orbitCamAzimuth } from "./orbit";
+import { MODE } from "./mode";
+import { FMT, FS } from "../src/config/cfg";
+import { smooth } from "../src/lib/anim";
 
 export type CamState = { pos: V3; at: V3; fov: number; roll: number; near: number; far: number; focus: number; aperture: number; maxblur: number; bloom: number; fade: number };
 
@@ -22,7 +25,7 @@ function base(o: Partial<CamState> & { pos: V3; at: V3; fov: number }): CamState
   return { roll: 0, near: 0.02, far: 400, focus: dist(o.pos, o.at), aperture: 0, maxblur: 0.008, bloom: 1, fade: 1, ...o };
 }
 
-export function camAt(f: number, aspect: number): CamState {
+export function camFilm(f: number, aspect: number): CamState {
   const land = aspect > 1;
   /* 01 HOOK: macro on the glasses; slow lateral slide so the reflections travel across the lens */
   if (f < SHOT.question.from) {
@@ -109,3 +112,62 @@ function heroFocus(f: number, camPos: V3) {
 }
 void SCREEN_N;
 void ORBIT;
+
+/** Sets far from the room for the reference-format cut: the keyboard macro and the product shot. */
+export const KB: V3 = [0, 0, -150];
+export const PROD: V3 = [0, 0, -200];
+
+/** Camera for whichever cut is rendering. */
+export const camAt = (f: number, aspect: number): CamState => (MODE.format ? camFormat(f, aspect) : camFilm(f, aspect));
+
+/**
+ * Reference-format camera: keyboard macro, product shot, glasses macro (the film's own macro, re-timed), a locked-off
+ * wide shot while the panels circle the student, then an angled laptop close-up that settles square-on to the screen.
+ */
+export function camFormat(f: number, aspect: number): CamState {
+  const land = aspect > 1;
+  const S = FS;
+  if (f < S.product.from) {
+    const t = inv(S.keys.from, S.product.from, f);
+    const e = ease.sine(t);
+    const h = land ? 0.2 : 0.37;
+    const pos: V3 = add([KB[0] + lerp(-0.018, 0.012, e), KB[1] + h - 0.012 * e, KB[2] + h * 0.32], drift(f, 0.0008));
+    const at: V3 = [KB[0] + lerp(-0.006, 0.004, e), KB[1], KB[2] - 0.004];
+    return base({ pos, at, fov: fovFor(land ? 50 : 42, aspect), roll: lerp(-0.07, 0.015, e), near: 0.01, focus: dist(pos, at), aperture: 0.035, maxblur: 0.01, bloom: 0.8, fade: tween(f, 0, 14, ease.out) * (1 - smooth(S.product.from - 4, S.product.from, f) * 0.6) });
+  }
+  if (f < S.macro.from) {
+    const t = inv(S.product.from, S.macro.from, f);
+    const e = ease.out(t);
+    const a = lerp(-0.22, 0.06, e);
+    const r = (land ? lerp(0.78, 0.68, e) : lerp(1.05, 0.92, e));
+    const pos: V3 = [PROD[0] + Math.sin(a) * r, PROD[1] + lerp(0.085, 0.07, e), PROD[2] + Math.cos(a) * r];
+    const at: V3 = [PROD[0], PROD[1] + (land ? 0.105 : 0.15), PROD[2]];
+    return base({ pos, at, fov: fovFor(land ? 50 : 40, aspect), near: 0.01, focus: dist(pos, [PROD[0], PROD[1] + 0.06, PROD[2]]), aperture: 0.02, maxblur: 0.008, bloom: 0.3, fade: tween(f, S.product.from, S.product.from + 3, ease.out) });
+  }
+  if (f < S.orbit.from) {
+    // the film's own glasses macro, re-timed: its frames 10..70
+    const k = camFilm(f - S.macro.from + 10, aspect);
+    return { ...k, fade: 1 };
+  }
+  if (f < S.laptop.from) {
+    const t = inv(S.orbit.from, S.laptop.from, f);
+    const e = ease.sine(t);
+    const az = -0.3;
+    const r = land ? lerp(2.75, 2.6, e) : lerp(3.1, 2.95, e);
+    const h = land ? 1.36 : 1.45;
+    const pos = add([ORBIT_C[0] + Math.sin(az) * r, h, ORBIT_C[2] + Math.cos(az) * r] as V3, drift(f, 0.004));
+    const at: V3 = [0.14, land ? 1.08 : 1.12, -0.3];
+    const R = FMT.orbitRadius;
+    return base({ pos, at, fov: fovFor(land ? 35 : 36, aspect), focus: dist(pos, ORBIT_C) - R * 0.75, aperture: 0.012, maxblur: 0.01, fade: tween(f, S.orbit.from, S.orbit.from + 3, ease.out) });
+  }
+  // laptop: front-left three-quarter close-up, then an arc to almost square-on as the screen turns into the brand
+  const t = inv(S.laptop.from, 645, f);
+  const e = ease.inOut(inv(0.25, 1, t));
+  const side = land ? lerp(-0.3, -0.07, e) : lerp(-0.22, -0.035, e);
+  const d = land ? lerp(0.62, 0.57, e) : lerp(0.78, 0.7, e);
+  const lift = lerp(-0.07, -0.025, e);
+  const pos = add(screenPointAt(d, side, lift), drift(f, 0.0015 * (1 - e)));
+  const at: V3 = [SCREEN_C[0] + side * 0.15, SCREEN_C[1] - lerp(0.035, 0.014, e), SCREEN_C[2]];
+  return base({ pos, at, fov: fovFor(land ? 45 : 35, aspect), roll: lerp(0.04, 0, e), near: 0.01, focus: dist(pos, SCREEN_C), aperture: 0.02, maxblur: 0.01, bloom: 0.8, fade: tween(f, S.laptop.from, S.laptop.from + 3, ease.out) * (1 - smooth(645, 659, f)) });
+}
+const screenPointAt = (d: number, side: number, lift: number): V3 => [SCREEN_C[0] + SCREEN_N[0] * d + side, SCREEN_C[1] + SCREEN_N[1] * d + lift, SCREEN_C[2] + SCREEN_N[2] * d];

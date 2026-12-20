@@ -29,8 +29,16 @@
   },
   "copy": {
     "hook": "CALLING ALL BUILDERS.",
-    "question": ["WHAT WILL", "YOU", "BUILD", "?"],
-    "collapse": ["ONE STAGE.", "LIMITLESS POSSIBILITIES."],
+    "question": [
+      "WHAT WILL",
+      "YOU",
+      "BUILD",
+      "?"
+    ],
+    "collapse": [
+      "ONE STAGE.",
+      "LIMITLESS POSSIBILITIES."
+    ],
     "cta": {
       "type": "National-Level AI & Automation Hackathon",
       "month": "JANUARY 2027",
@@ -38,61 +46,213 @@
       "handle": "@sparc_mpstme"
     },
     "endCard": {
-      "online": ["Online Round", "1–23 January 2027"],
-      "offline": ["Offline Round", "30 January 2027"],
-      "prize": ["₹20,000", "Cash Prize"],
+      "online": [
+        "Online Round",
+        "1–23 January 2027"
+      ],
+      "offline": [
+        "Offline Round",
+        "30 January 2027"
+      ],
+      "prize": [
+        "₹20,000",
+        "Cash Prize"
+      ],
       "register": "Register Now",
       "scan": "Scan to register on Unstop"
     }
   },
   "panels": [
-    { "id": "prize", "label": "THE PRIZE", "headline": "₹20,000", "subtitle": "Cash Prize", "visual": "trophy" },
-    { "id": "challenge", "label": "THE CHALLENGE", "headline": "AI & Automation", "subtitle": "Solve real industry problems.", "visual": "workflow", "flow": ["Input", "AI Model", "Decision", "Action"] },
-    { "id": "opportunity", "label": "THE OPPORTUNITY", "headline": "Internships", "subtitle": "Take your skills further.", "visual": "career" },
-    { "id": "team", "label": "THE TEAM", "headline": "1–3 Members", "subtitle": "Go solo or build together.", "visual": "constellation" },
-    { "id": "invitation", "label": "THE INVITATION", "headline": "Open to All", "subtitle": "Any college. Any stream. Any year.", "visual": "campuses" },
-    { "id": "rewards", "label": "THE REWARDS", "headline": "Exclusive Swag", "subtitle": "From Notion & Unstop", "visual": "swag", "badge": "Special prize for the best all-girl team" }
+    {
+      "id": "prize",
+      "label": "THE PRIZE",
+      "headline": "₹20,000",
+      "subtitle": "Cash Prize",
+      "visual": "trophy"
+    },
+    {
+      "id": "challenge",
+      "label": "THE CHALLENGE",
+      "headline": "AI & Automation",
+      "subtitle": "Solve real industry problems.",
+      "visual": "workflow",
+      "flow": [
+        "Input",
+        "AI Model",
+        "Decision",
+        "Action"
+      ]
+    },
+    {
+      "id": "opportunity",
+      "label": "THE OPPORTUNITY",
+      "headline": "Internships",
+      "subtitle": "Take your skills further.",
+      "visual": "career"
+    },
+    {
+      "id": "team",
+      "label": "THE TEAM",
+      "headline": "1–3 Members",
+      "subtitle": "Go solo or build together.",
+      "visual": "constellation"
+    },
+    {
+      "id": "invitation",
+      "label": "THE INVITATION",
+      "headline": "Open to All",
+      "subtitle": "Any college. Any stream. Any year.",
+      "visual": "campuses"
+    },
+    {
+      "id": "rewards",
+      "label": "THE REWARDS",
+      "headline": "Exclusive Swag",
+      "subtitle": "From Notion & Unstop",
+      "visual": "swag",
+      "badge": "Special prize for the best all-girl team"
+    }
   ],
   "brand": {
     "colors": {
-      "space": "#05030A", "midnight": "#100820", "royal": "#35105D", "violet": "#7027AA", "lavender": "#C9A5FF",
-      "champagne": "#F4D49A", "gold": "#D7A74B", "ivory": "#FFF6E5", "white": "#F7F5FA"
+      "space": "#05030A",
+      "midnight": "#100820",
+      "royal": "#35105D",
+      "violet": "#7027AA",
+      "lavender": "#C9A5FF",
+      "champagne": "#F4D49A",
+      "gold": "#D7A74B",
+      "ivory": "#FFF6E5",
+      "white": "#F7F5FA"
     },
-    "fonts": { "sans": "Inter", "serif": "Cormorant Garamond" },
+    "fonts": {
+      "sans": "Inter",
+      "serif": "Cormorant Garamond"
+    },
     "logos": {
-      "wordmark": { "src": "title/nirmaan_title_original.png", "mask": "title/nirmaan_title_mask.png", "w": 1965, "h": 665 },
-      "sparc": { "src": "logos/sparc_white_hd.png", "w": 2578, "h": 1655 },
-      "shebuilds": { "src": "logos/shebuilds_hd.png", "w": 994, "h": 607 },
-      "nmims": { "src": "logos/nmims_mpstme_plate.png", "w": 1800, "h": 328 },
-      "unstop": { "src": "logos/unstop_hd.png", "w": 1400, "h": 557 },
-      "notion": { "src": "logos/notion_hd.png", "w": 1832, "h": 556 },
-      "qr": { "src": "qr/registration_qr.png" }
+      "wordmark": {
+        "src": "title/nirmaan_title_original.png",
+        "mask": "title/nirmaan_title_mask.png",
+        "w": 1965,
+        "h": 665
+      },
+      "sparc": {
+        "src": "logos/sparc_white_hd.png",
+        "w": 2578,
+        "h": 1655
+      },
+      "shebuilds": {
+        "src": "logos/shebuilds_hd.png",
+        "w": 994,
+        "h": 607
+      },
+      "nmims": {
+        "src": "logos/nmims_mpstme_plate.png",
+        "w": 1800,
+        "h": 328
+      },
+      "unstop": {
+        "src": "logos/unstop_hd.png",
+        "w": 1400,
+        "h": 557
+      },
+      "notion": {
+        "src": "logos/notion_hd.png",
+        "w": 1832,
+        "h": 556
+      },
+      "qr": {
+        "src": "qr/registration_qr.png"
+      }
     }
   },
   "video": {
     "fps": 30,
     "width": 1080,
     "height": 1920,
-    "landscape": { "width": 1920, "height": 1080 },
+    "landscape": {
+      "width": 1920,
+      "height": 1080
+    },
     "durationInFrames": 660,
     "extendedDurationInFrames": 810,
-    "safe": { "top": 200, "bottom": 350, "left": 80, "right": 150 }
+    "safe": {
+      "top": 200,
+      "bottom": 350,
+      "left": 80,
+      "right": 150
+    }
   },
   "shots": [
-    { "id": "hook", "name": "The Hook", "from": 0, "to": 75, "lensMm": 95 },
-    { "id": "question", "name": "The Question", "from": 75, "to": 150, "lensMm": 40 },
-    { "id": "reveal", "name": "The Reveal", "from": 150, "to": 195, "lensMm": 35 },
-    { "id": "orbit", "name": "The Signature Orbit", "from": 195, "to": 465, "lensMm": 32 },
-    { "id": "collapse", "name": "The Collapse", "from": 465, "to": 525, "lensMm": 50 },
-    { "id": "celestial", "name": "The Celestial Reveal", "from": 525, "to": 600, "lensMm": 40 },
-    { "id": "cta", "name": "The Call to Action", "from": 600, "to": 660, "lensMm": 40 },
-    { "id": "endcard", "name": "Registration End Card (extended only)", "from": 660, "to": 810, "lensMm": 40 }
+    {
+      "id": "hook",
+      "name": "The Hook",
+      "from": 0,
+      "to": 75,
+      "lensMm": 95
+    },
+    {
+      "id": "question",
+      "name": "The Question",
+      "from": 75,
+      "to": 150,
+      "lensMm": 40
+    },
+    {
+      "id": "reveal",
+      "name": "The Reveal",
+      "from": 150,
+      "to": 195,
+      "lensMm": 35
+    },
+    {
+      "id": "orbit",
+      "name": "The Signature Orbit",
+      "from": 195,
+      "to": 465,
+      "lensMm": 32
+    },
+    {
+      "id": "collapse",
+      "name": "The Collapse",
+      "from": 465,
+      "to": 525,
+      "lensMm": 50
+    },
+    {
+      "id": "celestial",
+      "name": "The Celestial Reveal",
+      "from": 525,
+      "to": 600,
+      "lensMm": 40
+    },
+    {
+      "id": "cta",
+      "name": "The Call to Action",
+      "from": 600,
+      "to": 660,
+      "lensMm": 40
+    },
+    {
+      "id": "endcard",
+      "name": "Registration End Card (extended only)",
+      "from": 660,
+      "to": 810,
+      "lensMm": 40
+    }
   ],
   "orbit": {
     "panels": 6,
     "radius": 1.55,
-    "center": [0, 1.18, -0.12],
-    "panelSize": [0.64, 0.98],
+    "center": [
+      0,
+      1.18,
+      -0.12
+    ],
+    "panelSize": [
+      0.64,
+      0.98
+    ],
     "panelThickness": 0.012,
     "bob": 0.035,
     "revolutions": 1.0,
@@ -103,8 +263,18 @@
     "lufs": -14,
     "truePeakMax": -1,
     "cues": {
-      "pulse": 0.0, "keys": 0.4, "whoosh": 2.5, "shimmer": 4.3, "reveal": 5.0, "beat": 6.5, "riser": 15.5,
-      "impact": 17.2, "silence": 17.4, "celestial": 17.5, "chime": 20.0, "resolve": 22.0
+      "pulse": 0.0,
+      "keys": 0.4,
+      "whoosh": 2.5,
+      "shimmer": 4.3,
+      "reveal": 5.0,
+      "beat": 6.5,
+      "riser": 15.5,
+      "impact": 17.2,
+      "silence": 17.4,
+      "celestial": 17.5,
+      "chime": 20.0,
+      "resolve": 22.0
     }
   },
   "export": {
@@ -122,5 +292,66 @@
       "cover": "exports/Nirmaan27_Cover.png",
       "contactSheet": "exports/Nirmaan27_ContactSheet.png"
     }
+  },
+  "format": {
+    "about": "Reference-format cut: follows the shot order, timing and framing of the user-supplied reference reel (structure only) with NIRMAAN content, original score, 16:9 primary + 9:16.",
+    "shots": {
+      "keys": [
+        0,
+        105
+      ],
+      "product": [
+        105,
+        150
+      ],
+      "macro": [
+        150,
+        210
+      ],
+      "orbit": [
+        210,
+        450
+      ],
+      "laptop": [
+        450,
+        660
+      ],
+      "endcard": [
+        660,
+        810
+      ]
+    },
+    "keysRows": [
+      "NIRMAAN",
+      "2027"
+    ],
+    "callingSmall": "CALLING ALL BUILDERS",
+    "callingWords": [
+      "DEVELOPERS",
+      "DESIGNERS",
+      "INNOVATORS"
+    ],
+    "productLine": [
+      "Calling all",
+      "Builders"
+    ],
+    "screenTitle": [
+      "NIRMAAN ’27",
+      "National-Level AI & Workflow Automation",
+      "Hackathon."
+    ],
+    "screenTagline": [
+      "Build Beyond",
+      "Boundaries"
+    ],
+    "lockup": {
+      "line": "January 2027  ·  Build Beyond",
+      "lineAccent": "Boundaries",
+      "cta": "Register Now",
+      "sub": "unstop.com  ·  @sparc_mpstme"
+    },
+    "orbitRadius": 1.0,
+    "panelScale": 0.62,
+    "framesPerPanel": 40
   }
 }

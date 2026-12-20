@@ -139,7 +139,7 @@ export const Overlays: React.FC<{ extended: boolean }> = ({ extended }) => {
   );
 };
 
-const EndCard: React.FC<{ f: number; land: boolean; cx: number; width: number }> = ({ f, land, cx, width }) => {
+export const EndCard: React.FC<{ f: number; land: boolean; cx: number; width: number }> = ({ f, land, cx, width }) => {
   const a = SHOT.endcard.from + 10;
   const qr = 400;
   const col = (label: string, val: string, delay: number) => (

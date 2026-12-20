@@ -11,21 +11,24 @@ import { hash, noise1, rng, smooth } from "../src/lib/anim";
 import { DESK, HINGE, LAPTOP, SCREEN, SCREEN_C, SCREEN_N, WALL_Z } from "./layout";
 import { drawScreen, SCREEN_PX, screenLight } from "./screenUI";
 import { heroInfo } from "./orbit";
+import { MODE, useRealFrame } from "./mode";
+import { drawFormatScreen, FORMAT_PX } from "./formatScreen";
 
 /** One canvas, redrawn every frame; shared by the screen mesh and the lens reflections. */
 export function useScreenTexture() {
-  const frame = useCurrentFrame();
+  const frame = useRealFrame();
   const { canvas, tex } = useMemo(() => {
     const canvas = document.createElement("canvas");
-    canvas.width = SCREEN_PX.w;
-    canvas.height = SCREEN_PX.h;
+    canvas.width = MODE.format ? FORMAT_PX.w : SCREEN_PX.w;
+    canvas.height = MODE.format ? FORMAT_PX.h : SCREEN_PX.h;
     const tex = new THREE.CanvasTexture(canvas);
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.anisotropy = 8;
     return { canvas, tex };
   }, []);
   useMemo(() => {
-    drawScreen(canvas.getContext("2d")!, frame);
+    if (MODE.format) drawFormatScreen(canvas.getContext("2d")!, frame);
+    else drawScreen(canvas.getContext("2d")!, frame);
     tex.needsUpdate = true;
   }, [frame, canvas, tex]);
   return tex;
@@ -91,7 +94,7 @@ function keyboardTexture() {
 }
 
 /** Spot light whose target is part of the scene graph (so its matrix updates). */
-const Spot: React.FC<{ position: [number, number, number]; target: [number, number, number]; color: string; intensity: number; distance: number; angle: number; penumbra: number; decay: number }> = ({ position, target, ...p }) => {
+export const Spot: React.FC<{ position: [number, number, number]; target: [number, number, number]; color: string; intensity: number; distance: number; angle: number; penumbra: number; decay: number }> = ({ position, target, ...p }) => {
   const light = useMemo(() => new THREE.SpotLight(), []);
   light.position.set(...position);
   light.target.position.set(...target);
