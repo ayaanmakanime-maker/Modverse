@@ -1,0 +1,102 @@
+{
+ "source_audio_sha256": "d1c27eeae7ee62252b133c184feb3be41ae9ceec6b7c5e5e8db415e1490629b9",
+ "Afterlife_OriginalAudio_Master.mkv": {
+  "size_mb": 92.75,
+  "container_duration": 109.94,
+  "video": {
+   "codec_name": "h264",
+   "profile": "High",
+   "width": 1080,
+   "height": 1920,
+   "r_frame_rate": "24/1",
+   "pix_fmt": "yuv420p",
+   "duration": null,
+   "nb_frames": null,
+   "start_time": "0.023000"
+  },
+  "audio": {
+   "codec_name": "mp3",
+   "sample_rate": "48000",
+   "channels": 2,
+   "bit_rate": "122667",
+   "duration": null,
+   "start_time": "0.000000"
+  }
+ },
+ "Afterlife_Final.mp4": {
+  "size_mb": 95.05,
+  "container_duration": 109.916667,
+  "video": {
+   "codec_name": "h264",
+   "profile": "High",
+   "width": 1080,
+   "height": 1920,
+   "r_frame_rate": "24/1",
+   "pix_fmt": "yuv420p",
+   "duration": "109.916667",
+   "nb_frames": "2638",
+   "start_time": "0.000000"
+  },
+  "audio": {
+   "codec_name": "aac",
+   "sample_rate": "48000",
+   "channels": 2,
+   "bit_rate": "294149",
+   "duration": "109.888000",
+   "start_time": "0.000000"
+  }
+ },
+ "Afterlife_Subtitled.mp4": {
+  "size_mb": 90.21,
+  "container_duration": 109.916667,
+  "video": {
+   "codec_name": "h264",
+   "profile": "High",
+   "width": 1080,
+   "height": 1920,
+   "r_frame_rate": "24/1",
+   "pix_fmt": "yuv420p",
+   "duration": "109.916667",
+   "nb_frames": "2638",
+   "start_time": "0.000000"
+  },
+  "audio": {
+   "codec_name": "aac",
+   "sample_rate": "48000",
+   "channels": 2,
+   "bit_rate": "294149",
+   "duration": "109.888000",
+   "start_time": "0.000000"
+  }
+ },
+ "Afterlife_Preview.mp4": {
+  "size_mb": 18.34,
+  "container_duration": 109.916667,
+  "video": {
+   "codec_name": "h264",
+   "profile": "High",
+   "width": 540,
+   "height": 960,
+   "r_frame_rate": "24/1",
+   "pix_fmt": "yuv420p",
+   "duration": "109.916667",
+   "nb_frames": "2638",
+   "start_time": "0.000000"
+  },
+  "audio": {
+   "codec_name": "aac",
+   "sample_rate": "48000",
+   "channels": 2,
+   "bit_rate": "199131",
+   "duration": "109.888000",
+   "start_time": "0.000000"
+  }
+ },
+ "master_audio_packets_identical_to_source": true,
+ "source_audio_unchanged_after_packaging": true,
+ "video_source": "afterlife_silent_fit.mp4",
+ "master_audio_decoded_identical_after_encoder_delay": true,
+ "mp3_encoder_delay_samples": 1105,
+ "master_video_offset_s": 0.023,
+ "master_sync_error_ms": -0.02
+}

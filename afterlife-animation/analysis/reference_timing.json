@@ -1,0 +1,16 @@
+{
+  "source": "Only four frames of the reference were legitimately available: the Shorts cover (1080x1920) and YouTube's three automatic frames (~25 %, ~50 %, ~75 %, 480x360 letterboxed). The video itself was not downloaded.",
+  "verified": {
+    "aspect": "9:16 vertical",
+    "subtitles": "yes: centred, white bold serif (closest open font: Lora Bold), sentence case, one short phrase per line, lower third (baseline ~y=1500/1920 on the cover), soft dark shadow, no box",
+    "shots_seen": ["~25 %: frontal medium shot, young man in suit tied to a chair under a ceiling lamp", "~50 % / cover: frontal medium close-up of a second man (interrogator), overhead lamp cone", "~75 %: the first man seen as a framed photo / reflection behind glass with a light streak"],
+    "framing": "centred, frontal, eye-level; characters fill 60-80 % of frame width in close-ups"
+  },
+  "not_verifiable_from_stills": ["effective animation frame rate / holds", "camera movement", "transition types and durations", "editing rhythm", "walk cycles, facial animation, secondary motion"],
+  "provisional_choices_for_this_film": {
+    "output_fps": 24,
+    "character_pose_rate": "12 unique poses/s (on twos) for acting, 8/s for quiet idles, held drawings during emotional beats",
+    "camera": "24 fps continuous, slow motivated pushes only",
+    "transitions": "mostly straight cuts; match cuts for time jumps; 6-12 frame dissolves only for memory entries/exits"
+  }
+}

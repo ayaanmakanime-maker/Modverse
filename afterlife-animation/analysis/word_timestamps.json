@@ -1,0 +1,2579 @@
+{
+ "model": "faster-whisper medium.en (int8, CPU), word_timestamps=True; cross-checked against distil-large-v3",
+ "decoded_duration_s": 109.888,
+ "samples": 5274624,
+ "sample_rate": 48000,
+ "channels": 2,
+ "speech_end_s": 104.16,
+ "words": [
+  {
+   "w": "You",
+   "s": 0.0,
+   "e": 0.2,
+   "p": 0.594,
+   "low_confidence": true
+  },
+  {
+   "w": "wake",
+   "s": 0.2,
+   "e": 0.38,
+   "p": 0.994,
+   "low_confidence": false
+  },
+  {
+   "w": "up",
+   "s": 0.38,
+   "e": 0.64,
+   "p": 0.994,
+   "low_confidence": false
+  },
+  {
+   "w": "in",
+   "s": 0.64,
+   "e": 0.8,
+   "p": 0.989,
+   "low_confidence": false
+  },
+  {
+   "w": "the",
+   "s": 0.8,
+   "e": 0.96,
+   "p": 0.997,
+   "low_confidence": false
+  },
+  {
+   "w": "afterlife",
+   "s": 0.96,
+   "e": 1.42,
+   "p": 0.942,
+   "low_confidence": false
+  },
+  {
+   "w": "They",
+   "s": 1.42,
+   "e": 2.18,
+   "p": 0.179,
+   "low_confidence": true
+  },
+  {
+   "w": "say,",
+   "s": 2.18,
+   "e": 2.36,
+   "p": 0.987,
+   "low_confidence": false
+  },
+  {
+   "w": "hey,",
+   "s": 2.42,
+   "e": 2.52,
+   "p": 0.165,
+   "low_confidence": true
+  },
+  {
+   "w": "how",
+   "s": 2.62,
+   "e": 2.74,
+   "p": 0.988,
+   "low_confidence": false
+  },
+  {
+   "w": "did",
+   "s": 2.74,
+   "e": 2.86,
+   "p": 0.942,
+   "low_confidence": false
+  },
+  {
+   "w": "it",
+   "s": 2.86,
+   "e": 2.98,
+   "p": 0.996,
+   "low_confidence": false
+  },
+  {
+   "w": "go?",
+   "s": 2.98,
+   "e": 3.3,
+   "p": 0.999,
+   "low_confidence": false
+  },
+  {
+   "w": "You",
+   "s": 3.88,
+   "e": 3.94,
+   "p": 0.721,
+   "low_confidence": false
+  },
+  {
+   "w": "blink",
+   "s": 3.94,
+   "e": 4.18,
+   "p": 0.975,
+   "low_confidence": false
+  },
+  {
+   "w": "away",
+   "s": 4.18,
+   "e": 4.48,
+   "p": 0.995,
+   "low_confidence": false
+  },
+  {
+   "w": "the",
+   "s": 4.48,
+   "e": 4.68,
+   "p": 0.58,
+   "low_confidence": true
+  },
+  {
+   "w": "haze",
+   "s": 4.68,
+   "e": 4.92,
+   "p": 0.924,
+   "low_confidence": false
+  },
+  {
+   "w": "The",
+   "s": 4.92,
+   "e": 5.24,
+   "p": 0.3,
+   "low_confidence": true
+  },
+  {
+   "w": "banner",
+   "s": 5.24,
+   "e": 5.44,
+   "p": 0.997,
+   "low_confidence": false
+  },
+  {
+   "w": "reads,",
+   "s": 5.44,
+   "e": 5.76,
+   "p": 0.996,
+   "low_confidence": false
+  },
+  {
+   "w": "welcome",
+   "s": 5.88,
+   "e": 6.06,
+   "p": 0.64,
+   "low_confidence": false
+  },
+  {
+   "w": "home",
+   "s": 6.06,
+   "e": 6.46,
+   "p": 0.997,
+   "low_confidence": false
+  },
+  {
+   "w": "And",
+   "s": 6.46,
+   "e": 6.6,
+   "p": 0.748,
+   "low_confidence": false
+  },
+  {
+   "w": "they",
+   "s": 6.6,
+   "e": 6.72,
+   "p": 0.991,
+   "low_confidence": false
+  },
+  {
+   "w": "say,",
+   "s": 6.72,
+   "e": 6.9,
+   "p": 0.987,
+   "low_confidence": false
+  },
+  {
+   "w": "come",
+   "s": 6.98,
+   "e": 7.08,
+   "p": 0.863,
+   "low_confidence": false
+  },
+  {
+   "w": "on",
+   "s": 7.08,
+   "e": 7.26,
+   "p": 0.981,
+   "low_confidence": false
+  },
+  {
+   "w": "child,",
+   "s": 7.26,
+   "e": 7.46,
+   "p": 0.561,
+   "low_confidence": true
+  },
+  {
+   "w": "tell",
+   "s": 7.56,
+   "e": 7.78,
+   "p": 0.994,
+   "low_confidence": false
+  },
+  {
+   "w": "us",
+   "s": 7.78,
+   "e": 8.34,
+   "p": 0.999,
+   "low_confidence": false
+  },
+  {
+   "w": "We're",
+   "s": 8.34,
+   "e": 8.68,
+   "p": 0.843,
+   "low_confidence": false
+  },
+  {
+   "w": "all",
+   "s": 8.68,
+   "e": 8.84,
+   "p": 0.998,
+   "low_confidence": false
+  },
+  {
+   "w": "dying",
+   "s": 8.84,
+   "e": 9.08,
+   "p": 0.971,
+   "low_confidence": false
+  },
+  {
+   "w": "to",
+   "s": 9.08,
+   "e": 9.32,
+   "p": 0.99,
+   "low_confidence": false
+  },
+  {
+   "w": "know",
+   "s": 9.32,
+   "e": 9.62,
+   "p": 0.999,
+   "low_confidence": false
+  },
+  {
+   "w": "You",
+   "s": 9.62,
+   "e": 9.92,
+   "p": 0.459,
+   "low_confidence": true
+  },
+  {
+   "w": "say,",
+   "s": 9.92,
+   "e": 10.16,
+   "p": 0.995,
+   "low_confidence": false
+  },
+  {
+   "w": "ah,",
+   "s": 10.3,
+   "e": 10.42,
+   "p": 0.398,
+   "low_confidence": true
+  },
+  {
+   "w": "I'm",
+   "s": 10.42,
+   "e": 10.56,
+   "p": 0.973,
+   "low_confidence": false
+  },
+  {
+   "w": "not",
+   "s": 10.56,
+   "e": 10.68,
+   "p": 0.998,
+   "low_confidence": false
+  },
+  {
+   "w": "the",
+   "s": 10.68,
+   "e": 10.78,
+   "p": 0.996,
+   "low_confidence": false
+  },
+  {
+   "w": "one",
+   "s": 10.78,
+   "e": 10.92,
+   "p": 0.998,
+   "low_confidence": false
+  },
+  {
+   "w": "to",
+   "s": 10.92,
+   "e": 11.08,
+   "p": 0.997,
+   "low_confidence": false
+  },
+  {
+   "w": "ask",
+   "s": 11.08,
+   "e": 11.42,
+   "p": 0.998,
+   "low_confidence": false
+  },
+  {
+   "w": "Wasn't",
+   "s": 11.42,
+   "e": 12.02,
+   "p": 0.905,
+   "low_confidence": false
+  },
+  {
+   "w": "that",
+   "s": 12.02,
+   "e": 12.16,
+   "p": 0.992,
+   "low_confidence": false
+  },
+  {
+   "w": "special?",
+   "s": 12.16,
+   "e": 12.5,
+   "p": 0.999,
+   "low_confidence": false
+  },
+  {
+   "w": "They",
+   "s": 13.38,
+   "e": 13.48,
+   "p": 0.602,
+   "low_confidence": false
+  },
+  {
+   "w": "gasp",
+   "s": 13.48,
+   "e": 13.74,
+   "p": 0.939,
+   "low_confidence": false
+  },
+  {
+   "w": "in",
+   "s": 13.74,
+   "e": 14.0,
+   "p": 0.989,
+   "low_confidence": false
+  },
+  {
+   "w": "shock,",
+   "s": 14.0,
+   "e": 14.24,
+   "p": 0.993,
+   "low_confidence": false
+  },
+  {
+   "w": "the",
+   "s": 14.32,
+   "e": 14.46,
+   "p": 0.977,
+   "low_confidence": false
+  },
+  {
+   "w": "music",
+   "s": 14.46,
+   "e": 14.64,
+   "p": 1.0,
+   "low_confidence": false
+  },
+  {
+   "w": "stops",
+   "s": 14.64,
+   "e": 15.1,
+   "p": 0.999,
+   "low_confidence": false
+  },
+  {
+   "w": "Turn",
+   "s": 15.1,
+   "e": 15.46,
+   "p": 0.89,
+   "low_confidence": false
+  },
+  {
+   "w": "all",
+   "s": 15.46,
+   "e": 15.68,
+   "p": 0.984,
+   "low_confidence": false
+  },
+  {
+   "w": "pale",
+   "s": 15.68,
+   "e": 16.02,
+   "p": 1.0,
+   "low_confidence": false
+  },
+  {
+   "w": "and",
+   "s": 16.02,
+   "e": 16.24,
+   "p": 0.987,
+   "low_confidence": false
+  },
+  {
+   "w": "cold",
+   "s": 16.24,
+   "e": 16.46,
+   "p": 0.998,
+   "low_confidence": false
+  },
+  {
+   "w": "They",
+   "s": 16.46,
+   "e": 16.66,
+   "p": 0.831,
+   "low_confidence": false
+  },
+  {
+   "w": "say,",
+   "s": 16.66,
+   "e": 16.86,
+   "p": 0.991,
+   "low_confidence": false
+  },
+  {
+   "w": "I",
+   "s": 17.2,
+   "e": 17.26,
+   "p": 0.82,
+   "low_confidence": false
+  },
+  {
+   "w": "think",
+   "s": 17.26,
+   "e": 17.42,
+   "p": 0.997,
+   "low_confidence": false
+  },
+  {
+   "w": "you're",
+   "s": 17.42,
+   "e": 18.18,
+   "p": 0.541,
+   "low_confidence": true
+  },
+  {
+   "w": "just",
+   "s": 18.18,
+   "e": 18.18,
+   "p": 0.992,
+   "low_confidence": false
+  },
+  {
+   "w": "overwhelmed",
+   "s": 18.18,
+   "e": 18.92,
+   "p": 0.986,
+   "low_confidence": false
+  },
+  {
+   "w": "You'll",
+   "s": 18.92,
+   "e": 19.54,
+   "p": 0.559,
+   "low_confidence": true
+  },
+  {
+   "w": "realise",
+   "s": 19.54,
+   "e": 19.76,
+   "p": 0.49,
+   "low_confidence": true
+  },
+  {
+   "w": "in",
+   "s": 19.76,
+   "e": 19.92,
+   "p": 0.986,
+   "low_confidence": false
+  },
+  {
+   "w": "a",
+   "s": 19.92,
+   "e": 20.06,
+   "p": 0.998,
+   "low_confidence": false
+  },
+  {
+   "w": "moment",
+   "s": 20.06,
+   "e": 20.36,
+   "p": 1.0,
+   "low_confidence": false
+  },
+  {
+   "w": "You",
+   "s": 20.82,
+   "e": 21.22,
+   "p": 0.922,
+   "low_confidence": false
+  },
+  {
+   "w": "say,",
+   "s": 21.22,
+   "e": 21.36,
+   "p": 0.994,
+   "low_confidence": false
+  },
+  {
+   "w": "nah,",
+   "s": 21.38,
+   "e": 21.56,
+   "p": 0.908,
+   "low_confidence": false
+  },
+  {
+   "w": "I",
+   "s": 21.58,
+   "e": 21.7,
+   "p": 0.915,
+   "low_confidence": false
+  },
+  {
+   "w": "mean",
+   "s": 21.7,
+   "e": 21.74,
+   "p": 0.994,
+   "low_confidence": false
+  },
+  {
+   "w": "it",
+   "s": 21.74,
+   "e": 21.86,
+   "p": 0.747,
+   "low_confidence": false
+  },
+  {
+   "w": "was",
+   "s": 21.86,
+   "e": 21.98,
+   "p": 0.794,
+   "low_confidence": false
+  },
+  {
+   "w": "kind",
+   "s": 21.98,
+   "e": 22.14,
+   "p": 0.648,
+   "low_confidence": false
+  },
+  {
+   "w": "of",
+   "s": 22.14,
+   "e": 22.3,
+   "p": 0.993,
+   "low_confidence": false
+  },
+  {
+   "w": "shit",
+   "s": 22.3,
+   "e": 22.56,
+   "p": 0.938,
+   "low_confidence": false
+  },
+  {
+   "w": "I",
+   "s": 22.56,
+   "e": 22.84,
+   "p": 0.433,
+   "low_confidence": true
+  },
+  {
+   "w": "was",
+   "s": 22.84,
+   "e": 22.94,
+   "p": 0.996,
+   "low_confidence": false
+  },
+  {
+   "w": "born,",
+   "s": 22.94,
+   "e": 23.16,
+   "p": 0.999,
+   "low_confidence": false
+  },
+  {
+   "w": "I",
+   "s": 23.28,
+   "e": 23.36,
+   "p": 0.982,
+   "low_confidence": false
+  },
+  {
+   "w": "lived,",
+   "s": 23.36,
+   "e": 23.6,
+   "p": 0.548,
+   "low_confidence": true
+  },
+  {
+   "w": "got",
+   "s": 23.68,
+   "e": 23.84,
+   "p": 0.967,
+   "low_confidence": false
+  },
+  {
+   "w": "old",
+   "s": 23.84,
+   "e": 24.08,
+   "p": 0.991,
+   "low_confidence": false
+  },
+  {
+   "w": "Just",
+   "s": 24.08,
+   "e": 24.4,
+   "p": 0.487,
+   "low_confidence": true
+  },
+  {
+   "w": "working",
+   "s": 24.4,
+   "e": 25.26,
+   "p": 0.819,
+   "low_confidence": false
+  },
+  {
+   "w": "every",
+   "s": 25.26,
+   "e": 25.58,
+   "p": 0.997,
+   "low_confidence": false
+  },
+  {
+   "w": "fucking",
+   "s": 25.58,
+   "e": 25.94,
+   "p": 0.805,
+   "low_confidence": false
+  },
+  {
+   "w": "day",
+   "s": 25.94,
+   "e": 26.24,
+   "p": 0.999,
+   "low_confidence": false
+  },
+  {
+   "w": "Bought",
+   "s": 26.24,
+   "e": 26.5,
+   "p": 0.886,
+   "low_confidence": false
+  },
+  {
+   "w": "the",
+   "s": 26.5,
+   "e": 26.66,
+   "p": 0.99,
+   "low_confidence": false
+  },
+  {
+   "w": "dream",
+   "s": 26.66,
+   "e": 26.84,
+   "p": 0.995,
+   "low_confidence": false
+  },
+  {
+   "w": "they",
+   "s": 26.84,
+   "e": 27.04,
+   "p": 0.848,
+   "low_confidence": false
+  },
+  {
+   "w": "sold",
+   "s": 27.04,
+   "e": 27.36,
+   "p": 0.974,
+   "low_confidence": false
+  },
+  {
+   "w": "And",
+   "s": 27.36,
+   "e": 27.58,
+   "p": 0.11,
+   "low_confidence": true
+  },
+  {
+   "w": "never",
+   "s": 27.58,
+   "e": 28.06,
+   "p": 0.963,
+   "low_confidence": false
+  },
+  {
+   "w": "had",
+   "s": 28.06,
+   "e": 28.22,
+   "p": 0.994,
+   "low_confidence": false
+  },
+  {
+   "w": "a",
+   "s": 28.22,
+   "e": 28.54,
+   "p": 0.985,
+   "low_confidence": false
+  },
+  {
+   "w": "penny",
+   "s": 28.54,
+   "e": 28.72,
+   "p": 0.985,
+   "low_confidence": false
+  },
+  {
+   "w": "spare",
+   "s": 28.72,
+   "e": 29.14,
+   "p": 0.938,
+   "low_confidence": false
+  },
+  {
+   "w": "Barely",
+   "s": 29.14,
+   "e": 29.66,
+   "p": 0.697,
+   "low_confidence": false
+  },
+  {
+   "w": "owned",
+   "s": 29.66,
+   "e": 29.82,
+   "p": 0.849,
+   "low_confidence": false
+  },
+  {
+   "w": "a",
+   "s": 29.82,
+   "e": 30.0,
+   "p": 0.975,
+   "low_confidence": false
+  },
+  {
+   "w": "home",
+   "s": 30.0,
+   "e": 30.28,
+   "p": 0.997,
+   "low_confidence": false
+  },
+  {
+   "w": "Always",
+   "s": 30.28,
+   "e": 30.82,
+   "p": 0.924,
+   "low_confidence": false
+  },
+  {
+   "w": "felt",
+   "s": 30.82,
+   "e": 31.06,
+   "p": 0.995,
+   "low_confidence": false
+  },
+  {
+   "w": "so",
+   "s": 31.06,
+   "e": 31.3,
+   "p": 0.994,
+   "low_confidence": false
+  },
+  {
+   "w": "undermined",
+   "s": 31.3,
+   "e": 31.7,
+   "p": 0.848,
+   "low_confidence": false
+  },
+  {
+   "w": "Like",
+   "s": 31.7,
+   "e": 31.92,
+   "p": 0.767,
+   "low_confidence": false
+  },
+  {
+   "w": "something",
+   "s": 31.92,
+   "e": 32.2,
+   "p": 0.974,
+   "low_confidence": false
+  },
+  {
+   "w": "had",
+   "s": 32.2,
+   "e": 32.38,
+   "p": 0.985,
+   "low_confidence": false
+  },
+  {
+   "w": "been",
+   "s": 32.38,
+   "e": 32.56,
+   "p": 0.995,
+   "low_confidence": false
+  },
+  {
+   "w": "stolen",
+   "s": 32.56,
+   "e": 32.92,
+   "p": 0.998,
+   "low_confidence": false
+  },
+  {
+   "w": "And",
+   "s": 32.92,
+   "e": 33.14,
+   "p": 0.888,
+   "low_confidence": false
+  },
+  {
+   "w": "that",
+   "s": 33.14,
+   "e": 33.4,
+   "p": 0.965,
+   "low_confidence": false
+  },
+  {
+   "w": "prick",
+   "s": 33.4,
+   "e": 33.7,
+   "p": 0.992,
+   "low_confidence": false
+  },
+  {
+   "w": "from",
+   "s": 33.7,
+   "e": 33.94,
+   "p": 0.981,
+   "low_confidence": false
+  },
+  {
+   "w": "work",
+   "s": 33.94,
+   "e": 34.1,
+   "p": 0.978,
+   "low_confidence": false
+  },
+  {
+   "w": "or",
+   "s": 34.1,
+   "e": 34.32,
+   "p": 0.688,
+   "low_confidence": false
+  },
+  {
+   "w": "school",
+   "s": 34.32,
+   "e": 34.56,
+   "p": 0.996,
+   "low_confidence": false
+  },
+  {
+   "w": "Or",
+   "s": 34.56,
+   "e": 34.76,
+   "p": 0.638,
+   "low_confidence": false
+  },
+  {
+   "w": "ex",
+   "s": 34.76,
+   "e": 34.96,
+   "p": 0.9,
+   "low_confidence": false
+  },
+  {
+   "w": "or",
+   "s": 34.96,
+   "e": 35.1,
+   "p": 0.911,
+   "low_confidence": false
+  },
+  {
+   "w": "dad",
+   "s": 35.1,
+   "e": 35.36,
+   "p": 0.949,
+   "low_confidence": false
+  },
+  {
+   "w": "someone",
+   "s": 35.36,
+   "e": 35.7,
+   "p": 0.602,
+   "low_confidence": false
+  },
+  {
+   "w": "You",
+   "s": 35.7,
+   "e": 35.86,
+   "p": 0.218,
+   "low_confidence": true
+  },
+  {
+   "w": "know,",
+   "s": 35.86,
+   "e": 36.02,
+   "p": 0.995,
+   "low_confidence": false
+  },
+  {
+   "w": "always",
+   "s": 36.5,
+   "e": 36.76,
+   "p": 0.338,
+   "low_confidence": true
+  },
+  {
+   "w": "twisting",
+   "s": 36.76,
+   "e": 37.2,
+   "p": 0.75,
+   "low_confidence": false
+  },
+  {
+   "w": "knives",
+   "s": 37.2,
+   "e": 37.48,
+   "p": 0.994,
+   "low_confidence": false
+  },
+  {
+   "w": "Little",
+   "s": 37.48,
+   "e": 37.76,
+   "p": 0.899,
+   "low_confidence": false
+  },
+  {
+   "w": "cuts",
+   "s": 37.76,
+   "e": 38.08,
+   "p": 0.993,
+   "low_confidence": false
+  },
+  {
+   "w": "and",
+   "s": 38.08,
+   "e": 38.24,
+   "p": 0.935,
+   "low_confidence": false
+  },
+  {
+   "w": "adding",
+   "s": 38.24,
+   "e": 38.42,
+   "p": 0.994,
+   "low_confidence": false
+  },
+  {
+   "w": "salt",
+   "s": 38.42,
+   "e": 38.74,
+   "p": 0.965,
+   "low_confidence": false
+  },
+  {
+   "w": "So",
+   "s": 38.74,
+   "e": 39.0,
+   "p": 0.745,
+   "low_confidence": false
+  },
+  {
+   "w": "you",
+   "s": 39.0,
+   "e": 39.28,
+   "p": 0.748,
+   "low_confidence": false
+  },
+  {
+   "w": "asked",
+   "s": 39.28,
+   "e": 39.46,
+   "p": 0.698,
+   "low_confidence": false
+  },
+  {
+   "w": "me",
+   "s": 39.46,
+   "e": 39.6,
+   "p": 0.976,
+   "low_confidence": false
+  },
+  {
+   "w": "how",
+   "s": 39.6,
+   "e": 39.76,
+   "p": 0.985,
+   "low_confidence": false
+  },
+  {
+   "w": "I",
+   "s": 39.76,
+   "e": 39.9,
+   "p": 0.975,
+   "low_confidence": false
+  },
+  {
+   "w": "lived?",
+   "s": 39.9,
+   "e": 40.12,
+   "p": 0.987,
+   "low_confidence": false
+  },
+  {
+   "w": "I",
+   "s": 40.28,
+   "e": 40.34,
+   "p": 0.98,
+   "low_confidence": false
+  },
+  {
+   "w": "didn't",
+   "s": 40.34,
+   "e": 40.7,
+   "p": 0.995,
+   "low_confidence": false
+  },
+  {
+   "w": "There",
+   "s": 40.7,
+   "e": 40.94,
+   "p": 0.43,
+   "low_confidence": true
+  },
+  {
+   "w": "you",
+   "s": 40.94,
+   "e": 41.16,
+   "p": 0.995,
+   "low_confidence": false
+  },
+  {
+   "w": "fucking",
+   "s": 41.16,
+   "e": 41.42,
+   "p": 0.824,
+   "low_confidence": false
+  },
+  {
+   "w": "go",
+   "s": 41.42,
+   "e": 41.78,
+   "p": 0.999,
+   "low_confidence": false
+  },
+  {
+   "w": "The",
+   "s": 41.78,
+   "e": 42.64,
+   "p": 0.758,
+   "low_confidence": false
+  },
+  {
+   "w": "silence",
+   "s": 42.64,
+   "e": 42.9,
+   "p": 0.993,
+   "low_confidence": false
+  },
+  {
+   "w": "is",
+   "s": 42.9,
+   "e": 43.12,
+   "p": 0.991,
+   "low_confidence": false
+  },
+  {
+   "w": "profound",
+   "s": 43.12,
+   "e": 43.56,
+   "p": 0.997,
+   "low_confidence": false
+  },
+  {
+   "w": "Almost",
+   "s": 44.12,
+   "e": 44.36,
+   "p": 0.912,
+   "low_confidence": false
+  },
+  {
+   "w": "lasts",
+   "s": 44.36,
+   "e": 44.68,
+   "p": 0.858,
+   "low_confidence": false
+  },
+  {
+   "w": "an",
+   "s": 44.68,
+   "e": 44.94,
+   "p": 0.996,
+   "low_confidence": false
+  },
+  {
+   "w": "hour",
+   "s": 44.94,
+   "e": 45.08,
+   "p": 0.999,
+   "low_confidence": false
+  },
+  {
+   "w": "They",
+   "s": 45.08,
+   "e": 45.3,
+   "p": 0.736,
+   "low_confidence": false
+  },
+  {
+   "w": "say,",
+   "s": 45.3,
+   "e": 45.6,
+   "p": 0.996,
+   "low_confidence": false
+  },
+  {
+   "w": "oh",
+   "s": 46.06,
+   "e": 46.18,
+   "p": 0.426,
+   "low_confidence": true
+  },
+  {
+   "w": "my",
+   "s": 46.18,
+   "e": 46.38,
+   "p": 0.951,
+   "low_confidence": false
+  },
+  {
+   "w": "child,",
+   "s": 46.38,
+   "e": 46.84,
+   "p": 0.997,
+   "low_confidence": false
+  },
+  {
+   "w": "oh",
+   "s": 47.0,
+   "e": 47.12,
+   "p": 0.892,
+   "low_confidence": false
+  },
+  {
+   "w": "my",
+   "s": 47.12,
+   "e": 47.34,
+   "p": 0.997,
+   "low_confidence": false
+  },
+  {
+   "w": "heart",
+   "s": 47.34,
+   "e": 47.68,
+   "p": 0.998,
+   "low_confidence": false
+  },
+  {
+   "w": "Did",
+   "s": 47.68,
+   "e": 48.06,
+   "p": 0.942,
+   "low_confidence": false
+  },
+  {
+   "w": "you",
+   "s": 48.06,
+   "e": 48.14,
+   "p": 0.996,
+   "low_confidence": false
+  },
+  {
+   "w": "not",
+   "s": 48.14,
+   "e": 48.28,
+   "p": 0.998,
+   "low_confidence": false
+  },
+  {
+   "w": "see",
+   "s": 48.28,
+   "e": 48.48,
+   "p": 0.999,
+   "low_confidence": false
+  },
+  {
+   "w": "your",
+   "s": 48.48,
+   "e": 48.64,
+   "p": 0.995,
+   "low_confidence": false
+  },
+  {
+   "w": "power?",
+   "s": 48.64,
+   "e": 49.06,
+   "p": 0.998,
+   "low_confidence": false
+  },
+  {
+   "w": "They",
+   "s": 49.72,
+   "e": 49.76,
+   "p": 0.931,
+   "low_confidence": false
+  },
+  {
+   "w": "say,",
+   "s": 49.76,
+   "e": 49.88,
+   "p": 0.994,
+   "low_confidence": false
+  },
+  {
+   "w": "what",
+   "s": 49.9,
+   "e": 50.02,
+   "p": 0.924,
+   "low_confidence": false
+  },
+  {
+   "w": "about",
+   "s": 50.02,
+   "e": 50.26,
+   "p": 0.999,
+   "low_confidence": false
+  },
+  {
+   "w": "the",
+   "s": 50.26,
+   "e": 50.46,
+   "p": 0.995,
+   "low_confidence": false
+  },
+  {
+   "w": "trees?",
+   "s": 50.46,
+   "e": 50.8,
+   "p": 0.997,
+   "low_confidence": false
+  },
+  {
+   "w": "The",
+   "s": 51.0,
+   "e": 51.04,
+   "p": 0.931,
+   "low_confidence": false
+  },
+  {
+   "w": "trees",
+   "s": 51.04,
+   "e": 51.2,
+   "p": 0.998,
+   "low_confidence": false
+  },
+  {
+   "w": "we",
+   "s": 51.2,
+   "e": 51.34,
+   "p": 0.953,
+   "low_confidence": false
+  },
+  {
+   "w": "painted",
+   "s": 51.34,
+   "e": 51.6,
+   "p": 0.99,
+   "low_confidence": false
+  },
+  {
+   "w": "just",
+   "s": 51.6,
+   "e": 51.88,
+   "p": 0.968,
+   "low_confidence": false
+  },
+  {
+   "w": "for",
+   "s": 51.88,
+   "e": 52.14,
+   "p": 0.999,
+   "low_confidence": false
+  },
+  {
+   "w": "you",
+   "s": 52.14,
+   "e": 52.48,
+   "p": 1.0,
+   "low_confidence": false
+  },
+  {
+   "w": "Did",
+   "s": 52.48,
+   "e": 53.18,
+   "p": 0.754,
+   "low_confidence": false
+  },
+  {
+   "w": "you",
+   "s": 53.18,
+   "e": 53.24,
+   "p": 0.998,
+   "low_confidence": false
+  },
+  {
+   "w": "not",
+   "s": 53.24,
+   "e": 53.38,
+   "p": 0.999,
+   "low_confidence": false
+  },
+  {
+   "w": "love",
+   "s": 53.38,
+   "e": 53.5,
+   "p": 0.997,
+   "low_confidence": false
+  },
+  {
+   "w": "the",
+   "s": 53.5,
+   "e": 53.72,
+   "p": 0.997,
+   "low_confidence": false
+  },
+  {
+   "w": "trees?",
+   "s": 53.72,
+   "e": 54.08,
+   "p": 0.998,
+   "low_confidence": false
+  },
+  {
+   "w": "Should",
+   "s": 54.08,
+   "e": 54.62,
+   "p": 0.377,
+   "low_confidence": true
+  },
+  {
+   "w": "we",
+   "s": 54.62,
+   "e": 54.74,
+   "p": 0.976,
+   "low_confidence": false
+  },
+  {
+   "w": "have",
+   "s": 54.74,
+   "e": 54.9,
+   "p": 0.961,
+   "low_confidence": false
+  },
+  {
+   "w": "made",
+   "s": 54.9,
+   "e": 55.22,
+   "p": 0.984,
+   "low_confidence": false
+  },
+  {
+   "w": "them",
+   "s": 55.22,
+   "e": 55.38,
+   "p": 0.946,
+   "low_confidence": false
+  },
+  {
+   "w": "blue?",
+   "s": 55.38,
+   "e": 55.76,
+   "p": 0.975,
+   "low_confidence": false
+  },
+  {
+   "w": "Should",
+   "s": 56.04,
+   "e": 56.1,
+   "p": 0.943,
+   "low_confidence": false
+  },
+  {
+   "w": "we",
+   "s": 56.1,
+   "e": 56.62,
+   "p": 0.989,
+   "low_confidence": false
+  },
+  {
+   "w": "have",
+   "s": 56.62,
+   "e": 56.78,
+   "p": 0.983,
+   "low_confidence": false
+  },
+  {
+   "w": "made",
+   "s": 56.78,
+   "e": 56.94,
+   "p": 0.996,
+   "low_confidence": false
+  },
+  {
+   "w": "you",
+   "s": 56.94,
+   "e": 57.14,
+   "p": 0.993,
+   "low_confidence": false
+  },
+  {
+   "w": "rich",
+   "s": 57.14,
+   "e": 57.62,
+   "p": 0.985,
+   "low_confidence": false
+  },
+  {
+   "w": "and",
+   "s": 57.62,
+   "e": 57.84,
+   "p": 0.614,
+   "low_confidence": false
+  },
+  {
+   "w": "worshipped?",
+   "s": 57.84,
+   "e": 58.14,
+   "p": 0.519,
+   "low_confidence": true
+  },
+  {
+   "w": "Then",
+   "s": 58.3,
+   "e": 58.4,
+   "p": 0.93,
+   "low_confidence": false
+  },
+  {
+   "w": "what",
+   "s": 58.4,
+   "e": 58.56,
+   "p": 0.958,
+   "low_confidence": false
+  },
+  {
+   "w": "would",
+   "s": 58.56,
+   "e": 58.74,
+   "p": 0.988,
+   "low_confidence": false
+  },
+  {
+   "w": "you",
+   "s": 58.74,
+   "e": 58.86,
+   "p": 0.993,
+   "low_confidence": false
+  },
+  {
+   "w": "do?",
+   "s": 58.86,
+   "e": 59.24,
+   "p": 0.996,
+   "low_confidence": false
+  },
+  {
+   "w": "Would",
+   "s": 59.72,
+   "e": 59.76,
+   "p": 0.949,
+   "low_confidence": false
+  },
+  {
+   "w": "it",
+   "s": 59.76,
+   "e": 59.86,
+   "p": 0.993,
+   "low_confidence": false
+  },
+  {
+   "w": "have",
+   "s": 59.86,
+   "e": 59.98,
+   "p": 0.979,
+   "low_confidence": false
+  },
+  {
+   "w": "made",
+   "s": 59.98,
+   "e": 60.12,
+   "p": 0.993,
+   "low_confidence": false
+  },
+  {
+   "w": "the",
+   "s": 60.12,
+   "e": 60.32,
+   "p": 0.993,
+   "low_confidence": false
+  },
+  {
+   "w": "sun",
+   "s": 60.32,
+   "e": 60.46,
+   "p": 0.642,
+   "low_confidence": false
+  },
+  {
+   "w": "set",
+   "s": 60.46,
+   "e": 60.72,
+   "p": 0.94,
+   "low_confidence": false
+  },
+  {
+   "w": "softer?",
+   "s": 60.72,
+   "e": 61.08,
+   "p": 0.996,
+   "low_confidence": false
+  },
+  {
+   "w": "Then",
+   "s": 61.16,
+   "e": 61.32,
+   "p": 0.942,
+   "low_confidence": false
+  },
+  {
+   "w": "would",
+   "s": 61.32,
+   "e": 61.46,
+   "p": 0.963,
+   "low_confidence": false
+  },
+  {
+   "w": "you",
+   "s": 61.46,
+   "e": 61.6,
+   "p": 0.994,
+   "low_confidence": false
+  },
+  {
+   "w": "be",
+   "s": 61.6,
+   "e": 61.82,
+   "p": 0.991,
+   "low_confidence": false
+  },
+  {
+   "w": "soothed?",
+   "s": 61.82,
+   "e": 62.24,
+   "p": 0.989,
+   "low_confidence": false
+  },
+  {
+   "w": "Did",
+   "s": 62.46,
+   "e": 62.5,
+   "p": 0.685,
+   "low_confidence": false
+  },
+  {
+   "w": "we",
+   "s": 62.5,
+   "e": 62.6,
+   "p": 0.989,
+   "low_confidence": false
+  },
+  {
+   "w": "not",
+   "s": 62.6,
+   "e": 62.72,
+   "p": 0.996,
+   "low_confidence": false
+  },
+  {
+   "w": "give",
+   "s": 62.72,
+   "e": 62.9,
+   "p": 0.993,
+   "low_confidence": false
+  },
+  {
+   "w": "you",
+   "s": 62.9,
+   "e": 63.06,
+   "p": 0.978,
+   "low_confidence": false
+  },
+  {
+   "w": "friends",
+   "s": 63.06,
+   "e": 63.5,
+   "p": 0.986,
+   "low_confidence": false
+  },
+  {
+   "w": "to",
+   "s": 63.5,
+   "e": 63.76,
+   "p": 0.994,
+   "low_confidence": false
+  },
+  {
+   "w": "love",
+   "s": 63.76,
+   "e": 63.96,
+   "p": 0.998,
+   "low_confidence": false
+  },
+  {
+   "w": "And",
+   "s": 63.96,
+   "e": 64.1,
+   "p": 0.06,
+   "low_confidence": true
+  },
+  {
+   "w": "love",
+   "s": 64.1,
+   "e": 64.5,
+   "p": 0.958,
+   "low_confidence": false
+  },
+  {
+   "w": "to",
+   "s": 64.5,
+   "e": 64.7,
+   "p": 0.998,
+   "low_confidence": false
+  },
+  {
+   "w": "lie",
+   "s": 64.7,
+   "e": 64.92,
+   "p": 0.993,
+   "low_confidence": false
+  },
+  {
+   "w": "with",
+   "s": 64.92,
+   "e": 65.12,
+   "p": 0.996,
+   "low_confidence": false
+  },
+  {
+   "w": "you?",
+   "s": 65.12,
+   "e": 65.56,
+   "p": 0.993,
+   "low_confidence": false
+  },
+  {
+   "w": "You",
+   "s": 65.8,
+   "e": 65.88,
+   "p": 0.061,
+   "low_confidence": true
+  },
+  {
+   "w": "speak",
+   "s": 65.88,
+   "e": 66.04,
+   "p": 0.849,
+   "low_confidence": false
+  },
+  {
+   "w": "only",
+   "s": 66.04,
+   "e": 66.28,
+   "p": 0.981,
+   "low_confidence": false
+  },
+  {
+   "w": "of",
+   "s": 66.28,
+   "e": 66.48,
+   "p": 0.977,
+   "low_confidence": false
+  },
+  {
+   "w": "objects",
+   "s": 66.48,
+   "e": 66.86,
+   "p": 0.988,
+   "low_confidence": false
+  },
+  {
+   "w": "and",
+   "s": 66.86,
+   "e": 67.06,
+   "p": 0.899,
+   "low_confidence": false
+  },
+  {
+   "w": "anger",
+   "s": 67.06,
+   "e": 67.32,
+   "p": 0.996,
+   "low_confidence": false
+  },
+  {
+   "w": "Things",
+   "s": 67.32,
+   "e": 67.64,
+   "p": 0.564,
+   "low_confidence": true
+  },
+  {
+   "w": "that",
+   "s": 67.64,
+   "e": 67.92,
+   "p": 0.986,
+   "low_confidence": false
+  },
+  {
+   "w": "can't",
+   "s": 67.92,
+   "e": 68.28,
+   "p": 0.971,
+   "low_confidence": false
+  },
+  {
+   "w": "belong",
+   "s": 68.28,
+   "e": 68.5,
+   "p": 0.996,
+   "low_confidence": false
+  },
+  {
+   "w": "to",
+   "s": 68.5,
+   "e": 68.76,
+   "p": 0.996,
+   "low_confidence": false
+  },
+  {
+   "w": "you",
+   "s": 68.76,
+   "e": 68.92,
+   "p": 0.999,
+   "low_confidence": false
+  },
+  {
+   "w": "And",
+   "s": 68.92,
+   "e": 69.38,
+   "p": 0.431,
+   "low_confidence": true
+  },
+  {
+   "w": "disavow",
+   "s": 69.38,
+   "e": 69.94,
+   "p": 0.998,
+   "low_confidence": false
+  },
+  {
+   "w": "your",
+   "s": 69.94,
+   "e": 70.2,
+   "p": 0.974,
+   "low_confidence": false
+  },
+  {
+   "w": "heart",
+   "s": 70.2,
+   "e": 70.46,
+   "p": 0.995,
+   "low_confidence": false
+  },
+  {
+   "w": "and",
+   "s": 70.46,
+   "e": 70.68,
+   "p": 0.989,
+   "low_confidence": false
+  },
+  {
+   "w": "soul",
+   "s": 70.68,
+   "e": 70.88,
+   "p": 0.995,
+   "low_confidence": false
+  },
+  {
+   "w": "The",
+   "s": 70.88,
+   "e": 71.08,
+   "p": 0.93,
+   "low_confidence": false
+  },
+  {
+   "w": "only",
+   "s": 71.08,
+   "e": 71.32,
+   "p": 0.997,
+   "low_confidence": false
+  },
+  {
+   "w": "things",
+   "s": 71.32,
+   "e": 71.6,
+   "p": 0.967,
+   "low_confidence": false
+  },
+  {
+   "w": "that",
+   "s": 71.6,
+   "e": 71.8,
+   "p": 0.983,
+   "low_confidence": false
+  },
+  {
+   "w": "do",
+   "s": 71.8,
+   "e": 72.06,
+   "p": 0.997,
+   "low_confidence": false
+  },
+  {
+   "w": "You",
+   "s": 72.06,
+   "e": 72.48,
+   "p": 0.835,
+   "low_confidence": false
+  },
+  {
+   "w": "say",
+   "s": 72.48,
+   "e": 72.66,
+   "p": 0.978,
+   "low_confidence": false
+  },
+  {
+   "w": "you",
+   "s": 72.66,
+   "e": 72.8,
+   "p": 0.984,
+   "low_confidence": false
+  },
+  {
+   "w": "didn't",
+   "s": 72.8,
+   "e": 73.02,
+   "p": 0.995,
+   "low_confidence": false
+  },
+  {
+   "w": "live",
+   "s": 73.02,
+   "e": 73.24,
+   "p": 0.995,
+   "low_confidence": false
+  },
+  {
+   "w": "Okay,",
+   "s": 73.24,
+   "e": 73.5,
+   "p": 0.109,
+   "low_confidence": true
+  },
+  {
+   "w": "no,",
+   "s": 73.62,
+   "e": 73.68,
+   "p": 0.841,
+   "low_confidence": false
+  },
+  {
+   "w": "no,",
+   "s": 73.88,
+   "e": 73.88,
+   "p": 0.982,
+   "low_confidence": false
+  },
+  {
+   "w": "no",
+   "s": 73.88,
+   "e": 74.0,
+   "p": 0.92,
+   "low_confidence": false
+  },
+  {
+   "w": "Then",
+   "s": 74.0,
+   "e": 74.16,
+   "p": 0.307,
+   "low_confidence": true
+  },
+  {
+   "w": "tell",
+   "s": 74.16,
+   "e": 74.3,
+   "p": 0.989,
+   "low_confidence": false
+  },
+  {
+   "w": "me",
+   "s": 74.3,
+   "e": 74.48,
+   "p": 0.999,
+   "low_confidence": false
+  },
+  {
+   "w": "who",
+   "s": 74.48,
+   "e": 74.7,
+   "p": 0.938,
+   "low_confidence": false
+  },
+  {
+   "w": "Is",
+   "s": 74.7,
+   "e": 75.26,
+   "p": 0.794,
+   "low_confidence": false
+  },
+  {
+   "w": "everyone",
+   "s": 75.26,
+   "e": 75.64,
+   "p": 0.98,
+   "low_confidence": false
+  },
+  {
+   "w": "they're",
+   "s": 75.64,
+   "e": 75.96,
+   "p": 0.794,
+   "low_confidence": false
+  },
+  {
+   "w": "mourning",
+   "s": 75.96,
+   "e": 76.16,
+   "p": 0.961,
+   "low_confidence": false
+  },
+  {
+   "w": "for",
+   "s": 76.16,
+   "e": 76.5,
+   "p": 0.998,
+   "low_confidence": false
+  },
+  {
+   "w": "Dressed",
+   "s": 76.5,
+   "e": 76.9,
+   "p": 0.688,
+   "low_confidence": false
+  },
+  {
+   "w": "in",
+   "s": 76.9,
+   "e": 77.12,
+   "p": 0.994,
+   "low_confidence": false
+  },
+  {
+   "w": "black",
+   "s": 77.12,
+   "e": 77.32,
+   "p": 0.995,
+   "low_confidence": false
+  },
+  {
+   "w": "for",
+   "s": 77.32,
+   "e": 77.56,
+   "p": 0.849,
+   "low_confidence": false
+  },
+  {
+   "w": "who?",
+   "s": 77.56,
+   "e": 77.9,
+   "p": 0.773,
+   "low_confidence": false
+  },
+  {
+   "w": "In",
+   "s": 78.24,
+   "e": 78.4,
+   "p": 0.902,
+   "low_confidence": false
+  },
+  {
+   "w": "tears",
+   "s": 78.4,
+   "e": 78.62,
+   "p": 0.995,
+   "low_confidence": false
+  },
+  {
+   "w": "and",
+   "s": 78.62,
+   "e": 78.86,
+   "p": 0.906,
+   "low_confidence": false
+  },
+  {
+   "w": "strength",
+   "s": 78.86,
+   "e": 79.14,
+   "p": 0.99,
+   "low_confidence": false
+  },
+  {
+   "w": "of",
+   "s": 79.14,
+   "e": 79.34,
+   "p": 0.843,
+   "low_confidence": false
+  },
+  {
+   "w": "beauty",
+   "s": 79.34,
+   "e": 79.62,
+   "p": 0.99,
+   "low_confidence": false
+  },
+  {
+   "w": "In",
+   "s": 79.62,
+   "e": 79.84,
+   "p": 0.831,
+   "low_confidence": false
+  },
+  {
+   "w": "that",
+   "s": 79.84,
+   "e": 80.08,
+   "p": 0.953,
+   "low_confidence": false
+  },
+  {
+   "w": "ancient",
+   "s": 80.08,
+   "e": 80.54,
+   "p": 0.975,
+   "low_confidence": false
+  },
+  {
+   "w": "shade",
+   "s": 80.54,
+   "e": 80.92,
+   "p": 0.998,
+   "low_confidence": false
+  },
+  {
+   "w": "of",
+   "s": 80.92,
+   "e": 81.14,
+   "p": 0.999,
+   "low_confidence": false
+  },
+  {
+   "w": "blue",
+   "s": 81.14,
+   "e": 81.48,
+   "p": 0.996,
+   "low_confidence": false
+  },
+  {
+   "w": "Blue",
+   "s": 81.48,
+   "e": 82.14,
+   "p": 0.911,
+   "low_confidence": false
+  },
+  {
+   "w": "within",
+   "s": 82.14,
+   "e": 82.4,
+   "p": 0.978,
+   "low_confidence": false
+  },
+  {
+   "w": "the",
+   "s": 82.4,
+   "e": 82.82,
+   "p": 0.989,
+   "low_confidence": false
+  },
+  {
+   "w": "sky",
+   "s": 82.82,
+   "e": 83.14,
+   "p": 0.976,
+   "low_confidence": false
+  },
+  {
+   "w": "and",
+   "s": 83.14,
+   "e": 83.34,
+   "p": 0.985,
+   "low_confidence": false
+  },
+  {
+   "w": "ocean",
+   "s": 83.34,
+   "e": 83.64,
+   "p": 0.996,
+   "low_confidence": false
+  },
+  {
+   "w": "You've",
+   "s": 83.64,
+   "e": 83.7,
+   "p": 0.403,
+   "low_confidence": true
+  },
+  {
+   "w": "been",
+   "s": 83.7,
+   "e": 83.7,
+   "p": 0.995,
+   "low_confidence": false
+  },
+  {
+   "w": "grieving",
+   "s": 83.7,
+   "e": 84.04,
+   "p": 0.971,
+   "low_confidence": false
+  },
+  {
+   "w": "just",
+   "s": 84.04,
+   "e": 84.32,
+   "p": 0.973,
+   "low_confidence": false
+  },
+  {
+   "w": "for",
+   "s": 84.32,
+   "e": 84.56,
+   "p": 0.998,
+   "low_confidence": false
+  },
+  {
+   "w": "you",
+   "s": 84.56,
+   "e": 85.1,
+   "p": 0.997,
+   "low_confidence": false
+  },
+  {
+   "w": "You",
+   "s": 85.1,
+   "e": 85.56,
+   "p": 0.029,
+   "low_confidence": true
+  },
+  {
+   "w": "say,",
+   "s": 85.56,
+   "e": 85.64,
+   "p": 0.822,
+   "low_confidence": false
+  },
+  {
+   "w": "I'm",
+   "s": 85.68,
+   "e": 85.82,
+   "p": 0.649,
+   "low_confidence": false
+  },
+  {
+   "w": "sorry",
+   "s": 85.82,
+   "e": 86.02,
+   "p": 0.996,
+   "low_confidence": false
+  },
+  {
+   "w": "you",
+   "s": 86.02,
+   "e": 86.2,
+   "p": 0.901,
+   "low_confidence": false
+  },
+  {
+   "w": "were",
+   "s": 86.2,
+   "e": 86.32,
+   "p": 0.985,
+   "low_confidence": false
+  },
+  {
+   "w": "distracted",
+   "s": 86.32,
+   "e": 86.84,
+   "p": 0.998,
+   "low_confidence": false
+  },
+  {
+   "w": "And",
+   "s": 87.37,
+   "e": 87.62,
+   "p": 0.307,
+   "low_confidence": true
+  },
+  {
+   "w": "missed",
+   "s": 87.62,
+   "e": 87.78,
+   "p": 0.976,
+   "low_confidence": false
+  },
+  {
+   "w": "all",
+   "s": 87.78,
+   "e": 87.98,
+   "p": 0.997,
+   "low_confidence": false
+  },
+  {
+   "w": "of",
+   "s": 87.98,
+   "e": 88.14,
+   "p": 0.917,
+   "low_confidence": false
+  },
+  {
+   "w": "the",
+   "s": 88.14,
+   "e": 88.26,
+   "p": 0.993,
+   "low_confidence": false
+  },
+  {
+   "w": "clues",
+   "s": 88.26,
+   "e": 88.64,
+   "p": 0.999,
+   "low_confidence": false
+  },
+  {
+   "w": "Your",
+   "s": 88.64,
+   "e": 89.56,
+   "p": 0.825,
+   "low_confidence": false
+  },
+  {
+   "w": "life",
+   "s": 89.56,
+   "e": 89.74,
+   "p": 0.998,
+   "low_confidence": false
+  },
+  {
+   "w": "was",
+   "s": 89.74,
+   "e": 89.92,
+   "p": 0.969,
+   "low_confidence": false
+  },
+  {
+   "w": "not",
+   "s": 89.92,
+   "e": 90.1,
+   "p": 0.998,
+   "low_confidence": false
+  },
+  {
+   "w": "a",
+   "s": 90.1,
+   "e": 90.36,
+   "p": 0.993,
+   "low_confidence": false
+  },
+  {
+   "w": "treasure",
+   "s": 90.36,
+   "e": 90.56,
+   "p": 0.997,
+   "low_confidence": false
+  },
+  {
+   "w": "hunt",
+   "s": 90.56,
+   "e": 90.88,
+   "p": 0.994,
+   "low_confidence": false
+  },
+  {
+   "w": "The",
+   "s": 90.88,
+   "e": 91.28,
+   "p": 0.814,
+   "low_confidence": false
+  },
+  {
+   "w": "treasure",
+   "s": 91.28,
+   "e": 91.6,
+   "p": 0.991,
+   "low_confidence": false
+  },
+  {
+   "w": "was",
+   "s": 91.6,
+   "e": 91.98,
+   "p": 0.983,
+   "low_confidence": false
+  },
+  {
+   "w": "in",
+   "s": 91.98,
+   "e": 92.14,
+   "p": 0.978,
+   "low_confidence": false
+  },
+  {
+   "w": "you",
+   "s": 92.14,
+   "e": 92.6,
+   "p": 0.999,
+   "low_confidence": false
+  },
+  {
+   "w": "To",
+   "s": 92.6,
+   "e": 93.12,
+   "p": 0.899,
+   "low_confidence": false
+  },
+  {
+   "w": "offer",
+   "s": 93.12,
+   "e": 93.3,
+   "p": 0.999,
+   "low_confidence": false
+  },
+  {
+   "w": "to",
+   "s": 93.3,
+   "e": 93.54,
+   "p": 0.948,
+   "low_confidence": false
+  },
+  {
+   "w": "the",
+   "s": 93.54,
+   "e": 93.74,
+   "p": 0.996,
+   "low_confidence": false
+  },
+  {
+   "w": "world",
+   "s": 93.74,
+   "e": 93.96,
+   "p": 0.995,
+   "low_confidence": false
+  },
+  {
+   "w": "To",
+   "s": 93.96,
+   "e": 94.32,
+   "p": 0.432,
+   "low_confidence": true
+  },
+  {
+   "w": "help",
+   "s": 94.32,
+   "e": 94.74,
+   "p": 0.99,
+   "low_confidence": false
+  },
+  {
+   "w": "them",
+   "s": 94.74,
+   "e": 94.94,
+   "p": 0.992,
+   "low_confidence": false
+  },
+  {
+   "w": "make",
+   "s": 94.94,
+   "e": 95.24,
+   "p": 0.993,
+   "low_confidence": false
+  },
+  {
+   "w": "it",
+   "s": 95.24,
+   "e": 95.4,
+   "p": 0.998,
+   "low_confidence": false
+  },
+  {
+   "w": "through",
+   "s": 95.4,
+   "e": 95.74,
+   "p": 0.995,
+   "low_confidence": false
+  },
+  {
+   "w": "You",
+   "s": 95.74,
+   "e": 96.64,
+   "p": 0.575,
+   "low_confidence": true
+  },
+  {
+   "w": "wake",
+   "s": 96.64,
+   "e": 96.82,
+   "p": 0.992,
+   "low_confidence": false
+  },
+  {
+   "w": "up",
+   "s": 96.82,
+   "e": 97.02,
+   "p": 0.994,
+   "low_confidence": false
+  },
+  {
+   "w": "in",
+   "s": 97.02,
+   "e": 97.16,
+   "p": 0.995,
+   "low_confidence": false
+  },
+  {
+   "w": "your",
+   "s": 97.16,
+   "e": 97.3,
+   "p": 0.987,
+   "low_confidence": false
+  },
+  {
+   "w": "bed",
+   "s": 97.3,
+   "e": 97.68,
+   "p": 0.999,
+   "low_confidence": false
+  },
+  {
+   "w": "Finally",
+   "s": 97.68,
+   "e": 98.56,
+   "p": 0.698,
+   "low_confidence": false
+  },
+  {
+   "w": "coming",
+   "s": 98.56,
+   "e": 98.88,
+   "p": 0.872,
+   "low_confidence": false
+  },
+  {
+   "w": "to",
+   "s": 98.88,
+   "e": 99.24,
+   "p": 0.792,
+   "low_confidence": false
+  },
+  {
+   "w": "And",
+   "s": 99.24,
+   "e": 100.7,
+   "p": 0.893,
+   "low_confidence": false
+  },
+  {
+   "w": "maybe",
+   "s": 100.7,
+   "e": 100.96,
+   "p": 0.995,
+   "low_confidence": false
+  },
+  {
+   "w": "you",
+   "s": 100.96,
+   "e": 101.16,
+   "p": 0.994,
+   "low_confidence": false
+  },
+  {
+   "w": "forget",
+   "s": 101.16,
+   "e": 101.46,
+   "p": 0.994,
+   "low_confidence": false
+  },
+  {
+   "w": "But",
+   "s": 101.46,
+   "e": 101.9,
+   "p": 0.635,
+   "low_confidence": false
+  },
+  {
+   "w": "I",
+   "s": 101.9,
+   "e": 102.98,
+   "p": 0.733,
+   "low_confidence": false
+  },
+  {
+   "w": "guess",
+   "s": 102.98,
+   "e": 103.14,
+   "p": 0.999,
+   "low_confidence": false
+  },
+  {
+   "w": "that's",
+   "s": 103.14,
+   "e": 103.5,
+   "p": 0.972,
+   "low_confidence": false
+  },
+  {
+   "w": "up",
+   "s": 103.5,
+   "e": 103.66,
+   "p": 0.991,
+   "low_confidence": false
+  },
+  {
+   "w": "to",
+   "s": 103.66,
+   "e": 103.84,
+   "p": 0.999,
+   "low_confidence": false
+  },
+  {
+   "w": "you",
+   "s": 103.84,
+   "e": 104.16,
+   "p": 1.0,
+   "low_confidence": false
+  }
+ ]
+}

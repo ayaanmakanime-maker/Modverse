@@ -1,0 +1,422 @@
+{
+ "fps": 24,
+ "duration_s": 109.888,
+ "frames": 2638,
+ "cues": {
+  "afterlife": 0.96,
+  "hey": 2.42,
+  "blink": 3.94,
+  "banner": 5.24,
+  "welcome": 5.88,
+  "child1": 7.26,
+  "dying": 8.84,
+  "ah": 10.3,
+  "special": 12.16,
+  "gasp": 13.48,
+  "music_stops": 14.64,
+  "pale": 15.68,
+  "overwhelmed": 18.18,
+  "moment": 20.06,
+  "nah": 21.38,
+  "shit": 22.3,
+  "born": 22.94,
+  "lived": 23.36,
+  "old": 23.84,
+  "working": 24.4,
+  "day": 25.94,
+  "dream": 26.66,
+  "sold": 27.04,
+  "penny": 28.54,
+  "home": 30.0,
+  "undermined": 31.3,
+  "stolen": 32.56,
+  "work": 33.94,
+  "school": 34.32,
+  "ex": 34.76,
+  "dad": 35.1,
+  "knives": 37.2,
+  "cuts": 37.76,
+  "salt": 38.42,
+  "didnt": 40.34,
+  "go": 41.42,
+  "silence": 42.64,
+  "hour": 44.94,
+  "child2": 46.38,
+  "heart1": 47.34,
+  "power": 48.64,
+  "trees1": 50.46,
+  "painted": 51.34,
+  "love_trees": 53.38,
+  "blue1": 55.38,
+  "rich": 57.14,
+  "worshipped": 57.84,
+  "sun": 60.32,
+  "softer": 60.72,
+  "soothed": 61.82,
+  "friends": 63.06,
+  "lie": 64.7,
+  "objects": 66.48,
+  "anger": 67.06,
+  "belong": 68.28,
+  "heart2": 70.2,
+  "soul": 70.68,
+  "do": 71.8,
+  "no": 73.62,
+  "who1": 74.48,
+  "mourning": 75.96,
+  "black": 77.12,
+  "who2": 77.56,
+  "tears": 78.4,
+  "beauty": 79.34,
+  "ancient": 80.08,
+  "blue2": 81.14,
+  "sky": 82.82,
+  "ocean": 83.34,
+  "grieving": 83.7,
+  "distracted": 86.32,
+  "clues": 88.26,
+  "hunt": 90.56,
+  "treasure2": 91.28,
+  "in_you": 92.14,
+  "world": 93.74,
+  "through": 95.4,
+  "wake2": 96.64,
+  "bed": 97.3,
+  "finally": 97.68,
+  "coming": 98.56,
+  "forget": 101.16,
+  "guess": 102.98,
+  "up_to_you": 103.84,
+  "speech_end": 104.16,
+  "end": 109.888
+ },
+ "scenes": [
+  {
+   "id": "S01",
+   "name": "The Awakening",
+   "start": 0.0,
+   "end": 1.42,
+   "spoken": "You wake up in the afterlife",
+   "music_db": -23.9
+  },
+  {
+   "id": "S02",
+   "name": "The Welcome",
+   "start": 1.42,
+   "end": 3.7,
+   "spoken": "They say, hey, how did it go?",
+   "music_db": -24.0
+  },
+  {
+   "id": "S03",
+   "name": "Welcome Home",
+   "start": 3.7,
+   "end": 6.46,
+   "spoken": "You blink away the haze The banner reads, welcome home",
+   "music_db": -20.5
+  },
+  {
+   "id": "S04",
+   "name": "Expectation",
+   "start": 6.46,
+   "end": 9.62,
+   "spoken": "And they say, come on child, tell us We're all dying to know",
+   "music_db": -25.9
+  },
+  {
+   "id": "S05",
+   "name": "It Wasn't Special",
+   "start": 9.62,
+   "end": 13.3,
+   "spoken": "You say, ah, I'm not the one to ask Wasn't that special?",
+   "music_db": -26.6
+  },
+  {
+   "id": "S06",
+   "name": "The Shock",
+   "start": 13.3,
+   "end": 16.4,
+   "spoken": "They gasp in shock, the music stops Turn all pale and cold",
+   "music_db": -23.2
+  },
+  {
+   "id": "S07",
+   "name": "Disbelief",
+   "start": 16.4,
+   "end": 20.7,
+   "spoken": "They say, I think you're just overwhelmed You'll realise in a moment",
+   "music_db": -27.5
+  },
+  {
+   "id": "S08",
+   "name": "The Confession",
+   "start": 20.7,
+   "end": 22.5,
+   "spoken": "You say, nah, I mean it was kind of shit",
+   "music_db": -24.3
+  },
+  {
+   "id": "S09",
+   "name": "A Life Passing",
+   "start": 22.5,
+   "end": 24.05,
+   "spoken": "I was born, I lived, got old",
+   "music_db": -21.5
+  },
+  {
+   "id": "S10",
+   "name": "Working Every Day",
+   "start": 24.05,
+   "end": 26.2,
+   "spoken": "Just working every fucking day",
+   "music_db": -26.4
+  },
+  {
+   "id": "S11",
+   "name": "The Dream They Sold",
+   "start": 26.2,
+   "end": 30.25,
+   "spoken": "Bought the dream they sold And never had a penny spare Barely owned a home",
+   "music_db": -22.5
+  },
+  {
+   "id": "S12",
+   "name": "Something Stolen",
+   "start": 30.25,
+   "end": 32.9,
+   "spoken": "Always felt so undermined Like something had been stolen",
+   "music_db": -21.9
+  },
+  {
+   "id": "S13",
+   "name": "People Who Hurt Them",
+   "start": 32.9,
+   "end": 35.65,
+   "spoken": "And that prick from work or school Or ex or dad someone",
+   "music_db": -23.1
+  },
+  {
+   "id": "S14",
+   "name": "Small Wounds",
+   "start": 35.65,
+   "end": 38.7,
+   "spoken": "You know, always twisting knives Little cuts and adding salt",
+   "music_db": -23.5
+  },
+  {
+   "id": "S15",
+   "name": "I Didn't Live",
+   "start": 38.7,
+   "end": 41.7,
+   "spoken": "So you asked me how I lived? I didn't There you fucking go",
+   "music_db": -26.0
+  },
+  {
+   "id": "S16",
+   "name": "The Silence",
+   "start": 41.7,
+   "end": 45.05,
+   "spoken": "The silence is profound Almost lasts an hour",
+   "music_db": -24.8
+  },
+  {
+   "id": "S17",
+   "name": "Their Response",
+   "start": 45.05,
+   "end": 49.7,
+   "spoken": "They say, oh my child, oh my heart Did you not see your power?",
+   "music_db": -26.9
+  },
+  {
+   "id": "S18",
+   "name": "The Trees",
+   "start": 49.7,
+   "end": 54.05,
+   "spoken": "They say, what about the trees? The trees we painted just for you Did you not love the trees?",
+   "music_db": -24.4
+  },
+  {
+   "id": "S19",
+   "name": "Blue Trees",
+   "start": 54.05,
+   "end": 56.0,
+   "spoken": "Should we have made them blue?",
+   "music_db": -24.3
+  },
+  {
+   "id": "S20",
+   "name": "Wealth and Worship",
+   "start": 56.0,
+   "end": 59.65,
+   "spoken": "Should we have made you rich and worshipped? Then what would you do?",
+   "music_db": -25.9
+  },
+  {
+   "id": "S21",
+   "name": "The Sunset",
+   "start": 59.65,
+   "end": 62.4,
+   "spoken": "Would it have made the sun set softer? Then would you be soothed?",
+   "music_db": -22.3
+  },
+  {
+   "id": "S22",
+   "name": "The People Who Loved You",
+   "start": 62.4,
+   "end": 65.7,
+   "spoken": "Did we not give you friends to love And love to lie with you?",
+   "music_db": -22.8
+  },
+  {
+   "id": "S23",
+   "name": "Objects and Anger",
+   "start": 65.7,
+   "end": 68.9,
+   "spoken": "You speak only of objects and anger Things that can't belong to you",
+   "music_db": -23.8
+  },
+  {
+   "id": "S24",
+   "name": "Heart and Soul",
+   "start": 68.9,
+   "end": 72.0,
+   "spoken": "And disavow your heart and soul The only things that do",
+   "music_db": -21.9
+  },
+  {
+   "id": "S25",
+   "name": "Then Tell Me Who",
+   "start": 72.0,
+   "end": 74.65,
+   "spoken": "You say you didn't live Okay, no, no, no Then tell me who",
+   "music_db": -18.6
+  },
+  {
+   "id": "S26",
+   "name": "The Funeral Reveal",
+   "start": 74.65,
+   "end": 77.9,
+   "spoken": "Is everyone they're mourning for Dressed in black for who?",
+   "music_db": -21.3
+  },
+  {
+   "id": "S27",
+   "name": "The People Left Behind",
+   "start": 77.9,
+   "end": 79.6,
+   "spoken": "In tears and strength of beauty",
+   "music_db": -25.5
+  },
+  {
+   "id": "S28",
+   "name": "The Ancient Shade of Blue",
+   "start": 79.6,
+   "end": 84.95,
+   "spoken": "In that ancient shade of blue Blue within the sky and ocean You've been grieving just for you",
+   "music_db": -21.1
+  },
+  {
+   "id": "S29",
+   "name": "You Missed the Clues",
+   "start": 84.95,
+   "end": 88.6,
+   "spoken": "You say, I'm sorry you were distracted And missed all of the clues",
+   "music_db": -26.6
+  },
+  {
+   "id": "S30",
+   "name": "The Treasure",
+   "start": 88.6,
+   "end": 92.5,
+   "spoken": "Your life was not a treasure hunt The treasure was in you",
+   "music_db": -28.7
+  },
+  {
+   "id": "S31",
+   "name": "What You Gave the World",
+   "start": 92.5,
+   "end": 95.7,
+   "spoken": "To offer to the world To help them make it through",
+   "music_db": -25.5
+  },
+  {
+   "id": "S32",
+   "name": "The Second Awakening",
+   "start": 95.7,
+   "end": 97.65,
+   "spoken": "You wake up in your bed",
+   "music_db": -26.3
+  },
+  {
+   "id": "S33",
+   "name": "Finally Coming To",
+   "start": 97.65,
+   "end": 99.9,
+   "spoken": "Finally coming to And",
+   "music_db": -32.4
+  },
+  {
+   "id": "S34",
+   "name": "The Choice",
+   "start": 99.9,
+   "end": 104.4,
+   "spoken": "maybe you forget But I guess that's up to you",
+   "music_db": -29.4
+  },
+  {
+   "id": "S35",
+   "name": "The Ending Music",
+   "start": 104.4,
+   "end": 109.888,
+   "spoken": "",
+   "music_db": -32.5
+  }
+ ],
+ "pauses": [
+  {
+   "from": 3.3,
+   "to": 3.88,
+   "len": 0.58
+  },
+  {
+   "from": 12.5,
+   "to": 13.38,
+   "len": 0.88
+  },
+  {
+   "from": 20.36,
+   "to": 20.82,
+   "len": 0.46
+  },
+  {
+   "from": 36.02,
+   "to": 36.5,
+   "len": 0.48
+  },
+  {
+   "from": 43.56,
+   "to": 44.12,
+   "len": 0.56
+  },
+  {
+   "from": 45.6,
+   "to": 46.06,
+   "len": 0.46
+  },
+  {
+   "from": 49.06,
+   "to": 49.72,
+   "len": 0.66
+  },
+  {
+   "from": 59.24,
+   "to": 59.72,
+   "len": 0.48
+  },
+  {
+   "from": 86.84,
+   "to": 87.37,
+   "len": 0.53
+  }
+ ]
+}
