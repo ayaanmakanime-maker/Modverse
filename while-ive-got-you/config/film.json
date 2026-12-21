@@ -1,0 +1,414 @@
+{
+ "title": "While I've Got You",
+ "audio": {
+  "file": "audio.mp3",
+  "sha256": "ee5d94bbc00488dd753bca0316cd4893846a20d85d87e1b6d8c6365279730e8a",
+  "codec": "mp3",
+  "sample_rate": 48000,
+  "channels": 1,
+  "bitrate_kbps": 192,
+  "duration_s": 101.256979,
+  "policy": "read-only (chmod 444); only ever stream-copied or decoded, never re-written"
+ },
+ "render": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 24,
+  "frames": 2431,
+  "video_duration_s": 101.2917,
+  "cadence": "everything on twos (12 drawings a second), camera included, as measured in the reference",
+  "workers": 4,
+  "crf_preview": 20,
+  "crf_final": 14,
+  "grain": 5,
+  "overscan": 1.03
+ },
+ "style": {
+  "ink": "#15152b",
+  "outline": "about 5 px (wide shots) to 13 px (close-ups) at 1080 wide, scaled with the drawing",
+  "notes": "flat fills, one hard-edged cel shade per form, blush ovals with hatch lines, gradient skies with star dots, light grain"
+ },
+ "scenes": [
+  {
+   "id": "S01",
+   "name": "Three Years",
+   "start": 0.0,
+   "end": 2.25,
+   "spoken": "Three years after your dad dies,"
+  },
+  {
+   "id": "S02",
+   "name": "Incoming Call",
+   "start": 2.25,
+   "end": 4.1667,
+   "spoken": "you get a phone call from him."
+  },
+  {
+   "id": "S03",
+   "name": "Which Bloody Bulb",
+   "start": 4.1667,
+   "end": 8.5,
+   "spoken": "And the first thing you say is, dad, which bloody light bulb goes in the hall."
+  },
+  {
+   "id": "S04",
+   "name": "The Lighting Aisle",
+   "start": 8.5,
+   "end": 11.25,
+   "spoken": "Now in your defence, you're in the lighting aisle."
+  },
+  {
+   "id": "S05",
+   "name": "Nine Hundred",
+   "start": 11.25,
+   "end": 14.4167,
+   "spoken": "And there's about 900 of the little bastards."
+  },
+  {
+   "id": "S06",
+   "name": "Is It a Screw?",
+   "start": 14.4167,
+   "end": 15.9167,
+   "spoken": "He says is it a screw?"
+  },
+  {
+   "id": "S07",
+   "name": "Not Particularly Close",
+   "start": 15.9167,
+   "end": 19.3333,
+   "spoken": "You say I don't know dad, I wasn't particularly close to it."
+  },
+  {
+   "id": "S08",
+   "name": "He Laughs",
+   "start": 19.3333,
+   "end": 20.25,
+   "spoken": "He laughs,"
+  },
+  {
+   "id": "S09",
+   "name": "Oh No",
+   "start": 20.25,
+   "end": 23.75,
+   "spoken": "and that's when you realize, oh shit."
+  },
+  {
+   "id": "S10",
+   "name": "Extension Leads",
+   "start": 23.75,
+   "end": 26.4167,
+   "spoken": "You sit down on a box of extension leads."
+  },
+  {
+   "id": "S11",
+   "name": "How Long",
+   "start": 26.4167,
+   "end": 28.5833,
+   "spoken": "You ask him how long you've got."
+  },
+  {
+   "id": "S12",
+   "name": "About a Minute",
+   "start": 28.5833,
+   "end": 30.4167,
+   "spoken": "He says about a minute,"
+  },
+  {
+   "id": "S13",
+   "name": "A Minute",
+   "start": 30.4167,
+   "end": 31.9167,
+   "spoken": "and you think a minute."
+  },
+  {
+   "id": "S14",
+   "name": "Longer Than That",
+   "start": 31.9167,
+   "end": 35.0833,
+   "spoken": "I've spent longer than that trying to get off the phone to you."
+  },
+  {
+   "id": "S15",
+   "name": "Every Sunday",
+   "start": 35.0833,
+   "end": 38.5,
+   "spoken": "He used to ring every Sunday, just as the football started."
+  },
+  {
+   "id": "S16",
+   "name": "The Computer",
+   "start": 38.5,
+   "end": 41.0833,
+   "spoken": "Always something wrong with the computer."
+  },
+  {
+   "id": "S17",
+   "name": "Escape, Space Bar",
+   "start": 41.0833,
+   "end": 44.0833,
+   "spoken": "Dad, press escape. Dad, that's the space bar."
+  },
+  {
+   "id": "S18",
+   "name": "A Map of Japan",
+   "start": 44.0833,
+   "end": 46.5833,
+   "spoken": "Dad, how the hell have you opened a map of Japan?"
+  },
+  {
+   "id": "S19",
+   "name": "Every Week",
+   "start": 46.5833,
+   "end": 48.3333,
+   "spoken": "And every week you'd fix it."
+  },
+  {
+   "id": "S20",
+   "name": "While I've Got You, Son",
+   "start": 48.3333,
+   "end": 51.5,
+   "spoken": "Every week he'd say, while I've got you son, how's things?"
+  },
+  {
+   "id": "S21",
+   "name": "Sorry",
+   "start": 51.5,
+   "end": 56.3333,
+   "spoken": "You tell him you're sorry for getting impatient, for making him feel a bit thick."
+  },
+  {
+   "id": "S22",
+   "name": "Thirty Years of Aeroplanes",
+   "start": 56.3333,
+   "end": 60.5,
+   "spoken": "He says son, I spent 30 years repairing aeroplanes."
+  },
+  {
+   "id": "S23",
+   "name": "He Knew",
+   "start": 60.5,
+   "end": 63.8333,
+   "spoken": "I knew where the fucking space bar was."
+  },
+  {
+   "id": "S24",
+   "name": "Aisle Seven",
+   "start": 63.8333,
+   "end": 65.75,
+   "spoken": "And there you are in aisle seven,"
+  },
+  {
+   "id": "S25",
+   "name": "Crying Into Bulbs",
+   "start": 65.75,
+   "end": 69.5,
+   "spoken": "crying into a four pack of energy saving bulbs."
+  },
+  {
+   "id": "S26",
+   "name": "A Hand",
+   "start": 69.5,
+   "end": 73.0,
+   "spoken": "Because all those years, you thought he needed a hand."
+  },
+  {
+   "id": "S27",
+   "name": "An Excuse",
+   "start": 73.0,
+   "end": 75.75,
+   "spoken": "He just needed an excuse."
+  },
+  {
+   "id": "S28",
+   "name": "The Click",
+   "start": 75.75,
+   "end": 77.25,
+   "spoken": "You hear a little click,"
+  },
+  {
+   "id": "S29",
+   "name": "The Line Goes Dead",
+   "start": 77.25,
+   "end": 79.0,
+   "spoken": "the line goes dead."
+  },
+  {
+   "id": "S30",
+   "name": "Pull Over",
+   "start": 79.0,
+   "end": 82.4167,
+   "spoken": "On the drive home you pull over, you ring your little brother,"
+  },
+  {
+   "id": "S31",
+   "name": "Six Months",
+   "start": 82.4167,
+   "end": 84.0,
+   "spoken": "it's been six months."
+  },
+  {
+   "id": "S32",
+   "name": "You All Right, Mate?",
+   "start": 84.0,
+   "end": 88.0,
+   "spoken": "He answers a bit worried, you all right mate, what's up?"
+  },
+  {
+   "id": "S33",
+   "name": "The Empty Seat",
+   "start": 88.0,
+   "end": 89.9167,
+   "spoken": "You look at the empty passenger seat,"
+  },
+  {
+   "id": "S34",
+   "name": "You Smile",
+   "start": 89.9167,
+   "end": 93.9167,
+   "spoken": "you smile. You say listen while I've got you."
+  },
+  {
+   "id": "S35",
+   "name": "Light Bulbs",
+   "start": 93.9167,
+   "end": 96.6667,
+   "spoken": "Do you know anything about light bulbs?"
+  },
+  {
+   "id": "S36",
+   "name": "The Hall Light",
+   "start": 96.6667,
+   "end": 101.2917,
+   "spoken": ""
+  }
+ ],
+ "cues": {
+  "dies": 1.64,
+  "phone": 2.76,
+  "dad1": 5.82,
+  "bloody": 6.46,
+  "hall": 7.88,
+  "lighting": 10.42,
+  "nine": 12.02,
+  "bastards": 13.24,
+  "screw": 15.48,
+  "dontknow": 16.62,
+  "close": 18.28,
+  "laughs": 19.76,
+  "realize": 21.06,
+  "oh": 22.22,
+  "sit": 24.22,
+  "leads": 25.84,
+  "howlong": 27.14,
+  "minute1": 30.0,
+  "minute2": 31.32,
+  "longer": 32.38,
+  "phone2": 33.86,
+  "sunday": 36.04,
+  "football": 37.3,
+  "computer": 39.98,
+  "escape": 41.76,
+  "space": 43.18,
+  "hell": 44.88,
+  "japan": 45.92,
+  "fix": 47.66,
+  "got1": 49.86,
+  "things": 50.78,
+  "sorry": 52.76,
+  "impatient": 53.58,
+  "thick": 55.68,
+  "thirty": 57.98,
+  "aeroplanes": 59.24,
+  "knew": 60.92,
+  "spacebar2": 61.84,
+  "aisle": 65.04,
+  "crying": 65.86,
+  "bulbs": 68.08,
+  "hand": 72.28,
+  "excuse": 74.28,
+  "click": 76.76,
+  "dead": 78.12,
+  "pull": 80.42,
+  "ring": 81.44,
+  "brother": 81.98,
+  "six": 82.86,
+  "answers": 84.68,
+  "worried": 85.38,
+  "mate": 86.5,
+  "whatsup": 87.12,
+  "seat": 89.38,
+  "smile": 90.2,
+  "listen": 91.82,
+  "gotyou": 92.82,
+  "lightbulbs": 95.36,
+  "speech_end": 96.06,
+  "end": 101.257
+ },
+ "dialogue": [
+  {
+   "who": "son",
+   "from": 5.82,
+   "to": 8.08
+  },
+  {
+   "who": "dad",
+   "from": 15.0,
+   "to": 15.76
+  },
+  {
+   "who": "son",
+   "from": 16.44,
+   "to": 19.1
+  },
+  {
+   "who": "dad",
+   "from": 29.54,
+   "to": 30.26
+  },
+  {
+   "who": "son",
+   "from": 41.26,
+   "to": 42.12
+  },
+  {
+   "who": "son",
+   "from": 42.58,
+   "to": 43.78
+  },
+  {
+   "who": "son",
+   "from": 44.2,
+   "to": 46.24
+  },
+  {
+   "who": "dad",
+   "from": 49.6,
+   "to": 51.08
+  },
+  {
+   "who": "son",
+   "from": 52.3,
+   "to": 56.04
+  },
+  {
+   "who": "dad",
+   "from": 57.04,
+   "to": 59.72
+  },
+  {
+   "who": "dad",
+   "from": 60.88,
+   "to": 62.9
+  },
+  {
+   "who": "bro",
+   "from": 86.08,
+   "to": 87.52
+  },
+  {
+   "who": "son",
+   "from": 91.82,
+   "to": 96.06
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+  "name": "while-ive-got-you",
+  "private": true,
+  "type": "module",
+  "description": "While I've Got You - a flat 2D vector animated short (thick ink outlines, flat fills with one cel shade, chibi characters, limited animation on twos, layered 2D parallax), drawn frame by frame on a Skia canvas and muxed with the untouched original audio.",
+  "scripts": {
+    "sheets": "tsx src/render/sheets.ts",
+    "render": "tsx src/render/render.ts",
+    "preview": "tsx src/render/render.ts video --out renders/preview_silent.mp4 --scale 0.5 --crf 20",
+    "final": "tsx src/render/render.ts video --out renders/final/wigy_silent.mp4 --scale 1 --crf 14",
+    "boundaries": "tsx src/render/render.ts around",
+    "subtitles": "python3 scripts/subtitles.py",
+    "package": "python3 scripts/package.py"
+  },
+  "dependencies": {
+    "@fontsource/fredoka": "^5.1.0",
+    "@fontsource/patrick-hand": "^5.1.0",
+    "@napi-rs/canvas": "0.1.65",
+    "tsx": "4.19.2",
+    "typescript": "5.6.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8"
+  }
+}

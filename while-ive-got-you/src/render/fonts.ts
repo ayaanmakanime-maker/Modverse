@@ -1,0 +1,11 @@
+import { GlobalFonts } from "@napi-rs/canvas";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
+const root = join(dirname(fileURLToPath(import.meta.url)), "../../assets/fonts");
+GlobalFonts.registerFromPath(join(root, "fredoka-latin-700-normal.woff2"), "Fredoka Bold");
+GlobalFonts.registerFromPath(join(root, "fredoka-latin-600-normal.woff2"), "Fredoka SemiBold");
+GlobalFonts.registerFromPath(join(root, "fredoka-latin-500-normal.woff2"), "Fredoka Medium");
+GlobalFonts.registerFromPath(join(root, "patrick-hand-latin-400-normal.woff2"), "Patrick Hand");
+export const SIGN = "Fredoka Bold";
+export const UI = "Fredoka SemiBold";
+export const HAND = "Patrick Hand";

@@ -1,0 +1,102 @@
+{
+ "source_audio_sha256": "ee5d94bbc00488dd753bca0316cd4893846a20d85d87e1b6d8c6365279730e8a",
+ "WIGY_OriginalAudio_Master.mkv": {
+  "size_mb": 93.49,
+  "container_duration": 101.315,
+  "video": {
+   "codec_name": "h264",
+   "profile": "High",
+   "width": 1080,
+   "height": 1920,
+   "r_frame_rate": "24/1",
+   "pix_fmt": "yuv420p",
+   "duration": null,
+   "nb_frames": null,
+   "start_time": "0.023000"
+  },
+  "audio": {
+   "codec_name": "mp3",
+   "sample_rate": "48000",
+   "channels": 1,
+   "bit_rate": "192000",
+   "duration": null,
+   "start_time": "0.000000"
+  }
+ },
+ "WIGY_Final.mp4": {
+  "size_mb": 93.34,
+  "container_duration": 101.291667,
+  "video": {
+   "codec_name": "h264",
+   "profile": "High",
+   "width": 1080,
+   "height": 1920,
+   "r_frame_rate": "24/1",
+   "pix_fmt": "yuv420p",
+   "duration": "101.291667",
+   "nb_frames": "2431",
+   "start_time": "0.000000"
+  },
+  "audio": {
+   "codec_name": "aac",
+   "sample_rate": "48000",
+   "channels": 1,
+   "bit_rate": "178179",
+   "duration": "101.257000",
+   "start_time": "0.000000"
+  }
+ },
+ "WIGY_Subtitled.mp4": {
+  "size_mb": 72.37,
+  "container_duration": 101.291667,
+  "video": {
+   "codec_name": "h264",
+   "profile": "High",
+   "width": 1080,
+   "height": 1920,
+   "r_frame_rate": "24/1",
+   "pix_fmt": "yuv420p",
+   "duration": "101.291667",
+   "nb_frames": "2431",
+   "start_time": "0.000000"
+  },
+  "audio": {
+   "codec_name": "aac",
+   "sample_rate": "48000",
+   "channels": 1,
+   "bit_rate": "178179",
+   "duration": "101.257000",
+   "start_time": "0.000000"
+  }
+ },
+ "WIGY_Preview.mp4": {
+  "size_mb": 18.06,
+  "container_duration": 101.291667,
+  "video": {
+   "codec_name": "h264",
+   "profile": "High",
+   "width": 540,
+   "height": 960,
+   "r_frame_rate": "24/1",
+   "pix_fmt": "yuv420p",
+   "duration": "101.291667",
+   "nb_frames": "2431",
+   "start_time": "0.000000"
+  },
+  "audio": {
+   "codec_name": "aac",
+   "sample_rate": "48000",
+   "channels": 1,
+   "bit_rate": "176906",
+   "duration": "101.257000",
+   "start_time": "0.000000"
+  }
+ },
+ "master_audio_packets_identical_to_source": true,
+ "master_audio_decoded_identical_after_encoder_delay": true,
+ "mp3_encoder_delay_samples": 1105,
+ "master_video_offset_s": 0.023,
+ "master_sync_error_ms": -0.02,
+ "source_audio_unchanged_after_packaging": true,
+ "video_source": "wigy_silent_fit.mp4"
+}
