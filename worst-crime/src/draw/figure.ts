@@ -186,10 +186,12 @@ export function reach(g: G, d: Look, S: P, E: P, Wr: P, pose: HandPose, o: HandO
   const a = (Math.atan2(Wr[1] - E[1], Wr[0] - E[0]) * 180) / Math.PI + 90, r = ((a - 90) * Math.PI) / 180;
   const off = o.paint ? 44 : 14; at(g, Wr[0] + Math.cos(r) * off, Wr[1] + Math.sin(r) * off, o.hs ?? (d.lash ? 0.92 : 1.05), a + (o.rot ?? 0), () => hand(g, d.skin, pose, { ...o, ink: ink * 0.9, sleeve: undefined }));
   const cap = ellipse(E[0], E[1], w * 0.5, w * 0.5, 14); // a round elbow however tightly the arm folds
-  union(g, [T, cap], sh(col), ink, (q) => {
-    for (const t of [T, cap]) { trace(q, t.map(([p, v]) => [p - x * w * 0.3, v - 5] as P)); q.fillStyle = lit(col); q.fill(); }
+  const capS = ellipse(S[0], S[1], w * 0.55, w * 0.55, 14);
+  union(g, [T, cap, capS], sh(col), ink, (q) => {
+    // shadow edge, then a band of dots, then full light: each is the same limb slid towards the light
+    const slide = (dx: number, dy: number) => { for (const t of [T, cap, capS]) { trace(q, t.map(([p, v]) => [p - x * w * dx, v - w * dy] as P)); q.fillStyle = lit(col); q.fill(); } }; slide(0.26, 0.1);
     const xs = T.map((p) => p[0]), ys = T.map((p) => p[1]);
-    if (L.cur.dot) dots(q, [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], [E[0] + x * w * 0.3, 0], [E[0] - x * w * 0.35, 0], 0.6, 0, sh(col), L.cur.dot);
+    if (L.cur.dot) { const m = w; dots(q, [Math.min(...xs) - m, Math.min(...ys) - m, Math.max(...xs) + m, Math.max(...ys) + m], [0, 0], [1, 0], 0.5, 0.5, sh(col), L.cur.dot); slide(0.52, 0.24); }
     const rim = x < 0 ? L.cur.rimA : L.cur.rimB; if (rim) brush(q, curve([S, E, Wr], false, 0.45).map(([p, v]) => [p + x * w * 0.42, v] as P), ink * 1.7, { col: rim, seed: 82, taper: [0.2, 0.4] });
   });
   const n: P = [Math.cos(r + Math.PI / 2), Math.sin(r + Math.PI / 2)], cw = w * 0.36 * robe;

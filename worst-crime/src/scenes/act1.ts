@@ -31,7 +31,6 @@ export const S01: Draw = (c) => {
   c.cam.y = lerp(-2350, 0, u); c.cam.z = lerp(1.0, 1.1, tw(rt, 2.0, 2.92)); c.cam.r = lerp(-5, 0, u);
   const v = Math.sin(Math.PI * u);
   c.post.slip = 26 * Math.pow(clamp(1 - rt / 0.55), 2) + v * 2; c.post.ca = 3 + v * 8;
-  c.post.fade = clamp(1 - rt / 0.18);
   city(c, { top: -2400, key: "tall" });
   c.layer(0.65, () => { beam(g, 300, 1700, -112 + Math.sin(c.rt * 1.3) * 16, 2600, 24, 330, "#fff0b0", 0.5); beam(g, 820, 1800, -74 + Math.sin(c.rt * 1.1 + 2) * 14, 2600, 24, 300, C.cyan, 0.4); });
   c.layer(1, () => {
@@ -69,7 +68,7 @@ export const S02: Draw = (c) => {
     c.cam.z = lerp(1.0, 1.07, c.rt / k); c.post.slip = 10 * c.hit(0, 0.25);
     c.layer(0.6, wall);
     const a = tw(lt, 0, c.cue("man") - 0.02, ease.out), lx = lerp(-300, 540, a), ly = lerp(300, 820, a);
-    c.layer(0.6, () => { g.save(); g.globalCompositeOperation = "screen"; flat(g, ellipse(lx, ly, 560, 640, 40), "#ffe9a0", 1); g.restore(); clipTo(g, ellipse(lx, ly, 560, 640, 40), 1, () => withLight({ key: "#3a1a5a", shade: "#1a0a3a", rimA: null, rimB: null, dot: 0 }, () => { const i = D.ink; D.ink = "#2a1048"; at(g, 640, 880, 1.62, 0, () => bust(g, ADAM, { face: { turn: 0.2 }, arms: adamCaught(c, {}, 1) })); D.ink = i; })); });
+    c.layer(0.6, () => { g.save(); g.globalCompositeOperation = "screen"; flat(g, ellipse(lx, ly, 560, 640, 40), "#ffe9a0", 1); g.restore(); clipTo(g, ellipse(lx, ly, 560, 640, 40), 1, () => { withLight({ key: "#000000", shade: "#000000", rimA: null, rimB: null, dot: 0, deep: 1 }, () => { const i = D.ink; D.ink = "#000000"; at(g, 640, 880, 1.62, 0, () => bust(g, ADAM, { face: { turn: 0.2, open: 0 }, arms: adamCaught(c, {}, 1) })); D.ink = i; }); g.save(); g.globalCompositeOperation = "lighten"; g.fillStyle = "#4a2470"; g.fillRect(-200, -400, W + 400, H + 800); g.restore(); }); });
     const lit = clamp((a - 0.6) / 0.3);
     light(lit > 0.5 ? { key: "#ffffff" } : { key: "#6a4a9a" });
     c.layer(1, () => at(g, 540, 800, 1.62, 0, () => bust(g, ADAM, { face: { turn: lerp(-0.8, 0.12, a), open: 1.25, look: [lerp(-0.6, 0, a), 0], brow: [0.8, -0.2, 1.2], mouth: 0.28, curve: -0.4, sweat: 1 }, breath: Math.sin(lt * 9) * 5, arms: adamCaught(c, {}, 1) })));

@@ -69,7 +69,7 @@ export const S33: Draw = (c) => {
   c.layer(1, () => { plate(c, "st33", -100, -100, W + 200, H + 200, (q) => { stageBack(q, -100, 1330); q.fillStyle = linear(q, 0, 1320, 0, H, [[0, "#8a6a50"], [1, "#a8845f"]]); q.fillRect(-100, 1320, W + 200, 800); for (let i = 0; i < 13; i++) brush(q, [[60 + i * 80, 1320], [-560 + i * 184, 2040]], 5, { col: "#6a4e3a", seed: i, boil: 0, taper: [0, 0] }); }); brush(g, [[-100, 90], [W + 100, 90]], 16, { seed: 1560, taper: [0, 0] }); for (let i = 0; i < 5; i++) lantern(g, 90 + i * 225, 170, 0.8, 1); });
   // each flat tips backwards: its height shrinks to a sliver on the boards
   const F: [number, number, number, number][] = [[540, 1330, 0.98, 0.1], [170, 1480, 0.62, 0], [910, 1480, 0.62, 0.05]];
-  c.layer(1, () => { F.forEach(([x, y, s, dl], i) => { const q = tw(lt, w + dl, hit + dl * 0.6, (t) => t * t * t), sy = Math.max(0.05, Math.cos((q * Math.PI) / 2)); g.save(); g.translate(x, y); g.transform(1 - 0.0 * q, 0, (i === 1 ? -0.25 : i === 2 ? 0.25 : 0) * q, 1, 0, 0); g.scale(s * (1 - 0.1 * q), s * sy); g.translate(0, -400); const cv = "flat33" + (i ? "b" : "a"); void cv; plate(c, "flat33", -530, -910, 1060, 1320, setFlat); if (q > 0.02) { g.fillStyle = rgba("#2a1a24", 0.5 * q); g.fillRect(-520, -900, 1040, 1300); } g.restore(); });
+  c.layer(1, () => { F.forEach(([x, y, s, dl], i) => { const q = tw(rt, w - 0.05 + dl, hit + dl * 0.6, (t) => Math.pow(t, 2.3)), sy = Math.max(0.05, Math.cos((q * Math.PI) / 2)); g.save(); g.translate(x, y); g.transform(1 - 0.0 * q, 0, (i === 1 ? -0.25 : i === 2 ? 0.25 : 0) * q, 1, 0, 0); g.scale(s * (1 - 0.1 * q), s * sy); g.translate(0, -400); const cv = "flat33" + (i ? "b" : "a"); void cv; plate(c, "flat33", -530, -910, 1060, 1320, setFlat); if (q > 0.02) { g.fillStyle = rgba("#2a1a24", 0.5 * q); g.fillRect(-520, -900, 1040, 1300); } g.restore(); });
     const d = lt - hit; if (d > 0) for (let i = 0; i < 26; i++) { const s = hash(i * 3) * 2 - 1, u = 1 - Math.exp(-d * 4), X = 540 + s * (300 + 420 * u), Y = 1390 - 120 * u * hash(i * 5) + 60 * hash(i), r = (30 + 70 * hash(i * 7)) * (0.5 + u); g.globalAlpha = 0.8 * Math.max(0, 1 - d * 0.7); form(g, ellipse(X, Y, r, r * 0.72, 9), "#d8c4ac", { ink: 4, col: "#a08a74", seed: 1570 + i }); g.globalAlpha = 1; }
     // Adam and a stagehand
     const duck = tw(lt, w + 0.12, w + 0.4) * (1 - tw(lt, hit + 0.12, hit + 0.45));
@@ -134,11 +134,11 @@ const darkHouse = (c: Ctx, red = 0) => { const { g } = c; c.layer(0.3, () => { f
 const RED = "#e0102e";
 const eveLight = () => light({ key: "#fff4e8", shade: "#2a0a4a", deep: 0.72, rimA: "#ffb81c", rimB: "#8a6aff", dot: 13 });
 export const S37: Draw = (c) => {
-  const { g, lt, rt } = c, a = c.cue("camera") - 0.5, tn = tw(lt, 0.12, c.cue("camera") + 0.05, ease.inOut), ha = c.cue("blood") - 0.2, up = c.since(ha, 0.62, ease.out); void a;
+  const { g, lt, rt } = c, a = c.cue("camera") - 0.5, tn = tw(lt, 0.12, c.cue("camera") + 0.05, ease.inOut), ha = c.cue("blood") - 0.2, up = c.since(ha - 0.08, 0.85, ease.inOut); void a;
   c.cam.z = lerp(1.0, 1.1, c.ru); c.post.ca = 3; c.post.slip = 10 * c.hit("hands", 0.4); c.post.vig = 0.35; c.post.sat = 1; darkHouse(c, up); eveLight();
   const lk: P = [lerp(0.9, 0, tw(lt, 0.02, 0.45)), 0.02];
   c.layer(1, () => at(g, 540, 700, 1.62, 0, () => { if (up > 0) { for (const s of [-1, 1]) reach(g, EVE, [s * 148, 270], [s * lerp(220, 292, up), lerp(600, 556, up)], [s * lerp(130, 232, up), lerp(800, 236, up)], "open", { flip: s > 0, rot: s * lerp(0, 14, up), spread: 0.8, paint: RED, hs: 1.25 }); } bust(g, EVE, { face: { turn: lerp(0.95, 0.0, tn), open: (0.95 + 0.06 * up) * (lt > 0.3 && lt < 0.42 ? 0.15 : 1), look: lt < 0.45 ? lk : [0, 0], curve: -0.2, brow: [0.45, -0.1, 0.1] }, tilt: lerp(0, -2, tn), breath: Math.sin(rt * 2) * 4, ink: 8 }); }));
-  if (up > 0.9) c.layer(1, () => { for (const s of [-1, 1]) for (let i = 0; i < 3; i++) { const t0 = ha + 0.6 + i * 0.17, l = clamp((lt - t0) / 1.1); drip(g, 540 + s * (376 + (i - 1) * 24), 1050 + (i % 2) * 14, 230 * l * (0.5 + 0.5 * hash(i + s)), 7, RED); } });
+  if (up > 0.9) c.layer(1, () => { for (const s of [-1, 1]) for (let i = 0; i < 3; i++) { const t0 = ha + 0.75 + i * 0.17, l = clamp((lt - t0) / 1.1); drip(g, 540 + s * (376 + (i - 1) * 24), 1050 + (i % 2) * 14, 230 * l * (0.5 + 0.5 * hash(i + s)), 7, RED); } });
 };
 /* S38  said, your body is yours? */
 export const S38: Draw = (c) => {
@@ -154,9 +154,9 @@ PR.push([-205, 6, 44, 56, -0.85], [-268, -50, 40, 52, -0.8]);
 export const S39: Draw = (c) => {
   const { g, lt, rt } = c, go = c.cue("understand") + 0.62, hit = go + 0.62, r = lt - hit;
   if (r < -1e-6) {
-    c.cam.z = lerp(1.0, 1.05, rt / hit); c.post.ca = 3 + 6 * tw(lt, go, hit); c.post.vig = 0.4; darkHouse(c, 1); eveLight(); const k = tw(lt, go - 0.18, hit, ease.in), sm = tw(lt, 0.7, 1.2);
+    c.cam.z = lerp(1.0, 1.05, rt / hit); c.post.ca = 3 + 6 * tw(lt, go, hit); c.post.vig = 0.4; darkHouse(c, 1); eveLight(); const k = tw(rt, go - 0.2, hit - 0.05, (x) => x * x), sm = tw(lt, 0.7, 1.2);
     c.layer(1, () => at(g, 540, 860, 2.6, 0, () => bust(g, EVE, { face: { turn: 0.08, open: (lt > 0.92 && lt < 1.05 ? 0.12 : 0.92), look: [0, 0], brow: [0.6, 0.0, 0], mouth: c.talk() * 0.55, curve: lerp(0.05, 0.4, sm), wet: true, tears: 0.7 * tw(lt, 0.95, 1.6) }, tilt: lerp(5, 0, sm), ink: 10 })));
-    if (k > 0) at(g, lerp(1080, 548, k), lerp(2280, 1330, k), lerp(1.9, 4.7, k), lerp(26, 0, k), () => hand(g, EVE.skin, "open", { flip: true, paint: RED, sleeve: EVE.top, spread: 0.85, ink: 12, sl: 900 }));
+    if (k > 0) at(g, lerp(1080, 560, k), lerp(2280, 1560, k), lerp(1.9, 8.6, k), lerp(26, 0, k), () => hand(g, EVE.skin, "open", { flip: true, paint: RED, sleeve: EVE.top, spread: 0.85, ink: 12, sl: 900 }));
     else c.layer(1.25, () => { for (const s of [-1, 1]) at(g, 540 + s * 452, 1700 + Math.sin(lt * 2 + s) * 8, 2.0, s * 10, () => hand(g, EVE.skin, "open", { flip: s > 0, paint: RED, sleeve: EVE.top, spread: 0.7, ink: 9 })); });
     return;
   }
@@ -164,7 +164,7 @@ export const S39: Draw = (c) => {
   c.post.slip = 20 * c.hit(hit, 0.45); c.post.ca = 1.2; c.post.vig = lerp(0.05, 0.3, c.ru); c.post.paper = 1.5; c.cam.z = lerp(1.08, 1.0, tw(rt, hit, c.dur, ease.out)); D.boil = 0;
   c.layer(1, () => {
     fillAll(g, C.paper); const gr = tw(rt, hit + 0.5, c.dur, ease.in); dots(g, [-60, -60, W + 60, H + 60], [540, 900], [540, H + 200], 0, 0.55 * (0.5 + 0.5 * gr), "#f0a8a0", 24); dots(g, [-60, -60, W + 60, 900], [540, 900], [540, -200], 0, 0.4 * (0.5 + 0.5 * gr), "#f0a8a0", 24);
-    at(g, 548, 1010, 1.5, 3, () => {
+    at(g, 532, 1010, 1.5, -3, () => {
       const pads = PR.map(([x, y, a, b, q], i) => { const p = ellipse(x, y, a, b, 16, q); return curve(p.map(([u, v], j) => [u + (hash(i * 13 + j) - 0.5) * 5, v + (hash(i * 17 + j) - 0.5) * 5] as P), true, 1); });
       const palm: P[] = [[-176, -206], [-90, -240], [10, -244], [110, -216], [176, -150], [186, -40], [168, 90], [120, 196], [30, 222], [-50, 208], [-96, 150], [-120, 70], [-196, 70], [-206, -10], [-170, -80]];
       const all = [...pads, curve(palm.map(([u, v], j) => [u + (hash(j) - 0.5) * 16, v + (hash(j * 3) - 0.5) * 16] as P), true, 1)];
@@ -177,7 +177,7 @@ export const S39: Draw = (c) => {
       const dr: [number, number, number, number][] = [[-60, 196, 420, 10], [40, 214, 560, 12], [128, 176, 300, 9], [172, -10, 210, 7], [-190, 58, 330, 8]];
       dr.forEach(([x, y, l, w], i) => { const u = 1 - Math.exp(-Math.max(0, r - 0.12 - i * 0.13) * (0.9 + 0.3 * hash(i))); drip(g, x, y - 14, l * u, w, RED); });
       for (const [a, b, q] of [[300, -300, 13], [318, -262, 6], [286, -250, 4], [-292, 236, 11], [-276, 268, 5], [246, 320, 8], [262, 344, 4], [-250, -330, 6]]) flat(g, ellipse(a, b, q, q * 1.15, 12), RED, 1);
-    });
+    }, true); // mirrored: we see the print from the far side of the glass
   });
   if (r < 0.1) burst(g, 548, 960, 760, 2300, 40, RED, 4, 0.5);
 };
