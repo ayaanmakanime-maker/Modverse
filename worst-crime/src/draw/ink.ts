@@ -156,12 +156,12 @@ export const rgba = (h: string, a: number) => { const c = rgb(h); return `rgba($
 export function dots(g: G, box: [number, number, number, number], A: P, B: P, a: number, b: number, col: string, cell = 13, ang = 24) {
   const s = cell / D.k, r = (ang * Math.PI) / 180, c = Math.cos(r), n = Math.sin(r);
   const [x0, y0, x1, y1] = box, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
-  const R = Math.hypot(x1 - x0, y1 - y0) / 2, m = Math.ceil(R / s);
+  const R = Math.hypot(x1 - x0, y1 - y0) / 2, m = Math.ceil(R / s), mj = Math.ceil(m / 0.87) + 1;
   const dx = B[0] - A[0], dy = B[1] - A[1], dd = dx * dx + dy * dy || 1;
   g.fillStyle = col;
   g.beginPath();
   for (let i = -m; i <= m; i++)
-    for (let j = -m; j <= m; j++) {
+    for (let j = -mj; j <= mj; j++) {
       const u = (i + (j & 1 ? 0.5 : 0)) * s, v = j * s * 0.87;
       const x = cx + u * c - v * n, y = cy + u * n + v * c;
       if (x < x0 - s || x > x1 + s || y < y0 - s || y > y1 + s) continue;
@@ -343,7 +343,7 @@ export function wash(g: G, pts: P[], col: string, seed = 1, layers = 22, fray = 
 /** Paint drip running down from (x, y). */
 export function drip(g: G, x: number, y: number, len: number, w: number, col: string) {
   if (len <= 0) return;
-  flat(g, [[x - w * 1.8, y - w], [x - w * 0.55, y + w * 1.2], [x - w * 0.42, y + len * 0.8], [x - w * 0.75, y + len - w * 0.4], [x, y + len + w * 0.5], [x + w * 0.75, y + len - w * 0.4], [x + w * 0.42, y + len * 0.8], [x + w * 0.55, y + w * 1.2], [x + w * 1.8, y - w]], col, 1);
+  flat(g, [[x - w * 0.8, y - w], [x - w * 0.55, y + w * 1.2], [x - w * 0.42, y + len * 0.8], [x - w * 0.75, y + len - w * 0.4], [x, y + len + w * 0.5], [x + w * 0.75, y + len - w * 0.4], [x + w * 0.42, y + len * 0.8], [x + w * 0.55, y + w * 1.2], [x + w * 0.8, y - w]], col, 1);
 }
 
 export type LetterOpt = { col?: string; edge?: string; edgeW?: number; drop?: P; dropCol?: string; skew?: number; rot?: number; font?: string; align?: "center" | "left" | "right"; dotsCol?: string; sx?: number; plate?: P | null };

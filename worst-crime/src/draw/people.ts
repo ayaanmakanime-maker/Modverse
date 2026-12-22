@@ -23,7 +23,7 @@ export type Look = {
 export type Face = {
   turn?: number; nod?: number; // -1..1 (positive turn = facing screen right)
   open?: number; look?: P; brow?: [number, number, number?]; // brow: inner up(+)/down(-), outer, lift
-  mouth?: number; curve?: number; mw?: number; teeth?: boolean; tears?: number; sweat?: number; squint?: number; wet?: boolean; blush?: boolean;
+  mouth?: number; clench?: boolean; curve?: number; mw?: number; teeth?: boolean; tears?: number; sweat?: number; squint?: number; wet?: boolean; blush?: boolean;
 };
 
 const FR: P[] = [[-78, -52], [-83, -8], [-77, 38], [-60, 80], [-26, 113], [26, 113], [60, 80], [77, 38], [83, -8], [80, -32], [78, -54], [64, -96], [0, -132], [-64, -96]];
@@ -84,6 +84,7 @@ export function mouth(g: G, x: number, y: number, w: number, f: Face, d: Look, i
   const shp: P[] = [Lc, [x - w * 0.5, y - w * 0.2 - h * 0.1], [x, y - w * 0.14 - h * 0.1], [x + w * 0.5, y - w * 0.2 - h * 0.1], Rc, [x + w * (0.55 + 0.25 * sq), y + h * 0.75], [x, y + h], [x - w * (0.55 + 0.25 * sq), y + h * 0.75]];
   if (d.lip) flat(g, shp.map(([a, b]) => [x + (a - x) * 1.18, y + h * 0.35 + (b - y - h * 0.35) * 1.22] as P), lipC, 0.9);
   form(g, shp, "#3a0d2a", { ink: ink * 1.1, seed: 61, reg: 0, round: 0.85, in: (q) => {
+    if (f.clench) { flat(q, [[x - w * 1.2, y - w], [x + w * 1.2, y - w], [x + w * 1.2, y + h * 1.4], [x - w * 1.2, y + h * 1.4]], lit("#fff8ee")); for (let i = -4; i <= 4; i++) brush(q, [[x + i * w * 0.24, y - w * 0.5], [x + i * w * 0.23, y + h * 1.2]], ink * 0.4, { seed: 70 + i, taper: [0, 0] }); brush(q, [[x - w, y + h * 0.36], [x, y + h * 0.44], [x + w, y + h * 0.36]], ink * 0.8, { seed: 79, taper: [0, 0] }); return; }
     flat(q, ellipse(x, y + h * 0.95, w * 0.62, h * 0.5), lit("#e0486a"), 1);
     flat(q, [[x - w * 1.1, y - w * 0.6], [x + w * 1.1, y - w * 0.6], [x + w * 0.82, y + h * 0.16], [x, y + h * 0.2], [x - w * 0.82, y + h * 0.16]], lit("#fff8ee"), 0.5);
     if (f.teeth) { flat(q, [[x - w * 0.75, y + h * 1.1], [x + w * 0.75, y + h * 1.1], [x + w * 0.68, y + h * 0.66], [x, y + h * 0.74], [x - w * 0.68, y + h * 0.66]], lit("#fff8ee"), 0.4); for (let i = -2; i <= 2; i++) brush(q, [[x + i * w * 0.32, y - w * 0.4], [x + i * w * 0.31, y + h * 0.18]], ink * 0.35, { seed: 70 + i }); }
@@ -239,11 +240,11 @@ export function bust(g: G, d: Look, p: BodyPose) {
     flat(q, [[-90, 40], [90, 40], [70, 112 + hy], [20 + t * 20, 158 + hy], [-60, 140 + hy]], S(d.skin, 1.15), 0.6);
     if (L.cur.dot) dots(q, [-90, 60, 90, 230], [0, 130 + hy], [20, 200], 0.7, 0, S(d.skin, 1.15), L.cur.dot);
   } });
-  const torso: P[] = [[-nw - 22, sy - 22], [-w * 0.72, sy + 12], [-w, sy + 62], [-w - 18, sy + 200], [-w * 0.93, 640], [w * 0.93, 640], [w + 18, sy + 200], [w, sy + 62], [w * 0.72, sy + 12], [nw + 22, sy - 22], [0, sy + 40]];
+  const torso: P[] = [[-nw - 22, sy - 22], [-w * 0.72, sy + 12], [-w, sy + 62], [-w - 18, sy + 200], [-w * 0.95, 780], [w * 0.95, 780], [w + 18, sy + 200], [w, sy + 62], [w * 0.72, sy + 12], [nw + 22, sy - 22], [0, sy + 40]];
   const cloth = (c: string, extra?: (q: G) => void) => form(g, torso, lit(c), { ink: ink * 1.1, seed: 161, round: 0.55, in: (q) => {
     const x = sd * w * 0.42;
-    flat(q, [[x, sy - 40], [x + sd * 20, sy + 120], [x - sd * 24, sy + 260], [x + sd * 10, 660], [sd * w * 1.4, 660], [sd * w * 1.4, sy - 40]], S(c), 0.5);
-    if (L.cur.dot) clipTo(q, [[x, sy - 40], [x + sd * 20, sy + 120], [x - sd * 24, sy + 260], [x + sd * 10, 660], [x - sd * 70, 660], [x - sd * 96, sy + 260], [x - sd * 50, sy + 120], [x - sd * 70, sy - 40]], 0.5, () => dots(q, [-w * 1.2, sy - 40, w * 1.2, 660], [x, 0], [x - sd * 84, 0], 0.72, 0.05, S(c), L.cur.dot));
+    flat(q, [[x, sy - 40], [x + sd * 20, sy + 120], [x - sd * 24, sy + 260], [x + sd * 10, 800], [sd * w * 1.4, 800], [sd * w * 1.4, sy - 40]], S(c), 0.5);
+    if (L.cur.dot) clipTo(q, [[x, sy - 40], [x + sd * 20, sy + 120], [x - sd * 24, sy + 260], [x + sd * 10, 800], [x - sd * 70, 800], [x - sd * 96, sy + 260], [x - sd * 50, sy + 120], [x - sd * 70, sy - 40]], 0.5, () => dots(q, [-w * 1.2, sy - 40, w * 1.2, 800], [x, 0], [x - sd * 84, 0], 0.72, 0.05, S(c), L.cur.dot));
     extra?.(q);
     if (L.cur.rimA) brush(q, (sd < 0 ? torso.slice(1, 5) : torso.slice(5, 9)).map(([a, b]) => [a - sd * 7, b + 4] as P), ink * 2.6, { col: L.cur.rimA, seed: 162, round: 0.55, taper: [0.2, 0.5] });
     if (L.cur.rimB) brush(q, (sd < 0 ? torso.slice(6, 9) : torso.slice(2, 5)).map(([a, b]) => [a + sd * 7, b + 4] as P), ink * 2, { col: L.cur.rimB, seed: 163, round: 0.55, taper: [0.4, 0.5] });
@@ -252,9 +253,13 @@ export function bust(g: G, d: Look, p: BodyPose) {
   if (d.outfit === "hoodie" || d.outfit === "cardigan") {
     cloth(d.top, (q) => {
       // open front showing the shirt
-      form(q, [[-nw - 10, sy - 30], [nw + 10, sy - 30], [w * 0.3, sy + 180], [w * 0.36, 660], [-w * 0.36, 660], [-w * 0.3, sy + 180]], lit(d.topIn ?? "#f7efe2"), { ink: ink * 0.9, seed: 165, round: 0.4, in: (z) => { flat(z, [[-nw, sy - 40], [nw, sy - 40], [nw * 0.6, sy + 40], [0, sy + 66], [-nw * 0.8, sy + 36]], S(d.skin, 0.5), 0.8); const bl = d.belly ?? 0; if (L.cur.dot) dots(z, [-w, sy, w, 660], [0, 380 - bl * 40], [sd * w * 0.4, 560], 0, 0.55, S(d.topIn ?? "#f7efe2"), L.cur.dot); } });
+      form(q, [[-nw - 10, sy - 30], [nw + 10, sy - 30], [w * 0.3, sy + 180], [w * 0.36, 800], [-w * 0.36, 800], [-w * 0.3, sy + 180]], lit(d.topIn ?? "#f7efe2"), { ink: ink * 0.9, seed: 165, round: 0.4, in: (z) => { flat(z, [[-nw, sy - 40], [nw, sy - 40], [nw * 0.6, sy + 40], [0, sy + 66], [-nw * 0.8, sy + 36]], S(d.skin, 0.5), 0.8); const bl = d.belly ?? 0; if (L.cur.dot) dots(z, [-w, sy, w, 800], [0, 380 - bl * 40], [sd * w * 0.4, 560], 0, 0.55, S(d.topIn ?? "#f7efe2"), L.cur.dot); } });
     });
-    if (d.belly) { form(g, ellipse(sd * -4, 560, w * 0.66, 150 * d.belly, 14), lit(d.topIn ?? "#f7efe2"), { ink, seed: 166, in: (q) => { flat(q, ellipse(sd * w * 0.5, 610, w * 0.62, 150), S(d.topIn ?? "#f7efe2"), 1); if (L.cur.dot) dots(q, [-w, 400, w, 720], [sd * w * 0.04, 560], [-sd * w * 0.5, 480], 0.65, 0, S(d.topIn ?? "#f7efe2"), L.cur.dot); } }); }
+    if (d.belly) { // the shirt rounds out and pushes the cardigan aside
+      const b = d.belly, tc = d.topIn ?? "#f7efe2", R: P[] = [[w * 0.33, sy + 150], [w * 0.42, 380], [w * (0.42 + 0.17 * b), 450], [w * (0.5 + 0.26 * b), 540], [w * (0.54 + 0.28 * b), 640], [w * (0.52 + 0.26 * b), 740], [w * 0.7, 830]], Lf = R.map(([a, v]) => [-a, v] as P);
+      clipTo(g, [...R, ...[...Lf].reverse()], 0.8, () => { flat(g, [[-w * 1.2, sy + 100], [w * 1.2, sy + 100], [w * 1.2, 900], [-w * 1.2, 900]], lit(tc)); flat(g, [[sd * w * 0.22, 420], [sd * w * 0.44, 520], [sd * w * 0.46, 620], [sd * w * 0.3, 800], [sd * w * 1.2, 800], [sd * w * 1.2, 300], [sd * w * 0.3, 330]], S(tc), 0.9); if (L.cur.dot) dots(g, [-w, 260, w, 840], [sd * w * 0.8, 700], [sd * w * -0.25, 400], 0.85, 0, S(tc), L.cur.dot); });
+      for (const e of [Lf, R]) brush(g, e, ink * 1.15, { seed: 166, taper: [0.1, 0] }); brush(g, [[-w * 0.36, 424], [-w * 0.12, 396], [w * 0.14, 398]], ink * 0.6, { seed: 175 }); brush(g, [[sd * -w * 0.5, 540], [sd * -w * 0.54, 600], [sd * -w * 0.48, 660]], ink * 0.6, { seed: 176 });
+    }
     if (d.outfit === "hoodie") { brush(g, [[-nw + 4, sy + 26], [-nw - 2, sy + 110], [-nw + 8, sy + 168]], ink * 0.9, { col: lit("#fff"), seed: 167, taper: [0, 0.1] }); brush(g, [[nw - 4, sy + 26], [nw + 8, sy + 100], [nw - 2, sy + 150]], ink * 0.9, { col: lit("#fff"), seed: 168, taper: [0, 0.1] }); }
     fold([[-w * 0.92, sy + 150], [-w * 0.7, sy + 170], [-w * 0.52, sy + 230]]); fold([[w * 0.92, sy + 150], [w * 0.72, sy + 176], [w * 0.6, sy + 220]], 0.7, 171);
   } else if (d.outfit === "suit") {

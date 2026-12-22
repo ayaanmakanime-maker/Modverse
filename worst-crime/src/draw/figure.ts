@@ -34,7 +34,7 @@ const fing = (x: number, y: number, a: number, len: number, w: number, bend = 0,
   return tube([[x, y], p1, p2, p3], [w * 1.05, w, w * 0.94, w * 0.72], 0.8);
 };
 export type HandPose = "open" | "relax" | "point" | "fist" | "cup" | "flat";
-export type HandOpt = { spread?: number; curl?: number; sleeve?: string; back?: boolean; paint?: string | null; ink?: number; nails?: string; flip?: boolean; sl?: number };
+export type HandOpt = { spread?: number; curl?: number; sleeve?: string; back?: boolean; paint?: string | null; ink?: number; nails?: string; flip?: boolean; sl?: number; sil?: boolean };
 /** A hand, wrist at the origin, fingers towards -y, thumb on the left (flip for the other hand). About 160 units long. */
 export function hand(g: G, skin: string, pose: HandPose, o: HandOpt = {}) {
   const ink = o.ink ?? 6, sp = o.spread ?? 1, cu = o.curl ?? 0, base = lit(skin), S = sh(skin, 0.9);
@@ -54,12 +54,14 @@ export function hand(g: G, skin: string, pose: HandPose, o: HandOpt = {}) {
     flat(q, [[x * 14, 60], [x * 22, -20], [x * 16, -80], [x * 30, -180], [x * 90, -180], [x * 90, 60]], S, 0.6);
     if (L.cur.dot) dots(q, [-70, -180, 70, 60], [x * 20, 0], [x * -16, 0], 0.7, 0, S, L.cur.dot);
     if (o.paint) {
-      flat(q, [[-80, -190], [80, -190], [80, -34], [44, -18], [30, 2], [12, -14], [-4, 14], [-20, -10], [-44, -6], [-80, -30]], o.paint, 0.8);
-      for (const f of fs) { const m = f[Math.floor(f.length * 0.15)]; flat(q, ellipse(m[0], m[1] - 14, 4, 12), rgba("#ffffff", 0.35), 1); }
-      if (L.cur.dot) dots(q, [-70, -180, 70, 20], [0, -170], [0, 10], 0, 0.5, "#6d0018", L.cur.dot);
+      // wet red, not a glove: it stops short of the wrist, runs in streaks and leaves skin showing
+      flat(q, [[-110, -190], [80, -190], [80, -58], [42, -44], [30, -62], [18, -36], [16, 22], [10, 30], [4, 20], [2, -34], [-10, -46], [-16, -8], [-22, -4], [-26, -14], [-30, -44], [-60, -60], [-74, -52], [-110, -56]], o.paint, 0.75);
+      if (L.cur.dot) dots(q, [-110, -190, 80, 30], [x * 34, 0], [x * -10, 0], 0.55, 0, "#6d0018", L.cur.dot);
+      for (const [a, b, u, v, t] of [[-8, -64, 13, 6, 0.3], [21, -52, 8, 5, -0.2], [-24, -84, 5, 9, 0], [6, -112, 4, 8, 0.1], [27, -104, 4, 7, 0.2]] as number[][]) flat(q, ellipse(a, b, u, v, 9, t), x * a > 6 ? S : base, 1);
+      for (const f of fs) { const m = f[Math.floor(f.length * 0.3)]; flat(q, ellipse(m[0] + x * 5, m[1] - 6, 3.2, 11), rgba("#ffb0b0", 0.8), 1); }
     }
   });
-  const ln = (p: P[], s: number, k = 0.65) => brush(g, p, ink * k, { seed: s, col: INK });
+  const ln = (p: P[], s: number, k = 0.65) => { if (!o.sil) brush(g, p, ink * k, { seed: s, col: INK }); };
   if (pose === "open" || pose === "relax" || pose === "cup") {
     ln([[-17, -76], [-16, -88]], 201); ln([[4, -82], [4, -94]], 202); ln([[24, -78], [26, -90]], 203);
     if (!o.back) { ln([[-30, -60], [-6, -66], [18, -72], [36, -62]], 204, 0.5); ln([[-34, -50], [-10, -42], [4, -18], [2, 2]], 205, 0.6); ln([[-34, -52], [0, -52], [28, -40]], 206, 0.45); }
@@ -182,14 +184,15 @@ export function reach(g: G, d: Look, S: P, E: P, Wr: P, pose: HandPose, o: HandO
   const w = o.w ?? (d.lash ? 74 : 92), ink = o.ink ?? 7, col = o.bareArm || d.outfit === "tank" ? d.skin : d.top, robe = d.outfit === "robe" ? 1.7 : 1;
   const T = boil(tube([S, E, Wr], [w * 1.12, w, w * 0.92 * robe, w * 0.95 * robe, w * 0.7 * robe], 0.45), 0.4, 81), x = L.cur.side;
   const a = (Math.atan2(Wr[1] - E[1], Wr[0] - E[0]) * 180) / Math.PI + 90, r = ((a - 90) * Math.PI) / 180;
-  at(g, Wr[0] + Math.cos(r) * 14, Wr[1] + Math.sin(r) * 14, o.hs ?? (d.lash ? 0.92 : 1.05), a + (o.rot ?? 0), () => hand(g, d.skin, pose, { ...o, ink: ink * 0.9, sleeve: undefined }));
-  union(g, [T], sh(col), ink, (q) => {
-    trace(q, T.map(([p, v]) => [p - x * w * 0.3, v - 5] as P)); q.fillStyle = lit(col); q.fill();
+  const off = o.paint ? 44 : 14; at(g, Wr[0] + Math.cos(r) * off, Wr[1] + Math.sin(r) * off, o.hs ?? (d.lash ? 0.92 : 1.05), a + (o.rot ?? 0), () => hand(g, d.skin, pose, { ...o, ink: ink * 0.9, sleeve: undefined }));
+  const cap = ellipse(E[0], E[1], w * 0.5, w * 0.5, 14); // a round elbow however tightly the arm folds
+  union(g, [T, cap], sh(col), ink, (q) => {
+    for (const t of [T, cap]) { trace(q, t.map(([p, v]) => [p - x * w * 0.3, v - 5] as P)); q.fillStyle = lit(col); q.fill(); }
     const xs = T.map((p) => p[0]), ys = T.map((p) => p[1]);
     if (L.cur.dot) dots(q, [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], [E[0] + x * w * 0.3, 0], [E[0] - x * w * 0.35, 0], 0.6, 0, sh(col), L.cur.dot);
     const rim = x < 0 ? L.cur.rimA : L.cur.rimB; if (rim) brush(q, curve([S, E, Wr], false, 0.45).map(([p, v]) => [p + x * w * 0.42, v] as P), ink * 1.7, { col: rim, seed: 82, taper: [0.2, 0.4] });
   });
   const n: P = [Math.cos(r + Math.PI / 2), Math.sin(r + Math.PI / 2)], cw = w * 0.36 * robe;
-  brush(g, [[Wr[0] - n[0] * cw, Wr[1] - n[1] * cw], [Wr[0] + n[0] * cw, Wr[1] + n[1] * cw]], ink, { seed: 83, taper: [0, 0] });
+  if (col !== d.skin) brush(g, [[Wr[0] - n[0] * cw, Wr[1] - n[1] * cw], [Wr[0] + n[0] * cw, Wr[1] + n[1] * cw]], ink, { seed: 83, taper: [0, 0] });
   brush(g, [[E[0] - w * 0.3, E[1] - 8], [E[0], E[1] - 2], [E[0] + w * 0.1, E[1] - 14]], ink * 0.7, { seed: 84 });
 }
