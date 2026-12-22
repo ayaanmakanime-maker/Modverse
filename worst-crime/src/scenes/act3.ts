@@ -234,9 +234,9 @@ export const S28: Draw = (c) => {
     light({ rimA: "#fff2a0", rimB: "#22e6ff" });
     at(g, 360, 420, 1.55, -5 + rk * 0.3, () => bust(g, { ...ADAM, style: "quiff" }, { face: { turn: 0.7, open: 1.2, look: [0.5, 0.6], brow: [1.3, -0.4, 1], mouth: 0.4 + 0.2 * Math.sin(lt * 12), teeth: true, curve: -0.5, sweat: 1 }, ink: 8 }));
     at(g, 730, 520, 2.0, rk, () => baby(g, "#e8a884", "#9adcff", false, 8, 1 + 0.35 * Math.sin(lt * 20)));
-    at(g, 0, 0, 1, 0, () => { reach(g, ADAM, [640, 800], [800, 1010], [900, 760], "relax", { w: 136, hs: 1.55, ink: 8, rot: -78, flip: true, back: true }); });
+    at(g, 0, 0, 1, 0, () => { reach(g, ADAM, [626, 866], [800, 1030], [900, 760], "relax", { join: [420, 1010], w: 136, hs: 1.55, ink: 8, rot: -78, flip: true, back: true }); });
     for (let i = 0; i < 12; i++) { const u = (lt * 1.7 + hash(i * 3)) % 1, s = i % 2 ? 1 : -1, x = 730 + s * (110 + u * 210), y = 420 - Math.sin(u * 3.1) * 110 + u * 90; form(g, [[x, y - 20], [x + 10, y + 2], [x, y + 13], [x - 10, y + 2]], "#c9f6ff", { ink: 4, seed: i, round: 0.9 }); }
-    brush(g, [[886, 262], [936, 196]], 11, { seed: 1410 }); brush(g, [[950, 330], [1020, 290]], 11, { seed: 1411 }); brush(g, [[820, 210], [820, 140]], 11, { seed: 1412 });
+    [-128, -96, -64].forEach((a, i) => { const q = (a * Math.PI) / 180, r0 = 262, r1 = 350 + 26 * Math.sin(lt * 20 + i), v = (r: number, d: number): P => [736 + Math.cos(q + d) * r, 428 + Math.sin(q + d) * r]; form(g, [v(r0, -0.045), v(r1, -0.09), v(r1, 0.09), v(r0, 0.045)], C.paper, { ink: 6, round: 0.1, seed: 1410 + i }); }); // the wail
   }, { gut: 22, ink: 9 });
   const b = slam((lt - or) / 0.24);
   if (lt >= or) { c.post.slip = 12 * c.hit(or + 0.08, 0.2) + 20 * c.hit(sh1, 0.3); g.save(); g.translate(1100 * b, 0); panel(g, B, () => {

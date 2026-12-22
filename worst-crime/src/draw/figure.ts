@@ -1,4 +1,5 @@
 /** Hands, limbs and full-length figures (flat jointed drawings, posed by 2D angles). */
+import { createCanvas, type Canvas } from "@napi-rs/canvas";
 import { type G, type P, D, INK, at, brush, form, flat, curve, trace, dots, mix, ellipse, boil, rgba } from "./ink";
 import { type Look, type Face, L, lit, sh, head, HAIR } from "./people";
 import { clamp } from "../utilities/math";
@@ -177,23 +178,39 @@ export function baby(g: G, skin: string, wrapCol: string, asleep: boolean, ink =
   brush(g, [[-6, -100], [6, -84], [22, -92]], ink * 0.8, { seed: 67 });
   for (const s of [-1, 1]) { if (asleep || cry) brush(g, [[s * 34, -44], [s * 22, cry ? -52 : -36], [s * 10, -44]], ink * 0.8, { seed: 68 }); else { flat(g, ellipse(s * 21, -44, 9, 11), INK, 1); flat(g, ellipse(s * 21 - 3, -48, 3, 3), "#ffffff", 1); } flat(g, ellipse(s * 34, -26, 10, 6), rgba("#ff5b6e", 0.5), 1); }
   if (cry) form(g, ellipse(0, -14, 15, 15 * cry), "#5a0f2a", { ink: ink * 0.7, seed: 69 }); else brush(g, [[-8, -18], [0, -13], [8, -18]], ink * 0.7, { seed: 69 });
-  brush(g, [[-74, 30], [-10, 56], [70, 0]], ink * 0.8, { seed: 70 }); brush(g, [[60, -70], [20, 20], [-50, 100]], ink * 0.8, { seed: 71 });
+  brush(g, [[-74, 30], [-10, 56], [70, 0]], ink * 0.8, { seed: 70 }); brush(g, [[72, -14], [26, 36], [-50, 100]], ink * 0.8, { seed: 71 });
 }
 /** An arm for close shots: one inked silhouette from shoulder S through elbow E to wrist Wr, with the hand on the end. Bust units. */
-export function reach(g: G, d: Look, S: P, E: P, Wr: P, pose: HandPose, o: HandOpt & { rot?: number; w?: number; hs?: number; bareArm?: boolean } = {}) {
+let ARM: Canvas | null = null;
+/** join: a point inside the torso, in the caller's units. The arm's ink and shading lift off towards it, so sleeve and shoulder are one shape. */
+export function reach(g: G, d: Look, S: P, E: P, Wr: P, pose: HandPose, o: HandOpt & { rot?: number; w?: number; hs?: number; bareArm?: boolean; join?: P } = {}) {
   const w = o.w ?? (d.lash ? 74 : 92), ink = o.ink ?? 7, col = o.bareArm || d.outfit === "tank" ? d.skin : d.top, robe = d.outfit === "robe" ? 1.7 : 1;
   const T = boil(tube([S, E, Wr], [w * 1.12, w, w * 0.92 * robe, w * 0.95 * robe, w * 0.7 * robe], 0.45), 0.4, 81), x = L.cur.side;
   const a = (Math.atan2(Wr[1] - E[1], Wr[0] - E[0]) * 180) / Math.PI + 90, r = ((a - 90) * Math.PI) / 180;
   const off = o.paint ? 44 : 14; at(g, Wr[0] + Math.cos(r) * off, Wr[1] + Math.sin(r) * off, o.hs ?? (d.lash ? 0.92 : 1.05), a + (o.rot ?? 0), () => hand(g, d.skin, pose, { ...o, ink: ink * 0.9, sleeve: undefined }));
-  const cap = ellipse(E[0], E[1], w * 0.5, w * 0.5, 14); // a round elbow however tightly the arm folds
-  const capS = ellipse(S[0], S[1], w * 0.55, w * 0.55, 14);
-  union(g, [T, cap, capS], sh(col), ink, (q) => {
+  const cap = ellipse(E[0], E[1], w * 0.5, w * 0.5, 32); // a round elbow however tightly the arm folds
+  const capS = ellipse(S[0], S[1], w * 0.575, w * 0.575, 32);
+  const arm = (g: G) => union(g, [T, cap, capS], sh(col), ink, (q) => {
     // shadow edge, then a band of dots, then full light: each is the same limb slid towards the light
     const slide = (dx: number, dy: number) => { for (const t of [T, cap, capS]) { trace(q, t.map(([p, v]) => [p - x * w * dx, v - w * dy] as P)); q.fillStyle = lit(col); q.fill(); } }; slide(0.26, 0.1);
     const xs = T.map((p) => p[0]), ys = T.map((p) => p[1]);
     if (L.cur.dot) { const m = w; dots(q, [Math.min(...xs) - m, Math.min(...ys) - m, Math.max(...xs) + m, Math.max(...ys) + m], [0, 0], [1, 0], 0.5, 0.5, sh(col), L.cur.dot); slide(0.52, 0.24); }
     const rim = x < 0 ? L.cur.rimA : L.cur.rimB; if (rim) brush(q, curve([S, E, Wr], false, 0.45).map(([p, v]) => [p + x * w * 0.42, v] as P), ink * 1.7, { col: rim, seed: 82, taper: [0.2, 0.4] });
   });
+  if (!o.join) arm(g);
+  else {
+    const cw = g.canvas.width, ch = g.canvas.height, l = Math.hypot(o.join[0] - S[0], o.join[1] - S[1]) || 1;
+    if (!ARM || ARM.width !== cw || ARM.height !== ch) ARM = createCanvas(cw, ch);
+    const q = ARM.getContext("2d"), jx = S[0] + ((o.join[0] - S[0]) / l) * w * 0.72, jy = S[1] + ((o.join[1] - S[1]) / l) * w * 0.72;
+    q.setTransform(1, 0, 0, 1, 0, 0); q.clearRect(0, 0, cw, ch); q.setTransform(g.getTransform());
+    arm(q);
+    // this canvas version clips destination-out fills to positive local coordinates, so erase in device pixels
+    const m = g.getTransform(), X = m.a * jx + m.c * jy + m.e, Y = m.b * jx + m.d * jy + m.f, R = w * Math.hypot(m.a, m.b);
+    q.setTransform(1, 0, 0, 1, 0, 0);
+    const fr = q.createRadialGradient(X, Y, R * 0.8, X, Y, R * 0.92); fr.addColorStop(0, "rgba(0,0,0,1)"); fr.addColorStop(1, "rgba(0,0,0,0)");
+    q.globalCompositeOperation = "destination-out"; q.fillStyle = fr; q.fillRect(0, 0, cw, ch); q.globalCompositeOperation = "source-over";
+    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(ARM, 0, 0); g.restore();
+  }
   const n: P = [Math.cos(r + Math.PI / 2), Math.sin(r + Math.PI / 2)], cw = w * 0.36 * robe;
   if (col !== d.skin) brush(g, [[Wr[0] - n[0] * cw, Wr[1] - n[1] * cw], [Wr[0] + n[0] * cw, Wr[1] + n[1] * cw]], ink, { seed: 83, taper: [0, 0] });
   brush(g, [[E[0] - w * 0.3, E[1] - 8], [E[0], E[1] - 2], [E[0] + w * 0.1, E[1] - 14]], ink * 0.7, { seed: 84 });

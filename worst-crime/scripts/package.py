@@ -7,19 +7,21 @@ Output (deliverables/):
   CRIME_OriginalAudio_Master.mkv  video stream + the original MP3 stream, both stream-copied
   CRIME_Final.mp4                 video stream copied (or re-fitted under 95 MB), audio AAC 320 kb/s from the original MP3
   CRIME_Subtitled.mp4             the same with the narration burned in (libass, Bangers)
-  CRIME_Preview.mp4               540x960 preview (renders/preview_silent.mp4 + AAC)
+  CRIME_Preview.mp4               540x960 preview, scaled down from the final render
   CRIME_Thumbnail.png             a full-resolution frame of the film
   CRIME_Storyboard.md             39 scenes: time, words, what is on screen, a still from the final render
   CRIME_Subtitles.srt             the narration, phrase by phrase (scripts/subtitles.py)
   probe.json                     ffprobe of every video deliverable plus the audio checks
 """
 import hashlib, json, pathlib, shutil, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "deliverables"
 SILENT = ROOT / "renders/final/crime_silent.mp4"
 AUDIO = ROOT / "audio.mp3"
 THUMB_T = float(sys.argv[1]) if len(sys.argv) > 1 else 69.45  # S31: "what to do with my body", every print style behind him
+TUNE = ["-tune", "animation"]  # best SSIM of none, film and animation on four hard excerpts at this bitrate
 MAX_MB = 95  # every committed file stays under GitHub's 100 MB limit
 CFG = json.load(open(ROOT / "config/film.json"))
 DUR = CFG["scenes"][-1]["end"]
@@ -50,29 +52,38 @@ def main():
     OUT.mkdir(exist_ok=True)
     src_sha = sha256(AUDIO)
     assert src_sha == (ROOT / "analysis/audio.sha256").read_text().split()[0], "audio.mp3 has changed"
-    mb = SILENT.stat().st_size / 1e6
-    video = SILENT
     kbps = int((MAX_MB - 4) * 8000 / DUR)
-    if mb > MAX_MB - 3:
-        # too big to commit: re-encode once at a bitrate that fits, two-pass, same picture
-        video = ROOT / "renders/final/crime_silent_fit.mp4"
-        common = ["-c:v", "libx264", "-preset", "slow", "-b:v", f"{kbps}k", "-pix_fmt", "yuv420p", "-profile:v", "high", "-tune", "animation"]
-        log = str(ROOT / "renders/final/x264")
-        run("ffmpeg", "-v", "error", "-y", "-i", str(SILENT), *common, "-pass", "1", "-passlogfile", log, "-an", "-f", "mp4", "/dev/null")
-        run("ffmpeg", "-v", "error", "-y", "-i", str(SILENT), *common, "-pass", "2", "-passlogfile", log, "-movflags", "+faststart", str(video))
-    master, final, subbed = OUT / "CRIME_OriginalAudio_Master.mkv", OUT / "CRIME_Final.mp4", OUT / "CRIME_Subtitled.mp4"
-    run("ffmpeg", "-v", "error", "-y", "-i", str(video), "-i", str(AUDIO), "-map", "0:v", "-map", "1:a", "-c", "copy", str(master))
-    run("ffmpeg", "-v", "error", "-y", "-i", str(video), "-i", str(AUDIO), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "320k", "-ar", "48000", "-movflags", "+faststart", str(final))
-    # subtitles: ASS rendered by libass with the Bangers TTF; the picture is re-encoded once for the burn-in
+    fits = SILENT.stat().st_size / 1e6 <= MAX_MB - 3
+    # subtitles: ASS rendered by libass with the Bangers TTF
     subprocess.run([sys.executable, str(ROOT / "scripts/subtitles.py")], check=True)
     shutil.copy(ROOT / "renders/CRIME_Subtitles.srt", OUT / "CRIME_Subtitles.srt")
     ass = (ROOT / "renders/crime_subs.ass").relative_to(ROOT)
-    run("ffmpeg", "-v", "error", "-y", "-i", str(video), "-i", str(AUDIO), "-map", "0:v", "-map", "1:a",
-        "-vf", f"ass={ass}:fontsdir=assets/fonts/ttf", "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-maxrate", f"{kbps}k", "-bufsize", f"{kbps * 2}k",
-        "-tune", "animation", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "320k", "-ar", "48000", "-movflags", "+faststart", str(subbed))
-    prev_silent = ROOT / "renders/preview_silent.mp4"
-    run("ffmpeg", "-v", "error", "-y", "-i", str(prev_silent), "-i", str(AUDIO), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(OUT / "CRIME_Preview.mp4"))
-    run("ffmpeg", "-v", "error", "-y", "-ss", f"{THUMB_T}", "-i", str(final), "-frames:v", "1", str(OUT / "CRIME_Thumbnail.png"))
+    burn = f"ass={ass}:fontsdir=assets/fonts/ttf"
+
+    def fit(name, vf):
+        """One encode from the full-quality render at a bitrate that stays under MAX_MB, two-pass."""
+        dst, log = ROOT / f"renders/final/{name}.mp4", str(ROOT / f"renders/final/{name}_x264")
+        common = ["-vf", vf, "-c:v", "libx264", "-preset", "slow", *TUNE, "-b:v", f"{kbps}k", "-pix_fmt", "yuv420p", "-profile:v", "high", "-passlogfile", log, "-an"]
+        run("ffmpeg", "-v", "error", "-y", "-i", str(SILENT), *common, "-pass", "1", "-f", "mp4", "/dev/null")
+        run("ffmpeg", "-v", "error", "-y", "-i", str(SILENT), *common, "-pass", "2", "-movflags", "+faststart", str(dst))
+        return dst
+
+    def small():
+        dst = ROOT / "renders/final/preview.mp4"
+        run("ffmpeg", "-v", "error", "-y", "-i", str(SILENT), "-vf", "scale=540:960:flags=area", "-c:v", "libx264", "-preset", "medium", "-crf", "22",
+            "-maxrate", "2400k", "-bufsize", "4800k", "-pix_fmt", "yuv420p", "-an", str(dst))
+        return dst
+
+    # three independent encodes, all from the same silent render
+    with ThreadPoolExecutor(3) as ex:
+        a, b, c = (ex.submit(lambda: SILENT) if fits else ex.submit(fit, "crime_silent_fit", "null")), ex.submit(fit, "crime_subbed", burn), ex.submit(small)
+        video, sub_v, prev_v = a.result(), b.result(), c.result()
+    master, final, subbed = OUT / "CRIME_OriginalAudio_Master.mkv", OUT / "CRIME_Final.mp4", OUT / "CRIME_Subtitled.mp4"
+    run("ffmpeg", "-v", "error", "-y", "-i", str(video), "-i", str(AUDIO), "-map", "0:v", "-map", "1:a", "-c", "copy", str(master))
+    run("ffmpeg", "-v", "error", "-y", "-i", str(video), "-i", str(AUDIO), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "320k", "-ar", "48000", "-movflags", "+faststart", str(final))
+    for v, dst, br in ((sub_v, subbed, "320k"), (prev_v, OUT / "CRIME_Preview.mp4", "192k")):
+        run("ffmpeg", "-v", "error", "-y", "-i", str(v), "-i", str(AUDIO), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", br, "-ar", "48000", "-movflags", "+faststart", str(dst))
+    run("ffmpeg", "-v", "error", "-y", "-ss", f"{THUMB_T}", "-i", str(SILENT), "-frames:v", "1", str(OUT / "CRIME_Thumbnail.png"))
 
     # storyboard with a still per scene, taken from the final render at each scene's middle
     notes = json.load(open(ROOT / "scripts/storyboard_notes.json"))
@@ -84,10 +95,11 @@ def main():
     lines = ["# The Worst Crime in All of Mankind: storyboard", "",
              f"39 scenes, cut to the untouched audio ({DUR:.3f} s of picture over 89.771 s of audio). Times are seconds from the start of the audio; the words are what is spoken over each scene.",
              "Each still is a frame of the final render at the middle of its scene (`storyboard/scene_thumbnails/`).", ""]
+    still = lambda s: run("ffmpeg", "-v", "error", "-y", "-ss", f"{(s['start'] + s['end']) / 2:.3f}", "-i", str(final), "-frames:v", "1", "-vf", "scale=270:480", str(thumbs / f"{s['id']}.png"))
+    with ThreadPoolExecutor(4) as ex:
+        list(ex.map(still, CFG["scenes"]))
     for s in CFG["scenes"]:
-        mid = (s["start"] + s["end"]) / 2
         name = f"{s['id']}.png"
-        run("ffmpeg", "-v", "error", "-y", "-ss", f"{mid:.3f}", "-i", str(final), "-frames:v", "1", "-vf", "scale=270:480", str(thumbs / name))
         spoken = (s.get("line") or "(music only)")
         lines += [f"## {s['id']} · {NAMES[s['id']]}  ({s['start']:.2f}–{s['end']:.2f} s)", "",
                   f"<img src=\"../storyboard/scene_thumbnails/{name}\" width=\"180\" align=\"right\">", "",

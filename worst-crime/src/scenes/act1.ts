@@ -58,7 +58,7 @@ export const S01: Draw = (c) => {
 /* S02  They caught this man, we all know who he is. */
 const adamCaught = (c: Parameters<Draw>[0], f: Face, up: number) => (g: G) => {
   const sh = Math.sin(c.lt * 31) * 1.5;
-  for (const s of [-1, 1]) reach(g, ADAM, [s * 186, 262], [s * 286, 420], [s * 232 + sh, 66 - up * 24], "open", { flip: s > 0, spread: 0.9, rot: s * 12 });
+  for (const s of [-1, 1]) reach(g, ADAM, [s * 186, 262], [s * 286, 420], [s * 232 + sh, 66 - up * 24], "open", { join: [0, 270], flip: s > 0, spread: 0.9, rot: s * 12 });
   void f;
 };
 export const S02: Draw = (c) => {
@@ -218,7 +218,7 @@ export const S07: Draw = (c) => {
     clipTo(g, edge(0), 1, () => {
       plate(c, "wc2", -100, -100, W + 200, H + 200, (q) => { base(q); wash(q, [[-60, 200], [500, -60], [1160, 240], [1100, 1500], [540, 1980], [-60, 1500]], "#ff9a5a", 13, 30, 0.35, 0.05); wash(q, ellipse(540, 760, 480, 520, 12), "#ffd45a", 17, 24, 0.25, 0.05); wash(q, [[-60, 1500], [1140, 1400], [1140, 2000], [-60, 2000]], "#e8407e", 19, 24, 0.3, 0.05); });
       const rock = Math.sin(lt * 2.4) * 2.5;
-      at(g, 540, 700, 1.72, rock * 0.5, () => bust(g, GIRL, { face: { turn: 0.55, nod: 1, open: 0.42, look: [0.1, 1], curve: 0.7, blush: true }, tilt: 9, ink: 4.5, arms: (q) => { reach(q, GIRL, [150, 250], [250, 470], [86, 470], "cup", { back: true, ink: 4.5, rot: 14, flip: true }); at(q, 20, 372, 1.12, -58 + rock, () => baby(q, "#e0a07a", "#fff6e0", true, 4.5)); reach(q, GIRL, [-150, 250], [-212, 500], [-36, 452], "relax", { back: true, ink: 4.5, rot: 6 }); } }));
+      at(g, 540, 700, 1.72, rock * 0.5, () => bust(g, GIRL, { face: { turn: 0.55, nod: 1, open: 0.42, look: [0.1, 1], curve: 0.7, blush: true }, tilt: 9, ink: 4.5, arms: (q) => { reach(q, GIRL, [150, 250], [250, 470], [86, 470], "cup", { join: [0, 270], back: true, ink: 4.5, rot: 14, flip: true }); at(q, 20, 372, 1.12, -58 + rock, () => baby(q, "#e0a07a", "#fff6e0", true, 4.5)); reach(q, GIRL, [-150, 250], [-212, 500], [-36, 452], "relax", { join: [0, 270], back: true, ink: 4.5, rot: 6 }); } }));
     });
   }
   D.ink = ink0;
