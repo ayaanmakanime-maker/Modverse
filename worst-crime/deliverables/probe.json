@@ -1,0 +1,102 @@
+{
+ "source_audio_sha256": "1dd9c717d36681aa3729bb5bbbfe2ee86a445d65d02d9b9b9b378d79cec7e8a7",
+ "CRIME_OriginalAudio_Master.mkv": {
+  "size_mb": 92.3,
+  "container_duration": 89.815,
+  "video": {
+   "codec_name": "h264",
+   "profile": "High",
+   "width": 1080,
+   "height": 1920,
+   "r_frame_rate": "24/1",
+   "pix_fmt": "yuv420p",
+   "duration": null,
+   "nb_frames": null,
+   "start_time": "0.023000"
+  },
+  "audio": {
+   "codec_name": "mp3",
+   "sample_rate": "48000",
+   "channels": 2,
+   "bit_rate": "181333",
+   "duration": null,
+   "start_time": "0.000000"
+  }
+ },
+ "CRIME_Final.mp4": {
+  "size_mb": 94.31,
+  "container_duration": 89.791667,
+  "video": {
+   "codec_name": "h264",
+   "profile": "High",
+   "width": 1080,
+   "height": 1920,
+   "r_frame_rate": "24/1",
+   "pix_fmt": "yuv420p",
+   "duration": "89.791667",
+   "nb_frames": "2155",
+   "start_time": "0.000000"
+  },
+  "audio": {
+   "codec_name": "aac",
+   "sample_rate": "48000",
+   "channels": 2,
+   "bit_rate": "308031",
+   "duration": "89.770000",
+   "start_time": "0.000000"
+  }
+ },
+ "CRIME_Subtitled.mp4": {
+  "size_mb": 94.37,
+  "container_duration": 89.791667,
+  "video": {
+   "codec_name": "h264",
+   "profile": "High",
+   "width": 1080,
+   "height": 1920,
+   "r_frame_rate": "24/1",
+   "pix_fmt": "yuv420p",
+   "duration": "89.791667",
+   "nb_frames": "2155",
+   "start_time": "0.000000"
+  },
+  "audio": {
+   "codec_name": "aac",
+   "sample_rate": "48000",
+   "channels": 2,
+   "bit_rate": "308031",
+   "duration": "89.770000",
+   "start_time": "0.000000"
+  }
+ },
+ "CRIME_Preview.mp4": {
+  "size_mb": 27.74,
+  "container_duration": 89.791667,
+  "video": {
+   "codec_name": "h264",
+   "profile": "High",
+   "width": 540,
+   "height": 960,
+   "r_frame_rate": "24/1",
+   "pix_fmt": "yuv420p",
+   "duration": "89.791667",
+   "nb_frames": "2155",
+   "start_time": "0.000000"
+  },
+  "audio": {
+   "codec_name": "aac",
+   "sample_rate": "48000",
+   "channels": 2,
+   "bit_rate": "201595",
+   "duration": "89.770000",
+   "start_time": "0.000000"
+  }
+ },
+ "master_audio_packets_identical_to_source": true,
+ "master_audio_decoded_identical_after_encoder_delay": true,
+ "mp3_encoder_delay_samples": 1105,
+ "master_video_offset_s": 0.023,
+ "master_sync_error_ms": -0.02,
+ "source_audio_unchanged_after_packaging": true,
+ "video_source": "crime_silent_fit.mp4"
+}
