@@ -1,0 +1,23 @@
+{
+  "name": "worst-crime",
+  "private": true,
+  "type": "module",
+  "description": "The Worst Crime in All of Mankind - a 2D comic-print animated short: brush ink, halftone, misregistered colour, mixed frame rates. Drawn frame by frame on a Skia canvas and muxed with the untouched original audio.",
+  "scripts": {
+    "sheets": "tsx src/render/sheets.ts",
+    "render": "tsx src/render/render.ts",
+    "preview": "tsx src/render/render.ts video --out renders/preview_silent.mp4 --scale 0.5 --crf 20",
+    "final": "tsx src/render/render.ts video --out renders/final/crime_silent.mp4 --scale 1 --crf 15",
+    "package": "python3 scripts/package.py"
+  },
+  "dependencies": {
+    "@fontsource/bangers": "^5.1.0",
+    "@fontsource/anton": "^5.1.0",
+    "@fontsource/permanent-marker": "^5.1.0",
+    "@fontsource/special-elite": "^5.1.0",
+    "@napi-rs/canvas": "0.1.65",
+    "tsx": "4.19.2",
+    "typescript": "5.6.3"
+  },
+  "devDependencies": { "@types/node": "^22.20.8" }
+}

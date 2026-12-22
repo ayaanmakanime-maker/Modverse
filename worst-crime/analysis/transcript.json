@@ -1,0 +1,212 @@
+{
+ "title": "The worst crime in all of mankind",
+ "lines": [
+  {
+   "text": "The worst crime in all of mankind.",
+   "start": 0.0,
+   "end": 3.0
+  },
+  {
+   "text": "They caught this man, we all know who he is.",
+   "start": 3.0,
+   "end": 5.3
+  },
+  {
+   "text": "It was the strangest thing we'd all seen in years.",
+   "start": 5.3,
+   "end": 7.42
+  },
+  {
+   "text": "They arrested him on his way to the gym,",
+   "start": 7.42,
+   "end": 9.68
+  },
+  {
+   "text": "and there's a lot of confusion about what he did.",
+   "start": 9.68,
+   "end": 11.78
+  },
+  {
+   "text": "See, he slept with that girl, and she had his kid,",
+   "start": 11.78,
+   "end": 14.44
+  },
+  {
+   "text": "and the kid didn't know who his father is,",
+   "start": 14.44,
+   "end": 16.44
+  },
+  {
+   "text": "and the good book states that's a hell of a sin.",
+   "start": 16.44,
+   "end": 18.72
+  },
+  {
+   "text": "A man must provide, that's 5-8-10.",
+   "start": 18.3,
+   "end": 21.26
+  },
+  {
+   "text": "It was the prettiest court, an all-female jury,",
+   "start": 21.26,
+   "end": 23.56
+  },
+  {
+   "text": "and a lot of us said, that's a stitch-up, surely,",
+   "start": 23.56,
+   "end": 25.52
+  },
+  {
+   "text": "but the female judge and all the law girlies,",
+   "start": 25.52,
+   "end": 28.04
+  },
+  {
+   "text": "the verdict arrived in just one minute thirty.",
+   "start": 28.04,
+   "end": 30.42
+  },
+  {
+   "text": "And all my brothers, we cried at the sentence.",
+   "start": 30.42,
+   "end": 32.56
+  },
+  {
+   "text": "They rushed through the bill with such evil intention,",
+   "start": 32.56,
+   "end": 34.74
+  },
+  {
+   "text": "said, from this day forth, all men who are dads",
+   "start": 34.74,
+   "end": 36.92
+  },
+  {
+   "text": "who do not give up all that they have,",
+   "start": 36.8,
+   "end": 39.4
+  },
+  {
+   "text": "in blood, sweat, and tears, and physical pain,",
+   "start": 39.4,
+   "end": 42.0
+  },
+  {
+   "text": "to raise a child in God's good name,",
+   "start": 42.0,
+   "end": 43.68
+  },
+  {
+   "text": "must live out their lives in permanent shame,",
+   "start": 43.68,
+   "end": 46.44
+  },
+  {
+   "text": "must risk their health and be labelled insane,",
+   "start": 46.44,
+   "end": 48.54
+  },
+  {
+   "text": "for feeling the burden of an unwanted life",
+   "start": 48.54,
+   "end": 50.42
+  },
+  {
+   "text": "is a dangerous promise to make.",
+   "start": 50.42,
+   "end": 51.94
+  },
+  {
+   "text": "And his wife shall not be responsible or held in contempt.",
+   "start": 51.94,
+   "end": 54.86
+  },
+  {
+   "text": "And at this part, a chill to my spine was sent",
+   "start": 54.6,
+   "end": 57.26
+  },
+  {
+   "text": "when they chose castration as punishment.",
+   "start": 57.26,
+   "end": 60.02
+  },
+  {
+   "text": "If he can't raise a child or can't close his legs,",
+   "start": 60.02,
+   "end": 62.38
+  },
+  {
+   "text": "then his right to create is forfeit, she said.",
+   "start": 62.38,
+   "end": 65.5
+  },
+  {
+   "text": "And with tears in his eyes, he said,",
+   "start": 65.5,
+   "end": 66.96
+  },
+  {
+   "text": "I'm sorry, but don't tell me what to do with my body.",
+   "start": 66.96,
+   "end": 69.94
+  },
+  {
+   "text": "Then the lights came on, and the walls collapsed,",
+   "start": 69.94,
+   "end": 72.22
+  },
+  {
+   "text": "and the audience cheered, and everyone clapped,",
+   "start": 72.2,
+   "end": 74.94
+  },
+  {
+   "text": "and the all-woman jury sat back and relaxed,",
+   "start": 74.94,
+   "end": 77.52
+  },
+  {
+   "text": "and some pregnant woman sat right at the back.",
+   "start": 77.52,
+   "end": 80.1
+  },
+  {
+   "text": "She turned to the camera with blood in her hands,",
+   "start": 80.1,
+   "end": 83.02
+  },
+  {
+   "text": "said, your body is yours?",
+   "start": 83.02,
+   "end": 85.22
+  },
+  {
+   "text": "Oh, you do understand.",
+   "start": 85.22,
+   "end": 86.3
+  }
+ ],
+ "resolved": [
+  {
+   "heard": "averted to arrive in just one minute thirty / the verdict derives",
+   "used": "the verdict arrived in just one minute thirty"
+  },
+  {
+   "heard": "I chilled to my spammers, sent / I'll chill to my spymor",
+   "used": "a chill to my spine was sent"
+  },
+  {
+   "heard": "the ill woman jury",
+   "used": "the all-woman jury"
+  },
+  {
+   "heard": "some impregnant woman / some un-pregnant woman",
+   "used": "some pregnant woman"
+  },
+  {
+   "heard": "if you can't raise a child",
+   "used": "if he can't raise a child (scored slightly higher by both models)"
+  }
+ ]
+}

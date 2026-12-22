@@ -1,0 +1,314 @@
+[
+ {
+  "id": "S01",
+  "start": 0.0,
+  "end": 2.917,
+  "poem": "The worst crime in all of mankind.",
+  "picture": "Colour plates slam into register: a neon city canyon at night, searchlights, a billboard carrying the poem's title. The camera drops down the face of the towers.",
+  "style": "Neon city"
+ },
+ {
+  "id": "S02",
+  "start": 2.917,
+  "end": 5.25,
+  "poem": "They caught this man, we all know who he is.",
+  "picture": "A searchlight pins Adam to a brick wall, hands up. Three panels slam in: eyes, profile, mugshot.",
+  "style": "Neon city / panels"
+ },
+ {
+  "id": "S03",
+  "start": 5.25,
+  "end": 7.375,
+  "poem": "It was the strangest thing we'd all seen in years.",
+  "picture": "Six windows light up one after another; neighbours lean out, gape, lift their phones.",
+  "style": "Comic window grid"
+ },
+ {
+  "id": "S04",
+  "start": 7.375,
+  "end": 8.625,
+  "poem": "They arrested him on his way to the gym,",
+  "picture": "Adam walks to the gym with his kit bag; police lights sweep up behind him.",
+  "style": "Neon city"
+ },
+ {
+  "id": "S05",
+  "start": 8.625,
+  "end": 9.625,
+  "poem": "(on his way to the gym)",
+  "picture": "Close on his wrists: the cuffs snap shut; the kit bag drops, a dumb-bell rolls out.",
+  "style": "Impact frame"
+ },
+ {
+  "id": "S06",
+  "start": 9.625,
+  "end": 11.708,
+  "poem": "and there's a lot of confusion about what he did.",
+  "picture": "Adam's face slips between clashing print versions of himself while whispering mouths crowd in.",
+  "style": "Glitch / plate slip"
+ },
+ {
+  "id": "S07",
+  "start": 11.708,
+  "end": 14.375,
+  "poem": "See, he slept with that girl, and she had his kid,",
+  "picture": "Watercolour memory: two heads together at a window. The wash runs down the paper and becomes her, holding a baby.",
+  "style": "Watercolour"
+ },
+ {
+  "id": "S08",
+  "start": 14.375,
+  "end": 16.375,
+  "poem": "and the kid didn't know who his father is,",
+  "picture": "A small boy lowers his crayon drawing: Mum, me, and a father with no face.",
+  "style": "Crayon and wash"
+ },
+ {
+  "id": "S09",
+  "start": 16.375,
+  "end": 18.583,
+  "poem": "and the good book states that's a hell of a sin.",
+  "picture": "A stained-glass angel wakes in its leading and points straight down; the panes at its feet catch fire.",
+  "style": "Stained glass"
+ },
+ {
+  "id": "S10",
+  "start": 18.583,
+  "end": 21.208,
+  "poem": "A man must provide, that's 5:8-10.",
+  "picture": "Old engraving: Adam climbs a stair of stone tablets with a house, a pram and a tower of groceries on his back.",
+  "style": "Engraving"
+ },
+ {
+  "id": "S11",
+  "start": 21.208,
+  "end": 23.667,
+  "poem": "It was the prettiest court, an all-female jury,",
+  "picture": "The courtroom: gilt, flowers, chandeliers. Twelve women in the jury box turn their heads together.",
+  "style": "Baroque court"
+ },
+ {
+  "id": "S12",
+  "start": 23.667,
+  "end": 25.458,
+  "poem": "and a lot of us said, that's a stitch-up, surely,",
+  "picture": "Adam's friends mutter in the gallery. A needle comes through the paper and sews the panel shut.",
+  "style": "Panel and thread"
+ },
+ {
+  "id": "S13",
+  "start": 25.458,
+  "end": 26.583,
+  "poem": "but the female judge",
+  "picture": "The judge rises from the bottom of the frame, colossal, gavel in hand.",
+  "style": "Baroque court"
+ },
+ {
+  "id": "S14",
+  "start": 26.583,
+  "end": 28.0,
+  "poem": "and all the law girlies,",
+  "picture": "Three lawyers stride at us as torn-paper cut-outs on photocopied stripes.",
+  "style": "Punk collage"
+ },
+ {
+  "id": "S15",
+  "start": 28.0,
+  "end": 30.417,
+  "poem": "the verdict arrived in just one minute thirty.",
+  "picture": "A stopwatch tears round to 1:30. The gavel comes down.",
+  "style": "Impact frame"
+ },
+ {
+  "id": "S16",
+  "start": 30.417,
+  "end": 32.5,
+  "poem": "And all my brothers, we cried at the sentence.",
+  "picture": "Locker room: four enormous men weep and hold each other.",
+  "style": "Neon city"
+ },
+ {
+  "id": "S17",
+  "start": 32.5,
+  "end": 34.667,
+  "poem": "They rushed through the bill with such evil intention,",
+  "picture": "The bill flies down a tunnel of hands that stamp and sign it; the judge smiles in the dark.",
+  "style": "Speed lines"
+ },
+ {
+  "id": "S18",
+  "start": 34.667,
+  "end": 37.0,
+  "poem": "said, from this day forth, all men who are dads",
+  "picture": "The judge, a hologram as tall as the city, addresses streets full of men holding babies.",
+  "style": "Hologram"
+ },
+ {
+  "id": "S19",
+  "start": 37.0,
+  "end": 39.375,
+  "poem": "who do not give up all that they have,",
+  "picture": "Hands reach in from every edge and strip him: watch, keys, wallet, hoodie, colour.",
+  "style": "Colour drain"
+ },
+ {
+  "id": "S20",
+  "start": 39.375,
+  "end": 42.0,
+  "poem": "in blood, sweat, and tears, and physical pain,",
+  "picture": "Four panels slam down the page: a taped fist, a wet brow, an eye, clenched teeth.",
+  "style": "Panels"
+ },
+ {
+  "id": "S21",
+  "start": 42.0,
+  "end": 43.625,
+  "poem": "to raise a child in God's good name,",
+  "picture": "He lifts the baby into gilded light.",
+  "style": "Icon / gold leaf"
+ },
+ {
+  "id": "S22",
+  "start": 43.625,
+  "end": 46.375,
+  "poem": "must live out their lives in permanent shame,",
+  "picture": "One walk across three panels: young, middle-aged, old. The shadows of pointing hands follow him.",
+  "style": "Panels, colour drained"
+ },
+ {
+  "id": "S23",
+  "start": 46.375,
+  "end": 48.5,
+  "poem": "must risk their health and be labelled insane,",
+  "picture": "An X-ray: ribs, a stumbling heart. A stamp hits his file.",
+  "style": "Anaglyph X-ray"
+ },
+ {
+  "id": "S24",
+  "start": 48.5,
+  "end": 51.958,
+  "poem": "for feeling the burden of an unwanted life is a dangerous promise to make.",
+  "picture": "He crosses a tightrope under a dark planet with a sleeping child drawn in its stars. The rope frays.",
+  "style": "Kirby cosmos"
+ },
+ {
+  "id": "S25",
+  "start": 51.958,
+  "end": 54.708,
+  "poem": "And his wife shall not be responsible or held in contempt.",
+  "picture": "His wife on a pool float, sunglasses, a drink. The summons lands on the water; she flicks it away.",
+  "style": "Flat pastel pop"
+ },
+ {
+  "id": "S26",
+  "start": 54.708,
+  "end": 57.208,
+  "poem": "And at this part, a chill to my spine was sent",
+  "picture": "Ice climbs his spine, one vertebra at a time.",
+  "style": "Anaglyph X-ray"
+ },
+ {
+  "id": "S27",
+  "start": 57.208,
+  "end": 59.958,
+  "poem": "when they chose castration as punishment.",
+  "picture": "Every hand on the jury goes up. A giant pair of shears closes on a stem of two cherries.",
+  "style": "Impact frame"
+ },
+ {
+  "id": "S28",
+  "start": 59.958,
+  "end": 62.292,
+  "poem": "If he can't raise a child or can't close his legs,",
+  "picture": "Split page: a father losing an argument with a crying baby; a pair of knees in the dock, wide apart, told to close.",
+  "style": "Split panel"
+ },
+ {
+  "id": "S29",
+  "start": 62.292,
+  "end": 65.458,
+  "poem": "then his right to create is forfeit, she said.",
+  "picture": "The judge reads it out. FORFEIT is stamped across a golden tree and its leaves go out.",
+  "style": "Baroque court"
+ },
+ {
+  "id": "S30",
+  "start": 65.458,
+  "end": 66.875,
+  "poem": "And with tears in his eyes, he said,",
+  "picture": "One eye fills. The court is reflected in it.",
+  "style": "Extreme close-up"
+ },
+ {
+  "id": "S31",
+  "start": 66.875,
+  "end": 69.875,
+  "poem": "I'm sorry, but don't tell me what to do with my body.",
+  "picture": "Adam to camera. The court falls away until there is only him, and every colour comes back at once.",
+  "style": "All styles"
+ },
+ {
+  "id": "S32",
+  "start": 69.875,
+  "end": 71.25,
+  "poem": "Then the lights came on,",
+  "picture": "House lights. The halftone, the ink rims and the neon switch off; he is an actor on a stage, blinking.",
+  "style": "Print effects off"
+ },
+ {
+  "id": "S33",
+  "start": 71.25,
+  "end": 72.375,
+  "poem": "and the walls collapsed,",
+  "picture": "The painted court tips over backwards, flat by flat, onto the boards.",
+  "style": "Stage, flat light"
+ },
+ {
+  "id": "S34",
+  "start": 72.375,
+  "end": 75.083,
+  "poem": "and the audience cheered, and everyone clapped,",
+  "picture": "The audience, on its feet.",
+  "style": "Stage, flat light"
+ },
+ {
+  "id": "S35",
+  "start": 75.083,
+  "end": 77.5,
+  "poem": "and the all-woman jury sat back and relaxed,",
+  "picture": "The jury, out of character: shoes off, wig off, a flask of tea, a phone.",
+  "style": "Stage, flat light"
+ },
+ {
+  "id": "S36",
+  "start": 77.5,
+  "end": 80.083,
+  "poem": "and some pregnant woman sat right at the back.",
+  "picture": "Past the clapping hands, a dark auditorium. One woman in saffron, in the last row, not clapping.",
+  "style": "Halftone returns"
+ },
+ {
+  "id": "S37",
+  "start": 80.083,
+  "end": 83.0,
+  "poem": "She turned to the camera with blood in her hands,",
+  "picture": "She turns to us. Her hands come up out of the dark, printed solid red.",
+  "style": "One ink: red"
+ },
+ {
+  "id": "S38",
+  "start": 83.0,
+  "end": 85.125,
+  "poem": "said, your body is yours?",
+  "picture": "Close. She asks us.",
+  "style": "One ink: red"
+ },
+ {
+  "id": "S39",
+  "start": 85.125,
+  "end": 89.792,
+  "poem": "Oh, you do understand.",
+  "picture": "She puts her hand flat against the page. The red stays.",
+  "style": "One ink: red"
+ }
+]
