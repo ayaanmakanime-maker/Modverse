@@ -126,7 +126,7 @@ YCbCr Matrix: TV.709
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Line,Bangers,78,&H00FFFFFF,&H00FFFFFF,&H001F0C12,&H96000000,0,0,0,0,100,100,2,0,1,7,3,2,80,80,290,1
+Style: Line,Bangers,112,&H00FFFFFF,&H00FFFFFF,&H001F0C12,&H96000000,0,0,0,0,100,100,2,0,1,9,4,2,60,60,280,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
