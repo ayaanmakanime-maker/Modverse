@@ -57,11 +57,11 @@ const thunk: Shot["draw"] = (c) => {
     const y = 880 + sl * 330; if (f < 2) impact(g, 540, 900, "#FFECC6", "#F52879", 4 + f);
     g.save(); g.translate(540, y); g.scale(1 + 0.1 * sq, 1 - 0.1 * sq); at(g, 0, 0, 2.9, -7 + 3 * sl, () => {
       paint(g, [[-50, 120], [-190, 200], [-260, 460], [260, 460], [190, 200], [50, 120]], BANDH, { ink: 5, seed: 520, hc: "#d667c9" });
-      headR(g, { t: 0.05, p: -0.1, burnt: "R", blood: 0.7, mash: 1, bend: 0.8 * clamp(f / 3), m: { ...VIS.S, o: 0.32, w: 1.25, s: -0.7 }, cheek: 1, ll: f < 5 ? 0.05 : 1.2, lr: f < 5 ? 0.05 : 0.7, bl: [1, -0.8], br: [0.4, -0.9], ix: f > 8 ? -0.5 : 0, iy: 0.3, hair: 10 * sq }, 5);
+      headR(g, { t: 0.05, p: -0.1, burnt: "L", blood: 0.7, mash: 1, bend: 0.8 * clamp(f / 3), m: { ...VIS.S, o: 0.32, w: 1.25, s: -0.7 }, cheek: 1, ll: f < 5 ? 0.05 : 1.2, lr: f < 5 ? 0.05 : 0.7, bl: [1, -0.8], br: [0.4, -0.9], ix: f > 8 ? -0.5 : 0, iy: 0.3, hair: 10 * sq }, 5);
       // cheek and nose pressed to flat pale discs against the glass
       for (const [px, py, rx, ry] of [[2, 40, 46, 36], [-70, 50, 30, 38], [74, 48, 28, 36]]) { flat(g, ellipse(px, py, rx, ry, 18), rgba("#ffd9b0", 0.42), 1); brush(g, ellipse(px, py, rx, ry, 18), 2.6, { closed: true, seed: px + 90, col: "#8f4a2a" }); }
     }); g.restore();
-    for (const s of [-1, 1]) at(g, 540 + s * 385, 900 + sl * 250, 2.5, s * -14, () => { if (s > 0) bandaged(g, { ink: 4.4, flip: true }); else hand(g, "#e0a56c", HP.open, { ink: 4.4 }); });
+    for (const s of [-1, 1]) at(g, 540 + s * 385, 900 + sl * 250, 2.5, s * -14, () => { if (s < 0) bandaged(g, { ink: 4.4 }); else hand(g, "#e0a56c", HP.open, { ink: 4.4, flip: true }); });
     if (sl > 0) flat(g, [[498, 920], [560, 920], [574, 960 + 330 * sl], [540, 990 + 340 * sl], [506, 950 + 320 * sl]], rgba("#E3261B", 0.75), 0.6);
   });
   c.screen((g) => { // the glass itself: cracks, breath, and the phone's own buttons seen backwards
