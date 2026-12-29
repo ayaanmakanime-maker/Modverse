@@ -1,0 +1,5 @@
+node_modules/
+.venv/
+renders/
+*.log
+__pycache__/
