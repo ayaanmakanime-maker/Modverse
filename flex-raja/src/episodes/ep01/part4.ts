@@ -55,7 +55,11 @@ const dive: Shot["draw"] = (c) => {
   room(c, { z: 1.05, blur: 5, dim: 0.18, p: 0.6 }); halo(c, 640, 900, 760, "#ffc56a", 0.3);
   c.layer(0.85, (g) => { const st = f / 15, k = Math.sin(st * Math.PI); const p = act(c, [[0, { x: -10, y: 1600, s: 0.98, bare: true, samosa: true, hL: [-110, -400], handL: HP.grip, absL: 6, eL: [1, 0.7], hR: [196, 60], lean: [10, 0], dir: 0.6, fL: [-70, 0], fR: [70, 0], face: { t: 0.4, ...SWEET, ix: 0.6 } }], [6, { x: 150 }, 48]], { seed: 6 }); p.fL = [-60 + 34 * k, -Math.max(0, Math.cos(st * Math.PI)) * 34]; p.fR = [70 + 34 * k, -Math.max(0, -Math.cos(st * Math.PI)) * 34]; p.hip = [0, 6 + 8 * Math.abs(k)]; p.flipL = true; p.inL = knifeIn; actor(g, (q) => stand(q, pintyaC, p), { drop: [14, 10] }); });
   c.layer(1, (g) => { // somebody's arm holding up somebody's phone with his picture on it
-    const jig = Math.sin(c.d * 0.3) * 3; paint(g, tube([[1170, 1900], [1050, 1500], [890, 1230]], [250, 200, 130], 0.7), "#fff0cf", { ink: 9, seed: 515, sz: 180, sc: "#a99ccf" }); actor(g, (q) => at(q, PX, PY + jig, 1, 6, () => T.phone(q, 420, 690, 9, (z) => selfie(z, 390, 640))), { drop: [20, 14] }); at(g, 868, 1330 + jig, 2.2, -8, () => hand(g, "#a3623a", { f: [[-32, 0.75], [-14, 0.8], [6, 0.82], [24, 0.86]], th: [-48, 0.1], back: false }, { ink: 4.4 }));
+    const jig = Math.sin(c.d * 0.3) * 3; paint(g, tube([[1170, 1900], [1010, 1540], [872, 1290]], [250, 210, 138], 0.7), "#fff0cf", { ink: 9, seed: 515, sz: 180, sc: "#a99ccf" }); const SK = "#a3623a"; actor(g, (q) => at(q, PX, PY + jig, 1, 6, () => {
+      paint(q, tube([[96, 500], [70, 400], [30, 200]], [96, 118, 130], 0.9), SK, { ink: 8, seed: 516, sz: 100 }); T.phone(q, 420, 690, 9, (z) => selfie(z, 390, 640));
+      for (let i = 0; i < 4; i++) { const y = 92 + i * 60, l = [-160, -152, -156, -172][i]; paint(q, tube([[-250, y - 16], [-216, y - 5], [l, y + 4]], [32, 34, 25], 0.95), SK, { ink: 7.5, seed: 517 + i, sz: 34 }); flat(q, ellipse(l - 6, y + 3, 12, 9), "#dca077", 1); }
+      paint(q, tube([[214, 372], [222, 282], [158, 214]], [54, 46, 33], 0.95), SK, { ink: 7.5, seed: 522, sz: 40 }); flat(q, ellipse(164, 220, 13, 14), "#dca077", 1);
+    }), { drop: [20, 14] });
     if (f < GO) {
       flat(g, ellipse(430, 1690, 210, 24), rgba(INK, 0.3), 1);
       actor(g, (q) => stand(q, raghuC, act(c, [

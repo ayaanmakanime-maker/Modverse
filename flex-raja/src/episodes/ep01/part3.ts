@@ -4,7 +4,7 @@ import { type G, type P, INK, PAL, at, brush, circ, clamp, ease, ellipse, flat, 
 import { VIS } from "../../cast/face";
 import * as H from "../../cast/heads";
 import { person, raghuC, aaiC, bhauC, pintyaC, tie, badgeAt, type Joints } from "../../cast/body";
-import { hand, HP, type HandSpec } from "../../cast/hands";
+import { bulldozer, hand, HP, type HandSpec } from "../../cast/hands";
 import { act, stand, floorFor, type Pose } from "../../cast/act";
 import * as T from "../../props/things";
 import * as HL from "../../sets/hall";
@@ -67,12 +67,17 @@ const drops: Shot["draw"] = (c) => {
   const f = c.f, SQ = [8, 19, 30], sq = Math.max(...SQ.map((a) => c.hit(a, 8))), wet = clamp(0.1 + SQ.reduce((a, b) => a + 0.3 * c.k(b + 6, b + 10), 0)), S = 1.86, FL = floorFor(bhauC, 700, S), gush = c.k(50, 56); c.cam.z = 1.02 + 0.05 * c.k1(0, c.n, ease.sine);
   c.layer(0.5, (g) => { HL.stagePlate(g); g.fillStyle = rgba("#4a1038", 0.5); g.fillRect(-300, -300, 1700, 2600); }); halo(c, 540, 820, 720, "#ffb03a", 0.5);
   const p: Pose = act(c, [
-    [0, { x: 560, y: FL, s: S, hL: [-196, -96], hR: [44, -120], handL: "none", handR: HP.pinch, eL: [1, 0.6], eR: [0.8, 1], absL: 6, lean: [0, 14], bend: 6, dir: 0, head: { r: 4, y: 8 }, face: { t: -0.05, p: 0.42, m: { ...VIS.S, s: 0.6 }, ix: -0.1, iy: 0.9, ll: 0.7, lr: 0.7, bl: [0.2, 0.4], br: [0.9, 0], cheek: 0.4 } }],
-    [36, { hL: [-190, 60], absL: -16, hR: [34, -372], handR: HP.grip, head: { r: -3, y: 12 }, face: { p: 0.2, ll: 0.04, lr: 0.04, m: { ...VIS.X, s: -0.3 } } }, 10],
-    [49, { hR: [150, -210], hL: [-200, 40], absL: -20, lean: [0, -6], bend: -4, head: { r: -4, y: 0 }, face: { p: -0.2, m: { ...VIS.AA, o: 0.8, s: -0.8 }, ll: 0.4, lr: 0.4, bl: [0.9, -1], br: [0.9, -1], iy: -0.4 } }, 9]], { seed: 5, blink: f < 30 });
+    [0, { x: 560, y: FL, s: S, hL: [-196, -96], hR: [44, -120], handL: "none", handR: HP.grip, eL: [1, 0.6], eR: [0.8, 1], absL: 6, lean: [0, 14], bend: 6, dir: 0, head: { r: 4, y: 8 }, face: { t: -0.05, p: 0.42, m: { ...VIS.S, s: 0.6 }, ix: -0.1, iy: 0.9, ll: 0.7, lr: 0.7, bl: [0.2, 0.4], br: [0.9, 0], cheek: 0.4 } }],
+    [36, { hL: [-158, 40], absL: -12, hR: [34, -372], handR: HP.grip, head: { r: -3, y: 12 }, face: { p: 0.2, ll: 0.04, lr: 0.04, m: { ...VIS.X, s: -0.3 } } }, 10],
+    [49, { hR: [150, -210], hL: [-164, 24], absL: -14, lean: [0, -6], bend: -4, head: { r: -4, y: 0 }, face: { p: -0.2, m: { ...VIS.AA, o: 0.8, s: -0.8 }, ll: 0.4, lr: 0.4, bl: [0.9, -1], br: [0.9, -1], iy: -0.4 } }, 9]], { seed: 5, blink: f < 30 });
   p.hL = [p.hL![0], p.hL![1] + sq * 8]; p.face = { ...p.face, tear: 0.1 + 0.9 * gush };
   p.mid = (q, J) => { tie(q, J, 5.6); bhauBadge(q, J, 5.6); };
-  p.inR = (q) => at(q, 0, -20, 1.5, 180 - 0, () => T.hankie(q, 4.6, 0, wet)); p.after = (q, J) => at(q, J.wL[0], J.wL[1], bhauC.hs, p.absL ?? 0, () => { at(q, 4, -186, 1.42, 0, () => T.glycerine(q, 4.6, sq)); hand(q, H.BHAU.skin, { f: [[-40, 0.45], [-24, 0.42], [-8, 0.42], [8, 0.5]], th: [-66, 0.1] }, { ink: 5.4, ring: true }); });
+  p.inR = (q) => at(q, 0, -20, 1.5, 180 - 0, () => T.hankie(q, 4.6, 0, wet)); p.after = (q, J) => at(q, J.wL[0], J.wL[1], bhauC.hs, p.absL ?? 0, () => { 
+    // palm behind the bottle, thumb round one side, four fingertips round the other: the whole label stays readable
+    const skin = H.BHAU.skin, pin = sq * 11; paint(q, tube([[0, 26], [4, -40], [8, -150]], [46, 74, 84], 0.9), skin, { ink: 5.4, seed: 590, sz: 70 });
+    at(q, 4, -186, 1.42, 0, () => T.glycerine(q, 4.6, sq)); paint(q, tube([[-128, -22], [-112 + pin, -60], [-88 + pin, -100]], [30, 27, 21], 0.95), skin, { ink: 5.2, seed: 591, sz: 26 });
+    for (let i = 0; i < 4; i++) { const y = -176 + i * 41, l = [84, 82, 92, 96][i] - pin; paint(q, tube([[130 - pin * 0.5, y - 9], [108 - pin, y - 2], [l, y + 3]], [22, 23, 17], 0.95), skin, { ink: 5.2, seed: 592 + i, sz: 24 }); flat(q, ellipse(l + 4, y + 2, 8, 6.5), "#e8b48a", 1); if (i === 3) at(q, 112 - pin, y - 2, 1, 84, () => bulldozer(q, 5)); }
+  });
   c.layer(1, (g) => {
     let J!: Joints; actor(g, (q) => { J = stand(q, bhauC, p); }, { drop: [22, 14] });
     for (const a of SQ) { const t = (f - a - 1) / 8; if (t < 0 || t > 1) continue; const x = lerp(236, 600, t), y = 640 - 380 * t + 760 * t * t; paint(g, [[x - 11, y - 24], [x + 11, y - 12], [x + 13, y + 14], [x - 9, y + 14]], "#dff6ff", { ink: 6, seed: a, sc: "#6d8fc0" }); }
