@@ -65,13 +65,14 @@ function grid(minor = 24, major = 120, a = 1, ox = 0, oy = 0, x0 = 0, y0 = 0, x1
 }
 function vignette(a) { const g = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .4, W / 2, H / 2, Math.max(W, H) * .72); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(5,2,14,${a})`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
 const COPY = 'Find a task worth automating, and build a solution that actually delivers. Nirmaan brings together developers, problem-solvers and builders to tackle real-world problems through AI and workflow automation, starting with an online qualifier and ending in an on-campus finale. Don\u2019t just imagine solutions. Build them. Automate them. Make an impact.';
-function para(x, y, w, size, col, blur, n = 99) {
-  const raw = sprite('p' + [w, size, col, n], w + 60, size * 1.34 * (Math.min(n, 40) + 3), () => para0(20, 20 + size, w, size, col, 0, n));
-  ctx.drawImage(sprite('q' + [w, size, col, n, blur], raw.width, raw.height, () => { ctx.filter = `blur(${blur}px)`; ctx.drawImage(raw, 0, 0); }), x - 20, y - 20 - size);
+const COPY2 = 'A national-level AI & Workflow Automation hackathon. Online qualifier, on-campus finale at Mukesh Patel School of Technology Management & Engineering.', COPY3 = 'Find a task worth automating, and build a solution that actually delivers. Don\u2019t just imagine solutions. Build them. Automate them. Make an impact.';
+function para(x, y, w, size, col, blur, n = 99, copy = COPY) {
+  const raw = sprite('p' + [w, size, col, n, copy.length], w + 60, size * 1.34 * (Math.min(n, 40) + 3), () => para0(20, 20 + size, w, size, col, 0, n, copy));
+  ctx.drawImage(sprite('q' + [w, size, col, n, blur, copy.length], raw.width, raw.height, () => { ctx.filter = `blur(${blur}px)`; ctx.drawImage(raw, 0, 0); }), x - 20, y - 20 - size);
 }
-function para0(x, y, w, size, col, blur, n) {
+function para0(x, y, w, size, col, blur, n, copy) {
   ctx.save(); font({ size, w: 400 }); ctx.fillStyle = col; if (blur) ctx.filter = `blur(${blur}px)`;
-  let line = '', yy = y, k = 0; for (const wd of COPY.split(' ')) { const tst = line ? line + ' ' + wd : wd; if (ctx.measureText(tst).width > w) { if (k++ >= n) { line = ''; break; } ctx.fillText(line, x, yy); line = wd; yy += size * 1.34; } else line = tst; }
+  let line = '', yy = y, k = 0; for (const wd of copy.split(' ')) { const tst = line ? line + ' ' + wd : wd; if (ctx.measureText(tst).width > w) { if (k++ >= n) { line = ''; break; } ctx.fillText(line, x, yy); line = wd; yy += size * 1.34; } else line = tst; }
   if (line) ctx.fillText(line, x, yy); ctx.restore(); return yy;
 }
 const GLY = '#%0@&7$*+/=<>[]';
@@ -82,7 +83,7 @@ function scramble(s, t, dur) { // decode effect: characters settle left to right
 
 // ---------- the site's infinity loop, as a slowly turning wireframe tube ----------
 function infinity(cx, cy, R, t, o = {}) {
-  const nu = 56, nv = 8, tube = R * .2, yaw = -.32 + Math.sin(t * .8) * .16, pit = .34 + Math.sin(t * .6 + 1) * .08, roll = -.16;
+  const nu = o.icon ? 30 : 56, nv = o.icon ? 7 : 8, tube = R * .2, yaw = -.32 + Math.sin(t * .8) * .16, pit = .34 + Math.sin(t * .6 + 1) * .08, roll = -.16;
   const pt = u => { const d = 1 + Math.sin(u) ** 2; return [R * Math.cos(u) / d * 1.12, R * 1.12 * Math.sin(u) * Math.cos(u) / d * 1.15, R * .2 * Math.sin(u)]; };
   const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
   const nrm = a => { const l = Math.hypot(...a) || 1; return a.map(v => v / l); };
@@ -95,6 +96,7 @@ function infinity(cx, cy, R, t, o = {}) {
   for (const [z, i, q] of quads) {
     const d = clamp((z / R + .5) / 1), dist = Math.min(Math.abs(i - head), nu - Math.abs(i - head)), glow = Math.max(0, 1 - dist / 5) * (o.glow == null ? 1 : o.glow);
     ctx.beginPath(); q.forEach((p, k) => k ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath();
+    if (o.icon) { ctx.fillStyle = `rgb(${88 + 50 * d + 40 * glow},${48 + 52 * d + 50 * glow},${214 + 34 * d})`; ctx.fill(); ctx.strokeStyle = `rgba(232,222,255,${.45 + .4 * d})`; ctx.lineWidth = o.lw; ctx.stroke(); continue; }
     ctx.fillStyle = o.paper ? 'rgba(107,61,245,.035)' : `rgba(${60 + 50 * d + 40 * glow},${34 + 26 * d + 30 * glow},${150 + 70 * d},${.16 + .1 * d + .2 * glow})`; ctx.fill();
     ctx.strokeStyle = o.paper ? `rgba(90,43,214,${.1 + .16 * d})` : `rgba(${130 + 60 * glow},${100 + 80 * glow},255,${.18 + .5 * d + .3 * glow})`; ctx.lineWidth = (o.lw || 1.3); ctx.stroke();
   }
@@ -119,10 +121,10 @@ function page(t, col, o = {}) {
   const k = P ? 1.35 : 1, L = P ? 70 : 200, dim = 'rgba(40,28,80,';
   if (o.home) {
     const y0 = P ? 300 : 160;
-    ctx.save(); ctx.fillStyle = INK; ctx.fillRect(L, y0, 118 * k, 112 * k); ctx.globalAlpha = .95; infinity(L + 59 * k, y0 + 56 * k, 44 * k, 1 + t, { lw: 1 }); ctx.restore();
-    para(L + 150 * k, y0 + 18, 330 * k, 17 * k, dim + '.3)', 1.1, 5);
+    infinity(L + 84 * k, y0 + 54 * k, 74 * k, 1 + t, { icon: 1, lw: .9 * k });
+    para(L + 206 * k, y0 + 26, 330 * k, 17 * k, dim + '.3)', 1.1, 5, COPY2);
     text('SPARC × SheBuilds', L, y0 + (P ? 270 : 292), { size: 40 * k, w: 500, c: dim + '.5)', blur: 1.2, ls: -1 });
-    para(L, y0 + (P ? 330 : 340), P ? 560 : 300, 19 * k, dim + '.3)', .7, P ? 6 : 13);
+    para(L, y0 + (P ? 330 : 340), P ? 560 : 300, 19 * k, dim + '.3)', .7, 13, P ? COPY3 : COPY);
     // the site's MANUAL_PROCESS.TODO list ticks itself off beside the headline
     const x = P ? 560 : 1555, y = P ? 1180 : 120, w = P ? 450 : 310, bar = ease(t / .25);
     ctx.fillStyle = BLUE; ctx.fillRect(x, y, w * bar, 36 * k);
@@ -141,7 +143,7 @@ function words(list, x, y, size, t, times, col) { // words rise in one by one
 function S1(t) {
   page(t, '#eeebf5', { home: 1 });
   if (P) { words(['Every'], 70, 1010, 150, t, [.02], INK); words(['automation'], 70, 1140, 150, t, [.36], INK); }
-  else words(['Every', 'automation'], 560, 590, 118, t, [.02, .36], INK);
+  else words(['Every', 'automation'], 566, 590, 110, t, [.02, .36], INK);
   grainOver(t, .1);
 }
 function S2(t) { bg(INK); grid(24, 120, .7); text(scramble('starts with a', t, .3), W / 2, H / 2 + 14, { size: P ? 60 : 52, w: 500, al: 'center', c: PAPER }); grainOver(t, .06, 'screen'); }
