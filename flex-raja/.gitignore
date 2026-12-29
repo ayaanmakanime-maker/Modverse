@@ -1,6 +1,8 @@
 node_modules/
 .venv/
+audio/mix/
 renders/
+audio/sfx/
 *.log
 __pycache__/
 audio/takes/

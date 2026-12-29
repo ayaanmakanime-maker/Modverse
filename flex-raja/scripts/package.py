@@ -1,0 +1,11 @@
+"""Join the silent picture and the mix, then check the file.   package.py [picture.mp4] [out.mp4]"""
+import json, os, subprocess, sys, fractions
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..")); pic = sys.argv[1] if len(sys.argv) > 1 else f"{ROOT}/renders/Flex01_picture.mp4"; out = sys.argv[2] if len(sys.argv) > 2 else f"{ROOT}/output/FLEX_RAJA_Ep01_1080x1920_24fps.mp4"
+os.makedirs(os.path.dirname(out), exist_ok=True)
+subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", pic, "-i", f"{ROOT}/audio/mix/ep01_mix.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-t", "56", "-metadata", "title=FLEX RAJA 01 - अपनी मैयत में प्लस वन", "-metadata:s:a:0", "language=hin", "-movflags", "+faststart", out], check=True)
+p = json.loads(subprocess.run(["ffprobe", "-v", "error", "-count_frames", "-show_streams", "-show_format", "-of", "json", out], capture_output=True, text=True, check=True).stdout)
+v = next(s for s in p["streams"] if s["codec_type"] == "video"); a = next(s for s in p["streams"] if s["codec_type"] == "audio"); size = os.path.getsize(out); head = open(out, "rb").read(200000)
+R = {"file": os.path.relpath(out, ROOT), "video codec": v["codec_name"], "pixel format": v["pix_fmt"], "size": f"{v['width']}x{v['height']}", "fps": str(fractions.Fraction(v["r_frame_rate"])), "frames": int(v["nb_read_frames"]), "video seconds": float(v["duration"]), "audio codec": a["codec_name"], "audio": f"{a['sample_rate']} Hz, {a['channels']} channels", "audio seconds": float(a["duration"]), "megabytes": round(size / 1e6, 1), "faststart": 0 <= head.find(b"moov") < (head.find(b"mdat") if head.find(b"mdat") >= 0 else 1 << 40)}
+full = v["width"] == 1080; ok = {"codec": v["codec_name"] == "h264" and v["pix_fmt"] == "yuv420p" and a["codec_name"] == "aac", "size": full and v["height"] == 1920, "fps": R["fps"] == "24", "1344 frames": R["frames"] == 1344, "56 s": abs(R["video seconds"] - 56) < 0.001 and abs(R["audio seconds"] - 56) < 0.05, "under 95 MB": size < 95e6, "faststart": R["faststart"]}
+print(json.dumps(R, ensure_ascii=False, indent=1)); print("CHECKS", ok); json.dump({"probe": R, "checks": ok}, open(f"{ROOT}/data/ep01.probe.json", "w"), ensure_ascii=False, indent=1)
+if full and not all(ok.values()): sys.exit("a check failed")

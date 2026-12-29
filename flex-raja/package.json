@@ -5,7 +5,12 @@
   "description": "FLEX RAJA season 1: strictly 2D Hindi animated reels, hand-painted Mumbai hoarding look, drawn frame by frame on a Skia canvas.",
   "scripts": {
     "sheets": "tsx src/render/sheets.ts",
-    "render": "tsx src/render/render.ts"
+    "cues": ".venv/bin/python scripts/voice/make_cues.py",
+    "mix": ".venv/bin/python scripts/sound/mix.py",
+    "preview": "tsx src/render/render.ts video --out renders/preview.mp4 --scale 0.5 --crf 20",
+    "render": "tsx src/render/render.ts video --out renders/Flex01_picture.mp4 --scale 1 --crf 15",
+    "package": ".venv/bin/python scripts/package.py && .venv/bin/python scripts/subtitles.py",
+    "check": "tsc --noEmit -p . && .venv/bin/python scripts/qa/motion.py output/FLEX_RAJA_Ep01_1080x1920_24fps.mp4 && .venv/bin/python scripts/qa/words.py output/FLEX_RAJA_Ep01_1080x1920_24fps.mp4"
   },
   "dependencies": {
     "@fontsource/baloo-2": "^5.1.0",
@@ -18,5 +23,7 @@
     "tsx": "4.19.2",
     "typescript": "5.6.3"
   },
-  "devDependencies": { "@types/node": "^22.20.8" }
+  "devDependencies": {
+    "@types/node": "^22.20.8"
+  }
 }

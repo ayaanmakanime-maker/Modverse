@@ -1,0 +1,25 @@
+{
+ "probe": {
+  "file": "renders/preview1_av.mp4",
+  "video codec": "h264",
+  "pixel format": "yuv420p",
+  "size": "540x960",
+  "fps": "24",
+  "frames": 1344,
+  "video seconds": 56.0,
+  "audio codec": "aac",
+  "audio": "48000 Hz, 2 channels",
+  "audio seconds": 56.0,
+  "megabytes": 37.1,
+  "faststart": true
+ },
+ "checks": {
+  "codec": true,
+  "size": false,
+  "fps": true,
+  "1344 frames": true,
+  "56 s": true,
+  "under 95 MB": true,
+  "faststart": true
+ }
+}

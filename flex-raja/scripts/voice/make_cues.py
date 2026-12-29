@@ -50,6 +50,14 @@ for c in C:
         if g < n and e[min(g, n - 1)] < 0.05 and v != "M": v = "X"
         if V and V[-1][0] == g: V[-1] = [g, v] if V[-1][1] != "M" else V[-1]
         elif not V or V[-1][1] != v: V.append([g, v])
+    # word times are only good to a few hundredths: where the voice is plainly sounding, the mouth may not rest
+    seq = []; cur = "X"; it = iter(V + [[10 ** 6, "X"]]); nxt = next(it)
+    for g in range(n):
+        while nxt[0] <= g: cur = nxt[1]; nxt = next(it)
+        seq.append(cur)
+    for g in range(n):
+        if seq[g] == "X" and e[g] > 0.3: b = [q for q in seq[g + 1:g + 5] if q != "X"]; f_ = [q for q in seq[max(0, g - 4):g][::-1] if q != "X"]; seq[g] = (b or f_ or ["A"])[0] if (b or f_ or ["A"])[0] != "M" else "A"
+    V = [[g, v] for g, v in enumerate(seq) if g == 0 or seq[g - 1] != v]
     out.append({"id": c["id"], "speaker": c["speaker"], "text": c["text"], "direction": c["direction"], "startFrame": F0, "endFrame": F0 + n - 1, "wav": f"audio/ep01/{c['id']}.wav", "take": c["take"], "voice": "synthetic (Chatterbox Multilingual, from synthetic Kokoro-derived references)", "shotAction": c["shotAction"], "props": c["props"], "sfx": c["sfx"], "captions": c["captions"], "visemes": V, "env": [round(float(q), 2) for q in e]})
     print(c["id"], F0, F0 + n - 1, "gap to next" if False else "", " ".join(v for _, v in V)[:110])
 json.dump({"episode": "01", "title": "अपनी मैयत में प्लस वन", "composition": "Flex01", "fps": FPS, "frames": 1344, "cues": out}, open(f"{ROOT}/data/ep01.cues.json", "w"), ensure_ascii=False, indent=1)
