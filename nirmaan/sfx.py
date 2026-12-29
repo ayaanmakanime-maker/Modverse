@@ -71,8 +71,9 @@ for k in range(1, 15):
     if "Make it real.."[k - 1] != ' ': add(tick(), 10.90 + k / 22, .45)
 
 add(whoosh(.5), 2.30 - .5, .35); add(impact(1.4), 2.30, .9)           # TINY IDEA
-add(impact(.5, 140, 70), 2.95, .35); add(impact(.5, 140, 70), 3.60, .35)  # bg cuts
-add(whoosh(.35), 4.25 - .35, .25)                                       # paper
+for tc in (3.40, 4.23, 4.37, 4.50):                                      # photo cuts
+    add(impact(.5, 140, 70), tc, .35)
+add(whoosh(.3), 4.60 - .3, .25)                                         # paper
 add(riser(.95), 5.50 - .95, .5); add(impact(1.6, 110, 34), 5.50, 1.0)    # BUILD
 add(glitch(.35), 6.53, .45)
 add(whoosh(1.2, rev=False), 7.35, .3); add(impact(2.0, 70, 30), 7.35, .55)  # ink
