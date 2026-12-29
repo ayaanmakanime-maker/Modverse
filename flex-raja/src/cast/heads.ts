@@ -226,6 +226,12 @@ export function pintya(g: G, e: Face, o: HeadOpt = {}) {
 
 /* ================= पंडित ================= */
 export const PANDIT = { skin: "#c88a55", lip: "#a9505a", iris: "#4a2c1a" };
+/** The priest from behind: ears, thin white fringe, the tuft, the arms of his glasses. */
+export function panditBack(g: G, ink = 7) {
+  const S = PANDIT.skin; for (const s of [-1, 1]) { paint(g, [[s * 76, -34], [s * 102, -40], [s * 116, -14], [s * 108, 20], [s * 90, 42], [s * 74, 28]], S, { ink, seed: 260 + s }); brush(g, [[s * 82, -16], [s * 104, -20]], 7, { col: "#5a2f1a", seed: 262 + s, taper: [0, 0.3] }); }
+  paint(g, [[-78, -82], [-87, -20], [-82, 40], [-64, 92], [-40, 124], [40, 124], [64, 92], [82, 40], [87, -20], [78, -82], [46, -134], [0, -146], [-46, -134]], S, { ink: ink * 1.1, seed: 264, sz: 170, hot: 0.5, ang: 72, in: (g) => { flat(g, [[-96, 18], [-60, 44], [0, 52], [60, 44], [96, 18], [90, 74], [48, 96], [0, 102], [-48, 96], [-90, 74]], "#f3ead8", 0.6); for (let i = -4; i <= 4; i++) brush(g, [[i * 17, 56 - Math.abs(i) * 4], [i * 15, 92 - Math.abs(i) * 5]], ink * 0.5, { seed: 266 + i }); dab(g, -24, -104, 54, 22, -8, "#fff0c8", 0.7, 265, 6); } });
+  brush(g, [[0, -84], [24, -52], [8, -12], [22, 34]], 34, { seed: 268, col: INK, taper: [0.1, 0.5] }); brush(g, [[0, -82], [24, -52], [8, -12], [21, 26]], 21, { seed: 268, col: "#f3ead8", taper: [0.1, 0.5] });
+}
 export function pandit(g: G, e: Face, o: HeadOpt = {}) {
   const ink = o.ink ?? 7, v = view(e), t = v.t, S = PANDIT.skin, m = e.m ?? VIS.X, d = 40 * jawOf(m), ck = e.cheek ?? 0;
   mirror(g, v.f, () => {

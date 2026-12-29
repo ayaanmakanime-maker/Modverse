@@ -1373,7 +1373,7 @@
     },
     {
      "from": 594,
-     "to": 636,
+     "to": 632,
      "text": "दिए जा चुके हैं!",
      "key": "दिए",
      "y": 1420
@@ -1583,18 +1583,18 @@
    "speaker": "raghu",
    "text": "आए?",
    "direction": "आधी साँस में, सच्ची उम्मीद",
-   "startFrame": 710,
-   "endFrame": 721,
+   "startFrame": 709,
+   "endFrame": 725,
    "wav": "audio/ep01/E01_C07.wav",
-   "take": "R5C_2",
+   "take": "R5C_2L",
    "voice": "synthetic (Chatterbox Multilingual, from synthetic Kokoro-derived references)",
    "shotAction": "आई की तरफ़ झुके, हथेली आगे",
    "props": "—",
    "sfx": [],
    "captions": [
     {
-     "from": 709,
-     "to": 724,
+     "from": 708,
+     "to": 725,
      "text": "आए?",
      "key": "आए?"
     }
@@ -1605,28 +1605,33 @@
      "X"
     ],
     [
-     1,
-     "AA"
+     2,
+     "A"
     ],
     [
-     5,
+     4,
      "E"
     ],
     [
-     9,
+     15,
      "X"
     ]
    ],
    "env": [
-    0.18,
-    0.49,
-    0.5,
-    0.69,
+    0.0,
+    0.12,
+    0.39,
+    0.48,
+    0.53,
+    0.54,
+    0.72,
     0.97,
     1.0,
-    0.63,
-    0.41,
-    0.16,
+    1.0,
+    0.53,
+    0.43,
+    0.25,
+    0.1,
     0.02,
     0.0,
     0.0

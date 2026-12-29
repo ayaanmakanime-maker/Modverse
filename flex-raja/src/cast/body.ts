@@ -14,7 +14,7 @@ export type Body = {
   hL?: P; hR?: P; bL?: number; bR?: number; fL?: P; fR?: P; kL?: number; kR?: number; // targets and bend sides (screen left/right limbs)
   handL?: HandSpec | "none"; handR?: HandSpec | "none"; rL?: number; rR?: number; flipL?: boolean; flipR?: boolean;
   behind?: "" | "L" | "R" | "LR"; dL?: number; dR?: number; toe?: number; // arms behind the torso; shoe direction (-1, 0, 1); toe pitch
-  head?: { x?: number; y?: number; r?: number; s?: number } | null; face?: Face; drag?: number; ink?: number; bare?: boolean; noLegs?: boolean; armsOnly?: boolean; torn?: number; noGarland?: boolean; print?: boolean; noL?: boolean; noR?: boolean; absL?: number; absR?: number;
+  head?: { x?: number; y?: number; r?: number; s?: number } | null; face?: Face; drag?: number; ink?: number; bare?: boolean; noLegs?: boolean; armsOnly?: boolean; samosa?: boolean; torn?: number; noGarland?: boolean; print?: boolean; noL?: boolean; noR?: boolean; absL?: number; absR?: number;
   inL?: (g: G) => void; inR?: (g: G) => void; // prop held in a hand: drawn at the wrist, hand axes, before the fingers
   hips?: (g: G, j: Joints) => void; mid?: (g: G, j: Joints) => void; back?: (g: G, j: Joints) => void; after?: (g: G, j: Joints) => void;
 };
@@ -164,13 +164,14 @@ export const pintyaC: Costume = {
   torso: (g, J, p, ink) => {
     const B = (u: number, v: number) => bodyPt(J, u, v), T: P[] = [B(1.04, -60), [J.sL[0] + 6, J.sL[1] - 46], [J.sL[0] - 40, J.sL[1] + 30], B(0.56, -186), B(0.22, -176), B(-0.1, -166), B(-0.16, 0), B(-0.1, 166), B(0.22, 176), B(0.56, 186), [J.sR[0] + 40, J.sR[1] + 30], [J.sR[0] - 6, J.sR[1] - 46], B(1.04, 60)];
     paint(g, T, "#0c8f86", { ink: ink * 1.1, seed: 690, sz: 280, round: 0.75, hc: "#6fd6b4", ang: 80, in: (g) => { for (let i = 0; i < 6; i++) brush(g, [B(0.9 - i * 0.18, -230), B(0.84 - i * 0.18, 0), B(0.9 - i * 0.18, 230)], 13 * D.k, { col: i % 2 ? "#ffc23a" : "#0a5f63", seed: 691 + i, taper: [0, 0], wob: 0.1 }); for (const s of [-1, 1]) brush(g, [B(0.66, s * 140), B(0.56, s * 60), B(0.6, s * 10)], ink * 0.8, { seed: 698 + s, taper: [0.1, 0.6] }); } });
+    paint(g, [B(0.61, 36), B(0.61, 150), B(0.21, 144), B(0.125, 94), B(0.21, 44)], "#0c8f86", { ink, seed: 431, hc: "#6fd6b4", round: 0.15 }); if (p.samosa) { const q = B(0.35, 94); flat(g, ellipse(q[0], q[1], 30, 22), rgba("#c98a2a", 0.55), 1); }
     paint(g, [B(1.06, -58), B(0.94, 0), B(1.06, 58), B(0.98, 74), B(0.84, 0), B(0.98, -74)], "#0a5f63", { ink, seed: 700, round: 0.5 });
     const ch = curve([B(1.02, -52), B(0.7, -18), B(0.66, 10), B(1.02, 52)], false, 1, 7); ch.forEach(([x, y], i) => { if (i % 2) return; flat(g, circ(x, y, 9), INK, 1); flat(g, circ(x, y, 6.5), "#ffc23a", 1); });
   },
 };
 /* ---------- पंडित ---------- */
 export const panditC: Costume = {
-  skin: HD.PANDIT.skin, sleeve: HD.PANDIT.skin, pants: "#fbf3df", sw: 84, neckY: -270, arm: [160, 150], armW: 52, leg: [230, 220], legW: 100, hipW: 100, headS: 0.86, headY: -128, hs: 0.78, neckW: 48,
+  skin: HD.PANDIT.skin, sleeve: HD.PANDIT.skin, pants: "#fbf3df", shoe: (g, p, d, r, ink) => at(g, p[0], p[1], 1, r, () => barefoot(g, d, HD.PANDIT.skin, ink)), sw: 84, neckY: -270, arm: [160, 150], armW: 52, leg: [230, 220], legW: 100, hipW: 100, headS: 0.86, headY: -128, hs: 0.78, neckW: 48,
   head: HD.pandit,
   torso: (g, J, p, ink) => {
     const B = (u: number, v: number) => bodyPt(J, u, v); paint(g, [B(1.02, -26), [J.sL[0] - 4, J.sL[1] - 18], [J.sL[0] - 14, J.sL[1] + 26], B(0.5, -74), B(0, -90), B(-0.12, 0), B(0, 90), B(0.5, 74), [J.sR[0] + 14, J.sR[1] + 26], [J.sR[0] + 4, J.sR[1] - 18], B(1.02, 26)], HD.PANDIT.skin, { ink, seed: 710, sz: 150, round: 0.7, in: (g) => { for (let i = 0; i < 4; i++) for (const s of [-1, 1]) brush(g, [B(0.72 - i * 0.12, s * 62), B(0.66 - i * 0.12, s * 34), B(0.7 - i * 0.12, s * 12)], ink * 0.5, { seed: 711 + i, col: "#7a3a50" }); } });

@@ -34,14 +34,13 @@ const weep: Shot["draw"] = (c) => {
 const drops: Shot["draw"] = (c) => {
   const sq = Math.max(c.hit(8, 8), c.hit(20, 8), c.hit(32, 9)), wet = clamp(0.2 + 0.28 * c.k(10, 14) + 0.3 * c.k(22, 26) + 0.4 * c.k(34, 38)), sob = Math.sin(c.f * 0.9); c.cam.z = 1.02 + 0.05 * c.k1(0, c.n, ease.sine);
   c.layer(0.4, (g) => { warmWall(g, "#ffb03a", "#e8543a", 9); for (let i = 0; i < 12; i++) { const a = i * 0.5236; flat(g, [[540, 300], [540 + Math.cos(a) * 1800, 300 + Math.sin(a) * 1800], [540 + Math.cos(a + 0.16) * 1800, 300 + Math.sin(a + 0.16) * 1800]], rgba("#fff0a0", 0.4)); } });
-  c.layer(0.8, (g) => actor(g, (g) => at(g, 590, 1530 + sob * 3, 2.35, 0, () => person(g, bhauC, { hL: [-236, 30], bL: 1, handL: "none", hR: [238, 56], bR: -1, handR: "none", head: { r: 4 + sob, x: 6 }, face: { t: 0.1, p: 0.5, m: c.say("bhau", { ...VIS.S, s: 0.5 }), ix: -0.3, iy: 0.95, ll: 0.62 * blink(c, 27), lr: 0.62 * blink(c, 27), bl: [0.3, 0.4], br: [0.9, 0], cheek: 0.4 }, ink: 5.6 })), { drop: [22, 14] }));
-  c.layer(1, (g) => { paint(g, [[-80, 1720], [1160, 1712], [1180, 2050], [-100, 2050]], "#8d3c16", { ink: 9, seed: 418, round: 0.02, hc: "#d9803a", ang: 2 }); brush(g, [[-80, 1750], [1160, 1742]], 12, { col: "#ffc23a", seed: 419, taper: [0, 0] }); });
+  c.layer(0.8, (g) => actor(g, (g) => at(g, 590, 1530 + sob * 3, 2.35, 0, () => person(g, bhauC, { hL: [-236, 30], bL: 1, handL: "none", hR: [238, 56], bR: -1, handR: "none", head: { r: 4 + sob, x: 6 }, face: { t: 0.1, p: 0.5, m: c.say("bhau", { ...VIS.S, s: 0.5 }), ix: -0.3, iy: 0.95, ll: 0.62 * blink(c, 27), lr: 0.62 * blink(c, 27), bl: [0.3, 0.4], br: [0.9, 0], cheek: 0.4, tear: 0.3 }, mid: (g, J) => { tie(g, J, 5.6); bhauBadge(g, J, 5.6); }, ink: 5.6 })), { drop: [22, 14] }));
   c.layer(1, (g) => {
     // the hankie waits, held in a fat fist
     actor(g, (g) => { at(g, 806, 1500, 1, 0, () => { paint(g, tube([[330, 520], [230, 300], [70, 110]], [330, 290, 210], 0.7), H.BHAU.skin, { ink: 9, seed: 420, sz: 220 }); at(g, 40, 96, 2.5, -48, () => hand(g, H.BHAU.skin, HP.pinch, { ink: 4.2, flip: true })); at(g, -90, -40 + sob * 4, 2.7, 6, () => T.hankie(g, 4, sob * 0.4, wet)); }); }, { drop: [20, 14] });
     // bottle
     actor(g, (g) => at(g, 286, 1190 + sq * 10, 1, 15 + sq * 5, () => { at(g, 40, 330, 3.1, -6, () => hand(g, H.BHAU.skin, { f: [[-24, 0.1], [-10, 0.05], [6, 0.08], [22, 0.15]], th: [-58, 0.1], back: false }, { ink: 3.8 })); at(g, 0, 0, 2.6, 0, () => T.glycerine(g, 4, sq)); for (let i = 0; i < 3; i++) paint(g, tube([[-250 - i * 4, 256 - i * 92], [-196, 240 - i * 92], [-156 + sq * 10, 248 - i * 92]], [74, 72, 60], 0.8), H.BHAU.skin, { ink: 8.5, seed: 424 + i, sz: 60 }); }), { drop: [20, 14] });
-    for (const a of [9, 21, 33]) { const t = (c.f - a) / 9; if (t < 0 || t > 1) continue; const x = lerp(412, 722, t), y = 760 - 210 * Math.sin(t * 2.4) + 800 * t * t; paint(g, [[x - 14, y - 22], [x + 13, y - 10], [x + 17, y + 15], [x - 7, y + 14]], "#dff6ff", { ink: 6, seed: a, sc: "#6d8fc0" }); }
+    for (const a of [9, 21, 33]) { const t = (c.f - a) / 9; if (t < 0 || t > 1) continue; const x = lerp(412, 722, t), y = 772 + 190 * t + 460 * t * t; paint(g, [[x - 14, y - 22], [x + 13, y - 10], [x + 17, y + 15], [x - 7, y + 14]], "#dff6ff", { ink: 6, seed: a, sc: "#6d8fc0" }); }
   });
 };
 /* 17 — Pintya: samosa away, eyes on Raghu */
@@ -74,7 +73,7 @@ const signal: Shot["draw"] = (c) => {
   const CUT = 10;
   if (c.f < CUT) {
     const up = c.k(1, 5, ease.back), fl = c.d > 5 ? Math.sin(c.f * 2.2) : 0; c.cam.z = 1.04 + 0.05 * c.k1(0, CUT);
-    c.layer(0.4, (g) => { warmWall(g, "#ffb03a", "#e8543a", 9); at(g, 300, 620, 1.5, -2, () => HL.flexBanner(g, 1, 0.4)); g.fillStyle = rgba("#7a1238", 0.42); g.fillRect(-300, -300, 1700, 2600); });
+    c.layer(0.4, (g) => { warmWall(g, "#ffb03a", "#e8543a", 9); at(g, 300, 520, 1.5, -2, () => HL.flexBanner(g, 1, 0.4)); g.fillStyle = rgba("#7a1238", 0.42); g.fillRect(-300, -300, 1700, 2600); });
     c.layer(1, (g) => actor(g, (g) => at(g, 640, 1760, 2.05, 0, () => person(g, bhauC, { hL: [lerp(-190, -238, up), lerp(-80, -352, up)], bL: up > 0.4 ? -1 : 1, rL: 14 + fl * 12, flipL: true, handL: { f: [[-3, 1], [2, 1], [7, 1], [22, 0, 1.05]], th: [14, 0.8], back: true }, hR: [110, -40], bR: -1, head: { r: -4 }, face: { t: 0.32, m: { ...VIS.S, w: 1.15, s: 0.2 }, ix: 1, ll: 0.62, lr: 0.62, bl: [0, 0.95], br: [0.1, 0.8], cheek: 0.6, tear: 0.4 }, mid: (g, J) => { tie(g, J, 6); bhauBadge(g, J); }, ink: 6 })), { drop: [24, 14] }));
     return;
   }
