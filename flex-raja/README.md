@@ -25,6 +25,8 @@ All Hindi lines are computer speech, not actors. They were made with Chatterbox 
 
 **To use real actors:** record a line, save it over `audio/ep01/<cue>.wav` (48 kHz mono, same length or shorter), then run `npm run mix`, `npm run render`, `npm run package`. If the new reading has a different rhythm, edit that cue's `visemes` and `env` in `data/ep01.cues.json`, which drive the mouth. Do not run `npm run cues` afterwards: it rebuilds the synthetic lines.
 
+**If only the sound changes** (an effect or a level): `npm run mix`, then `.venv/bin/python scripts/package.py --sound`. It keeps the finished picture and takes seconds.
+
 ## Where things are
 
 | Path | What |

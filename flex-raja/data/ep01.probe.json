@@ -10,7 +10,8 @@
   "audio codec": "aac",
   "audio": "48000 Hz, 2 channels",
   "audio seconds": 56.0,
-  "megabytes": 89.4,
+  "true peak dBFS": -1.2,
+  "megabytes": 89.8,
   "faststart": true
  },
  "checks": {
@@ -19,6 +20,7 @@
   "fps": true,
   "1344 frames": true,
   "56 s": true,
+  "peak under -0.9 dBFS": true,
   "under 95 MB": true,
   "faststart": true
  }

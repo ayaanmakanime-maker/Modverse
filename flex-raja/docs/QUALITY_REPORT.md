@@ -5,19 +5,19 @@ Every figure below was measured on the finished file, `output/FLEX_RAJA_Ep01_108
 | Check | Result |
 |---|---|
 | Picture | 1080×1920, 24 fps, 1344 frames, 56.0 s, H.264 yuv420p (bt709) |
-| Sound | AAC 48 kHz stereo, 56.0 s, −14.3 LUFS, peak −1.0 dBFS |
-| File | 89.4 MB, faststart |
+| Sound | AAC 48 kHz stereo, 56.0 s, −14.3 LUFS, true peak −1.2 dBFS |
+| File | 89.8 MB, faststart |
 | Timeline | 30 shots, no gaps or overlaps |
 | Black, empty or frozen frames | none |
-| Flashing | at most 3 whole-picture brightness jumps in any second (the usual safety limit is 6) |
+| Flashing | at most 4 whole-picture brightness jumps in any second (the usual safety limit is 6) |
 | Script | all 11 spoken cues and 23 captions match the script text, uncensored |
 | Caption area | all inside x 90–900, y 230–1500, two lines at most |
 | Sound against picture | all 11 lines start on their planned frame |
 | Lips | no loud frame with the mouth at rest |
 
-A speech recogniser listened to the finished mix, cue by cue. The lines came back recognisable, with spelling differences and small slips: नाक heard as "नाथ", लाख as "लाग", "आए?" as "आई", and the swear words misspelt.
+A speech recogniser listened to the finished file, cue by cue (`scripts/qa/listen.py`). All eleven lines came back recognisable, with spelling differences and small slips: ज़िंदा heard as "जिन्ना", one लाख as "लाग", "आए?" as "आई", the last "आया" of the credit-card line as "आए", and the swear words misspelt.
 
-**Looked at by eye:** the start, middle and end of all 30 shots, plus closer frames through every corrected one.
+**Looked at by eye:** four frames from each of the 30 shots, first and last included, from the rendered picture; then sixteen frames of the corrected moments from the finished file.
 
 ## Clues and running details
 
@@ -50,6 +50,7 @@ A speech recogniser listened to the finished mix, cue by cue. The lines came bac
 | 35.0 s | The samosa pocket had disappeared | Stays on the shirt, grease spot included |
 | 48.4 s | The mic jumped from the far stand into his hand | He reaches out and takes it |
 | 51.0 s | Raghu had no arms before the phone came up | Arms drawn |
+| 14.8 s | Sound compression added a spike of +0.4 dBFS as the wedding photo freezes | Encoded at 320 kbit/s, true peak −1.2 dBFS; packaging now stops if a peak passes −0.9 |
 
 ## Not perfect
 
