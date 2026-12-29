@@ -14,7 +14,7 @@ export type Body = {
   hL?: P; hR?: P; bL?: number; bR?: number; fL?: P; fR?: P; kL?: number; kR?: number; // targets and bend sides (screen left/right limbs)
   handL?: HandSpec | "none"; handR?: HandSpec | "none"; rL?: number; rR?: number; flipL?: boolean; flipR?: boolean;
   behind?: "" | "L" | "R" | "LR"; dL?: number; dR?: number; toe?: number; // arms behind the torso; shoe direction (-1, 0, 1); toe pitch
-  head?: { x?: number; y?: number; r?: number; s?: number } | null; face?: Face; drag?: number; ink?: number; bare?: boolean; noLegs?: boolean; torn?: number; noGarland?: boolean; print?: boolean; noL?: boolean; noR?: boolean; absL?: number; absR?: number;
+  head?: { x?: number; y?: number; r?: number; s?: number } | null; face?: Face; drag?: number; ink?: number; bare?: boolean; noLegs?: boolean; armsOnly?: boolean; torn?: number; noGarland?: boolean; print?: boolean; noL?: boolean; noR?: boolean; absL?: number; absR?: number;
   inL?: (g: G) => void; inR?: (g: G) => void; // prop held in a hand: drawn at the wrist, hand axes, before the fingers
   hips?: (g: G, j: Joints) => void; mid?: (g: G, j: Joints) => void; back?: (g: G, j: Joints) => void; after?: (g: G, j: Joints) => void;
 };
@@ -61,6 +61,7 @@ export function person(g: G, c: Costume, p: Body, J = joints(c, p)): Joints {
     if (c.short) { limb(g, S, E, W, [w * 0.8, w * 0.84, w * 0.78, w * 0.74, w * 0.52], c.skin, ink, sd, 0.02); drawHand(); const m: P = [lerp(S[0], E[0], 0.72), lerp(S[1], E[1], 0.72)]; limb(g, S, [lerp(S[0], m[0], 0.5), lerp(S[1], m[1], 0.5)], m, [w * 1.06, w * 1.08, w * 1.06, w * 1.08, w * 1.1], c.sleeve, ink, sd + 7, 0.3, c.sleeveHot); }
     else { drawHand(); limb(g, S, E, W, [w * 1.02, w, w * 0.94, w * 0.88, w * 0.74], c.sleeve, ink, sd, 0.17, c.sleeveHot); if (c.cuff) { const d = [Math.sin((a * Math.PI) / 180), -Math.cos((a * Math.PI) / 180)], n = [d[1], -d[0]], q = w * 0.4; paint(g, [[W[0] - n[0] * q - d[0] * 14, W[1] - n[1] * q - d[1] * 14], [W[0] + n[0] * q - d[0] * 14, W[1] + n[1] * q - d[1] * 14], [W[0] + n[0] * q + d[0] * 5, W[1] + n[1] * q + d[1] * 5], [W[0] - n[0] * q + d[0] * 5, W[1] - n[1] * q + d[1] * 5]], c.cuff, { ink: ink * 0.75, seed: sd + 12, round: 0 }); } }
   };
+  if (p.armsOnly) { arm(true); arm(false); p.after?.(g, J); return J; }
   p.back?.(g, J);
   if (be.includes("L")) arm(true); if (be.includes("R")) arm(false);
   const hx = J.neck[0] + (p.head?.x ?? 0), hy = J.neck[1] + c.headY + (p.head?.y ?? 0), hd = (fn: () => void) => { if (p.head !== null) at(g, hx, hy, c.headS * (p.head?.s ?? 1), p.head?.r ?? 0, fn); };

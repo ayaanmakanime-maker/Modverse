@@ -135,7 +135,7 @@ const alive: Shot["draw"] = (c) => {
     });
     at(g, 540, 1010, 1, 0, () => { HL.altar(g); HL.offerings(g, c.d * 0.2); });
   });
-  c.layer(0.92, (g) => { HL.hallTop(g, c.F / 24); at(g, 965, 1330, 0.86, 3, () => extra(g, 11, { t: -0.6, m: VIS.O, ll: 1.35, lr: 1.35, bl: [1, 0], br: [1, 0] }, { kind: 4 })); });
+  c.layer(0.92, (g) => { HL.hallTop(g, c.F / 24); at(g, 965, 1330, 0.86, 3, () => extra(g, 11, { t: -0.6, m: VIS.O, ll: 1.35, lr: 1.35, bl: [1, 0], br: [1, 0] }, { kind: 4, sit: true })); });
   c.layer(1, (g) => {
     FX.scraps(g, 716, 780, f, 12, 22, 9);
     if (big) {
@@ -154,9 +154,9 @@ const alive: Shot["draw"] = (c) => {
 const aaiClose: Shot["draw"] = (c) => {
   const up = c.k(0, 9, ease.back), L = c.loud("aai"), ch = Math.sin(c.d * 0.42); c.cam.z = 1.02 + 0.07 * c.k1(0, c.n, ease.sine);
   c.layer(0.4, (g) => { warmWall(g, "#4a2570", "#a34a80", 4); HL.grille(g, 60, 160, 980, 1000, -0.1, "#ffcf8a", 0.2, 8); });
-  c.layer(0.6, (g) => { at(g, 150, 1180, 0.9, -4, () => extra(g, 3, { t: 0.7, m: VIS.O, ll: 1.3, lr: 1.3, bl: [1, -0.3], br: [1, -0.3] }, { kind: 1 })); g.fillStyle = rgba("#4a2570", 0.35); g.fillRect(-200, -200, 1500, 2400); });
+  c.layer(0.6, (g) => { at(g, 150, 1180, 0.9, -4, () => extra(g, 3, { t: 0.7, m: VIS.O, ll: 1.3, lr: 1.3, bl: [1, -0.3], br: [1, -0.3] }, { kind: 1, long: true })); g.fillStyle = rgba("#4a2570", 0.35); g.fillRect(-200, -200, 1500, 2400); });
   c.layer(1, (g) => actor(g, (g) => at(g, 480, 1770 + Math.sin(c.d * 0.2) * 3, 2.2, 0, () => {
-    const sway = Math.sin(c.d * 0.6) * 3; person(g, aaiC, { noLegs: true, hL: [-150, -60], bL: 1, handL: HP.fist, hR: [lerp(120, 190, up), lerp(-60, -400, up) + L * 6], bR: 1, handR: HP.grip, rR: -14 + sway, sh: [0, 10 * up], inR: (g) => at(g, 4, -52, 1, 6, () => T.chappal(g, 6)), head: { r: 3 - 4 * L, x: -8 },
+    const sway = Math.sin(c.d * 0.6) * 3; person(g, aaiC, { hL: [-150, -60], bL: 1, handL: HP.fist, hR: [lerp(120, 190, up), lerp(-60, -400, up) + L * 6], bR: 1, handR: HP.grip, rR: -14 + sway, sh: [0, 10 * up], inR: (g) => at(g, 4, -52, 1, 6, () => T.chappal(g, 6)), head: { r: 3 - 4 * L, x: -8 },
       face: { t: 0.24, p: 0.08, m: c.say("aai", { ...VIS.X, s: -0.5 }), paan: 0.95 + 0.12 * ch, ll: 0.62 * blink(c, 6, 36), lr: 0.62 * blink(c, 6, 36), bl: [-0.25 + 0.3 * L, 0.3], br: [0.35 + 0.5 * L, 0.05], ix: -0.55, iy: 0.1 } });
   }), { drop: [24, 14] }));
 };
@@ -167,9 +167,9 @@ const tattoo: Shot["draw"] = (c) => {
   const jig = rec >= 0 ? Math.sin(rec * 1.3) * Math.exp(-rec * 0.22) : 0;
   c.layer(0.6, (g) => HL.hallPlate(g)); c.layer(0.8, (g) => { at(g, 800, 560, 0.9, -5, () => { HL.photo(g, "empty"); HL.frameBox(g); HL.frameGarland(g, 0, 1); }); HL.hallTop(g, c.F / 24); });
   c.layer(1, (g) => {
-    actor(g, (g) => at(g, 300, 1450, 1.42, -jig * 5, () => person(g, raghuC, { noLegs: true, neck: [-10 - jig * 30, -282], w: 0.86, sh: [18 * chk, 0], hL: [-150, -20], bL: 1, hR: [lerp(150, 40, chk), lerp(-40, -190, chk)], bR: -1, handR: HP.point, rR: -20 * chk,
+    actor(g, (g) => at(g, 300, 1450, 1.42, -jig * 5, () => person(g, raghuC, { neck: [-10 - jig * 30, -282], w: 0.86, sh: [18 * chk, 0], hL: [-150, -20], bL: 1, hR: [lerp(150, 40, chk), lerp(-40, -190, chk)], bR: -1, handR: HP.point, rR: -20 * chk,
       face: rag(c, { t: lerp(0.6, -0.1, chk) + 0.55 * c.k(20, 25) - jig * 0.5, p: 0.5 * chk * (1 - c.k(20, 25)), m: rec >= 0 ? { ...VIS.E, s: -0.9 } : { ...VIS.O, o: 0.3 }, bl: [0.5 + chk * 0.4, -0.7], br: [0.6 + chk * 0.4, -0.5], ll: rec >= 0 && rec < 8 ? 0.05 : 1.1 * blink(c, 16), lr: rec >= 0 && rec < 8 ? 0.05 : 1.1 * blink(c, 16), ix: chk > 0.5 && f < 20 ? -0.2 : 0.7, iy: chk > 0.5 && f < 20 ? 0.8 : 0, hair: jig * 60, cheek: rec >= 0 ? 0.7 * hit : 0 }), head: { r: -jig * 16, x: -jig * 34 } })), { drop: [18, 14] });
-    actor(g, (g) => at(g, 800, 1540, 1.5, 0, () => { const hx = lerp(lerp(-222, -172, wind), -250, sm), hy = lerp(lerp(-205, -486, wind), -330, sm); person(g, aaiC, { noLegs: true, neck: [-30 * sm, -250], hR: [130, -40], bR: -1, handR: HP.fist, hL: [f < 26 ? lerp(-190, -222, c.k(0, 5)) : hx * (rec > 3 ? lerp(1, 0.7, c.k(HIT + 3, HIT + 9)) : 1), f < 26 ? -205 - L * 16 : hy], bL: f < 28 ? 1 : -1, handL: HP.grip, absL: lerp(lerp(-58 + 8 * L, 26, wind), -64, sm), inL: (g) => at(g, 0, -52, 1, -6, () => T.chappal(g, 6)), head: { r: -5 + 3 * L - 6 * sm }, face: { t: -0.55, m: c.say("aai", { ...VIS.X, s: -0.4 }), paan: -0.95, ll: 0.6 * blink(c, 22), lr: 0.6 * blink(c, 22), bl: [0.3 + 0.5 * L, 0.1], br: [-0.1, 0.35 + 0.6 * wind], ix: -0.7 } }); }), { drop: [18, 14] });
+    actor(g, (g) => at(g, 800, 1540, 1.5, 0, () => { const hx = lerp(lerp(-222, -172, wind), -250, sm), hy = lerp(lerp(-205, -486, wind), -330, sm); person(g, aaiC, { neck: [-30 * sm, -250], hR: [130, -40], bR: -1, handR: HP.fist, hL: [f < 26 ? lerp(-190, -222, c.k(0, 5)) : hx * (rec > 3 ? lerp(1, 0.7, c.k(HIT + 3, HIT + 9)) : 1), f < 26 ? -205 - L * 16 : hy], bL: f < 28 ? 1 : -1, handL: HP.grip, absL: lerp(lerp(-58 + 8 * L, 26, wind), -64, sm), inL: (g) => at(g, 0, -52, 1, -6, () => T.chappal(g, 6)), head: { r: -5 + 3 * L - 6 * sm }, face: { t: -0.55, m: c.say("aai", { ...VIS.X, s: -0.4 }), paan: -0.95, ll: 0.6 * blink(c, 22), lr: 0.6 * blink(c, 22), bl: [0.3 + 0.5 * L, 0.1], br: [-0.1, 0.35 + 0.6 * wind], ix: -0.7 } }); }), { drop: [18, 14] });
     thwack(g, 520, 930, 210, rec / 7, PAL.gold, 3);
     if (sm > 0 && sm < 1) speedLines(g, 520, 930, 16, rgba("#fff6e2", 0.55), 5, 300);
   });
