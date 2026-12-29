@@ -1,21 +1,21 @@
 {
  "probe": {
-  "file": "renders/preview1_av.mp4",
+  "file": "output/FLEX_RAJA_Ep01_1080x1920_24fps.mp4",
   "video codec": "h264",
   "pixel format": "yuv420p",
-  "size": "540x960",
+  "size": "1080x1920",
   "fps": "24",
   "frames": 1344,
   "video seconds": 56.0,
   "audio codec": "aac",
   "audio": "48000 Hz, 2 channels",
   "audio seconds": 56.0,
-  "megabytes": 37.1,
+  "megabytes": 89.4,
   "faststart": true
  },
  "checks": {
   "codec": true,
-  "size": false,
+  "size": true,
   "fps": true,
   "1344 frames": true,
   "56 s": true,

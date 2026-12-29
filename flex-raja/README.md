@@ -11,8 +11,8 @@ npm install
 npm run cues       # chosen voice takes -> dry WAVs + data/ep01.cues.json (timing, lips, captions, effects)
 npm run mix        # voices + effects + rooms + drums -> audio/mix/ep01_mix.wav
 npm run preview    # half-size picture, about 2 minutes on 4 cores
-npm run render     # full-size silent picture, about 7 minutes on 4 cores
-npm run package    # joins sound and picture, checks the file with ffprobe, writes the .srt
+npm run render     # full-size silent picture, about 4 minutes on 4 cores
+npm run package    # two-pass encode with sound (about 2 minutes), ffprobe check, .srt
 npm run check      # types, timeline gaps, black or frozen frames, flashes, words, audio offset
 npx tsx src/render/render.ts still --f 672 --scale 1 --out renders/f672.png    # one frame
 ```

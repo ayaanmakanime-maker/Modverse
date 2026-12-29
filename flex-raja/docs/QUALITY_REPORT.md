@@ -15,7 +15,7 @@ Every figure below was measured on the finished file, `output/FLEX_RAJA_Ep01_108
 | Sound against picture | all 11 lines start on their planned frame |
 | Lips | no loud frame with the mouth at rest |
 
-A speech recogniser listened to the finished mix, cue by cue. It heard ten of the eleven lines correctly apart from spelling and small slips (नाक as "नाथ", लाख as "लाग", the swear words).
+A speech recogniser listened to the finished mix, cue by cue. Ten of the eleven lines came back recognisable, with spelling differences and small slips: नाक heard as "नाथ", लाख as "लाग", the last "आया" of the credit-card line as "है", and the swear words misspelt. The eleventh is "आए?", see below.
 
 **Looked at by eye:** every eighth frame of the finished file, consecutive frames through the fast moves in the preview, and full-size crops for ink, text and compression.
 
