@@ -14,13 +14,13 @@ export type Body = {
   hL?: P; hR?: P; bL?: number; bR?: number; fL?: P; fR?: P; kL?: number; kR?: number; // targets and bend sides (screen left/right limbs)
   handL?: HandSpec | "none"; handR?: HandSpec | "none"; rL?: number; rR?: number; flipL?: boolean; flipR?: boolean;
   behind?: "" | "L" | "R" | "LR"; dL?: number; dR?: number; toe?: number; // arms behind the torso; shoe direction (-1, 0, 1); toe pitch
-  head?: { x?: number; y?: number; r?: number; s?: number } | null; face?: Face; drag?: number; ink?: number; bare?: boolean; noLegs?: boolean; torn?: number; noGarland?: boolean; print?: boolean;
+  head?: { x?: number; y?: number; r?: number; s?: number } | null; face?: Face; drag?: number; ink?: number; bare?: boolean; noLegs?: boolean; torn?: number; noGarland?: boolean; print?: boolean; noL?: boolean; noR?: boolean; absL?: number; absR?: number;
   inL?: (g: G) => void; inR?: (g: G) => void; // prop held in a hand: drawn at the wrist, hand axes, before the fingers
-  mid?: (g: G, j: Joints) => void; back?: (g: G, j: Joints) => void; after?: (g: G, j: Joints) => void;
+  hips?: (g: G, j: Joints) => void; mid?: (g: G, j: Joints) => void; back?: (g: G, j: Joints) => void; after?: (g: G, j: Joints) => void;
 };
 export type Costume = {
   skin: string; sleeve: string; sleeveHot?: string; short?: boolean; cuff?: string; pants: string; shoe?: (g: G, p: P, d: number, r: number, ink: number, bare: boolean) => void;
-  sw: number; neckY: number; arm: [number, number]; armW: number; leg: [number, number]; legW: number; hipW: number; headS: number; headY: number; hs: number; nails?: string; neckW: number;
+  sw: number; neckY: number; arm: [number, number]; armW: number; leg: [number, number]; legW: number; hipW: number; headS: number; headY: number; hs: number; nails?: string; neckW: number; ring?: boolean; bangles?: string; wrapR?: boolean;
   head: (g: G, e: Face, o?: { ink?: number }) => void; headBack?: (g: G, e: Face, ink?: number) => void;
   torso: (g: G, j: Joints, p: Body, ink: number) => void; bandR?: boolean;
 };
@@ -40,18 +40,24 @@ export function limb(g: G, a: P, b: P, c: P, w: number[], col: string, ink: numb
   const v1 = [a[0] - b[0], a[1] - b[1]], v2 = [c[0] - b[0], c[1] - b[1]], l1 = Math.hypot(v1[0], v1[1]) || 1, l2 = Math.hypot(v2[0], v2[1]) || 1, cs = (v1[0] * v2[0] + v1[1] * v2[1]) / (l1 * l2);
   const nx = v1[0] / l1 + v2[0] / l2, ny = v1[1] / l1 + v2[1] / l2, n = Math.hypot(nx, ny) || 1, W = w[2], bend = clamp((cs + 1) * 0.9);
   const B: P = [b[0] + (nx / n) * W * 0.1 * bend, b[1] + (ny / n) * W * 0.1 * bend];
+  if (cs > -0.05) { // folded past a right angle: two overlapping pieces, forearm in front, so the outline never crosses itself
+    const an = (p: P, q: P) => (Math.atan2(q[1] - p[1], q[0] - p[0]) * 180) / Math.PI, up = tube([a, m0, b], [w[0], w[1], W * 1.04], 0.8, 6), lo = tube([b, m1, c], [W * 1.02, w[3], w[4]], 0.8, 6);
+    paint(g, up, col, { hc, ink: open ? 0 : ink, seed, sz: w[1], round: 0, boil: 0.3, ang: an(a, b) }); if (open) openEdge(g, up, 13, open * 1.6, ink, seed + 1);
+    paint(g, lo, col, { hc, ink: 0, seed: seed + 5, sz: w[3], round: 0, boil: 0.3, ang: an(b, c) }); openEdge(g, lo, 13, 0.14, ink, seed + 6); return;
+  }
   const spine = [a, m0, B, m1, c], t = tube(spine, w, 0.8, 6);
   paint(g, t, col, { hc, ink: open ? 0 : ink, seed, sz: w[1], round: 0, boil: 0.3, ang: (Math.atan2(c[1] - a[1], c[0] - a[0]) * 180) / Math.PI });
   if (open) openEdge(g, t, 25, open, ink, seed + 1);
   // one soft crease where the joint closes
-  if (bend > 0.7) brush(g, [[B[0] + (nx / n) * W * 0.42, B[1] + (ny / n) * W * 0.42], [B[0] + (nx / n) * W * 0.12, B[1] + (ny / n) * W * 0.12], [B[0] - (nx / n) * W * 0.08 + (v1[0] / l1) * W * 0.16, B[1] - (ny / n) * W * 0.08 + (v1[1] / l1) * W * 0.16]], ink * 0.62, { seed: seed + 3, taper: [0.02, 0.9], heavy: 0 });
+  if (bend > 0.7) brush(g, [[B[0] + (nx / n) * W * 0.4, B[1] + (ny / n) * W * 0.4], [B[0] + (nx / n) * W * 0.1, B[1] + (ny / n) * W * 0.1]], ink * 0.62, { seed: seed + 3, taper: [0.02, 0.95], heavy: 0 });
 }
 export function person(g: G, c: Costume, p: Body, J = joints(c, p)): Joints {
   const ink = p.ink ?? 6.5, be = p.behind ?? "";
   const arm = (L: boolean) => {
-    const S = L ? J.sL : J.sR, E = L ? J.eL : J.eR, W = L ? J.wL : J.wR, a = L ? J.aL : J.aR, h = (L ? p.handL : p.handR) ?? HP.relax, r = (L ? p.rL : p.rR) ?? 0, inn = L ? p.inL : p.inR, w = c.armW, sd = L ? 500 : 520;
+    if (L ? p.noL : p.noR) return;
+    const S = L ? J.sL : J.sR, E = L ? J.eL : J.eR, W = L ? J.wL : J.wR, a = L ? J.aL : J.aR, h = (L ? p.handL : p.handR) ?? HP.relax, ab = L ? p.absL : p.absR, r = ab !== undefined ? ab - a : (L ? p.rL : p.rR) ?? 0, inn = L ? p.inL : p.inR, w = c.armW, sd = L ? 500 : 520;
     const flip = (L ? p.flipL : p.flipR) ?? !L;
-    const drawHand = () => at(g, W[0], W[1], c.hs, a + r, () => { inn?.(g); if (h === "none") return; if (!L === false && c.bandR && !p.print) { bandaged(g, { ink: ink * 0.9, tail: p.drag ?? 0, flip }); return; } hand(g, c.skin, h, { ink: ink * 0.9, flip, nails: c.nails, stain: c.nails ? "#d11a8a" : undefined }); });
+    const drawHand = () => at(g, W[0], W[1], c.hs, a + r, () => { inn?.(g); if (h === "none") return; if (!L === false && c.bandR && !p.print) { bandaged(g, { ink: ink * 0.9, tail: p.drag ?? 0, flip }); return; } hand(g, c.skin, h, { ink: ink * 0.9, flip, nails: c.nails, stain: c.nails ? "#d11a8a" : undefined, ring: c.ring && L, wrap: c.wrapR && !L }); if (c.bangles) for (let i = 0; i < 4; i++) brush(g, [[-w * 0.33, 14 + i * 9], [0, 20 + i * 9], [w * 0.33, 14 + i * 9]], 8, { col: i === 1 ? PAL.gold : c.bangles, seed: sd + 30 + i, taper: [0, 0] }); });
     if (c.short) { limb(g, S, E, W, [w * 0.8, w * 0.84, w * 0.78, w * 0.74, w * 0.52], c.skin, ink, sd, 0.02); drawHand(); const m: P = [lerp(S[0], E[0], 0.72), lerp(S[1], E[1], 0.72)]; limb(g, S, [lerp(S[0], m[0], 0.5), lerp(S[1], m[1], 0.5)], m, [w * 1.06, w * 1.08, w * 1.06, w * 1.08, w * 1.1], c.sleeve, ink, sd + 7, 0.3, c.sleeveHot); }
     else { drawHand(); limb(g, S, E, W, [w * 1.02, w, w * 0.94, w * 0.88, w * 0.74], c.sleeve, ink, sd, 0.17, c.sleeveHot); if (c.cuff) { const d = [Math.sin((a * Math.PI) / 180), -Math.cos((a * Math.PI) / 180)], n = [d[1], -d[0]], q = w * 0.4; paint(g, [[W[0] - n[0] * q - d[0] * 14, W[1] - n[1] * q - d[1] * 14], [W[0] + n[0] * q - d[0] * 14, W[1] + n[1] * q - d[1] * 14], [W[0] + n[0] * q + d[0] * 5, W[1] + n[1] * q + d[1] * 5], [W[0] - n[0] * q + d[0] * 5, W[1] - n[1] * q + d[1] * 5]], c.cuff, { ink: ink * 0.75, seed: sd + 12, round: 0 }); } }
   };
@@ -62,6 +68,7 @@ export function person(g: G, c: Costume, p: Body, J = joints(c, p)): Joints {
   if (!p.noLegs) for (const L of [true, false]) { const [G0, K, F] = L ? [J.gL, J.kL, J.fL] : [J.gR, J.kR, J.fR], w = c.legW, d = (L ? p.dL : p.dR) ?? (L ? -1 : 1), sr = (Math.atan2(F[1] - K[1], F[0] - K[0]) * 180) / Math.PI - 90; c.shoe?.(g, F, d, clamp(sr, -110, 110) + (p.toe ?? 0) * d, ink, !!p.bare); limb(g, G0, K, F, [w * 1.12, w, w * 0.8, w * 0.74, w * 0.56], c.pants, ink, L ? 540 : 560, 0.04); }
   // neck
   paint(g, tube([[J.neck[0], J.neck[1] + 34], [lerp(J.neck[0], hx, 0.5), J.neck[1] - 20], [hx, hy + 80 * c.headS]], [c.neckW * 1.15, c.neckW, c.neckW * 0.96], 1), c.skin, { ink, seed: 580, sz: c.neckW, shade: 1.6, hot: 0.2 });
+  p.hips?.(g, J);
   c.torso(g, J, p, ink);
   p.mid?.(g, J);
   hd(() => c.head(g, p.face ?? {}, { ink: ink * 1.02 }));
@@ -100,7 +107,7 @@ export const raghuC: Costume = {
 };
 /* ---------- आई: indigo sari, rani blouse ---------- */
 export const aaiC: Costume = {
-  skin: HD.AAI.skin, sleeve: "#d02a78", sleeveHot: "#ff7fae", short: true, pants: "#30409f", sw: 88, neckY: -250, arm: [146, 138], armW: 84, leg: [220, 214], legW: 100, hipW: 120, headS: 0.92, headY: -116, hs: 0.8, nails: "#e0189a", neckW: 72,
+  skin: HD.AAI.skin, sleeve: "#d02a78", sleeveHot: "#ff7fae", short: true, pants: "#30409f", sw: 88, neckY: -250, arm: [146, 138], armW: 84, leg: [220, 214], legW: 100, hipW: 120, headS: 0.92, headY: -116, hs: 0.8, nails: "#e0189a", neckW: 72, bangles: "#12a05a",
   head: HD.aai, headBack: HD.aaiBack,
   torso: (g, J, p, ink) => {
     const B = (u: number, v: number) => bodyPt(J, u, v), dr = (p.drag ?? 0) * 30, IN = "#30409f", GO = "#ffb52b";
@@ -119,7 +126,7 @@ export const aaiC: Costume = {
 export const SAFARI = "#f3efe4";
 export const badgeAt = (J: Joints): P => bodyPt(J, 0.66, 74);
 export const bhauC: Costume = {
-  skin: HD.BHAU.skin, sleeve: SAFARI, sleeveHot: "#ffffff", short: true, pants: SAFARI, shoe: blackShoe, sw: 122, neckY: -300, arm: [164, 150], armW: 98, leg: [224, 214], legW: 124, hipW: 130, headS: 0.9, headY: -124, hs: 0.88, neckW: 104,
+  skin: HD.BHAU.skin, sleeve: SAFARI, sleeveHot: "#ffffff", short: true, pants: SAFARI, shoe: blackShoe, sw: 122, neckY: -300, arm: [164, 150], armW: 98, leg: [224, 214], legW: 124, hipW: 130, headS: 0.9, headY: -124, hs: 0.88, neckW: 104, ring: true,
   head: HD.bhau,
   torso: (g, J, p, ink) => {
     const B = (u: number, v: number) => bodyPt(J, u, v), dr = (p.drag ?? 0) * 24, by = Math.sin(D.d * 0.8) * 2;
@@ -151,7 +158,7 @@ export function cooker(g: G, ink = 6, steam = 0) {
 }
 /* ---------- पिंट्या: a small sweet face on a wardrobe ---------- */
 export const pintyaC: Costume = {
-  skin: HD.PINTYA.skin, sleeve: "#0c8f86", sleeveHot: "#6fd6b4", short: true, pants: "#3a2f63", shoe: blackShoe, sw: 170, neckY: -320, arm: [186, 168], armW: 128, leg: [232, 220], legW: 140, hipW: 150, headS: 0.72, headY: -92, hs: 1.06, neckW: 130,
+  skin: HD.PINTYA.skin, sleeve: "#0c8f86", sleeveHot: "#6fd6b4", short: true, pants: "#3a2f63", shoe: blackShoe, sw: 170, neckY: -320, arm: [186, 168], armW: 128, leg: [232, 220], legW: 140, hipW: 150, headS: 0.72, headY: -92, hs: 1.06, neckW: 130, wrapR: true,
   head: HD.pintya,
   torso: (g, J, p, ink) => {
     const B = (u: number, v: number) => bodyPt(J, u, v), T: P[] = [B(1.04, -60), [J.sL[0] + 6, J.sL[1] - 46], [J.sL[0] - 40, J.sL[1] + 30], B(0.56, -186), B(0.22, -176), B(-0.1, -166), B(-0.16, 0), B(-0.1, 166), B(0.22, 176), B(0.56, 186), [J.sR[0] + 40, J.sR[1] + 30], [J.sR[0] - 6, J.sR[1] - 46], B(1.04, 60)];

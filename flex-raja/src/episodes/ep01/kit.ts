@@ -4,6 +4,7 @@ import { type Ctx } from "../../core/stage";
 import { type Face, VIS } from "../../cast/face";
 import * as H from "../../cast/heads";
 import { marigold } from "../../props/flowers";
+import { backView } from "../../cast/extras";
 export const F1 = (a: number, b: number, t: number) => lerp(a, b, t);
 /** Eyelids: closes for a beat at each frame listed. */
 export const blink = (c: Ctx, ...at: number[]) => { for (const a of at) { const u = c.f - a; if (u >= 0 && u < 5) return [0.45, 0.04, 0.04, 0.4, 0.8][u]; } return 1; };
@@ -34,5 +35,7 @@ export function ticket(c: Ctx, rot: number, col = PAL.paper) {
     g.fillStyle = col; g.beginPath(); g.rect(-900, -1300, 1800, 2600); const q = curve(p, true, 0.5, 3).reverse(); q.forEach((u, i) => (i ? g.lineTo(u[0], u[1]) : g.moveTo(u[0], u[1]))); g.closePath(); g.fill("evenodd"); brush(g, p, 6, { closed: true, round: 0.5, seed: 3, boil: 0 }); }); });
 }
 export function warmWall(g: G, a = "#5a2f7c", b = "#8d4488", seed = 1) { const l = g.createLinearGradient(0, 0, 0, 1900); l.addColorStop(0, a); l.addColorStop(1, b); g.fillStyle = l; g.fillRect(-400, -400, 1900, 2800); for (let i = 0; i < 26; i++) dab(g, -200 + 1500 * hash(seed + i), -100 + 2000 * hash(seed + i + 40), 420, 110, -24 + 20 * hash(seed + i), i % 2 ? "#ffffff" : INK, 0.05, i, 12); }
+/** Shoulders in front, so nobody ends in mid-air. */
+export const fore = (c: Ctx, xs: number[], y = 1760, s = 1.12) => c.layer(1.15, (g) => xs.forEach((x, i) => at(g, x, y + (i % 2) * 36 + Math.sin(c.d * 0.2 + i * 2) * 3, s, 0, () => backView(g, i * 5 + 3, 0))));
 export { VIS, D, INK, PAL, LT, circ, tube, pool, actor, clamp, ease, hash, lerp };
 export type { Face, P, G, Ctx };

@@ -17,7 +17,7 @@ function finger(x: number, y: number, [a, c, l = 1]: Fg, len: number, w: number)
   const k = Math.cos(Math.min(1, c) * 1.35), p1 = d([x, y], a, L * 0.45 * (1 - 0.35 * c)), p2 = d(p1, a, L * 0.32 * k - L * 0.05 * c), p3 = d(p2, a, L * 0.23 * k - L * 0.12 * c);
   return { p: tube([[x, y], p1, p2, p3], [w * 1.08, w * (1 + 0.12 * c), w * (0.96 + 0.1 * c), w * (0.74 + 0.22 * c)], 0.8), tip: p3, ta: a, mid: p1 };
 }
-export type HandOpt = { ink?: number; flip?: boolean; nails?: string; stain?: string; s?: number };
+export type HandOpt = { ink?: number; flip?: boolean; nails?: string; stain?: string; s?: number; ring?: boolean; wrap?: boolean };
 export function hand(g: G, skin: string, h: HandSpec, o: HandOpt = {}) {
   const ink = o.ink ?? 6;
   g.save(); if (o.flip) g.scale(-1, 1); if (o.s) { g.scale(o.s, o.s); }
@@ -40,6 +40,10 @@ export function hand(g: G, skin: string, h: HandSpec, o: HandOpt = {}) {
   if (!h.back && !folded[1]) { brush(g, [[-33, -48], [-8, -44], [4, -20], [2, 0]], ink * 0.5, { seed: 323 }); brush(g, [[-32, -56], [0, -56], [26, -46]], ink * 0.42, { seed: 324 }); }
   if (h.back || o.nails) [...fs, th].forEach((f, i) => { const c = i < 4 ? h.f[i][1] : h.th[1]; if (c > 0.7 || (!h.back && !o.nails)) return; const x = f.tip[0] + Math.sin(f.ta * R) * 2, y = f.tip[1] + 2; g.save(); g.translate(x, y); g.rotate(f.ta * R); flat(g, ellipse(0, 0, i === 3 ? 5 : 6.4, i === 3 ? 7 : 9), o.nails ?? mix(skin, "#ffe6cf", 0.55), 1); if (o.nails) flat(g, ellipse(-2, -3, 1.6, 2.6), "#ffd0e4", 1); g.restore(); });
   if (o.stain) for (let i = 0; i < 5; i++) flat(g, ellipse(-26 + hash(i) * 52, -20 - hash(i + 9) * 90, 4 + 6 * hash(i + 4), 3 + 5 * hash(i + 2)), rgba(o.stain, 0.75), 1);
+  // Bhau's gold bulldozer, on the little finger
+  if (o.ring) { const f = fs[3], q = folded[3] ? [base[3][0] + 6, base[3][1] - 8] : f.mid; g.save(); g.translate(q[0], q[1]); g.rotate(f.ta * R); if (o.flip) g.scale(-1, 1); brush(g, [[-12, 4], [0, 8], [12, 4]], 8, { col: "#ffc23a", seed: 326, taper: [0, 0] }); paint(g, [[-17, -10], [-6, -10], [-4, -24], [12, -24], [14, -10], [18, -8], [18, 2], [-17, 2]], "#ffc23a", { ink: ink * 0.6, seed: 327, round: 0.1, hc: "#fff3b0" }); paint(g, [[-19, 2], [19, 2], [15, 11], [-15, 11]], "#7a4a12", { ink: ink * 0.5, seed: 328, round: 0.4 }); paint(g, [[-24, -16], [-31, -4], [-29, 11], [-21, 11], [-18, -2]], "#ffe08a", { ink: ink * 0.55, seed: 329, round: 0.2 }); g.restore(); }
+  // Pintya's bandaged left palm
+  if (o.wrap) { paint(g, [[-43, -70], [-10, -78], [42, -66], [43, -30], [34, -8], [-24, -6], [-41, -34]], "#f6ead4", { ink: ink * 0.8, seed: 344, sz: 60, sc: "#b99cc0", hc: "#fffaf0", in: (g) => { for (let i = 0; i < 4; i++) brush(g, [[-50, -58 + i * 16], [0, -48 + i * 15], [50, -56 + i * 16]], ink * 0.4, { seed: 345 + i, col: "#8d7598", taper: [0, 0] }); } }); }
   g.restore();
 }
 /** Raghu's right hand: gauze round the whole hand, a vermilion bloom, a loose tail. Never shows whether the thumb is there. */

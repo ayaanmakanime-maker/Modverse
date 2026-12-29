@@ -48,7 +48,7 @@ export function texture(g: G, B: { x0: number; y0: number; w: number; h: number 
   g.save();
   g.translate(cx, cy); g.rotate((ang * Math.PI) / 180); g.scale(scale / k, scale / k);
   g.globalCompositeOperation = "soft-light"; g.globalAlpha = clamp(amt);
-  const p = g.createPattern(bristles(seed + Math.floor(D.d / 4)) as never, "repeat"); g.fillStyle = p;
+  const p = g.createPattern(bristles(Math.round(seed) + Math.floor(D.d / 4)) as never, "repeat"); g.fillStyle = p;
   g.translate(-r + (hash(seed) * 300), -r + hash(seed + 5) * 300);
   g.fillRect(-400, -400, (2 * r + 700) / scale, (2 * r + 700) / scale);
   g.restore();

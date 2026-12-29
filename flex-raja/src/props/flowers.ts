@@ -16,9 +16,14 @@ export function garland(g: G, pts: P[], r: number, seed = 1, o: { ink?: number; 
 }
 /** Curling incense smoke along a path: a pale ribbon that folds over itself. ph moves the curl. */
 export function smoke(g: G, pts: P[], w: number, ph: number, col = "#cdbce0", a = 0.8, seed = 1) {
-  const c = curve(pts, false, 1, 10), n = c.length; for (const [k, al, ww] of [[0, a * 0.5, 1.6], [1, a, 0.8], [2, a * 0.9, 0.35]] as number[][]) {
-    const q = c.map(([x, y], i) => { const u = i / (n - 1), b = w * 1.5 * u * Math.sin(u * 9 - ph * 2.2 + k * 0.9 + seed); return [x + b, y + b * 0.35 + noise1(u * 6 + ph, seed + k) * w * 0.4] as P; });
-    flat(g, tube(q.filter((_, i) => i % 2 === 0), Array.from({ length: 9 }, (_, i) => w * ww * (0.25 + 0.9 * Math.abs(Math.sin(i * 0.9 - ph * 1.6 + k))) * (1 - (i / 9) * 0.3) + 1), 1, 3), rgba(mix(col, "#ffffff", k * 0.25), al), 0);
+  const c = curve(pts, false, 1, 16), n = c.length;
+  for (const [k, al, ww, off] of [[0, a * 0.42, 1, 0.5], [1, a * 0.75, 0.46, 0.9], [2, a, 0.2, 1.25]] as number[][]) {
+    const L: P[] = [], R: P[] = [];
+    for (let i = 0; i < n; i++) {
+      const u = i / (n - 1), p = c[Math.max(0, i - 1)], q = c[Math.min(n - 1, i + 1)], dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l, e = Math.pow(Math.sin(Math.PI * Math.min(1, u * 0.94 + 0.04)), 0.7);
+      const o = w * off * 0.5 * e * Math.sin(u * 6.5 - ph * 2 + k * 1.9 + seed), h = w * ww * 0.5 * e * (0.72 + 0.28 * Math.sin(u * 10 - ph * 2.6 + k * 2.2)) + 1.2, x = c[i][0] + nx * o, y = c[i][1] + ny * o; L.push([x + nx * h, y + ny * h]); R.push([x - nx * h, y - ny * h]);
+    }
+    flat(g, [...L, ...R.reverse()], rgba(mix(col, "#ffffff", k * 0.3), al), 0);
   }
 }
 void INK;
