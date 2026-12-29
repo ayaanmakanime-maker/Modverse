@@ -64,7 +64,7 @@ for c in SC["cues"]:
     # a caption starts with its first word: [part, seconds into the take]. It stays until the next one, or a moment after the voice.
     K = [round(P[q["on"][0]]["f"] + (q["on"][1] - P[q["on"][0]]["a"]) * FPS) for q in c["captions"]]; ends = [round(q["f"] + (q["b"] - q["a"]) * FPS) for q in P]
     for i, q in enumerate(c["captions"]):
-        j = q["on"][0]; last = i + 1 == len(K) or c["captions"][i + 1]["on"][0] != j; to = ends[j] + q.get("hold", 8) if last else K[i + 1]; to = min(to, K[i + 1]) if i + 1 < len(K) else to
+        j1 = (c["captions"][i + 1]["on"][0] if i + 1 < len(K) else len(P)) - 1; j = max(q["on"][0], j1); to = ends[j] + q.get("hold", 8); to = min(to, K[i + 1]) if i + 1 < len(K) else to
         row["captions"].append({"from": K[i], "to": min(to, NF), "text": q["text"], "key": q["key"], **({"y": q["y"]} if "y" in q else {})})
     out.append(row); print(c["id"], F0, F0 + n - 1, " ".join(v for _, v in row["visemes"])[:100], [(q["from"], q["to"]) for q in row["captions"]])
 sounds = [[FR(q[:2]), q[2], q[3] if len(q) > 3 else 0] for q in SC["sounds"]]

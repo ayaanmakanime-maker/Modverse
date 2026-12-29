@@ -10,7 +10,7 @@ import * as T from "../../props/things";
 import * as HL from "../../sets/hall";
 import { backView } from "../../cast/extras";
 import * as FX from "../../fx/portal";
-import { rag, headR, thwack, room, halo } from "./kit";
+import { tag, rag, headR, thwack, room, halo } from "./kit";
 import { RF } from "./part1";
 
 const S0 = 1.08, BX = 400, FLOOR = 1580, HIPY = FLOOR - 500 * S0;
@@ -111,12 +111,13 @@ const voice: Shot["draw"] = (c) => {
   c.layer(0.3, (g) => { const l = g.createLinearGradient(0, 0, 0, 1900); l.addColorStop(0, "#160b22"); l.addColorStop(1, "#2d1746"); g.fillStyle = l; g.fillRect(-300, -300, 1700, 2600); pool(g, 860, 820, 460, 560, "#1b7a78", 0.5); for (let i = 0; i < 7; i++) flat(g, circ(60 + i * 160, 250 + 30 * Math.sin(i), 17), ["#5a4a30", "#5a3350", "#33506a"][i % 3], 1); });
   const p = act(c, [
     [0, { x: 470, y: floorFor(raghuC, 850, S), s: S, hL: [-130, 50], hR: [128, -352], handR: HP.grip, eR: [0.7, 1], absR: 4, lean: [0, 6], head: { r: 6, y: 0 }, face: { ...RF, t: 0.05, p: 0.06, bend: 1, m: { ...VIS.X, s: -0.4 }, ix: 0.75, iy: 0.05, ll: 0.95, lr: 0.95, bl: [0.4, 0], br: [0.6, 0] } }],
-    [D1, { lean: [0, -4], head: { r: 3 }, face: { ix: 0, ir: 0.62, ll: 1.3, lr: 1.3, m: { ...VIS.X, s: -0.8, o: 0.12 }, bl: [0.9, -0.7], br: [0.9, -0.7] } }, 14],
-    [54, { head: { r: 1 }, face: { ix: 0.8, ir: 0.55, m: { ...VIS.O, o: 0.22 } } }, 7]], { seed: 1, calm: 0.5 });
+    [D1, { lean: [0, -4], head: { r: 3 }, face: { ix: 0, ir: 0.62, ll: 1.3, lr: 1.3, m: { ...VIS.X, s: -0.9 }, bl: [0.9, -0.7], br: [0.9, -0.7] } }, 14],
+    [62, { head: { r: 1 }, face: { ix: 0.8, ir: 0.55, m: { ...VIS.X, s: -1, w: 0.9 } } }, 7]], { seed: 1, calm: 0.5 });
   if (f > 40) p.face = { ...p.face, sweat: 0.8 }; p.inR = (g) => at(g, -12, -66, 1, 0, () => T.phone(g, 60, 186, 5.4, () => 0));
   p.after = (g, J) => { if (L > 0.12) for (let i = 0; i < 3; i++) brush(g, [[J.wR[0] + 46 + i * 17, J.wR[1] - 116 - i * 12], [J.wR[0] + 58 + i * 20, J.wR[1] - 76], [J.wR[0] + 46 + i * 17, J.wR[1] - 36 + i * 12]], (5.5 - i) * (0.4 + L), { seed: 662 + i, col: "#8fd8c8" }); };
   c.layer(1, (g) => actor(g, (y) => stand(y, raghuC, p), { drop: [18, 12] }));
   c.layer(1, (g) => { g.save(); g.globalCompositeOperation = "multiply"; const l = g.createLinearGradient(0, 0, 1080, 0); l.addColorStop(0, "#6a4d92"); l.addColorStop(0.6, "#cbb7e0"); l.addColorStop(1, "#d8f0e8"); g.globalAlpha = 0.62 * q; g.fillStyle = l; g.fillRect(-300, -300, 1700, 2600); g.restore(); });
+  tag(c, "फ़ोन पर", "रघु की ही आवाज़", 540, 330, 5, n + 9);
 };
 /* 31 — cut. The line is still open, and somebody spits. */
 const line: Shot["draw"] = (c) => {

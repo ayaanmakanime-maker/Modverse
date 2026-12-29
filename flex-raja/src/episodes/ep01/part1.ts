@@ -60,11 +60,11 @@ const priest: Shot["draw"] = (c) => {
 
 /* 3 — the incense goes up the photo's nose; the photo objects */
 const talking: Shot["draw"] = (c) => {
-  const L = (c.loudAt("raghu", c.F) + c.loudAt("raghu", c.F - 1) + c.loudAt("raghu", c.F + 1)) / 3, z = c.k1(0, c.n, ease.sine), itch = c.k(74, 90, ease.in), tick = Math.sin(c.f * 0.9) * itch; c.cam.z = lerp(1, 1.16, z); c.cam.y = lerp(0, 24, z);
+  const L = (c.loudAt("raghu", c.F) + c.loudAt("raghu", c.F - 1) + c.loudAt("raghu", c.F + 1)) / 3, z = c.k1(0, c.n, ease.sine), itch = c.k(c.n - 42, c.n - 18, ease.in), tick = Math.sin(c.f * 0.9) * itch; c.cam.z = lerp(1, 1.16, z); c.cam.y = lerp(0, 24, z);
   room(c, { z: 2, blur: 12, dim: 0.22, p: 0.6 }); halo(c, 540, 800, 760, "#ffc56a", 0.4);
   c.layer(1, (g) => {
     at(g, 540, 1640, 1.9, 0, () => HL.altar(g));
-    const second = c.k(48, 56);
+    const second = c.k(42, 50);
     at(g, 540, 860, 2.15, tick * 0.7, () => {
       HL.photo(g, "live", { t: lerp(0.12, 0, second) - 0.04 * tick, p: 0.05 - 0.2 * itch, m: c.say("raghu", itch > 0.05 ? { ...VIS.AA, o: 0.75 * itch, s: -0.4 } : { ...VIS.X, s: -0.7 }), ix: lerp(0.75, 0.1, second), iy: lerp(0.8, 0.1, second), bl: [0.1 + 0.45 * L + 0.5 * itch, 0.75 - 1.3 * itch], br: [0 + 0.55 * L + 0.5 * itch, 0.85 - 1.4 * itch], ll: lerp(0.8, 0.12, itch) + 0.15 * L, lr: lerp(0.7, 0.12, itch) + 0.2 * L, cheek: 0.2 + 0.35 * L + 0.4 * itch, blood: 1 });
       HL.frameBox(g, 6); HL.frameGarland(g, tick * 1.5);
@@ -149,7 +149,7 @@ const aaiMeet: Shot["draw"] = (c) => {
 
 /* 7 — "the tattoo on your corpse was wrong" */
 const tattoo: Shot["draw"] = (c) => {
-  const HIT = 57, f = c.f, rec = f - HIT; c.shake(HIT, 9, 20); c.cam.z = 1.01 + 0.03 * c.k1(0, HIT, ease.sine) + 0.03 * c.hit(HIT, 12);
+  const HIT = 62, f = c.f, rec = f - HIT; c.shake(HIT, 9, 20); c.cam.z = 1.01 + 0.03 * c.k1(0, HIT, ease.sine) + 0.03 * c.hit(HIT, 12);
   room(c, { z: 1.1, x: 40, blur: 5, dim: 0.2, p: 0.6 }); halo(c, 540, 860, 760, "#ffc56a", 0.3);
   const S = 1.24, FR = 1740, FA = 1770;
   c.layer(1, (g) => {

@@ -54,12 +54,12 @@ const cardman: Shot["draw"] = (c) => {
     actor(g, (q) => stand(q, aaiC, act(c, [
       [0, { x: 790, y: floorFor(aaiC, 780, SA), s: SA, ...FOLD, lean: [0, 0], tilt: -4, dir: -0.2, head: { r: 0, y: 0 }, face: { t: 0.1, p: 0.04, m: { ...VIS.X, s: -0.5, o: 0.04 * Math.abs(chew) }, paan: 1.05, ll: 0.6, lr: 0.6, ix: 0.2, bl: [0, 0.15], br: [0.3, 0.05] } }],
       [20, { head: { r: -4 }, face: { t: -0.3, ix: -0.7, br: [0.8, 0] } }, 11],
-      [52, { lean: [-10, 6], head: { r: -6, y: 4 }, face: { p: 0.1, bl: [0.3, 0.1], br: [0.6, 0] } }, 11],
-      [90, { lean: [2, 0], head: { r: 1, y: 0 }, face: { t: 0.12, ix: 0.3, br: [0.3, 0.05] } }, 12]], { who: "aai", seed: 2 })), { drop: [20, 14] });
+      [62, { lean: [-10, 6], head: { r: -6, y: 4 }, face: { p: 0.1, bl: [0.3, 0.1], br: [0.6, 0] } }, 11],
+      [114, { lean: [2, 0], head: { r: 1, y: 0 }, face: { t: 0.12, ix: 0.3, br: [0.3, 0.05] } }, 12]], { who: "aai", seed: 2 })), { drop: [20, 14] });
     actor(g, (q) => stand(q, raghuC, act(c, [
       [0, { x: 286, y: floorFor(raghuC, 640, SR), s: SR, hL: [-130, 40], hR: [96, -130], handR: HP.beckon, rR: -10, lean: [26, 16], bend: 14, dir: 0.4, head: { r: 6, x: 6 }, face: { ...RF, t: 0.5, m: { ...VIS.X, s: 0.55 }, ix: 0.8, iy: 0.2, bl: [0.9, -0.1], br: [1.1, -0.1], ll: 1.12, lr: 1.12 } }],
       [22, { lean: [16, 10], hR: [120, -60], handR: HP.relax, rR: 0, face: { bl: [0.7, -0.1], br: [0.9, 0] } }, 12],
-      [76, { lean: [-4, 26], bend: 14, sh: [-10, -10], head: { r: -5, y: 12 }, hR: [128, 48], face: { t: 0.12, p: 0.3, ix: 0, iy: 0.5, m: { ...VIS.X, s: -0.9 }, bl: [0.2, -0.8], br: [0.2, -0.8], ll: 0.72, lr: 0.72 } }, 16]], { who: "raghu", seed: 1 })), { drop: [20, 14] });
+      [84, { lean: [-4, 26], bend: 14, sh: [-10, -10], head: { r: -5, y: 12 }, hR: [128, 48], face: { t: 0.12, p: 0.3, ix: 0, iy: 0.5, m: { ...VIS.X, s: -0.9 }, bl: [0.2, -0.8], br: [0.2, -0.8], ll: 0.72, lr: 0.72 } }, 16]], { who: "raghu", seed: 1 })), { drop: [20, 14] });
   });
 };
 /* 16 — what is in the hankie */

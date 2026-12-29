@@ -1,8 +1,8 @@
 # FLEX RAJA — Episode 01: अपनी मैयत में प्लस वन
 
-An 87-second vertical Hindi reel. Strictly 2D: every frame is drawn as paint and ink shapes on a flat canvas (TypeScript + Skia). There is no 3D, no stock footage, no AI-generated picture and no browser recording in it.
+A 90-second vertical Hindi reel. Strictly 2D: every frame is drawn as paint and ink shapes on a flat canvas (TypeScript + Skia). There is no 3D, no stock footage, no AI-generated picture and no browser recording in it.
 
-**Finished film:** `output/FLEX_RAJA_Ep01_1080x1920_24fps.mp4` — 1080×1920, 24 fps, 2088 frames, H.264 yuv420p + AAC, faststart. Composition name: `Flex01`.
+**Finished film:** `output/FLEX_RAJA_Ep01_1080x1920_24fps.mp4` — 1080×1920, 24 fps, 2160 frames, H.264 yuv420p + AAC, faststart. Composition name: `Flex01`.
 
 ## Render it again
 
