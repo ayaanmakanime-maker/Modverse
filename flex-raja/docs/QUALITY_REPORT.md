@@ -15,9 +15,9 @@ Every figure below was measured on the finished file, `output/FLEX_RAJA_Ep01_108
 | Sound against picture | all 11 lines start on their planned frame |
 | Lips | no loud frame with the mouth at rest |
 
-A speech recogniser listened to the finished mix, cue by cue. Ten of the eleven lines came back recognisable, with spelling differences and small slips: नाक heard as "नाथ", लाख as "लाग", the last "आया" of the credit-card line as "है", and the swear words misspelt. The eleventh is "आए?", see below.
+A speech recogniser listened to the finished mix, cue by cue. The lines came back recognisable, with spelling differences and small slips: नाक heard as "नाथ", लाख as "लाग", "आए?" as "आई", and the swear words misspelt.
 
-**Looked at by eye:** every eighth frame of the finished file, consecutive frames through the fast moves in the preview, and full-size crops for ink, text and compression.
+**Looked at by eye:** the start, middle and end of all 30 shots, plus closer frames through every corrected one.
 
 ## Clues and running details
 
@@ -32,10 +32,29 @@ A speech recogniser listened to the finished mix, cue by cue. Ten of the eleven 
 | Nose stays crooked after the phone thunk | from 37.1 s |
 | Used badge shows an empty silhouette; the booklet he only entered keeps its face | 42–50 s |
 
+## Corrected in the second pass
+
+| Time | What was wrong | Now |
+|---|---|---|
+| Throughout | Bodies stopped at the waist in the closer shots; no floor behind them | Legs, skirts, feet and a floor wherever the frame shows them |
+| 1.0 s | The priest had his back to the photo, yet the drop hit the front of his glasses | He faces the photo, takes the drop, then turns round |
+| 4.0 s | Incense, smoke and blood vanished just before the tear | They stay until the paper tears |
+| 5.4 s | Raghu landed with no arms; the floor ended short of the frame; a marigold hung still | Both hands planted, floor runs off the frame, marigold removed |
+| 5.8 s | He dangled behind the altar table; the priest was gone; the seated mourner had no legs | In front of the table; priest present; mourner sits cross-legged |
+| 8.2 s | Aai raised the slipper in one hand and hit with the other; paan changed cheek; the burst was on her face | Same hand, same cheek, burst on his |
+| 13.8 s | Sash over the wrong shoulder from behind | Same shoulder |
+| 19.3 s | Printed face hung off the sheet; his hand was sliced | Fits the sheet; whole hand |
+| 26.3 s | Bhau had lost his arms, tie, badge and tears; caption over the label; the drop looked like drool | All restored; label clear from its first frame |
+| 33.0 s | Hair hid part of "मृतक" | Readable |
+| 28.9 s | Pintya's samosa never reached his pocket, though the grease spot appeared | He lowers it, tucks it in, then the spot shows |
+| 35.0 s | The samosa pocket had disappeared | Stays on the shirt, grease spot included |
+| 48.4 s | The mic jumped from the far stand into his hand | He reaches out and takes it |
+| 51.0 s | Raghu had no arms before the phone came up | Arms drawn |
+
 ## Not perfect
 
 - **The voices are synthetic**, not actors. They are clear, but a real performer would give the jokes more timing and bite, above all "मादरचोद! प्रिंट चाहिए!". See the README for replacing them.
-- "आए?" (29.6 s) is half a second long. The recogniser misheard it in the mix, though it understood the same take alone. The caption carries it.
+- "आए?" (29.5 s) was stretched from 0.45 to 0.67 s so it can be caught. The recogniser now hears "आई", which sounds almost the same; before, it heard something else.
 - No person has listened to the mix yet. Balance was set from measurements, so check it on a phone speaker.
 - The opening line starts at 0.75 s, over the priest, because the reading needs 3.2 s. The photo's face is on screen from 2.3 s.
 - 1080p was the only size made. The near-lossless picture (257 MB) is not stored in the repository; `npm run render` makes it again.
