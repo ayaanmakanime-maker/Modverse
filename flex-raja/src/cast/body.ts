@@ -14,7 +14,7 @@ export type Body = {
   hL?: P; hR?: P; bL?: number; bR?: number; fL?: P; fR?: P; kL?: number; kR?: number; // targets and bend sides (screen left/right limbs)
   handL?: HandSpec | "none"; handR?: HandSpec | "none"; rL?: number; rR?: number; flipL?: boolean; flipR?: boolean;
   behind?: "" | "L" | "R" | "LR"; dL?: number; dR?: number; toe?: number; // arms behind the torso; shoe direction (-1, 0, 1); toe pitch
-  head?: { x?: number; y?: number; r?: number; s?: number } | null; face?: Face; drag?: number; ink?: number; bare?: boolean; noLegs?: boolean; armsOnly?: boolean; samosa?: boolean; torn?: number; noGarland?: boolean; print?: boolean; noL?: boolean; noR?: boolean; absL?: number; absR?: number;
+  head?: { x?: number; y?: number; r?: number; s?: number } | null; face?: Face; drag?: number; ink?: number; bare?: boolean; noLegs?: boolean; legR?: P[]; armsOnly?: boolean; samosa?: boolean; torn?: number; noGarland?: boolean; print?: boolean; noL?: boolean; noR?: boolean; absL?: number; absR?: number;
   inL?: (g: G) => void; inR?: (g: G) => void; // prop held in a hand: drawn at the wrist, hand axes, before the fingers
   bend?: number; tilt?: number; dir?: number; side?: number; air?: boolean; eL?: P; eR?: P; // spine curve and hip tilt (px); facing -1..1; legs seen from the side 0..1; feet off the ground; where the elbows want to go ([outward, down])
   hips?: (g: G, j: Joints) => void; mid?: (g: G, j: Joints) => void; back?: (g: G, j: Joints) => void; after?: (g: G, j: Joints) => void;
@@ -84,7 +84,8 @@ export function person(g: G, c: Costume, p: Body, J = joints(c, p)): Joints {
   if (be.includes("L")) arm(true); if (be.includes("R")) arm(false);
   const hx = J.neck[0] + (p.head?.x ?? 0), hy = J.neck[1] + c.headY + (p.head?.y ?? 0), hd = (fn: () => void) => { if (p.head !== null) at(g, hx, hy, c.headS * (p.head?.s ?? 1), p.head?.r ?? 0, fn); };
   hd(() => c.headBack?.(g, p.face ?? {}, ink));
-  if (!p.noLegs) for (const L of [true, false]) { const [G0, K, F] = L ? [J.gL, J.kL, J.fL] : [J.gR, J.kR, J.fR], w = c.legW, d = (L ? p.dL : p.dR) ?? clamp((p.dir ?? 0) * 1.3 + (L ? -0.34 : 0.34), -1, 1), sr = (Math.atan2(F[1] - K[1], F[0] - K[0]) * 180) / Math.PI - 90; c.shoe?.(g, F, d, clamp(sr, -110, 110) * (p.air ? 1 : 0.1) + (p.toe ?? 0) * d, ink, !!p.bare); limb(g, G0, K, F, [w * 1.12, w, w * 0.8, w * 0.74, w * 0.56], c.pants, ink, L ? 540 : 560, 0.04); }
+  if (p.legR) { paint(g, tube([J.gR, ...p.legR], [c.legW * 1.1, c.legW * 0.92, c.legW * 0.78, c.legW * 0.6], 0.9), c.pants, { ink, seed: 566, sz: 60 }); } // a stretched leg, foot out of sight
+  if (!p.noLegs) for (const L of p.legR ? [true] : [true, false]) { const [G0, K, F] = L ? [J.gL, J.kL, J.fL] : [J.gR, J.kR, J.fR], w = c.legW, d = (L ? p.dL : p.dR) ?? clamp((p.dir ?? 0) * 1.3 + (L ? -0.34 : 0.34), -1, 1), sr = (Math.atan2(F[1] - K[1], F[0] - K[0]) * 180) / Math.PI - 90; c.shoe?.(g, F, d, clamp(sr, -110, 110) * (p.air ? 1 : 0.1) + (p.toe ?? 0) * d, ink, !!p.bare); limb(g, G0, K, F, [w * 1.12, w, w * 0.8, w * 0.74, w * 0.56], c.pants, ink, L ? 540 : 560, 0.04); }
   // neck
   paint(g, tube([[J.neck[0], J.neck[1] + 34], [lerp(J.neck[0], hx, 0.5), J.neck[1] - 20], [hx, hy + 80 * c.headS]], [c.neckW * 1.15, c.neckW, c.neckW * 0.96], 1), c.skin, { ink, seed: 580, sz: c.neckW, shade: 1.6, hot: 0.2 });
   p.hips?.(g, J);
