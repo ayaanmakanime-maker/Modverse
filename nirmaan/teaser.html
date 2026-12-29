@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;background:#000;overflow:hidden}
+  canvas{display:block}
+</style></head>
+<body>
+<canvas id="c"></canvas>
+<script>
+// Nirmaan teaser: kinetic-type edit in the style of the reference (paper / black / big type / red slams / ink).
+// Every frame is drawn from scratch by render(t), so the capture script can step through time exactly.
+const P = new URLSearchParams(location.search).get('fmt') === 'portrait';
+const W = P ? 1080 : 1920, H = P ? 1920 : 1080;
+const U = Math.min(W, H) / 1080;           // 1 unit = 1px at 1080 short side
+const cv = document.getElementById('c'); cv.width = W; cv.height = H;
+const ctx = cv.getContext('2d');
+const RED = '#f20d0d', PAPER = '#e9e8ea', PAPER2 = '#efede6', INKC = '#111';
+const SERIF = '"Bitstream Charter", "DejaVu Serif", serif';
+const SANS = 'Inter, "Inter Display", sans-serif';
+const DISP = '"Inter Display", Inter, sans-serif';
+const DUR = 19.5;
+
+const img = s => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = s; });
+let A = {};
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = x => 1 - Math.pow(1 - clamp(x), 3);
+const easeIO = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+function rnd(seed) { let s = seed * 9301 + 49297; return () => (s = (s * 9301 + 49297) % 233280) / 233280; }
+
+// ---------- prebuilt layers ----------
+let grain = [], stars, circuit, paperTex;
+function makeGrain() {
+  for (let k = 0; k < 6; k++) {
+    const g = document.createElement('canvas'); g.width = W / 2; g.height = H / 2;
+    const c = g.getContext('2d'), d = c.createImageData(g.width, g.height), r = rnd(k + 1);
+    for (let i = 0; i < d.data.length; i += 4) { const v = r() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+    c.putImageData(d, 0, 0); grain.push(g);
+  }
+}
+function makeStars() {
+  stars = document.createElement('canvas'); stars.width = W; stars.height = H;
+  const c = stars.getContext('2d');
+  const gr = c.createRadialGradient(W * .9, H * .15, 0, W * .9, H * .15, Math.max(W, H) * .9);
+  gr.addColorStop(0, '#3a1a7a'); gr.addColorStop(.45, '#150a33'); gr.addColorStop(1, '#030208');
+  c.fillStyle = gr; c.fillRect(0, 0, W, H);
+  const g2 = c.createRadialGradient(0, H, 0, 0, H, Math.max(W, H) * .55);
+  g2.addColorStop(0, 'rgba(120,60,200,.55)'); g2.addColorStop(1, 'rgba(0,0,0,0)');
+  c.fillStyle = g2; c.fillRect(0, 0, W, H);
+  const r = rnd(42);
+  for (let i = 0; i < 900; i++) { const s = r() * 2.2 * U; c.fillStyle = `rgba(255,255,255,${.25 + r() * .7})`; c.beginPath(); c.arc(r() * W, r() * H, s * .6, 0, 7); c.fill(); }
+}
+function makeCircuit(w, h) {
+  // halftone-ish black & white circuit board for the "YOU?" card (drawn, not a photo)
+  circuit = document.createElement('canvas'); circuit.width = w; circuit.height = h;
+  const c = circuit.getContext('2d'), r = rnd(11);
+  c.fillStyle = '#d8d8d8'; c.fillRect(0, 0, w, h);
+  c.strokeStyle = '#1b1b1b'; c.lineCap = 'square';
+  for (let i = 0; i < 70; i++) {
+    let x = Math.round(r() * w / 12) * 12, y = Math.round(r() * h / 12) * 12;
+    c.lineWidth = (r() < .3 ? 5 : 2.5) * w / 300; c.beginPath(); c.moveTo(x, y);
+    for (let k = 0; k < 4; k++) { if (r() < .5) x += (r() < .5 ? -1 : 1) * 24 * (1 + Math.floor(r() * 4)); else y += (r() < .5 ? -1 : 1) * 24 * (1 + Math.floor(r() * 4)); c.lineTo(x, y); }
+    c.stroke(); c.fillStyle = '#1b1b1b'; c.beginPath(); c.arc(x, y, 5 * w / 300, 0, 7); c.fill();
+  }
+  c.fillStyle = '#111'; c.fillRect(w * .3, h * .32, w * .4, h * .36);           // chip
+  c.fillStyle = '#d8d8d8'; for (let k = 0; k < 7; k++) { c.fillRect(w * .3 - 8, h * (.35 + k * .045), 8, 4); c.fillRect(w * .7, h * (.35 + k * .045), 8, 4); }
+}
+
+// ---------- helpers ----------
+function bg(col) { ctx.fillStyle = col; ctx.fillRect(0, 0, W, H); }
+function text(s, x, y, o = {}) {
+  ctx.save();
+  ctx.font = `${o.weight || 400} ${o.size}px ${o.font || SANS}`;
+  ctx.fillStyle = o.color || '#fff'; ctx.textAlign = o.align || 'left'; ctx.textBaseline = o.base || 'alphabetic';
+  if (o.ls != null) ctx.letterSpacing = `${o.ls}px`;
+  if (o.alpha != null) ctx.globalAlpha = o.alpha;
+  if (o.blur) ctx.filter = `blur(${o.blur}px)`;
+  ctx.translate(x, y); if (o.sx || o.sy) ctx.scale(o.sx || 1, o.sy || 1);
+  if (o.stroke) { ctx.lineWidth = o.stroke; ctx.strokeStyle = o.strokeColor || '#000'; ctx.lineJoin = 'round'; ctx.strokeText(s, 0, 0); }
+  ctx.fillText(s, 0, 0); ctx.restore();
+}
+function grainOver(t, a = .14, mode = 'overlay') {
+  ctx.save(); ctx.globalAlpha = a; ctx.globalCompositeOperation = mode; ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(grain[Math.floor(t * 24) % grain.length], 0, 0, W, H); ctx.restore();
+}
+function vignette(a = .35) {
+  const g = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .35, W / 2, H / 2, Math.max(W, H) * .75);
+  g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(0,0,0,${a})`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+}
+const FILL = 'Somewhere a student is sketching a flowchart on the back of a lab manual. A bot that answers the help desk at 3 a.m., a model that spots a faulty part on the line, a script that gives a team back a whole week. None of it exists yet. By the time the problem statement drops, someone will already have written the first line.';
+function para(x, y, w, size, alpha, blur, bold = []) {
+  ctx.save(); ctx.font = `400 ${size}px ${SANS}`; ctx.fillStyle = `rgba(20,20,20,${alpha})`;
+  if (blur) ctx.filter = `blur(${blur}px)`;
+  const words = FILL.split(' '); let line = '', yy = y;
+  for (const wd of words) { const tst = line ? line + ' ' + wd : wd; if (ctx.measureText(tst).width > w) { ctx.fillText(line, x, yy); line = wd; yy += size * 1.32; } else line = tst; }
+  ctx.fillText(line, x, yy); ctx.restore(); return yy;
+}
+function typed(s, t0, t, cps) { const n = Math.floor(clamp((t - t0) * cps, 0, s.length)); return s.slice(0, n); }
+
+// ---------- scenes ----------
+function paperScene(t, opts) {
+  bg(opts.col || PAPER);
+  const push = 1 + .025 * t;               // slow push-in
+  ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(push, push); ctx.translate(-W / 2, -H / 2);
+  if (opts.ghost) { ctx.save(); ctx.globalAlpha = .07; ctx.filter = 'blur(6px) grayscale(1)'; ctx.drawImage(circuit, W * .15, H * .22, W * .7, H * .6); ctx.restore(); }
+  const L = P ? 70 * U : 95 * U;
+  if (opts.thumb) {
+    ctx.save(); ctx.filter = 'blur(1.2px)'; ctx.drawImage(stars, 0, 0, W * .3, H * .3, L - 5 * U, (P ? 260 : 150) * U, 64 * U, 62 * U);
+    ctx.globalAlpha = .5; ctx.drawImage(circuit, L + 18 * U, (P ? 280 : 170) * U, 64 * U, 70 * U); ctx.restore();
+    para(L + 110 * U, (P ? 272 : 165) * U, 215 * U, 10.5 * U, .28, .9);
+  }
+  if (opts.label) text(opts.label, L, (P ? 440 : 440) * U, { size: 22 * U, weight: 500, color: 'rgba(40,40,40,.45)', ls: -.5, blur: 1.1 });
+  if (opts.para) para(L, (P ? 480 : 472) * U, (P ? 460 : 385) * U, 12.5 * U, .3, .7);
+  if (opts.right) para(W - (P ? 330 : 265) * U, (P ? 330 : 80) * U, 130 * U, 10.5 * U, .2, 1.1);
+  if (opts.bars) {
+    ctx.fillStyle = RED; ctx.fillRect(W - (P ? 330 : 265) * U, (P ? 300 : 40) * U, 130 * U, 18 * U);
+    const bx = W - (P ? 380 : 190) * U, by = H - (P ? 520 : 105) * U;
+    text('what are we building', bx - 5 * U, by + 15 * U, { size: 21 * U, color: 'rgba(40,40,40,.5)', align: 'right', blur: .8 });
+    ctx.fillStyle = RED; ctx.fillRect(bx, by, 150 * U, 19 * U);
+  }
+  if (opts.tall) {   // huge condensed headline bleeding off the top-right corner
+    text(opts.tall, W - (P ? 20 : 40) * U, (P ? 190 : 112) * U, { size: 120 * U, weight: 300, color: 'rgba(30,30,30,.35)', align: 'right', sx: .42, sy: 1, blur: 1.2 });
+  }
+  if (opts.top) text(opts.top, L * .2, (P ? 230 : 105) * U, { size: 25 * U, color: 'rgba(40,40,40,.35)', blur: .9 });
+  ctx.restore();
+}
+
+function S1(t) { // 0 - 1.4  "Every big build"
+  paperScene(t, { thumb: 1, label: 'SPARC · MPSTME', para: 1, right: 1, bars: 1 });
+  const s = typed('Every big build', .12, t, 15);
+  text(s, W / 2 - (P ? 220 : 150) * U, H / 2 + 12 * U, { size: (P ? 62 : 50) * U, font: SERIF, color: '#111', ls: -.5 });
+  grainOver(t, .10);
+}
+function S2(t) { bg('#000'); text('started as a', W / 2, H / 2, { size: 17 * U * (P ? 1.6 : 1), align: 'center', color: '#fff', alpha: ease(t / .12) }); grainOver(t, .06, 'screen'); }
+function S3(t) { // TINY IDEA over three cuts
+  const k = t < .65 ? 0 : t < 1.3 ? 1 : 2;
+  if (k === 0) bg('#0b0d16');
+  if (k === 1) { ctx.save(); const z = 1.06 + .03 * (t - .65); ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-W / 2, -H / 2); ctx.filter = 'blur(1px)'; ctx.drawImage(stars, 0, 0); ctx.restore(); }
+  if (k === 2) { ctx.save(); ctx.filter = 'contrast(1.4)'; const z = 1.1 + .05 * (t - 1.3); ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.drawImage(A.smoke, -W / 2, -H / 2 - (t - 1.3) * 40, W, Math.max(W, H)); ctx.restore(); vignette(.6); }
+  if (k === 0) text('SPARC · MPSTME', 100 * U, (P ? 380 : 120) * U, { size: 24 * U, color: 'rgba(255,255,255,.12)', weight: 600, blur: 2 });
+  const enter = ease(t / .18), sh = (1 - enter) * 60 * U;
+  const sz = P ? 330 * U : 250 * U;
+  const o = { size: sz, weight: 800, font: DISP, ls: -sz * .06, color: '#eef1f6', sx: P ? .92 : 1.08 };
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 18 * U; ctx.shadowOffsetX = 10 * U; ctx.shadowOffsetY = 6 * U;
+  if (P) { text('TINY', W / 2 + sh, H / 2 - 20 * U, { ...o, align: 'center', blur: (1 - enter) * 10 }); text('IDEA', W / 2 + sh, H / 2 + sz * .78, { ...o, align: 'center', blur: (1 - enter) * 10 }); }
+  else text('TINY IDEA', W / 2 + sh, H * .58, { ...o, align: 'center', blur: (1 - enter) * 10 });
+  ctx.restore();
+  grainOver(t, .16);
+}
+function S4(t) { // what will you build?  YOU?
+  paperScene(t, { col: PAPER2, para: 0, tall: 'what will you build?', top: 'what are we doing with our ideas_' });
+  const cw = (P ? 380 : 250) * U, ch = cw * 1.12, cx = W / 2 - cw / 2 + (P ? 0 : 10 * U), cy = H / 2 - ch / 2 - (P ? 0 : 40 * U);
+  para(cx - (P ? 330 : 300) * U, cy + 10 * U, (P ? 300 : 280) * U, 11 * U, .35, .6);
+  const pop = ease(t / .15);
+  ctx.save(); ctx.globalAlpha = pop; ctx.filter = 'grayscale(1) contrast(1.1)'; ctx.drawImage(circuit, cx, cy, cw, ch); ctx.restore();
+  if (t > .35) {
+    const sz = (P ? 170 : 130) * U;
+    text('YOU?', W / 2 + (P ? 0 : 10 * U), cy + ch * .62, { size: sz, weight: 800, font: DISP, align: 'center', color: '#fff', sx: .62, ls: -3, stroke: 7 * U, strokeColor: '#111' });
+  }
+  ctx.save(); ctx.globalAlpha = .9; ctx.filter = 'grayscale(1)';
+  ctx.drawImage(circuit, W - (P ? 200 : 160) * U, H - (P ? 420 : 110) * U, 70 * U, 52 * U); ctx.restore();
+  grainOver(t, .12);
+}
+function bigWord(word, t, glitch) {
+  bg(RED);
+  const sz = (P ? 260 : 210) * U;
+  para(W - (P ? 520 : 430) * U, (P ? 140 : 35) * U, (P ? 420 : 330) * U, 10 * U, .12, 1.4);
+  const pop = 1 + .06 * (1 - ease(t / .12));
+  ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(pop, pop); ctx.translate(-W / 2, -H / 2);
+  text(word, W / 2, H / 2 + sz * .36, { size: sz, weight: 800, font: DISP, align: 'center', color: '#fff', sx: .58, ls: -2 });
+  ctx.restore();
+  if (glitch) doGlitch(word, t, sz);
+  grainOver(t, .10);
+}
+function doGlitch(word, t, sz) {
+  // 0.33 s digital melt: cyan field, chunky outlined letters, RGB split and slice displacement
+  const r = rnd(Math.floor(t * 30) + 3);
+  ctx.fillStyle = '#2fd3d3'; ctx.fillRect(W * .12, H * .22, W * .76, H * .56);
+  ctx.save(); ctx.globalCompositeOperation = 'source-over';
+  for (const [dx, col] of [[-14, 'rgba(255,0,60,.8)'], [14, 'rgba(0,90,255,.8)'], [0, '#c9a7a0']]) {
+    text(word.toLowerCase(), W / 2 + dx * U, H / 2 + sz * .4, { size: sz * 1.25, weight: 800, font: DISP, align: 'center', color: col, sx: .95, ls: -6 });
+  }
+  ctx.restore();
+  for (let i = 0; i < 14; i++) {         // horizontal slice shifts
+    const y = r() * H, h = (6 + r() * 40) * U, dx = (r() - .5) * 120 * U;
+    ctx.drawImage(cv, 0, y, W, h, dx, y, W, h);
+  }
+}
+function S5(t) { const g = t > 1.03 && t < 1.38; bigWord('BUILD', t, g); }
+function S6(t) { // ink smoke + white wordmark
+  bg('#f2f2f2');
+  const rise = t * 55 * U, drift = t * 25 * U;
+  ctx.save();
+  ctx.globalCompositeOperation = 'multiply';
+  const ih = H * .95;
+  ctx.filter = 'blur(2px) contrast(1.25)';
+  ctx.drawImage(A.ink, -drift - 200 * U, -rise - 120 * U, W + 500 * U, ih + 300 * U);
+  ctx.globalAlpha = .55; ctx.drawImage(A.ink2, drift - 300 * U, -rise * 1.6 - 60 * U, W + 600 * U, ih + 300 * U);
+  ctx.restore();
+  // white ground fog at the bottom
+  const g = ctx.createLinearGradient(0, H * .62, 0, H * .84);
+  g.addColorStop(0, 'rgba(244,244,244,0)'); g.addColorStop(1, 'rgba(244,244,244,1)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const g2 = ctx.createLinearGradient(0, 0, 0, H * .3); g2.addColorStop(0, 'rgba(235,235,235,.85)'); g2.addColorStop(1, 'rgba(235,235,235,0)');
+  ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+  // wordmark rises out of the ink
+  const ap = ease((t - .25) / .9), ww = (P ? 860 : 900) * U, wh = ww * A.wmw.height / A.wmw.width;
+  const wx = W / 2 - ww / 2, wy = H * (P ? .42 : .38) - wh / 2 + (1 - ap) * 40 * U;
+  ctx.save(); ctx.globalAlpha = ap; ctx.filter = `blur(${(1 - ap) * 14}px)`;
+  ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 30 * U;
+  ctx.drawImage(A.wmw, wx, wy, ww, wh); ctx.restore();
+  const tg = ease((t - 1.0) / .6);
+  text('BUILD BEYOND BOUNDARIES', W / 2, wy + wh + (P ? 90 : 75) * U, { size: (P ? 40 : 34) * U, font: SERIF, align: 'center', color: '#fff', ls: 6 * U, alpha: tg, blur: (1 - tg) * 6 });
+  ctx.save(); ctx.globalAlpha = tg * .9;
+  text('BUILD BEYOND BOUNDARIES', W / 2, wy + wh + (P ? 90 : 75) * U, { size: (P ? 40 : 34) * U, font: SERIF, align: 'center', color: 'rgba(0,0,0,.25)', ls: 6 * U, blur: 8 });
+  ctx.restore();
+  grainOver(t, .22);
+}
+function S7(t) { bg(RED); text("yours is next.", W / 2, H / 2 + 5 * U, { size: (P ? 32 : 20) * U, align: 'center', color: '#fff', alpha: ease(t / .1) }); grainOver(t, .10); }
+function S8(t) {
+  paperScene(t, { col: PAPER2, ghost: 1, tall: 'what will you build?', top: 'what are we doing with our ideas_' });
+  ctx.save(); ctx.globalAlpha = .3; para((P ? 70 : 15) * U, (P ? 280 : 130) * U, (P ? 420 : 280) * U, 10.5 * U, .6, .9); ctx.restore();
+  const s = typed('Make it real..', .05, t, 22);
+  text(s, W / 2 - (P ? 200 : 150) * U, H * .47, { size: (P ? 64 : 50) * U, font: SERIF, color: '#111' });
+  grainOver(t, .10);
+}
+function S9(t) { bg('#000'); text('SPARC  ×  NMIMS MPSTME', W / 2 + (P ? 0 : 0), H / 2 - (P ? 0 : 0), { size: (P ? 36 : 26) * U, weight: 500, align: 'center', color: 'rgba(220,220,220,.85)', ls: -.5, alpha: ease(t / .15) }); }
+function S10(t) { // 3 DAYS TO GO
+  bg('#000');
+  const a = ease(t / .35), ww = (P ? 560 : 520) * U, wh = ww * A.wm.height / A.wm.width;
+  ctx.save(); ctx.globalAlpha = a; ctx.filter = `blur(${(1 - a) * 8}px)`; ctx.drawImage(A.wm, W / 2 - ww / 2, H / 2 - wh - 40 * U, ww, wh); ctx.restore();
+  const b = ease((t - .45) / .3);
+  text('3 DAYS TO GO', W / 2, H / 2 + (P ? 95 : 80) * U, { size: (P ? 64 : 56) * U, weight: 800, font: DISP, align: 'center', color: '#fff', ls: 4 * U, alpha: b });
+  ctx.save(); ctx.fillStyle = RED; ctx.globalAlpha = b; const bw = (P ? 420 : 380) * U * b; ctx.fillRect(W / 2 - bw / 2, H / 2 + (P ? 125 : 105) * U, bw, 6 * U); ctx.restore();
+  grainOver(t, .06, 'screen');
+}
+function S11(t) { // the facts, all from the poster
+  ctx.save(); ctx.globalAlpha = 1; ctx.drawImage(stars, 0, 0); ctx.restore();
+  ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fillRect(0, 0, W, H);
+  const a = i => ease((t - .08 * i) / .35);
+  const L = P ? 90 * U : 150 * U;
+  const ww = (P ? 520 : 420) * U, wh = ww * A.wm.height / A.wm.width;
+  ctx.save(); ctx.globalAlpha = a(0); ctx.drawImage(A.wm, L, (P ? 250 : 90) * U, ww, wh); ctx.restore();
+  let y = (P ? 250 : 90) * U + wh + (P ? 95 : 70) * U;
+  text('National-level AI & Automation Competition', L, y, { size: (P ? 42 : 40) * U, font: SERIF, color: '#fff', alpha: a(1) });
+  y += (P ? 95 : 80) * U;
+  const rows = [['ONLINE ROUND', '1 – 23 January 2027'], ['OFFLINE ROUND', '30 January 2027'], ['PROBLEM STATEMENT', 'Releases 1 January'], ['TEAMS', '1 to 3 people · any college, stream, year'], ['WIN', 'Cash prize of 20K · internships · swag']];
+  rows.forEach(([k, v], i) => {
+    const al = a(2 + i);
+    if (P) { text(k, L, y, { size: 24 * U, weight: 700, color: RED, ls: 3 * U, alpha: al }); text(v, L, y + 44 * U, { size: 36 * U, weight: 500, color: '#fff', alpha: al }); y += 120 * U; }
+    else { text(k, L, y, { size: 21 * U, weight: 700, color: RED, ls: 3 * U, alpha: al }); text(v, L + 300 * U, y, { size: 30 * U, weight: 500, color: '#fff', alpha: al }); y += 62 * U; }
+  });
+  y += (P ? 40 : 30) * U;
+  text('Follow @sparc_mpstme for updates', L, y, { size: (P ? 32 : 26) * U, weight: 500, color: 'rgba(255,255,255,.8)', alpha: a(8) });
+  // countdown chip
+  const cx = P ? L : W - 520 * U, cy = P ? H - 330 * U : 150 * U;
+  ctx.save(); ctx.globalAlpha = a(1); ctx.fillStyle = RED; ctx.fillRect(cx, cy, 380 * U, 150 * U); ctx.restore();
+  text('3', cx + 40 * U, cy + 122 * U, { size: 125 * U, weight: 800, font: DISP, color: '#fff', alpha: a(1) });
+  text('DAYS', cx + 150 * U, cy + 70 * U, { size: 40 * U, weight: 800, font: DISP, color: '#fff', alpha: a(1), ls: 2 * U });
+  text('TO GO', cx + 150 * U, cy + 115 * U, { size: 40 * U, weight: 800, font: DISP, color: '#fff', alpha: a(1), ls: 2 * U });
+  grainOver(t, .07, 'screen');
+}
+
+const SCENES = [[0, 1.40, S1], [1.40, 2.30, S2], [2.30, 4.25, S3], [4.25, 5.50, S4], [5.50, 7.35, S5], [7.35, 9.65, S6],
+  [9.65, 10.85, S7], [10.85, 11.80, S8], [11.80, 13.10, S9], [13.10, 15.00, S10], [15.00, DUR, S11]];
+window.CUTS = SCENES.map(s => s[0]);
+window.DUR = DUR;
+window.render = function (t) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.filter = 'none'; ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  for (const [a, b, f] of SCENES) if (t >= a && t < b) { f(t - a); break; }
+  if (t >= DUR - .5) { ctx.fillStyle = `rgba(0,0,0,${clamp((t - (DUR - .5)) / .5)})`; ctx.fillRect(0, 0, W, H); }
+};
+window.ready = (async () => {
+  await document.fonts.load(`800 100px "Inter Display"`); await document.fonts.load(`400 100px Inter`);
+  A.ink = await img('assets/ink.png'); A.ink2 = await img('assets/ink2.png'); A.smoke = await img('assets/smoke_dark.png');
+  A.wm = await img('assets/nirmaan_wordmark.png'); A.wmw = await img('assets/nirmaan_wordmark_white.png');
+  makeGrain(); makeStars(); makeCircuit(300, 336);
+  return true;
+})();
+</script></body></html>
