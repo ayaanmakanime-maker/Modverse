@@ -1,189 +1,176 @@
-/** 00–12 s: the memorial. Nostril, priest, talking photo, rupture, the fall, Aai. */
+/** Act one: the memorial. The photo bleeds, complains, sneezes; Raghu falls out of it; his mother is not surprised. */
 import { type Shot } from "../../core/stage";
-import { plate } from "../../core/stage";
-import { type G, type P, D, INK, PAL, LT, at, brush, circ, clamp, curve, dab, dots, ease, ellipse, flat, hash, lerp, mix, paint, pool, rgba, actor, tube, withLight, noise1 } from "../../core/paint";
+import { type G, type P, INK, PAL, at, brush, circ, clamp, ease, ellipse, flat, hash, lerp, paint, rgba, actor, tube, pool } from "../../core/paint";
 import { VIS } from "../../cast/face";
 import * as H from "../../cast/heads";
-import { person, raghuC, aaiC, panditC, bodyPt, BANDH } from "../../cast/body";
-import { hand, bandaged, HP, mixH } from "../../cast/hands";
+import { person, raghuC, aaiC, panditC, BANDH } from "../../cast/body";
+import { hand, HP } from "../../cast/hands";
+import { act, stand, onHead, floorFor, type Key } from "../../cast/act";
 import { marigold, smoke } from "../../props/flowers";
 import * as T from "../../props/things";
 import * as HL from "../../sets/hall";
-import { extra } from "../../cast/extras";
 import * as FX from "../../fx/portal";
-import { blink, rag, headR, impact, thwack, bouncer, warmWall, speedLines, fore } from "./kit";
+import { impact, thwack, bouncer, room, halo, sign, tag } from "./kit";
+export const RF = { burnt: "L" as const, blood: 1 };
+const shut = { ll: 0.08, lr: 0.08 };
 
-/* 1 — inside the printed nostril */
-const nostril: Shot["draw"] = (c) => {
-  const out = c.k1(9, 20, ease.in), z = 1 + out * 2.6, itch = Math.sin(c.d * 1.9) * (c.f > 3 ? 1 : 0.3), sniff = c.hit(9, 7);
-  c.shake(9, 8, 12);
-  c.layer(0.4, (g) => { // the hall outside, seen through the opening
-    warmWall(g, "#ff9d5a", "#d0447a"); pool(g, 300, 560, 420, 420, "#fff0a8", 0.9); pool(g, 800, 900, 380, 420, "#ffd36b", 0.6);
-    at(g, 500, 1120, 1.35, 0, () => withLight({ tex: 0.3 }, () => H.pandit(g, { t: 0.1, p: 0.75, ll: 0.7, lr: 0.7, glasses: 1, m: VIS.U }, { ink: 5 }))); g.fillStyle = rgba("#ff9a62", 0.42); g.fillRect(-200, -200, 1500, 2400);
-    smoke(g, [[760, 1600], [700, 1260], [560, 1040], [600, 820], [520, 620], [540, 420]], 96, c.d * 0.14, "#fff0ff", 0.85, 2);
-  });
+/* 1 — a memorial. The photo has a nosebleed. */
+const memorial: Shot["draw"] = (c) => {
+  const run = c.k1(20, 42, ease.inOut), let_ = c.k1(47, 58, ease.in); c.cam.z = 1 + 0.1 * c.k1(0, c.n, ease.sine); c.cam.y = -20 * c.k1(0, c.n, ease.sine);
+  room(c, { z: 1.12, blur: 5, dim: 0.16, p: 0.6 }); halo(c, 540, 760, 640, "#ffc56a", 0.5);
   c.layer(1, (g) => {
-    const cx = 530, cy = 800, wall = (r: number, seed: number, sx = 1.06, sy = 0.86): P[] => Array.from({ length: 16 }, (_, i) => { const a = (i / 16) * 6.283, k = r * z * (0.92 + 0.14 * hash(seed + i)) * (1 - 0.05 * sniff); return [cx + Math.cos(a) * k * sx + itch * 3, cy + Math.sin(a) * k * sy + (Math.sin(a) > 0 ? 24 : 0)]; });
-    const ring = (p: P[], col: string) => { g.fillStyle = col; g.beginPath(); g.rect(-400, -400, 1900, 2800); const q = curve(p, true, 1).reverse(); q.forEach((u, i) => (i ? g.lineTo(u[0], u[1]) : g.moveTo(u[0], u[1]))); g.closePath(); g.fill("evenodd"); };
-    ring(wall(400, 3), "#c4503f"); ring(wall(470, 7), "#93304a"); ring(wall(590, 12), "#5c1d44"); ring(wall(760, 17), "#33103a");
-    g.save(); g.beginPath(); g.rect(-400, -400, 1900, 2800); curve(wall(400, 3), true, 1).reverse().forEach((u, i) => (i ? g.lineTo(u[0], u[1]) : g.moveTo(u[0], u[1]))); g.closePath(); g.clip("evenodd"); dots(g, [-100, -100, 1180, 2020], [540, 800], [540, 2000], 0.05, 0.5, "#21132E", 20, 24); dots(g, [-100, -100, 1180, 2020], [540, 800], [1300, 100], 0.02, 0.4, "#ff7a5a", 20, 66); for (let i = 0; i < 10; i++) { const a = i * 0.63 + 0.2; dab(g, cx + Math.cos(a) * 560 * z, cy + Math.sin(a) * 480 * z, 210, 46, (a * 180) / Math.PI + 90, "#f0785a", 0.35, i, 24); } g.restore();
-    brush(g, wall(400, 3), 13, { closed: true, seed: 5, col: INK });
-    for (let i = 0; i < 17; i++) { const a = 0.35 + i * 0.37, q = wall(400, 3)[0]; void q; const r = (430 + 40 * hash(i)) * z, L = (150 + 90 * hash(i + 4)) * z, sw = itch * 0.09 * (1 + hash(i)), x = cx + Math.cos(a) * r * 1.06, y = cy + Math.sin(a) * r * 0.86; brush(g, [[x, y], [x - Math.cos(a + sw + 0.2) * L * 0.55, y - Math.sin(a + sw + 0.2) * L * 0.5], [x - Math.cos(a + sw * 2.4 + 0.55) * L, y - Math.sin(a + sw * 2.4 + 0.55) * L * 0.86]], 17, { seed: i, col: "#1a0c26", taper: [0.02, 0.8] }); }
-    // the real drop: it gathers on the lower rim, stretches, lets go
-    const s = c.k1(0, 8, ease.out), fall = c.k1(8, 17, ease.in), bx = cx + 40, by = cy + 340 * z; const hang = 54 + 128 * s;
-    if (fall <= 0) { paint(g, [[bx - 96, by + 34], [bx - 58, by - 20 - hang * 0.4], [bx - 30, by - hang], [bx + 12, by - hang - 34], [bx + 48, by - hang + 8], [bx + 62, by - 24 - hang * 0.4], [bx + 104, by + 34]], PAL.blood, { ink: 9, seed: 9, sc: "#9c1220", hc: "#ff6a4a", tex: 0.2 }); flat(g, ellipse(bx - 8, by - hang + 8, 13, 19, 12, 0.3), "#ffe0d6", 1); }
-    else { const r = lerp(84, 22, fall); paint(g, [[bx + 8, by - hang - 60 - fall * 250], [bx + r * 0.9, by - hang + 10 - fall * 250], [bx + 6, by - hang + r * 1.1 - fall * 250], [bx - r * 0.82, by - hang + 10 - fall * 250]], PAL.blood, { ink: 8, seed: 9, sc: "#9c1220", hc: "#ff6a4a", tex: 0.2 }); flat(g, ellipse(bx - r * 0.2, by - hang - fall * 250, r * 0.16, r * 0.24), "#ffe0d6", 1); }
+    at(g, 540, 1500, 1.24, 0, () => { HL.altar(g); HL.offerings(g, c.d * 0.16); });
+    smoke(g, [[800, 1370], [830, 1260], [790, 1140], [830, 1010], [800, 880]], 30, c.f * 0.09, "#e9dcf4", 0.6);
+    at(g, 540, 800, 1.5, 0, () => {
+      const notice = c.k(26, 33) - c.k(44, 50);
+      HL.photo(g, "live", { m: { ...VIS.X, s: lerp(0.6, -0.4, c.k(28, 36)) }, iy: 0.95 * notice, ix: 0.1 * notice, bl: [0.35 + 0.5 * notice, 0.1], br: [0.6 + 0.3 * notice, 0.1], ll: 1, lr: 1, blood: 0.25 + 0.75 * c.k1(12, 22) });
+      // real blood on a printed face: it runs down the picture and gathers on the frame
+      if (run > 0) { const y1 = lerp(26, 276, run); paint(g, tube([[4, 22], [9, lerp(22, y1, 0.4)], [3, lerp(22, y1, 0.75)], [6, y1]], [10, 11, 13, 19], 1), PAL.blood, { ink: 5, seed: 9, sc: "#9c1220", hc: "#ff6a4a", tex: 0.1, boil: 0 }); }
+      HL.frameBox(g); HL.nameplate(g, 332); HL.frameGarland(g, Math.sin(c.f * 0.05) * 1.6);
+      if (run > 0.93) { const s = c.k1(41, 47), y = 292 + 26 * s + 620 * let_, r = 15 + 6 * s; paint(g, [[6, y - r * 2.3 * (1 - 0.3 * let_)], [6 + r, y], [6, y + r * 1.1], [6 - r, y]], PAL.blood, { ink: 5, seed: 4, sc: "#9c1220", hc: "#ff6a4a", tex: 0.1 }); flat(g, ellipse(1, y - 2, 3.4, 6), "#ffe0d6", 1); }
+    });
   });
-  c.post.vig = 0.34;
+  sign(c, "रघु की शोकसभा", "आज रात ८ बजे", 2, 58);
 };
 
-/* 2 — the priest cleans his glasses */
+/* 2 — the priest wipes his glasses, then looks up */
 const priest: Shot["draw"] = (c) => {
-  const land = 7, drop = c.k1(0, land, ease.in), up = c.k(16, 24), wipe = c.d > 15 ? Math.sin(c.f * 1.25) : 0, look = c.k(27, 33);
-  c.cam.z = 1.03 + 0.05 * c.k1(0, c.n, ease.lin); c.cam.y = 6;
-  c.layer(0.55, (g) => { HL.hallPlate(g); });
-  c.layer(0.8, (g) => { at(g, 690, 590, 1.16, 0, () => { HL.photo(g, "live", { blood: c.f < 3 ? 1 : 0.55 + 0.45 * c.k(8, 30), iy: look > 0 || c.d > 8 ? 0.7 : 0, ix: -0.3, m: c.say("raghu", { ...VIS.X, s: 0.3 }), bl: [0.4, 0.3], br: [0.1, 0.5], ll: 0.8, lr: 0.8 }); HL.frameBox(g); HL.nameplate(g, 306); HL.frameGarland(g, Math.sin(c.d * 0.12) * 2); }); at(g, 540, 940, 1.05, 0, () => { HL.altar(g); HL.offerings(g, c.d * 0.2); }); smoke(g, [[866, 850], [900, 760], [820, 700], [790, 660], [712, 640]], 26, c.d * 0.12); HL.hallTop(g, c.F / 24); });
+  const LAND = 13, fall = c.k1(4, LAND, ease.in), wipe = c.k(34, 40) * (1 - c.k(60, 65)), rub = Math.sin(c.f * 0.62) * wipe; c.cam.z = 1.02 + 0.06 * c.k1(0, c.n, ease.sine); c.cam.y = -14;
+  room(c, { z: 1.15, blur: 6, dim: 0.16, p: 0.6 }); halo(c, 560, 620, 640, "#ffc56a", 0.45);
+  const S = 1.5, X = 500, FL = floorFor(panditC, 1010, S);
+  c.layer(0.9, (g) => at(g, 600, 470, 0.98, 0, () => { const look = c.k(72, 78); HL.photo(g, "live", { m: { ...VIS.X, s: 0.4 - 0.6 * look }, ix: -0.2 + 0.9 * look, iy: 0.9 * (1 - look) - 0.3 * look, bl: [0.4 + 0.5 * look, 0.1], br: [0.5 + 0.5 * look, 0.1], blood: 1 }); HL.frameBox(g); HL.frameGarland(g, Math.sin(c.f * 0.05) * 1.4); }));
   c.layer(1, (g) => {
-    const back = c.f < land + 3, turn = c.k1(land + 3, land + 7, ease.out), wet = c.d >= land, fl = c.hit(land, 9), specs = up < 0.5, hx = lerp(0, -8, up), P0: P = [372, 1690 + Math.sin(c.d * 0.25) * 3 + fl * 20];
-    if (c.f < land) { const x = lerp(692, 452, drop), y = lerp(640, 880, drop); paint(g, [[x, y - 34], [x + 12, y - 6], [x, y + 12], [x - 12, y - 6]], PAL.blood, { ink: 4, seed: 3, tex: 0 }); }
-    thwack(g, 400, 860, 330, (c.f - land) / 5, PAL.blood, 5);
-    // glasses off, in the hands, rubbed with the end of his cloth
-    actor(g, (g) => at(g, P0[0], P0[1], 1.86, 0, () => {
-      const y = lerp(60, -112, up), hold: P = [lerp(-20, 34, up) + wipe * 5, y];
-      person(g, panditC, { neck: [0, -262 + fl * 14], head: back ? null : { r: -4 + fl * 9 + look * -5, y: fl * 10 }, mid: back ? (g, J) => at(g, J.neck[0] - 4, J.neck[1] + panditC.headY + 4 + fl * 14, panditC.headS, -3 + fl * 10, () => H.panditBack(g, 6.5)) : undefined, hL: [hold[0] - 124, hold[1] + 44], hR: [hold[0] + 128 + wipe * 14, hold[1] + 46], handL: HP.pinch, handR: HP.pinch, bL: 1, bR: -1, absL: up > 0.02 ? lerp(120, 48, Math.min(1, up * 2)) : undefined, absR: up > 0.02 ? lerp(-120, -46, Math.min(1, up * 2)) + wipe * 5 : undefined,
-        face: { t: lerp(lerp(-0.95, 0.12, turn), -0.05, up) + look * 0.42, p: fl * 0.3 + up * 0.4 - look * 0.95, glasses: specs ? 1 : 0, m: fl > 0.1 ? VIS.O : look > 0 ? { ...VIS.O, o: 0.5 } : { ...VIS.X, s: -0.4 }, ll: fl > 0.3 ? 0.1 : specs ? 1 : 0.5 + look * 0.8, lr: fl > 0.3 ? 0.1 : specs ? 1 : 0.42 + look * 0.9, bl: [fl + look * 0.9, specs ? 0 : -0.3], br: [fl + look, specs ? 0 : -0.3], ix: look * 0.4, iy: -look * 0.8 },
-        after: (g) => {
-          if (back) return; if (specs) { if (wet) { const b: P = [34, -392]; flat(g, [[b[0] - 24, b[1] - 16], [b[0] - 4, b[1] - 27], [b[0] + 22, b[1] - 14], [b[0] + 20, b[1] + 10], [b[0] + 4, b[1] + 40], [b[0] - 6, b[1] + 14], [b[0] - 24, b[1] + 8]], PAL.blood, 1); } }
-          else { at(g, hold[0], hold[1] - 26, 1.18, wipe * 4, () => { for (const s of [-1, 1]) { const E = ellipse(s * 38, 0, 33, 32, 18); flat(g, E, rgba("#bfeaff", 0.7), 1); flat(g, [[s * 38 - 18, -8], [s * 38 + 2, -24], [s * 38 + 8, -20], [s * 38 - 12, -2]], "#ffffff", 0.5); if (s > 0) flat(g, ellipse(38, 2, 20 * (1 - c.k(17, 31)), 16 * (1 - c.k(17, 31))), PAL.blood, 1); brush(g, E, 8, { closed: true, seed: 218, col: "#5a2f1a" }); } brush(g, [[-6, -4], [0, -10], [6, -4]], 7, { col: "#5a2f1a", seed: 219 }); });
-            const q: P = [hold[0] + 62 + wipe * 15, hold[1] - 6 + Math.abs(wipe) * 5]; paint(g, [[q[0] - 22, q[1] - 18], [q[0] + 10, q[1] - 26], [q[0] + 34, q[1] + 6], [q[0] + 62, q[1] + 70], [q[0] + 40, q[1] + 124], [q[0] + 14, q[1] + 60], [q[0] - 16, q[1] + 16]], "#ff8a2a", { ink: 6, seed: 240, hc: "#ffc23a", round: 0.7 }); }
-        },
-      });
-      void hx;
-    }), { drop: [20, 12] });
+    const incense: Key[] = [
+      [0, { x: X, y: FL, s: S, hL: [-34, -120], handL: HP.flat, hR: [150, -210], handR: HP.grip, lean: [4, 0], bend: 4, dir: 0.2, head: { r: 2 }, face: { t: 0.18, p: -0.18, glasses: 1, m: { ...VIS.U, o: 0.1 }, ...shut } }],
+      [LAND, { lean: [-10, 26], head: { r: -7, y: 12 }, hR: [176, -190], hL: [-90, -210], handL: HP.open, face: { p: 0.25, m: { ...VIS.O, o: 0.55 }, ll: 1.2, lr: 1.2, bl: [0.9, 0], br: [0.9, 0] } }, 5],
+      [24, { lean: [0, 4], head: { r: -2, y: 4 }, hL: [-60, -330], handL: HP.pinch, hR: [170, -120], face: { p: 0.1, m: { ...VIS.X, s: -0.5 }, ll: 0.8, lr: 0.8, bl: [-0.2, 0.6], br: [-0.2, 0.6] } }, 9],
+      [34, { hL: [-22, -396], lean: [2, 8], head: { r: 3, y: 6 }, face: { t: 0.05, p: 0.3 } }, 6],
+      [62, { hL: [-70, -150], handL: HP.relax, lean: [0, 0], head: { r: 0, y: 0 }, face: { p: 0, m: VIS.X, ll: 1, lr: 1, bl: [0.2, 0], br: [0.2, 0] } }, 8],
+      [72, { lean: [-14, 8], bend: -10, head: { r: 7, y: 0 }, hR: [176, -200], face: { t: 0.28, p: -0.75, m: { ...VIS.O, o: 0.42 }, ll: 1.35, lr: 1.35, bl: [1, 0], br: [1, 0], ix: 0.3, iy: -0.7 } }, 8, 0.12]];
+    const p = act(c, incense, { seed: 3, blink: c.f > 24 && c.f < 70 }); if (wipe) p.hL = [p.hL![0] + rub * 20, p.hL![1] + Math.abs(rub) * 4];
+    p.inR = (q) => at(q, 4, -96, 1.05, -4, () => T.agarbatti(q, c.d * 0.2, 3, 5));
+    const red = c.f >= LAND ? 1 - c.k(38, 60, ease.lin) : 0;
+    p.after = (q, J) => { onHead(q, panditC, J, p, () => { if (red > 0.02) { const t = p.face?.t ?? 0, x = 40 + t * 18, y = -14 + (p.face?.p ?? 0) * 26, k = 0.4 + 0.6 * red; flat(q, [[x - 24 * k, y - 16 * k], [x - 4, y - 27 * k], [x + 24 * k, y - 14 * k], [x + 21 * k, y + 12 * k], [x + 5, y + 42 * red], [x - 7, y + 15 * k], [x - 25 * k, y + 9 * k]], PAL.blood, 1); flat(q, ellipse(x - 8, y - 10, 5 * k, 4 * k), "#ff9a86", 1); } }); if (wipe > 0.05) { const w = J.wL; at(q, w[0] + 4, w[1] - 60, 0.72, 10 + rub * 8, () => { paint(q, [[-46, -30], [6, -46], [48, -18], [54, 44], [26, 120], [0, 60], [-30, 110], [-52, 30]], "#ff8a2a", { ink: 7, seed: 240, hc: "#ffc23a", round: 0.7 }); }); at(q, w[0], w[1], panditC.hs, J.aL + 6, () => hand(q, H.PANDIT.skin, HP.pinch, { ink: 5.6 })); } };
+    actor(g, (q) => stand(q, panditC, p), { drop: [20, 12] });
+    if (c.f < LAND) { const y = lerp(700, 985, fall); paint(g, [[582, y - 44], [596, y - 6], [582, y + 14], [568, y - 6]], PAL.blood, { ink: 5, seed: 3, tex: 0 }); } thwack(g, 560, 985, 120, (c.f - LAND) / 5, PAL.blood, 5);
+    const tip: P = [X + 262, 1010]; smoke(g, [tip, [tip[0] + 26, 900], [tip[0] - 26, 790], [tip[0] - 60, 700], [660, 590], [620, 520]], 26, c.f * 0.1, "#f4e6ff", 0.55 * c.k(64, 76), 3);
   });
+  tag(c, "पंडित जी", "शोकसभा के पुजारी", 250, 1250, 2, 34);
 };
 
-/* 3 — the photo complains; the smoke leads the eye to its mouth */
+/* 3 — the incense goes up the photo's nose; the photo objects */
 const talking: Shot["draw"] = (c) => {
-  const L = c.loud("raghu"), z = c.k1(0, c.n, ease.sine); c.cam.z = lerp(1.0, 1.24, z); c.cam.y = lerp(0, 40, z);
-  const tw = Math.sin(c.d * 1.3), gag = c.k(20, 24) * (1 - c.k(30, 34));
-  c.layer(0.7, (g) => { g.save(); g.translate(540, 800); g.scale(2.15, 2.15); g.translate(-540, -700); HL.hallPlate(g); g.restore(); });
+  const L = (c.loudAt("raghu", c.F) + c.loudAt("raghu", c.F - 1) + c.loudAt("raghu", c.F + 1)) / 3, z = c.k1(0, c.n, ease.sine), itch = c.k(74, 90, ease.in), tick = Math.sin(c.f * 0.9) * itch; c.cam.z = lerp(1, 1.16, z); c.cam.y = lerp(0, 24, z);
+  room(c, { z: 2, blur: 12, dim: 0.22, p: 0.6 }); halo(c, 540, 800, 760, "#ffc56a", 0.4);
   c.layer(1, (g) => {
-    at(g, 540, 1560, 1.9, 0, () => HL.altar(g));
-    at(g, 540, 900, 2.3, tw * 0.25, () => {
-      HL.photo(g, "live", { t: -0.12, p: 0.05, m: c.say("raghu", { ...VIS.X, s: -0.6 }), ix: 0.75, iy: 0.75 - gag * 0.4, ir: 0.92, bl: [0.2 + L * 0.5, 0.75], br: [-0.1 + L * 0.7, 0.9], ll: 0.86 * blink(c, 16), lr: (0.66 + 0.2 * L) * blink(c, 16), cheek: 0.25 + 0.3 * L, blood: 1 });
-      HL.frameBox(g, 6); HL.frameGarland(g, tw * 1.5);
+    at(g, 540, 1640, 1.9, 0, () => HL.altar(g));
+    const second = c.k(48, 56);
+    at(g, 540, 860, 2.15, tick * 0.7, () => {
+      HL.photo(g, "live", { t: lerp(0.12, 0, second) - 0.04 * tick, p: 0.05 - 0.2 * itch, m: c.say("raghu", itch > 0.05 ? { ...VIS.AA, o: 0.75 * itch, s: -0.4 } : { ...VIS.X, s: -0.7 }), ix: lerp(0.75, 0.1, second), iy: lerp(0.8, 0.1, second), bl: [0.1 + 0.45 * L + 0.5 * itch, 0.75 - 1.3 * itch], br: [0 + 0.55 * L + 0.5 * itch, 0.85 - 1.4 * itch], ll: lerp(0.8, 0.12, itch) + 0.15 * L, lr: lerp(0.7, 0.12, itch) + 0.2 * L, cheek: 0.2 + 0.35 * L + 0.4 * itch, blood: 1 });
+      HL.frameBox(g, 6); HL.frameGarland(g, tick * 1.5);
     });
-    // three sticks, right under his nose: the smoke threads up into the nostril
-    at(g, 800, 1560, 2.6, 8 - 2 * L, () => T.agarbatti(g, c.d * 0.2, 3, 5));
-    const ph = c.d * 0.16, nx = 566, ny = 962; smoke(g, [[806, 1226], [862, 1156], [812, 1088], [742, 1096], [700, 1048], [634, 1034], [592, 1000], [nx, ny]], 46, ph, "#f4e6ff", 0.9, 3); smoke(g, [[852, 1214], [906, 1120], [856, 1044], [782, 1040], [736, 994], [662, 1000], [612, 978], [nx + 6, ny + 2]], 26, ph + 1, "#ffffff", 0.8, 6);
+    // the priest's own hand, still waving the sticks under the picture
+    const sw = Math.sin(c.f * 0.11) * 26 * (1 - itch), hx = 846 + sw, hy = 1500 + Math.abs(sw) * 0.3; at(g, hx - 36, hy - 170, 2.2, -8, () => T.agarbatti(g, c.d * 0.2, 3, 5));
+    actor(g, (q) => { paint(q, tube([[1180, 1960], [1040, 1760], [hx + 24, hy + 26]], [170, 150, 112], 0.8), H.PANDIT.skin, { ink: 9, seed: 330, sz: 150 }); at(q, hx, hy + 34, 2.2, -22, () => hand(q, H.PANDIT.skin, HP.grip, { ink: 4.4, flip: true })); }, { drop: [16, 12] });
+    const ph = c.f * 0.09, nx = 548, ny = 884; smoke(g, [[hx - 72, hy - 460], [hx + 2, hy - 520], [hx - 80, hy - 570], [hx - 140, 940], [680, 936], [610, 920], [nx, ny]], 44, ph, "#f4e6ff", 0.9, 3); smoke(g, [[hx - 44, hy - 466], [hx + 30, hy - 540], [hx - 50, hy - 590], [hx - 120, 910], [660, 904], [600, 896], [nx + 4, ny]], 24, ph + 1, "#ffffff", 0.8, 6);
   });
-  if (c.f > c.n - 6) { c.shake(c.n - 6, 9, 16); }
+  if (itch > 0.3) { c.cam.x += tick * 5; }
 };
 
-/* 4 — rupture: plates part, one reversed frame, ink, paper */
+/* 4 — the sneeze: printing plates part, one frame reversed, and he is through the paper */
 const rupture: Shot["draw"] = (c) => {
-  const f = c.f, part = c.k1(0, 8, ease.in), burstT = f - 9; c.shake(9, 14, 34); c.cam.z = 1.05 + 0.18 * c.k1(8, 13, ease.out);
-  if (f === 8) { // the frame printed in the wrong direction
-    c.layer(1, (g) => { g.fillStyle = "#6d4a8c"; g.fillRect(-300, -300, 1700, 2600); at(g, 540, 1560, 1.9, 0, () => HL.altar(g)); g.save(); g.translate(1080, 0); g.scale(-1, 1); at(g, 540, 900, 2.5, 0, () => { HL.photo(g, "live", { m: VIS.AA, ll: 1.3, lr: 1.3 }); }); g.restore(); }); c.post.mono = 1; c.post.slip = 26; return;
-  }
-  if (f < 8) { c.layer(0.7, (g) => { g.save(); g.translate(540, 800); g.scale(2.15, 2.15); g.translate(-540, -700); HL.hallPlate(g); g.restore(); }); c.layer(1, (g) => at(g, 540, 1560, 1.9, 0, () => HL.altar(g))); c.layer(1, (g) => at(g, 540, 900, 2.3 + part * 0.24, Math.sin(f * 2.4) * 2.2 * part, () => { FX.separated(g, (q) => HL.photo(q, "live", { blood: 1, m: { ...VIS.AA, o: 0.5 + part * 0.6 }, bl: [1, 0.3], br: [1, 0.3], ll: 1.35, lr: 1.35, ir: 0.75, cheek: part * 0.4 }), part * 1.25, f * 0.35); HL.frameBox(g, 6); HL.frameGarland(g, Math.sin(f * 2) * 6 * part); })); c.layer(1, (g) => { at(g, 800, 1560, 2.6, 8 + Math.sin(f * 2.4) * 5 * part, () => T.agarbatti(g, c.d * 0.2, 3, 5)); smoke(g, [[806, 1226], [862, 1156], [812, 1088], [830, 1000], [790, 900]], 40 * (1 - part * 0.6), c.d * 0.16, "#f4e6ff", 0.8, 3); }); return; }
-  const t = c.k1(9, 15, ease.back), cx = 540, cy = 880;
-  c.layer(0.6, (g) => { impact(g, cx, cy, "#F52879", "#FFECC6", 3 + (f >> 1)); });
+  const f = c.f, B = 14, part = c.k1(2, B - 1, ease.in), t = c.k1(B, B + 9, ease.back), u = f - B; c.shake(B, 16, 30); c.cam.z = 1.04 + 0.12 * c.k1(B, B + 10, ease.out);
+  const wallBack = () => { room(c, { z: 2, blur: 12, dim: 0.22, p: 0.6 }); halo(c, 540, 800, 760, "#ffc56a", 0.4); };
+  if (f === B - 1) { c.layer(1, (g) => { g.fillStyle = "#6d4a8c"; g.fillRect(-300, -300, 1700, 2600); g.save(); g.translate(1080, 0); g.scale(-1, 1); at(g, 540, 860, 2.4, 0, () => HL.photo(g, "live", { m: VIS.AA, ...shut })); g.restore(); }); c.post.mono = 1; c.post.slip = 26; return; }
+  if (f < B) { wallBack(); c.layer(1, (g) => { at(g, 540, 1640, 1.9, 0, () => HL.altar(g)); at(g, 540, 860, 2.15 + part * 0.2, Math.sin(f * 1.9) * 1.8 * part, () => { FX.separated(g, (q) => HL.photo(q, "live", { p: -0.35 * part, m: { ...VIS.AA, o: 0.75 + 0.5 * part, s: -0.4 }, bl: [0.7, -0.6], br: [0.7, -0.6], ll: 0.1, lr: 0.1, cheek: 0.7 }), part * 1.1, f * 0.3); HL.frameBox(g, 6); HL.frameGarland(g, Math.sin(f * 1.6) * 5 * part); }); }); return; }
+  const cx = 540, cy = 880; c.layer(0.6, (g) => impact(g, cx, cy, u < 3 ? "#FFECC6" : "#F52879", u < 3 ? "#F52879" : "#ffb8cf", 3));
   c.layer(1, (g) => {
-    at(g, cx, cy, 2.24, -3 + burstT * 0.3, () => { HL.photo(g, "empty", {}, { clue: 0 }); HL.frameBox(g, 6); });
-    const hole = FX.holePath(cx, cy + 40, 330 * clamp(t, 0.2, 1.15), 4, 1.05, 1.2); flat(g, hole, "#1a0c26", 0.2); FX.flaps(g, cx, cy + 40, 335 * clamp(t, 0.2, 1.1), clamp(t * 1.1, 0, 1.2), 4, { sx: 1.05, sy: 1.2, part: "back", ink: 8 });
-    // he comes at the lens: fist first, then the face
-    at(g, cx - 10, cy + 70, lerp(0.7, 1.95, t), Math.sin(f) * 3, () => { paint(g, [[-150, 420], [-190, 250], [-90, 150], [90, 150], [190, 250], [150, 420]], "#7a2f9e", { ink: 9, seed: 5, hc: "#d667c9" }); headR(g, { t: 0.08, p: 0.1, burnt: "L", blood: 1, m: { ...VIS.AA, o: 1.25 }, bl: [1, -0.2], br: [0.9, 0.3], ll: 1.35, lr: 1.35, ir: 0.7, hair: Math.sin(f * 1.7) * 16, cheek: 0.2, smoke: 1 }, 6); });
-    FX.flaps(g, cx, cy + 40, 335 * clamp(t, 0.2, 1.1), clamp(t * 1.1, 0, 1.2), 4, { sx: 1.05, sy: 1.2, part: "front", ink: 8 });
-    const p = c.k1(10, 16, ease.out); const fx = lerp(330, 170, p), fy = lerp(1080, 1210, p), s = lerp(1.2, 3.5, p);
-    paint(g, tube([[430, 1560], [lerp(360, 300, p), lerp(1460, 1440, p)], [fx + 60, fy + 70]], [150, 190, 230 * p + 60], 0.8), "#7a2f9e", { ink: 9, seed: 6, hc: "#d667c9", sz: 170 }); at(g, fx + 30, fy + 60, s * 1.15, -24 + p * 8, () => bandaged(g, { ink: 6, tail: Math.sin(f * 1.3) }));
-    const p2 = c.k1(12, 18, ease.out); paint(g, tube([[700, 1400], [lerp(740, 890, p2), 1360], [lerp(760, 950, p2), lerp(1240, 960, p2)]], [130, 150, 150], 0.8), "#7a2f9e", { ink: 9, seed: 7, hc: "#d667c9", sz: 130 }); at(g, lerp(760, 952, p2), lerp(1240, 955, p2), lerp(1, 2.3, p2), 16, () => hand(g, H.RAGHU.skin, HP.claw, { ink: 6, flip: true }));
-    FX.splash(g, cx, cy, 900, burstT / 13, 2); FX.shards(g, cx, cy, burstT, 20, 62); FX.scraps(g, cx, cy, burstT, 14, 46);
-    for (let i = 0; i < 11; i++) { const a = hash(i) * 6.28, v = 34 + 40 * hash(i + 3); marigold(g, cx + Math.cos(a) * v * burstT * 1.2, cy + Math.sin(a) * v * burstT + 1.4 * burstT * burstT, 38 + 34 * hash(i + 6), i, 6, burstT * 0.3); }
+    at(g, cx, cy, 2.15, -2 + u * 0.12, () => { HL.photo(g, "empty", {}, { clue: 0 }); HL.frameBox(g, 6); });
+    const R = 340 * clamp(t, 0.2, 1.12); flat(g, FX.holePath(cx, cy + 40, R, 4, 1.05, 1.2), "#1a0c26", 0.2); FX.flaps(g, cx, cy + 40, R, clamp(t * 1.1, 0, 1.2), 4, { sx: 1.05, sy: 1.2, part: "back", ink: 8 });
+    // head and both arms first, reaching for anything
+    const s = lerp(0.9, 1.75, t), p = act(c, [[0, { lean: [0, 0], hL: [-150, -300], hR: [150, -300], handR: HP.open, eL: [1, 0.4], eR: [1, 0.4], face: { ...RF, t: 0, m: { ...VIS.AA, o: 1.15 }, ll: 1.3, lr: 1.3, ir: 0.75, bl: [1, 0], br: [1, 0] } }], [B, { hL: [-250, -430], hR: [262, -410], head: { r: -4 } }, 12]], { blink: false });
+    at(g, cx, cy + 60 + 340 * s, s, 0, () => { person(g, raghuC, { ...p, noLegs: true, neck: [0, -292], drag: Math.sin(f * 0.8) }); });
+    FX.flaps(g, cx, cy + 40, R, clamp(t * 1.1, 0, 1.2), 4, { sx: 1.05, sy: 1.2, part: "front", ink: 8 }); at(g, cx, cy + 60 + 340 * s, s, 0, () => person(g, raghuC, { ...p, armsOnly: true, neck: [0, -292], drag: Math.sin(f * 0.8) }));
+    FX.splash(g, cx, cy, 860, u / 15, 2); FX.shards(g, cx, cy, u, 14, 48); FX.scraps(g, cx, cy, u, 12, 36);
+    for (let i = 0; i < 9; i++) { const a = hash(i) * 6.28, v = 26 + 30 * hash(i + 3); marigold(g, cx + Math.cos(a) * v * u * 1.2, cy + Math.sin(a) * v * u + 1.1 * u * u, 38 + 30 * hash(i + 6), i, 6, u * 0.2); }
   });
-  c.post.slip = 9 * c.hit(9, 8);
+  c.post.slip = 8 * c.hit(B, 7);
 };
 
-/* 5 — marigolds ricochet across the floor; a head arrives */
-const floorShot: Shot["draw"] = (c) => {
-  const hit = 6, t = c.k1(1, hit, ease.in), rec = c.f - hit, sq = c.f < hit ? 0 : Math.exp(-rec * 0.5) * Math.cos(rec * 1.4); c.shake(hit, 10, 26);
-  c.layer(0.4, (g) => { warmWall(g, "#3a2160", "#7d3f86"); g.save(); g.translate(540, 560); g.scale(1.7, 1.7); g.translate(-540, -1130); at(g, 540, 1130, 1, 0, () => HL.altar(g)); g.restore(); });
-  c.layer(0.8, (g) => { HL.lowFloor(g, 910); });
-  c.layer(1, (g) => {
-    const fl = 1290, y = lerp(-520, 905, t) + (c.f >= hit ? -Math.max(0, Math.sin(Math.min(rec, 6) / 6 * Math.PI)) * 46 : 0);
-    for (let i = 0; i < 7; i++) bouncer(g, 540 + (i - 3) * 60, 200 + 60 * hash(i), (i - 3) * 17 + 6, 22 + 20 * hash(i + 4), 1050 + 60 * hash(i + 2), c.f + 2, 34 + 12 * hash(i), i + 2);
-    flat(g, ellipse(520, fl - 6, 330 * t, 52 * t), rgba(INK, 0.35), 1);
-    actor(g, (g) => { g.save(); g.translate(520, fl); g.scale(1 + sq * 0.2, 1 - sq * 0.24); g.translate(-520, -fl); at(g, 520, y, 2.0, 180 + Math.sin(c.d * 0.7) * 1.5, () => { paint(g, [[-70, 130], [-250, 210], [-330, 800], [330, 800], [250, 210], [70, 130]], "#7a2f9e", { ink: 7, seed: 8, hc: "#d667c9" }); for (let i = 0; i < 4; i++) marigold(g, 190 - i * 66, 262 + i * 74, 36, i + 4, 5); for (const s of [-1, 1]) { const el = c.f < hit ? 0 : 1, sp = lerp(-40, 0, el), hx = s * lerp(300, 214, el), hy = lerp(210, -66, el); if (s < 0) at(g, hx, hy, 0.95, s * -8, () => bandaged(g, { ink: 6 })); else at(g, hx, hy, 0.95, s * -10, () => hand(g, H.RAGHU.skin, HP.open, { ink: 6, flip: true })); paint(g, tube([[s * 176, 262], [s * (272 + sp), 176], [hx, hy + 6]], [104, 88, 62], 0.8), BANDH, { ink: 6.5, seed: 12 + s, sz: 100, hc: "#d667c9" }); if (el) paint(g, [[hx - 36, hy + 2], [hx + 36, hy + 2], [hx + 38, hy + 22], [hx - 38, hy + 22]], PAL.gold, { ink: 5, seed: 14 + s, round: 0 }); }
-      headR(g, { t: 0.1, p: -0.1, burnt: "L", blood: c.f < hit ? 0.6 : 1, m: c.f < hit ? VIS.AA : { ...VIS.S, s: -0.9, tb: 1 }, ll: c.f < hit ? 1.3 : rec < 9 ? 0.05 : 1.1, lr: c.f < hit ? 1.3 : rec < 7 ? 0.05 : 0.8, bl: [0.6, -0.9], br: [0.5, -0.9], cheek: 0.5, ix: rec > 8 ? 0.6 : 0, hair: 0 }, 6); }); g.restore(); }, { drop: [22, 10] });
-    if (c.f >= hit) for (let i = 0; i < 6; i++) bouncer(g, 540, 700, [-46, 44, -24, 62, 20, -66][i], -34 - 20 * hash(i), 1420 + 70 * hash(i + 9), Math.max(0, c.f - hit + 1), 58 + 26 * hash(i + 3), i + 20);
-    if (c.f < hit) for (let i = 0; i < 13; i++) { const x = 60 + i * 80 + 30 * hash(i), l = 300 + 420 * hash(i + 5), y0 = -100 + ((hash(i + 9) * 900 + c.f * 260) % 1000); flat(g, [[x, y0], [x + 5, y0 + l * 0.5], [x + 2, y0 + l], [x - 4, y0 + l * 0.5]], "#fff6e2", 0.3); }
-    if (rec > 8) { const b = clamp((rec - 8) / 3); marigold(g, lerp(900, 505, b), lerp(700, 1080, b) - (rec > 11 ? (rec - 11) * 26 : 0), 44, 31, 6, rec * 0.4); }
-  });
-};
-
-/* 6 — both feet out: full size at once. Behind him his place in the photo is empty. */
+/* 5 — one wide shot: he hangs from his own frame, drops, becomes full size, stands up */
 const alive: Shot["draw"] = (c) => {
-  const POP = 9, f = c.f, big = f >= POP, land = POP + 5, st = c.k(land + 2, land + 9, ease.back), L = c.loud("raghu"); c.shake(land, 9, 20);
-  const push = c.k1(land, c.n, ease.sine); c.cam.z = 1 + 0.05 * push;
-  c.layer(0.6, (g) => HL.hallPlate(g));
-  c.layer(0.85, (g) => {
-    at(g, 716, 640, 1.06, -4 + Math.sin(f * 0.9) * 3 * Math.exp(-Math.max(0, f - POP) * 0.16), () => {
-      HL.photo(g, "empty"); HL.frameBox(g); HL.frameGarland(g, Math.sin(f * 0.5) * 7 * Math.exp(-f * 0.04), 1);
-    });
-    at(g, 540, 1010, 1, 0, () => { HL.altar(g); HL.offerings(g, c.d * 0.2); });
-    if (!big) at(g, 716, 640, 1.06, -4 + Math.sin(f * 0.9) * 3, () => { // small as the print, ankles still behind the paper
-        FX.flaps(g, 0, 150, 84, 1, 6, { sx: 1.3, sy: 0.7, part: "back" }); at(g, Math.sin(f * 1.4) * 9, 408, 0.46, 180 + Math.sin(f * 1.4) * 9, () => person(g, raghuC, { hip: [0, 0], fL: [-30, 480], fR: [34, 484], hL: [-190, -420], hR: [190, -440], handR: HP.claw, bL: -1, bR: 1, face: rag(c, { t: 0.1, m: VIS.AA, ll: 1.3, lr: 1.3, bl: [1, 0], br: [1, 0] }), drag: Math.sin(f) })); FX.flaps(g, 0, 150, 84, 1, 6, { sx: 1.3, sy: 0.7, part: "front" });
-    });
+  const POP = 32, LAND = 42, f = c.f, X = 590, Y = 1660, S = 1.12; c.shake(LAND, 9, 18); c.cam.z = 1 + 0.05 * c.k1(LAND + 14, c.n, ease.sine); c.cam.x = 20 * c.k1(LAND + 14, c.n, ease.sine);
+  room(c, { z: 1, blur: 4, dim: 0.12, p: 0.6 }); halo(c, 590, 900, 700, "#ffc56a", 0.35 * c.k(60, 72));
+  const fx = 726, fy = 640, wob = Math.sin(f * 0.62) * 5 * Math.exp(-f * 0.03);
+  c.layer(0.9, (g) => {
+    at(g, 560, 1130, 0.9, 0, () => { HL.altar(g); HL.offerings(g, c.d * 0.16); });
+    at(g, fx, fy, 1.06, wob * 0.5, () => { HL.photo(g, "empty"); HL.frameBox(g); HL.frameGarland(g, wob, 1); });
   });
-  c.layer(0.92, (g) => { HL.hallTop(g, c.F / 24); const bk = c.k(POP - 4, POP + 5, ease.back), tr = Math.sin(c.f * 1.9) * 3 * bk; flat(g, ellipse(138, 1660, 150, 24), rgba(INK, 0.28), 1); at(g, lerp(176, 138, bk), 1244, 0.86, -5 * bk, () => person(g, panditC, { neck: [-14 * bk, -268], hL: [lerp(-150, -196, bk) + tr, lerp(-40, -470, bk)], hR: [lerp(120, 168, bk) + tr, lerp(-30, -440, bk)], bL: bk > 0.4 ? -1 : 1, bR: bk > 0.4 ? 1 : -1, handL: HP.open, handR: HP.open, flipL: true, face: { t: 0.5, m: { ...VIS.O, o: 0.7 }, glasses: 1, ll: 1.2, lr: 1.2, bl: [1, 0], br: [1, 0], ix: 0.5 } })); at(g, 965, 1330, 0.86, 3, () => extra(g, 11, { t: -0.6, m: VIS.O, ll: 1.35, lr: 1.35, bl: [1, 0], br: [1, 0] }, { kind: 4, sit: true })); });
+  c.layer(0.95, (g) => { // the priest gives the miracle some room
+    flat(g, ellipse(150, 1600, 170, 22), rgba(INK, 0.25), 1);
+    actor(g, (q) => stand(q, panditC, act(c, [
+      [0, { x: 176, y: 1590, s: 0.98, hL: [-150, -300], hR: [120, -290], handL: HP.open, handR: HP.open, lean: [-16, 8], bend: -8, dir: 0.6, face: { t: 0.55, p: -0.2, glasses: 1, m: { ...VIS.O, o: 0.6 }, ll: 1.3, lr: 1.3, bl: [1, 0], br: [1, 0] } }],
+      [LAND, { x: 140, lean: [-34, 14], bend: -14, hL: [-160, -330], hR: [96, -340], head: { r: -5 } }, 9],
+      [74, { lean: [-10, 4], bend: -6, hL: [-30, -200], hR: [26, -190], handL: HP.flat, handR: HP.flat, head: { r: 0 }, face: { m: { ...VIS.X, s: -0.3 } } }, 14]], { seed: 4 })), { drop: [14, 10] });
+  });
   c.layer(1, (g) => {
-    FX.scraps(g, 716, 780, f, 12, 22, 9);
-    if (big) {
-      const drop = c.k1(POP, land, ease.in), sq = f < land ? -0.12 : 0.24 * Math.exp(-(f - land) * 0.35) * Math.cos((f - land) * 0.9), crouch = 1 - st, sw = Math.sin(c.d * 0.33) * 6;
-      const x = lerp(600, 356, drop), y = lerp(760, 1190, drop) + crouch * 120 * (f >= land ? 1 : 0), foot = 1640;
-      if (f >= land) { flat(g, ellipse(356, foot + 34, 330, 44), rgba(INK, 0.32), 1); const pf = clamp((f - land) / 9); if (pf < 1) for (const s of [-1, 1]) for (let i = 0; i < 4; i++) paint(g, circ(356 + s * (190 + pf * 170 + i * 42), foot + 16 - i * 16 - pf * 26, (34 - i * 5) * (1 - pf)), "#efe3f2", { ink: 5, seed: i }); }
-      actor(g, (g) => { g.save(); g.translate(x, foot); g.scale(1 + sq, 1 - sq); g.translate(-x, -foot); at(g, x, y, 1.02, f < land ? lerp(150, 0, drop) : 0, () => {
-        const h = L * 14; person(g, raghuC, { hip: [0, 0], neck: [sw, -286 + crouch * 40], w: 0.96, fL: f < land ? [-90, 380] : [-128, (foot - y) / 1.02 - 6], fR: f < land ? [120, 420] : [132, (foot - y) / 1.02 - 6], kL: 1, kR: -1, hL: [lerp(-210, -196, st) + sw, lerp(60, -512, st) - h], hR: [lerp(200, 26, st) + sw, lerp(80, -196, st) - h * 0.6], rR: -30 * st, bL: st > 0.4 ? -1 : 1, bR: -1, handR: mixH(HP.claw, HP.back, st), drag: Math.sin(c.d * 0.5) * Math.exp(-Math.max(0, f - land) * 0.08), sh: [L * 10, L * 10],
-          face: rag(c, { t: 0.42, p: -0.05 - L * 0.1, m: { ...VIS.E, s: 0.6 }, bl: [0.7 + L * 0.4, -0.2], br: [0.9 + L * 0.3, -0.1], ll: 1.18 * blink(c, 40), lr: 1.18 * blink(c, 40), ix: 0.5, cheek: 0.25, hair: Math.sin(f * 0.8) * 26 * Math.exp(-Math.max(0, f - land) * 0.16), smoke: 1 }), head: { r: sw * 0.4 } }); }); g.restore(); }, { drop: [22, 16] });
+    if (f < POP) { // small as the print, ankles still behind the paper
+      const sw = Math.sin(f * 0.34) * 9 * Math.exp(-f * 0.02), last = c.k1(POP - 7, POP, ease.in); FX.flaps(g, fx, fy + 158, 88, 1, 6, { sx: 1.3, sy: 0.7, part: "back" });
+      g.save(); g.beginPath(); g.rect(fx - 420, fy + 150, 840, 1200); g.clip(); at(g, fx, fy + 158, 1, sw, () => at(g, 0, 214 + 50 * last, 0.47, 180, () => { const q = act(c, [[0, { hL: [-130, -520], hR: [140, -520], handR: HP.open, lean: [0, 0], face: { ...RF, t: -0.1, m: { ...VIS.AA, o: 0.5 }, ll: 1.35, lr: 1.35, bl: [1, -0.4], br: [1, -0.4] } }], [10, { hL: [-210, -430], hR: [90, -540], face: { t: 0.4 } }, 9], [19, { hL: [-90, -540], hR: [220, -420], face: { t: -0.4 } }, 9]], { blink: false }); person(g, raghuC, { ...q, neck: [0, -292], fL: [-30, 480], fR: [34, 484], air: true, dir: 0.2, drag: Math.sin(f * 0.34) * 0.5 }); })); g.restore();
+      FX.flaps(g, fx, fy + 158, 88, 1, 6, { sx: 1.3, sy: 0.7, part: "front" }); FX.scraps(g, fx, fy + 160, f, 7, 13, 9);
+    } else if (f < LAND) { // both feet out: full size, and falling
+      const t = c.k1(POP, LAND, ease.in), g0 = c.k1(POP, POP + 4, ease.out), s = lerp(0.47, S, g0); actor(g, (q) => at(q, lerp(fx, X, c.k1(POP, LAND, ease.sine)), lerp(fy + 372, Y - 330 * S, t), s, lerp(180, 356, c.k1(POP, LAND)), () => person(q, raghuC, { neck: [0, -270], hL: [-250, -330], hR: [250, -300], handR: HP.open, fL: [-110, 330], fR: [130, 350], air: true, drag: -0.6, face: { ...RF, t: 0.2, m: { ...VIS.AA, o: 1.1 }, ll: 1.35, lr: 1.35, ir: 0.7, bl: [1, 0], br: [1, 0], hair: -20 } })), { drop: [18, 12] });
+      if (f < POP + 7) { FX.splash(g, fx, fy + 170, 330, (f - POP + 1) / 9, 6); FX.scraps(g, fx, fy + 170, f - POP, 8, 20, 3); }
+    } else {
+      flat(g, ellipse(X, Y + 4, 260, 32), rgba(INK, 0.32), 1); const pf = clamp((f - LAND) / 10); if (pf < 1) for (const s of [-1, 1]) for (let i = 0; i < 4; i++) paint(g, circ(X + s * (170 + pf * 170 + i * 40), Y - 14 - i * 15 - pf * 22, (32 - i * 5) * (1 - pf)), "#efe3f2", { ink: 5, seed: i });
+      const p = act(c, [
+        [LAND, { x: X, y: Y, s: S, hip: [0, 270], lean: [24, 96], bend: 20, hL: [-150, 420], hR: [170, 430], handR: HP.flat, fL: [-120, 0], fR: [118, 0], dir: 0.3, face: { ...RF, t: 0.2, p: 0.5, m: { ...VIS.E, s: -0.6 }, ...shut, hair: 24, cheek: 0.5 }, head: { r: 6, y: 20 }, drag: 0.5 }],
+        [52, { hip: [0, 190], lean: [6, 40], bend: 10, hL: [-140, 230], hR: [150, 230], face: { t: 0.5, p: 0, m: { ...VIS.O, o: 0.3 }, ll: 1.2, lr: 1.2, bl: [0.8, -0.3], br: [0.8, -0.3], hair: 0, cheek: 0.1 }, head: { r: -2, y: 0 }, drag: 0 }, 10],
+        [62, { hip: [0, 60], lean: [10, 6], bend: 4, hL: [-190, -40], hR: [196, -300], handR: HP.open, fL: [-84, 0], fR: [84, 0], face: { t: 0.55, m: { ...VIS.X, s: 0.4 }, bl: [0.9, -0.2], br: [1, -0.1] } }, 10],
+        [79, { hip: [0, 0], lean: [0, -10], bend: -10, tilt: 4, hL: [-228, -470], hR: [232, -462], handR: HP.open, fL: [-70, 0], fR: [70, 0], face: { t: 0.35, p: -0.2, m: { ...VIS.S, s: 1 }, cheek: 0.6, ll: 1.05, lr: 1.05 }, head: { r: -3 } }, 11, 0.16],
+        [106, { hL: [-206, -400], hR: [214, -396], lean: [0, 2], face: { t: 0.55, p: 0, m: { ...VIS.X, s: 0.5 }, cheek: 0.2, ix: 0.4 } }, 14]], { who: "raghu", seed: 1 });
+      actor(g, (q) => stand(q, raghuC, p), { drop: [22, 16] });
     }
-    for (let i = 0; i < 9; i++) { const q = f * 1.0 + 6 * hash(i); bouncer(g, 640 + (hash(i) - 0.5) * 300, 780, (hash(i + 5) - 0.5) * 24, 6 + 12 * hash(i + 2), 1640 + 90 * hash(i + 7), q, 26 + 12 * hash(i + 1), i + 40); }
+    for (let i = 0; i < 6; i++) bouncer(g, 720 + (hash(i) - 0.5) * 200, 780, (hash(i + 5) - 0.5) * 20 - 4, 6 + 10 * hash(i + 2), 1640 + 80 * hash(i + 7), f * 0.8 + 4 * hash(i), 26 + 12 * hash(i + 1), i + 40);
   });
 };
 
-/* 7 — Aai, unmoved, loading the chappal */
-const aaiClose: Shot["draw"] = (c) => {
-  const up = c.k(0, 9, ease.back), L = c.loud("aai"), ch = Math.sin(c.d * 0.42); c.cam.z = 1.02 + 0.07 * c.k1(0, c.n, ease.sine);
-  c.layer(0.4, (g) => { warmWall(g, "#4a2570", "#a34a80", 4); HL.grille(g, 60, 160, 980, 1000, -0.1, "#ffcf8a", 0.2, 8); });
-  c.layer(0.6, (g) => { at(g, 940, 1180, 0.9, 4, () => extra(g, 3, { t: -0.7, m: VIS.O, ll: 1.3, lr: 1.3, bl: [1, -0.3], br: [1, -0.3] }, { kind: 1, long: true })); g.fillStyle = rgba("#4a2570", 0.35); g.fillRect(-200, -200, 1500, 2400); });
-  c.layer(1, (g) => actor(g, (g) => at(g, 610, 1770 + Math.sin(c.d * 0.2) * 3, 2.2, 0, () => {
-    const sway = Math.sin(c.d * 0.6) * 3; person(g, aaiC, { hR: [150, -60], bR: -1, handR: HP.fist, hL: [lerp(-120, -190, up), lerp(-60, -400, up) + L * 6], bL: -1, handL: HP.grip, rL: 14 - sway, sh: [10 * up, 0], inL: (g) => at(g, -4, -52, 1, -6, () => T.chappal(g, 6)), head: { r: -3 + 4 * L, x: 8 },
-      face: { t: -0.24, p: 0.08, m: c.say("aai", { ...VIS.X, s: -0.5 }), paan: 0.95 + 0.12 * ch, ll: 0.62 * blink(c, 6, 36), lr: 0.62 * blink(c, 6, 36), bl: [-0.25 + 0.3 * L, 0.3], br: [0.35 + 0.5 * L, 0.05], ix: -0.55, iy: 0.1 } });
-  }), { drop: [24, 14] }));
+/** Aai's chappal in her fist. */
+const chappal = (g: G) => at(g, -4, -52, 1, -6, () => T.chappal(g, 6));
+/* 6 — Aai */
+const aaiMeet: Shot["draw"] = (c) => {
+  const S = 1.62, FL = floorFor(aaiC, 720, S), ch = Math.sin(c.f * 0.3); c.cam.z = 1.01 + 0.05 * c.k1(0, c.n, ease.sine); room(c, { z: 1.5, x: -120, blur: 10, dim: 0.3 }); halo(c, 520, 700, 640, "#ff9fc4", 0.32);
+  c.layer(1, (g) => actor(g, (q) => stand(q, aaiC, { ...act(c, [
+    [0, { x: 520, y: FL, s: S, hL: [-128, 20], hR: [120, -6], handL: HP.grip, handR: HP.fist, eR: [1, 0.1], lean: [6, 0], tilt: -5, bend: 5, dir: -0.3, head: { r: 2 }, face: { t: -0.22, p: 0.06, m: { ...VIS.X, s: -0.4 }, paan: 1, ll: 0.62, lr: 0.62, bl: [0, 0.2], br: [0.3, 0.1], ix: -0.5 } }],
+    [8, { hL: [-196, -300], lean: [-4, 0], head: { r: -4 }, face: { bl: [-0.2, 0.3], br: [0.6, 0] } }, 13],
+    [30, { hL: [-190, -320], lean: [-10, 4], head: { r: -6, y: 3 }, face: { p: 0.12, br: [0.8, 0] } }, 10]], { who: "aai", seed: 2 }), inL: chappal, rL: 10 + ch * 1.5 }), { drop: [24, 14] }));
+  tag(c, "आई", "रघु की माँ", 740, 1240, 4, 46);
 };
 
-/* 8 — "the tattoo on your corpse was wrong" */
+/* 7 — "the tattoo on your corpse was wrong" */
 const tattoo: Shot["draw"] = (c) => {
-  const HIT = 37, f = c.f, L = c.loud("aai"), chk = c.k(4, 13), wind = c.k(26, 32), sm = c.k1(32, HIT, ease.in), rec = f - HIT, hit = c.hit(HIT, 12); c.shake(HIT, 9, 26); c.cam.z = 1.02 + 0.05 * hit;
-  const jig = rec >= 0 ? Math.sin(rec * 1.3) * Math.exp(-rec * 0.22) : 0;
-  c.layer(0.6, (g) => HL.hallPlate(g)); c.layer(0.8, (g) => { at(g, 800, 560, 0.9, -5, () => { HL.photo(g, "empty"); HL.frameBox(g); HL.frameGarland(g, 0, 1); }); HL.hallTop(g, c.F / 24); });
+  const HIT = 57, f = c.f, rec = f - HIT; c.shake(HIT, 9, 20); c.cam.z = 1.01 + 0.03 * c.k1(0, HIT, ease.sine) + 0.03 * c.hit(HIT, 12);
+  room(c, { z: 1.1, x: 40, blur: 5, dim: 0.2, p: 0.6 }); halo(c, 540, 860, 760, "#ffc56a", 0.3);
+  const S = 1.24, FR = 1740, FA = 1770;
   c.layer(1, (g) => {
-    actor(g, (g) => at(g, 300, 1450, 1.42, -jig * 5, () => person(g, raghuC, { neck: [-10 - jig * 30, -282], w: 0.86, sh: [18 * chk, 0], hL: [-150, -20], bL: 1, hR: [lerp(150, 40, chk), lerp(-40, -190, chk)], bR: -1, handR: HP.point, rR: -20 * chk,
-      face: rag(c, { t: lerp(0.6, -0.1, chk) + 0.55 * c.k(20, 25) - jig * 0.5, p: 0.5 * chk * (1 - c.k(20, 25)), m: rec >= 0 ? { ...VIS.E, s: -0.9 } : { ...VIS.O, o: 0.3 }, bl: [0.5 + chk * 0.4, -0.7], br: [0.6 + chk * 0.4, -0.5], ll: rec >= 0 && rec < 8 ? 0.05 : 1.1 * blink(c, 16), lr: rec >= 0 && rec < 8 ? 0.05 : 1.1 * blink(c, 16), ix: chk > 0.5 && f < 20 ? -0.2 : 0.7, iy: chk > 0.5 && f < 20 ? 0.8 : 0, hair: jig * 60, cheek: rec >= 0 ? 0.7 * hit : 0 }), head: { r: -jig * 16, x: -jig * 34 } })), { drop: [18, 14] });
-    actor(g, (g) => at(g, 800, 1540, 1.5, 0, () => { const hx = lerp(lerp(-222, -172, wind), -250, sm), hy = lerp(lerp(-205, -486, wind), -330, sm); person(g, aaiC, { neck: [-30 * sm, -250], hR: [130, -40], bR: -1, handR: HP.fist, hL: [f < 26 ? lerp(-190, -222, c.k(0, 5)) : hx * (rec > 3 ? lerp(1, 0.7, c.k(HIT + 3, HIT + 9)) : 1), f < 26 ? -205 - L * 16 : hy], bL: f < 28 ? 1 : -1, handL: HP.grip, absL: lerp(lerp(-58 + 8 * L, 26, wind), -64, sm), inL: (g) => at(g, 0, -52, 1, -6, () => T.chappal(g, 6)), head: { r: -5 + 3 * L - 6 * sm }, face: { t: -0.55, m: c.say("aai", { ...VIS.X, s: -0.4 }), paan: 0.95, ll: 0.6 * blink(c, 22), lr: 0.6 * blink(c, 22), bl: [0.3 + 0.5 * L, 0.1], br: [-0.1, 0.35 + 0.6 * wind], ix: -0.7 } }); }), { drop: [18, 14] });
-    thwack(g, 372, 905, 190, rec / 7, PAL.gold, 3);
-    if (sm > 0 && sm < 1) speedLines(g, 372, 905, 16, rgba("#fff6e2", 0.55), 5, 300);
+    for (const x of [268, 826]) flat(g, ellipse(x, 1750, 230, 26), rgba(INK, 0.28), 1);
+    const r = act(c, [
+      [0, { x: 268, y: FR, s: S, hL: [-128, 40], hR: [150, -60], handR: HP.open, lean: [6, 0], dir: 0.5, face: { ...RF, t: 0.6, m: { ...VIS.X, s: 0.4 }, ll: 1.1, lr: 1.1, bl: [0.7, -0.2], br: [0.7, -0.2], ix: 0.6 } }],
+      [10, { lean: [0, 6], head: { r: 5 }, face: { m: { ...VIS.X, s: -0.5 }, bl: [0.9, -0.5], br: [0.2, 0.3] } }, 9],
+      [22, { hL: [-52, -128], hR: [-6, -176], handR: HP.fist, lean: [8, 14], bend: 8, head: { r: 7, y: 8 }, face: { t: 0.2, p: 0.55, ix: 0.2, iy: 0.8, m: { ...VIS.O, o: 0.16 }, ll: 1, lr: 1 } }, 11],
+      [46, { hR: [118, -160], hL: [-60, -60], lean: [2, 2], bend: 0, head: { r: -3, y: 0 }, face: { t: 0.5, p: 0, ix: 0.6, iy: 0, m: { ...VIS.S, s: 0.9 }, bl: [0.8, 0], br: [0.8, 0], cheek: 0.4 } }, 9],
+      [HIT, { lean: [-74, 26], hip: [-20, 10], bend: -20, head: { r: -20, x: -16 }, hL: [-200, -80], hR: [120, -150], handR: HP.claw, face: { t: -0.2, m: { ...VIS.E, s: -0.9 }, ...shut, cheek: 0.9, hair: -40, bl: [0.2, -0.9], br: [0.2, -0.9] } }, 4],
+      [HIT + 9, { lean: [-10, 12], hip: [0, 6], bend: -4, head: { r: -8, x: 0 }, hR: [80, -470], handR: HP.flat, hL: [-140, 20], face: { t: 0.35, ll: 0.9, lr: 0.35, hair: 0, cheek: 0.4, ix: 0.7, m: { ...VIS.S, s: -0.7 } } }, 11]], { seed: 1 });
+    actor(g, (q) => stand(q, raghuC, r), { drop: [18, 14] });
+    const a = act(c, [
+      [0, { x: 826, y: FA, s: S, hL: [-164, -70], hR: [122, -8], eR: [1, 0.1], handL: HP.grip, handR: HP.fist, lean: [0, 0], tilt: -4, dir: -0.5, face: { t: -0.55, m: { ...VIS.X, s: -0.4 }, paan: 1, ll: 0.62, lr: 0.62, bl: [0.2, 0.1], br: [0, 0.3], ix: -0.6 } }],
+      [HIT - 13, { hL: [-150, -480], lean: [26, -4], bend: 12, head: { r: 4 }, rL: 34 }, 10],
+      [HIT - 3, { hL: [-318, -330], lean: [-70, 16], bend: -14, hip: [-14, 6], head: { r: -7 }, rL: -30 }, 4],
+      [HIT + 7, { hL: [-150, -130], lean: [0, 0], bend: 0, hip: [0, 0], head: { r: -1 }, rL: 0, face: { m: { ...VIS.X, s: -0.2 } } }, 13]], { who: "aai", seed: 2 }); a.inL = chappal;
+    actor(g, (q) => stand(q, aaiC, a), { drop: [18, 14] });
+    thwack(g, 372, 610, 180, rec / 7, PAL.gold, 3);
+    if (rec > 3 && rec < 20) for (let i = 0; i < 3; i++) { const a = rec * 0.35 + i * 2.1; flat(g, circ(236 + Math.cos(a) * 130, 440 + Math.sin(a) * 34, 11), PAL.gold, 1); }
   });
-  fore(c, [40, 380, 760, 1080], 1790);
 };
-export const PART1: Shot[] = [
-  { id: "E01_01", from: 0, to: 20, action: "प्रिंटेड नथुने के अंदर; ख़ून की बूँद बने और गिरे", draw: nostril },
-  { id: "E01_02", from: 20, to: 56, action: "बूँद पंडित के चश्मे पर; पंडित चश्मा साफ़ करे, ऊपर देखे", draw: priest },
-  { id: "E01_03", from: 56, to: 96, action: "अगरबत्ती का धुआँ नथुने में; फ़ोटो बोले", draw: talking },
-  { id: "E01_04", from: 96, to: 120, action: "चार प्लेटें अलग, एक फ़्रेम उलटा, फ़्रेम फटे", draw: rupture },
-  { id: "E01_05", from: 120, to: 140, action: "गेंदे फ़र्श पर टकराएँ; रघु उल्टा गिरे", draw: floorShot },
-  { id: "E01_06", from: 140, to: 196, action: "दोनों पैर बाहर, पूरा साइज़; पीछे खाली सिलहट में उलटा सुराग", draw: alive },
-  { id: "E01_07", from: 196, to: 244, action: "आई चप्पल उठाए", draw: aaiClose },
-  { id: "E01_08", from: 244, to: 288, action: "रघु टैटू ढूँढे; चप्पल पड़े", draw: tattoo },
-];
-void D; void LT; void mix; void noise1; void bodyPt; void bandaged;
+export const DRAW1 = { E01_01: memorial, E01_02: priest, E01_03: talking, E01_04: rupture, E01_05: alive, E01_06: aaiMeet, E01_07: tattoo };
+void BANDH; void brush; void pool;

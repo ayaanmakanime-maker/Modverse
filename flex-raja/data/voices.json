@@ -1,0 +1,229 @@
+{
+ "note": "Who speaks and how. cast: an invented speaker described in words, and a piece that shows the character. lines: every cue with its mood. chosen: the take kept as that speaker's voice.",
+ "cast": {
+  "raghu": {
+   "voice": "A man in his late twenties from a Mumbai chawl, streetwise wedding photographer, slightly husky bright tenor voice, cheeky, quick, talking to a friend, natural everyday speech with little laughs, not an announcer",
+   "piece": "अरे भाई साहब, ज़रा इधर देखो ना! हाँ... बस, ऐसे ही। दूल्हा थोड़ा हँसे, दुल्हन थोड़ा रोए, और फूफा जी... आप ना, फ़्रेम से बाहर निकलो! अरे वाह, क्या बात है!",
+   "chosen": "raghu_1"
+  },
+  "aai": {
+   "voice": "A sixty year old Marathi mother, low rough gravelly voice, worn by years of chewing paan, tired, dry, unimpressed, slow, speaks from the throat at home to her son, natural everyday speech, not an announcer",
+   "piece": "रुक ज़रा... पहले पान तो ख़त्म करने दे। इतनी जल्दी किस बात की है तुझे? हँ? तीस साल से प्रेस चला रही हूँ मैं... मुझे मत सिखा।",
+   "chosen": "aai_2"
+  },
+  "bhau": {
+   "voice": "A heavy sixty year old male Indian politician with a very deep, low bass voice, rich chest resonance, slow, oily, grand and self-important, speaking to a crowd, natural human speech",
+   "piece": "भाइयों और बहनों... मेरे प्यारे नागरिकों। आज मेरा दिल बहुत भारी है। लेकिन मैं वचन देता हूँ... आपका एक भी रुपया, कहीं नहीं जाएगा।",
+   "chosen": null
+  }
+ },
+ "lines": {
+  "C01": {
+   "who": "raghu",
+   "say": [
+    "अबे अगरबत्ती हटा बे... मेरी नाक में घुस रही है!"
+   ],
+   "mood": [
+    "irritated and whiny, nose completely blocked, complaining to an idiot, quick everyday Mumbai speech, voice rising at the end",
+    "annoyed, talking through a stuffed nose, impatient, almost about to sneeze",
+    "grumbling, nasal, exasperated, scolding a friend in a hurry"
+   ]
+  },
+  "C02": {
+   "who": "raghu",
+   "say": [
+    "आई! मैं ज़िंदा हूँ!",
+    "आईईई! मैं ज़िंदा हूँ!"
+   ],
+   "mood": [
+    "shouting with joy, overexcited, out of breath, voice cracking, arms in the air",
+    "yelling happily to his mother across a big hall, breathless, triumphant",
+    "screaming with relief, half laughing, very loud"
+   ]
+  },
+  "C03": {
+   "who": "aai",
+   "say": [
+    "पता है, हरामखोर। ... तेरी लाश पे टैटू ग़लत था।"
+   ],
+   "mood": [
+    "bored, deadpan, completely unimpressed, very low energy, mouth full of paan, slow",
+    "dry and flat, scolding under her breath, matter of fact, tired",
+    "quiet contempt, chewing, drawling, a small sigh first"
+   ]
+  },
+  "C04a": {
+   "who": "raghu",
+   "say": [
+    "कल रात शादी शूट कर रहा था।"
+   ],
+   "mood": [
+    "leaning in to gossip with a friend, low conspiratorial voice, enjoying the story",
+    "casual storytelling, half smiling, quiet and close, relaxed",
+    "murmuring a secret, amused, easy everyday speech"
+   ]
+  },
+  "C04b": {
+   "who": "raghu",
+   "say": [
+    "किसी भोसड़ीवाले ने पीछे से बजा दी।"
+   ],
+   "mood": [
+    "angry through clenched teeth, bitter, spitting the words out",
+    "suddenly furious and hurt, low growl, still offended",
+    "bitter and incredulous, stressing the swear word, then resigned"
+   ]
+  },
+  "C05a": {
+   "who": "raghu",
+   "say": [
+    "बजा दी। ... रॉड से।",
+    "किससे? ... रॉड से।"
+   ],
+   "mood": [
+    "completely deadpan, flat, tired, matter of fact",
+    "dry, pained, slow, no expression",
+    "flat and quiet, defeated"
+   ]
+  },
+  "C05b": {
+   "who": "raghu",
+   "say": [
+    "माँ भी देख रही है।"
+   ],
+   "mood": [
+    "whispering nervously, ashamed, afraid his mother will hear",
+    "hushed, urgent whisper from the corner of his mouth",
+    "very quiet, embarrassed, speaking behind his hand"
+   ]
+  },
+  "C06": {
+   "who": "bhau",
+   "say": [
+    "हर परिवार को पाँच लाख दिए जा चुके हैं!"
+   ],
+   "mood": [
+    "sobbing theatrically to a crowd, voice trembling and cracking, proud at the same time",
+    "fake crying, choking on the words, then swelling with pride at the number",
+    "weeping politician at a rally, dramatic, drawn out, voice breaking"
+   ]
+  },
+  "C07": {
+   "who": "raghu",
+   "say": [
+    "पाँच लाख आए? ... आए?",
+    "पैसे आए? ... आए?"
+   ],
+   "mood": [
+    "small hopeful voice, eager like a child, asking his mother softly",
+    "quick, bright, hopeful question, almost whispering",
+    "greedy little hopeful question, voice going up"
+   ]
+  },
+  "C08": {
+   "who": "aai",
+   "say": [
+    "तेरे मरने पे... सिर्फ़ तेरा क्रेडिट कार्ड वाला आया।"
+   ],
+   "mood": [
+    "bored contempt, deadpan, flat, chewing paan, slow",
+    "dry sarcasm, tired, not looking at him, sighing",
+    "flat, disgusted, low and gravelly, drawling"
+   ]
+  },
+  "C09": {
+   "who": "raghu",
+   "say": [
+    "मादरचोद! प्रिंट चाहिए!",
+    "मादरचोद!! ... प्रिंट चाहिए!!"
+   ],
+   "mood": [
+    "screaming in pain and rage, broken nose, voice cracking",
+    "howling with pain, furious, high strained voice",
+    "roaring in frustration, hurt, out of breath"
+   ]
+  },
+  "C10": {
+   "who": "raghu",
+   "say": [
+    "मेरे पाँच लाख किसने खाए?"
+   ],
+   "mood": [
+    "demanding, accusing, loud into a microphone, dangerous grin, stressing each word",
+    "angry and mocking, addressing a big crowd, slow and loud",
+    "loud, sarcastic, confronting a thief in public"
+   ]
+  },
+  "C11": {
+   "who": "raghu",
+   "say": [
+    "मैंने। ... और तेरी आई मेरे साथ है।"
+   ],
+   "mood": [
+    "very calm, relaxed, smiling, cold and menacing, close to the phone, slow",
+    "soft, unhurried, amused, chilling, almost whispering",
+    "quiet confident villain, warm and slow, enjoying it"
+   ]
+  },
+  "N1": {
+   "who": "raghu",
+   "say": [
+    "आ... आह... आह... आक्छीं!",
+    "हा... हाह... हाआक्छूँ!"
+   ],
+   "mood": [
+    "building up to a huge sneeze, sharp gasping breaths in, then an explosive sneeze"
+   ]
+  },
+  "N2": {
+   "who": "raghu",
+   "say": [
+    "आआआआआह!",
+    "अरे अरे अरे आआआह!"
+   ],
+   "mood": [
+    "screaming while falling from a height, terrified, comic"
+   ]
+  },
+  "N3": {
+   "who": "raghu",
+   "say": [
+    "आऊ! ... आह...",
+    "आह! ... उफ़..."
+   ],
+   "mood": [
+    "yelp of pain after being slapped, then a small hurt groan"
+   ]
+  },
+  "N4": {
+   "who": "bhau",
+   "say": [
+    "हूँ हूँ हूँ... हाय... हूँ हूँ...",
+    "आह... हाय हाय... हूँ..."
+   ],
+   "mood": [
+    "sobbing loudly and theatrically, sniffling, wailing, fake crying, no real words"
+   ]
+  },
+  "N5": {
+   "who": "bhau",
+   "say": [
+    "आआह! अरे!",
+    "हाँ? आआआ!"
+   ],
+   "mood": [
+    "shocked high gasp and yelp, humiliated, voice jumping up"
+   ]
+  },
+  "N6": {
+   "who": "raghu",
+   "say": [
+    "उह! ... उउह...",
+    "ऊँह! आह..."
+   ],
+   "mood": [
+    "grunt of being hit hard on the head, air knocked out, dazed groan"
+   ]
+  }
+ }
+}

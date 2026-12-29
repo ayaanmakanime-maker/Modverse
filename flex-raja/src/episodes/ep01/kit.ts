@@ -1,6 +1,10 @@
 /** Small helpers shared by the shots of Episode 1. */
 import { type G, type P, D, INK, PAL, LT, at, brush, circ, clamp, curve, dab, ease, ellipse, flat, hash, lerp, paint, pool, rgba, actor, burst, star, tube } from "../../core/paint";
-import { type Ctx } from "../../core/stage";
+import { createCanvas } from "@napi-rs/canvas";
+import { type Ctx, plate } from "../../core/stage";
+import { ff } from "../../core/fonts";
+import * as HL from "../../sets/hall";
+import * as PL from "../../sets/places";
 import { type Face, VIS } from "../../cast/face";
 import * as H from "../../cast/heads";
 import { marigold } from "../../props/flowers";
@@ -37,5 +41,33 @@ export function ticket(c: Ctx, rot: number, col = PAL.paper) {
 export function warmWall(g: G, a = "#5a2f7c", b = "#8d4488", seed = 1) { const l = g.createLinearGradient(0, 0, 0, 1900); l.addColorStop(0, a); l.addColorStop(1, b); g.fillStyle = l; g.fillRect(-400, -400, 1900, 2800); for (let i = 0; i < 26; i++) dab(g, -200 + 1500 * hash(seed + i), -100 + 2000 * hash(seed + i + 40), 420, 110, -24 + 20 * hash(seed + i), i % 2 ? "#ffffff" : INK, 0.05, i, 12); }
 /** Shoulders in front, so nobody ends in mid-air. */
 export const fore = (c: Ctx, xs: number[], y = 1760, s = 1.12) => c.layer(1.15, (g) => xs.forEach((x, i) => at(g, x, y + (i % 2) * 36 + Math.sin(c.d * 0.2 + i * 2) * 3, s, 0, () => backView(g, i * 5 + 3, 0))));
+/* ---------- calm rooms: the same painted sets thrown out of focus, so the people read first ---------- */
+type SetName = "hall" | "stage" | "wedding" | "press";
+function softSet(g: G, set: SetName, blur: number) {
+  plate(g, `soft-${set}-${blur}`, -160, -140, 1400, 2200, (q) => {
+    const w = q.canvas.width, h = q.canvas.height, t = createCanvas(w, h), r = t.getContext("2d"), k = w / 1400; r.scale(k, k); r.translate(160, 140);
+    if (set === "hall") { HL.hallPlate(r); HL.hallTop(r, 0); } else if (set === "stage") HL.stagePlate(r); else if (set === "wedding") PL.weddingPlate(r); else PL.pressPlate(r);
+    q.save(); q.setTransform(1, 0, 0, 1, 0, 0); q.drawImage(t, 0, 0); if (blur) { q.filter = `blur(${blur * k}px)`; q.drawImage(t, 0, 0); q.filter = "none"; } q.restore();
+  });
+}
+/** Background: z zooms the painted set about the middle, x and y slide it, dim lays the shadow colour over it. */
+export function room(c: Ctx, o: { set?: SetName; z?: number; x?: number; y?: number; p?: number; blur?: number; dim?: number; col?: string } = {}) {
+  const z = o.z ?? 1.5; c.layer(o.p ?? 0.4, (g) => { g.save(); g.translate(540, 960); g.scale(z, z); g.translate(-540 - (o.x ?? 0), -960 - (o.y ?? 0)); softSet(g, o.set ?? "hall", o.blur ?? 9); g.restore(); if (o.dim) { g.fillStyle = rgba(o.col ?? "#2d1746", o.dim); g.fillRect(-400, -400, 1900, 2800); } });
+}
+/** Warm light behind whoever is speaking. */
+export const halo = (c: Ctx, x: number, y: number, r = 620, col = "#ffb45a", a = 0.42) => c.layer(0.5, (g) => pool(g, x, y, r, r * 1.1, col, a));
+const wide = (g: G, s: string, z: number, f: string) => { g.font = `${z}px ${ff(f)}`; return g.measureText(s).width; };
+const word = (g: G, s: string, x: number, y: number, z: number, col: string, f = "Baloo") => { g.font = `${z}px ${ff(f)}`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = col; g.fillText(s, x, y); };
+const drop = (f: number, a: number, b: number) => ease.back(clamp((f - a) / 9)) * (1 - ease.in(clamp((f - b + 6) / 6)));
+/** A painted board let down on two strings: where and when we are. */
+export function sign(c: Ctx, a: string, b = "", f0 = 3, f1 = c.n - 2) {
+  const k = drop(c.f, f0, f1); if (k <= 0.01) return;
+  c.screen((g) => { const w = Math.max(wide(g, a, 66, "Baloo"), b ? wide(g, b, 44, "Baloo") : 0) / 2 + 52, h = b ? 86 : 58, y = lerp(-140, b ? 322 : 296, k); D.k = c.scale; at(g, 495, y, 1, -1.1 + Math.sin(c.f * 0.13) * 0.5, () => { for (const s of [-1, 1]) brush(g, [[s * w * 0.7, -h], [s * w * 0.66, -h - 420]], 6, { col: "#e8dcc0", seed: 900 + s, taper: [0, 0], boil: 0 }); paint(g, [[-w, -h], [w, -h], [w, h], [-w, h]], "#1f2f5c", { ink: 8, seed: 902, round: 0.03, sz: 180, hc: "#3f5aa0", boil: 0 }); brush(g, [[-w + 15, -h + 15], [w - 15, -h + 15], [w - 15, h - 15], [-w + 15, h - 15]], 5, { closed: true, col: PAL.gold, seed: 903, round: 0, taper: [0, 0], boil: 0 }); word(g, a, 0, b ? -24 : 6, 66, "#FFF3DA"); if (b) word(g, b, 0, 44, 44, "#ffd36b"); }); });
+}
+/** Who this is, the first time we meet them: a strip of printed flex under or beside the face. */
+export function tag(c: Ctx, name: string, role: string, x: number, y: number, f0: number, f1: number, rot = -3) {
+  const k = drop(c.f, f0, f1); if (k <= 0.01) return;
+  c.screen((g) => { const w = Math.max(wide(g, name, 70, "Baloo"), wide(g, role, 40, "Baloo")) / 2 + 40, X = clamp(x, 90 + w, 900 - w); D.k = c.scale; at(g, X, y, 1, rot, () => { g.scale(k, 0.6 + 0.4 * k); paint(g, [[-w, -66], [w, -72], [w + 6, 64], [-w - 6, 70]], PAL.rani, { ink: 8, seed: 905, round: 0.04, sz: 120, hc: "#ff9fc4", boil: 0 }); word(g, name, 0, -20, 70, "#FFF3DA"); word(g, role, 0, 38, 40, "#ffe08a"); }); });
+}
 export { VIS, D, INK, PAL, LT, circ, tube, pool, actor, clamp, ease, hash, lerp };
 export type { Face, P, G, Ctx };

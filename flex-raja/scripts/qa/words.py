@@ -1,6 +1,6 @@
 """Two checks on the finished file. 1: the words on screen are the script's words. 2: mouths open when the voice is loud (from the cue sheet) and the sound in the file starts on the planned frame."""
 import json, os, re, subprocess, sys, numpy as np
-R = os.path.abspath(os.path.join(os.path.dirname(__file__), "../..")); C = json.load(open(f"{R}/data/ep01.cues.json"))["cues"]; S = open(f"{R}/script/Flex_Raja.md").read(); n = lambda s: re.sub(r"[^\u0900-\u0963\u0966-\u097F]", "", s); i = S.index("अपनी मैयत में प्लस वन"); E = n(S[i:S.index("मेरे साथ है", i) + 400]); ok = True
+R = os.path.abspath(os.path.join(os.path.dirname(__file__), "../..")); C = json.load(open(f"{R}/data/ep01.cues.json"))["cues"]; C = [c for c in C if not c.get("effort")]; S = open(f"{R}/script/Flex_Raja.md").read(); n = lambda s: re.sub(r"[^\u0900-\u0963\u0966-\u097F]", "", s); i = S.index("अपनी मैयत में प्लस वन"); E = n(S[i:S.index("मेरे साथ है", i) + 400]); ok = True
 for c in C:
     a, b = n(c["text"]), n("".join(k["text"] for k in c["captions"])); parts = [n(p) for p in re.split(r"[।!?]", c["text"]) if n(p)]; g = a == b and all(p in E for p in parts); ok &= g
     if not g: print("DIFFERENT", c["id"], a, b, [p for p in parts if p not in E])

@@ -1,67 +1,112 @@
-/** 23–34 s: Bhau weeps for the crowd. Glycerine, a pocketed samosa, a credit card man, and a paid-for call recording. */
+/** Act three: Bhau weeps for the crowd. A credit-card man, glycerine, a pocketed samosa, and a paid-for call recording. */
 import { type Shot } from "../../core/stage";
-import { type G, type P, INK, PAL, at, brush, circ, clamp, dab, dots, ease, ellipse, flat, hash, lerp, lettering, paint, pool, rgba, actor, tube } from "../../core/paint";
+import { type G, type P, INK, PAL, at, brush, circ, clamp, ease, ellipse, flat, lerp, lettering, paint, rgba, actor, tube } from "../../core/paint";
 import { VIS } from "../../cast/face";
 import * as H from "../../cast/heads";
-import { person, raghuC, aaiC, bhauC, pintyaC, SAFARI, tie, badgeAt, type Joints } from "../../cast/body";
-import { hand, HP } from "../../cast/hands";
+import { person, raghuC, aaiC, bhauC, pintyaC, tie, badgeAt, type Joints } from "../../cast/body";
+import { hand, HP, type HandSpec } from "../../cast/hands";
+import { act, stand, floorFor, type Pose } from "../../cast/act";
 import * as T from "../../props/things";
 import * as HL from "../../sets/hall";
 import { backView, extra } from "../../cast/extras";
-import { blink, rag, headR, iris, warmWall, thwack, fore } from "./kit";
-import { softHall, RUST } from "./part2";
+import { headR, thwack, room, halo, tag, type Ctx } from "./kit";
+import { RF } from "./part1";
+import { FOLD, backHair } from "./part2";
 
 /** Bhau's own mourning badge: Raghu's face, printed small. */
 export const bhauBadge = (g: G, J: Joints, ink = 6) => { const b = badgeAt(J); at(g, b[0], b[1] - 22, 1, 0, () => T.badge(g, 46, ink, (q) => headR(q, HL.PRINT, 6))); };
 export const micStand = (g: G, x: number, y: number, s: number, foot: number) => { brush(g, [[x, y + 40 * s], [x, foot]], 17 * s, { seed: 402, taper: [0, 0] }); brush(g, [[x - 3 * s, y + 40 * s], [x - 3 * s, foot]], 6 * s, { col: "#b9aee0", seed: 403, taper: [0, 0], boil: 0 }); at(g, x, y, s, 0, () => T.mic(g, 6)); };
-/* 15 — the performance */
+
+/** The two of them seen from behind, in the crowd. */
+export function pairBehind(g: G, c: Ctx, x: number, y: number, s: number, turn = 0) {
+  const b = Math.sin(c.f * 0.09) * 3;
+  at(g, x + 262, y + 74 + b, s * 0.94, 2, () => { H.aaiBack(g, {}, 6); flat(g, ellipse(0, -10, 96, 104), "#3a2648", 1); paint(g, [...ellipse(0, -14, 104, 110, 18)], H.AAI.hair, { ink: 6, seed: 470, sz: 100, hc: H.AAI.grey }); paint(g, circ(14, -6, 56, 14), H.AAI.hair, { ink: 6, seed: 471, sz: 60, hc: H.AAI.grey }); for (let i = 0; i < 5; i++) flat(g, circ(14 + 58 * Math.cos(i * 0.7 + 0.2), -4 + 58 * Math.sin(i * 0.7 + 0.2), 11), "#fff4dd", 1); paint(g, [[-52, 92], [-170, 170], [-206, 420], [206, 420], [170, 170], [52, 92]], "#30409f", { ink: 6, seed: 472, hc: "#7f8fe8", sz: 180 }); });
+  at(g, x, y - b, s, -2 + turn, () => { paint(g, [[-50, 90], [-180, 170], [-214, 440], [214, 440], [180, 170], [50, 90]], "#7a2f9e", { ink: 6, seed: 473, hc: "#d667c9", sz: 180 }); brush(g, [[-58, 118], [0, 132], [58, 118]], 12, { col: PAL.gold, seed: 474, taper: [0, 0] }); backHair(g); });
+}
+/* 14 — the performance */
 const weep: Shot["draw"] = (c) => {
-  const L = c.loud("bhau"), sob = Math.sin(c.f * 0.9) * (0.4 + 0.6 * L), five = c.k(26, 32, ease.back) * (1 - c.k(58, 66)), dabb = c.k(58, 68), x = lerp(-140, 1230, c.k1(8, c.n + 10, ease.lin)), hop = Math.abs(Math.sin(c.d * 0.42)) * 22;
-  c.cam.z = 1.02 + 0.05 * c.k1(0, c.n, ease.sine);
-  c.layer(0.5, (g) => HL.stagePlate(g)); c.layer(0.6, (g) => at(g, 470, 560, 0.86, -0.6, () => HL.flexBanner(g, clamp((x - 520) / 480, -1, 1), 0.75)));
+  const f = c.f, see = c.k(58, 66), sob = Math.sin(f * 0.55) * (0.5 + 0.5 * c.loudAt("bhau", c.F)); c.cam.z = 1.02 + 0.05 * c.k1(0, c.n, ease.sine);
+  c.layer(0.5, (g) => HL.stagePlate(g)); c.layer(0.6, (g) => at(g, 528, 500, 0.87, -0.6, () => HL.flexBanner(g, lerp(0.35, -0.45, see), lerp(-0.1, 1, see))));
   c.layer(1, (g) => {
-    actor(g, (g) => at(g, 600, 1540 + sob * 3, 1.36, 0, () => person(g, bhauC, {
-      neck: [sob * 5, -300 + Math.abs(sob) * 7], sh: [10 + sob * 12, 10 - sob * 8], hL: [lerp(-96, -236, five), lerp(-120, -372, five)], bL: five > 0.4 ? -1 : 1, handL: five > 0.4 ? HP.open : HP.relax, rL: five * 8, flipL: true, hR: [lerp(86, 92, dabb), lerp(-120, -392, dabb)], bR: dabb > 0.4 ? 1 : -1, handR: HP.grip, inR: (g) => at(g, 0, -40, 0.95, 180, () => T.hankie(g, 6, sob)),
-      head: { r: sob * 2.6 - 3, y: Math.abs(sob) * 5 }, face: { t: -0.12, p: -0.12 - 0.2 * L, m: c.say("bhau", { ...VIS.S, s: -0.9 }), bl: [0.7 + 0.3 * L, -0.95], br: [0.7 + 0.3 * L, -0.95], ll: 0.32 + 0.3 * five, lr: 0.32 + 0.3 * five, cheek: 0.4 + 0.3 * L, tear: 0.1, iy: -0.4 },
-      mid: (g, J) => { tie(g, J, 6, undefined, sob * 0.4); bhauBadge(g, J); },
-    })), { drop: [18, 12] }); micStand(g, 470, 1270, 1.05, 1920);
+    flat(g, ellipse(760, 1550, 215, 24), rgba(INK, 0.3), 1);
+    const p = act(c, [
+      [0, { x: 760, y: 1545, s: 0.98, hL: [-140, 50], hR: [84, -392], handR: HP.grip, eR: [0.9, 1], lean: [6, 10], bend: 8, dir: -0.2, head: { r: 6, y: 6 }, face: { t: 0, p: 0.1, m: { ...VIS.S, s: -0.9 }, bl: [0.7, -0.95], br: [0.7, -0.95], ll: 0.3, lr: 0.3, cheek: 0.4, tear: 0.2 } }],
+      [13, { lean: [-4, -4], bend: -6, head: { r: -3, y: 0 }, hR: [130, -240], hL: [-150, -190], handL: HP.open, face: { p: -0.15, ll: 0.6, lr: 0.6, iy: -0.3 } }, 10],
+      [30, { hL: [-206, -400], hR: [120, -200], handL: HP.open, lean: [-14, 0], head: { r: -6 }, face: { bl: [1, -0.8], br: [1, -0.8], ll: 0.8, lr: 0.8 } }, 9, 0.1],
+      [66, { hL: [-120, -60], handL: HP.relax, hR: [70, -390], lean: [10, 14], bend: 10, head: { r: 8, y: 10 }, face: { p: 0.15, ll: 0.2, lr: 0.2, bl: [0.6, -1], br: [0.6, -1] } }, 13]], { who: "bhau", seed: 5 });
+    p.lean = [p.lean![0], p.lean![1] + sob * 7]; p.sh = [p.sh![0] + sob * 9, p.sh![1] + sob * 9]; p.flipL = true;
+    p.inR = (q) => at(q, 0, -36, 0.95, 180, () => T.hankie(q, 6, sob)); p.mid = (q, J) => { tie(q, J, 6, undefined, sob * 0.3); bhauBadge(q, J); };
+    actor(g, (q) => stand(q, bhauC, p), { drop: [18, 12] }); micStand(g, 606, 950, 0.86, 1555);
   });
-  // two uninvited guests cross in front; the printed eyes go with them
-  c.layer(1.12, (g) => { for (let i = 0; i < 4; i++) at(g, 40 + i * 330, 1650 + (i % 2) * 40 + Math.sin(c.d * 0.2 + i) * 3, 0.94, 0, () => backView(g, i * 3 + 2, 0)); actor(g, (g) => { at(g, x - 190, 1620 + hop * 0.6, 0.98, 6, () => { H.aaiBack(g, {}, 6); H.aai(g, { t: 0.82, ll: 0.6, lr: 0.6, paan: 0.9, m: { ...VIS.X, s: -0.4 } }, { ink: 6 }); paint(g, [[-60, 120], [-170, 190], [-200, 400], [200, 400], [170, 190], [60, 120]], "#30409f", { ink: 6, seed: 410, hc: "#7f8fe8" }); }); at(g, x, 1600 - hop, 1.02, 9, () => { paint(g, [[-50, 120], [-170, 190], [-200, 400], [200, 400], [170, 190], [50, 120]], "#7a2f9e", { ink: 6, seed: 411, hc: "#d667c9" }); headR(g, { t: 0.86, p: -0.1, burnt: "L", blood: 1, ix: 0.2, iy: -0.7, m: { ...VIS.X, s: 0.5 }, bl: [0.8, 0], br: [0.8, 0], ll: 1.15, lr: 1.15, hair: hop * 0.5 }, 6); }); }, { drop: [14, 10] }); for (let i = 0; i < 4; i++) at(g, 190 + i * 330, 1800 + (i % 2) * 30, 1.02, 0, () => backView(g, i * 5 + 1, 0)); });
-  if (c.f < 13) iris(c, 560, 1010, 60 + 1500 * c.k1(0, 13, ease.in), c.f * 0.05);
+  c.layer(1.12, (g) => { // the crowd, and the two guests of honour among them
+    for (const [x, s] of [[640, 3], [900, 7], [1120, 11]] as number[][]) at(g, x, 1620 + Math.sin(c.d * 0.1 + s) * 3, 0.9, 0, () => backView(g, s, 0));
+    const inn = c.k1(20, 46, ease.out); actor(g, (q) => pairBehind(q, c, lerp(-420, 180, inn), 1330 - Math.abs(Math.sin(inn * 9)) * 16, 1.12, 0), { drop: [14, 10] });
+    for (const [x, s] of [[20, 5], [330, 9], [660, 13], [980, 2]] as number[][]) at(g, x, 1850 + Math.sin(c.d * 0.1 + s) * 3, 1.02, 0, () => backView(g, s, 0));
+  });
+  tag(c, "भाऊ बटर", "नेता", 760, 1330, 3, 52);
+};
+/* 15 — "Did it come?" "Only your credit-card man came." */
+const cardman: Shot["draw"] = (c) => {
+  const f = c.f, chew = Math.sin(f * 0.34); c.cam.z = 1.02 + 0.06 * c.k1(20, c.n, ease.sine); c.cam.x = 0;
+  room(c, { z: 1.4, x: 30, blur: 9, dim: 0.28 }); halo(c, 560, 760, 700, "#ffb45a", 0.32);
+  const SR = 1.5, SA = 1.44;
+  c.layer(1, (g) => {
+    actor(g, (q) => stand(q, aaiC, act(c, [
+      [0, { x: 790, y: floorFor(aaiC, 780, SA), s: SA, ...FOLD, lean: [0, 0], tilt: -4, dir: -0.2, head: { r: 0, y: 0 }, face: { t: 0.1, p: 0.04, m: { ...VIS.X, s: -0.5, o: 0.04 * Math.abs(chew) }, paan: 1.05, ll: 0.6, lr: 0.6, ix: 0.2, bl: [0, 0.15], br: [0.3, 0.05] } }],
+      [20, { head: { r: -4 }, face: { t: -0.3, ix: -0.7, br: [0.8, 0] } }, 11],
+      [52, { lean: [-10, 6], head: { r: -6, y: 4 }, face: { p: 0.1, bl: [0.3, 0.1], br: [0.6, 0] } }, 11],
+      [90, { lean: [2, 0], head: { r: 1, y: 0 }, face: { t: 0.12, ix: 0.3, br: [0.3, 0.05] } }, 12]], { who: "aai", seed: 2 })), { drop: [20, 14] });
+    actor(g, (q) => stand(q, raghuC, act(c, [
+      [0, { x: 286, y: floorFor(raghuC, 640, SR), s: SR, hL: [-130, 40], hR: [96, -130], handR: HP.beckon, rR: -10, lean: [26, 16], bend: 14, dir: 0.4, head: { r: 6, x: 6 }, face: { ...RF, t: 0.5, m: { ...VIS.X, s: 0.55 }, ix: 0.8, iy: 0.2, bl: [0.9, -0.1], br: [1.1, -0.1], ll: 1.12, lr: 1.12 } }],
+      [22, { lean: [16, 10], hR: [120, -60], handR: HP.relax, rR: 0, face: { bl: [0.7, -0.1], br: [0.9, 0] } }, 12],
+      [76, { lean: [-4, 26], bend: 14, sh: [-10, -10], head: { r: -5, y: 12 }, hR: [128, 48], face: { t: 0.12, p: 0.3, ix: 0, iy: 0.5, m: { ...VIS.X, s: -0.9 }, bl: [0.2, -0.8], br: [0.2, -0.8], ll: 0.72, lr: 0.72 } }, 16]], { who: "raghu", seed: 1 })), { drop: [20, 14] });
+  });
 };
 /* 16 — what is in the hankie */
 const drops: Shot["draw"] = (c) => {
-  const sq = Math.max(c.hit(8, 8), c.hit(20, 8), c.hit(32, 9)), wet = clamp(0.2 + 0.28 * c.k(10, 14) + 0.3 * c.k(22, 26) + 0.4 * c.k(34, 38)), sob = Math.sin(c.f * 0.9); c.cam.z = 1.02 + 0.05 * c.k1(0, c.n, ease.sine);
-  c.layer(0.4, (g) => { warmWall(g, "#ffb03a", "#e8543a", 9); for (let i = 0; i < 12; i++) { const a = i * 0.5236; flat(g, [[540, 300], [540 + Math.cos(a) * 1800, 300 + Math.sin(a) * 1800], [540 + Math.cos(a + 0.16) * 1800, 300 + Math.sin(a + 0.16) * 1800]], rgba("#fff0a0", 0.4)); } });
-  c.layer(0.8, (g) => actor(g, (g) => at(g, 590, 1530 + sob * 3, 2.35, 0, () => person(g, bhauC, { hL: [-236, 30], bL: 1, handL: "none", hR: [238, 56], bR: -1, handR: "none", head: { r: 4 + sob, x: 6 }, face: { t: 0.1, p: 0.5, m: c.say("bhau", { ...VIS.S, s: 0.5 }), ix: -0.3, iy: 0.95, ll: 0.62 * blink(c, 27), lr: 0.62 * blink(c, 27), bl: [0.3, 0.4], br: [0.9, 0], cheek: 0.4, tear: 0.3 }, mid: (g, J) => { tie(g, J, 5.6); bhauBadge(g, J, 5.6); }, ink: 5.6 })), { drop: [22, 14] }));
+  const f = c.f, SQ = [8, 19, 30], sq = Math.max(...SQ.map((a) => c.hit(a, 8))), wet = clamp(0.1 + SQ.reduce((a, b) => a + 0.3 * c.k(b + 6, b + 10), 0)), S = 1.86, FL = floorFor(bhauC, 700, S), gush = c.k(50, 56); c.cam.z = 1.02 + 0.05 * c.k1(0, c.n, ease.sine);
+  c.layer(0.5, (g) => { HL.stagePlate(g); g.fillStyle = rgba("#4a1038", 0.5); g.fillRect(-300, -300, 1700, 2600); }); halo(c, 540, 820, 720, "#ffb03a", 0.5);
+  const p: Pose = act(c, [
+    [0, { x: 560, y: FL, s: S, hL: [-196, -96], hR: [44, -120], handL: "none", handR: HP.pinch, eL: [1, 0.6], eR: [0.8, 1], absL: 6, lean: [0, 14], bend: 6, dir: 0, head: { r: 4, y: 8 }, face: { t: -0.05, p: 0.42, m: { ...VIS.S, s: 0.6 }, ix: -0.1, iy: 0.9, ll: 0.7, lr: 0.7, bl: [0.2, 0.4], br: [0.9, 0], cheek: 0.4 } }],
+    [36, { hL: [-190, 60], absL: -16, hR: [34, -372], handR: HP.grip, head: { r: -3, y: 12 }, face: { p: 0.2, ll: 0.04, lr: 0.04, m: { ...VIS.X, s: -0.3 } } }, 10],
+    [49, { hR: [150, -210], hL: [-200, 40], absL: -20, lean: [0, -6], bend: -4, head: { r: -4, y: 0 }, face: { p: -0.2, m: { ...VIS.AA, o: 0.8, s: -0.8 }, ll: 0.4, lr: 0.4, bl: [0.9, -1], br: [0.9, -1], iy: -0.4 } }, 9]], { seed: 5, blink: f < 30 });
+  p.hL = [p.hL![0], p.hL![1] + sq * 8]; p.face = { ...p.face, tear: 0.1 + 0.9 * gush };
+  p.mid = (q, J) => { tie(q, J, 5.6); bhauBadge(q, J, 5.6); };
+  p.inR = (q) => at(q, 0, -20, 1.5, 180 - 0, () => T.hankie(q, 4.6, 0, wet)); p.after = (q, J) => at(q, J.wL[0], J.wL[1], bhauC.hs, p.absL ?? 0, () => { at(q, 4, -186, 1.42, 0, () => T.glycerine(q, 4.6, sq)); hand(q, H.BHAU.skin, { f: [[-40, 0.45], [-24, 0.42], [-8, 0.42], [8, 0.5]], th: [-66, 0.1] }, { ink: 5.4, ring: true }); });
   c.layer(1, (g) => {
-    // the hankie waits, held in a fat fist
-    actor(g, (g) => { at(g, 806, 1500, 1, 0, () => { paint(g, tube([[330, 520], [230, 300], [70, 110]], [330, 290, 210], 0.7), H.BHAU.skin, { ink: 9, seed: 420, sz: 220 }); at(g, 40, 96, 2.5, -48, () => hand(g, H.BHAU.skin, HP.pinch, { ink: 4.2, flip: true })); at(g, -90, -40 + sob * 4, 2.7, 6, () => T.hankie(g, 4, sob * 0.4, wet)); }); }, { drop: [20, 14] });
-    // bottle
-    actor(g, (g) => at(g, 286, 1190 + sq * 10, 1, 15 + sq * 5, () => { at(g, 40, 330, 3.1, -6, () => hand(g, H.BHAU.skin, { f: [[-24, 0.1], [-10, 0.05], [6, 0.08], [22, 0.15]], th: [-58, 0.1], back: false }, { ink: 3.8 })); at(g, 0, 0, 2.6, 0, () => T.glycerine(g, 4, sq)); for (let i = 0; i < 3; i++) paint(g, tube([[-250 - i * 4, 256 - i * 92], [-196, 240 - i * 92], [-156 + sq * 10, 248 - i * 92]], [74, 72, 60], 0.8), H.BHAU.skin, { ink: 8.5, seed: 424 + i, sz: 60 }); }), { drop: [20, 14] });
-    for (const a of [9, 21, 33]) { const t = (c.f - a) / 9; if (t < 0 || t > 1) continue; const x = lerp(412, 722, t), y = 772 + 190 * t + 460 * t * t; paint(g, [[x - 14, y - 22], [x + 13, y - 10], [x + 17, y + 15], [x - 7, y + 14]], "#dff6ff", { ink: 6, seed: a, sc: "#6d8fc0" }); }
+    let J!: Joints; actor(g, (q) => { J = stand(q, bhauC, p); }, { drop: [22, 14] });
+    for (const a of SQ) { const t = (f - a - 1) / 8; if (t < 0 || t > 1) continue; const x = lerp(236, 600, t), y = 640 - 380 * t + 760 * t * t; paint(g, [[x - 11, y - 24], [x + 11, y - 12], [x + 13, y + 14], [x - 9, y + 14]], "#dff6ff", { ink: 6, seed: a, sc: "#6d8fc0" }); }
+    if (gush > 0) for (let i = 0; i < 10; i++) { const u = ((f * 0.075 + i / 10) % 1), sd = i % 2 ? 1 : -1, x = 560 + sd * (70 + 210 * u), y = 690 - 130 * Math.sin(u * 2.4) + 420 * u * u; paint(g, [[x - 10, y - 18], [x + 10, y - 8], [x + 11, y + 12], [x - 9, y + 12]], "#dff6ff", { ink: 5, seed: i, sc: "#6d8fc0" }); } void J;
   });
 };
 /* 17 — Pintya: samosa away, eyes on Raghu */
 const samosa: Shot["draw"] = (c) => {
-  const see = c.k(5, 8), lower = c.k(9, 16), tuck = c.k1(16, 21, ease.inOut), pat = c.d > 20 ? Math.sin(c.f * 2) * 5 : 0, ch = c.d < 6 ? Math.abs(Math.sin(c.d * 1.4)) : 0; c.cam.z = 1.02 + 0.06 * c.k1(0, c.n, ease.sine);
-  softHall(c, 0, RUST); c.layer(0.6, (g) => { at(g, 200, 1300, 0.8, 0, () => extra(g, 12, { t: 0.4, ll: 0.7, lr: 0.7 }, { kind: 3, long: true })); g.fillStyle = rgba("#7a2f1c", 0.4); g.fillRect(-300, -300, 1700, 2600); });
-  c.layer(1, (g) => actor(g, (g) => at(g, 540, 1800, 2.1, 0, () => person(g, pintyaC, { hR: [lerp(92, 80, lower) + 16 * tuck, lerp(-292, -374, lower) + 104 * tuck], bR: -1, absR: lerp(-64, -180, lower), handR: HP.grip, hL: [-190, 40], bL: 1, handL: HP.fist, inR: (g) => { if (tuck < 0.55) at(g, 0, -112, 1.06, 8, () => T.samosa(g, 5.5, 1)); },
-    mid: (g, J) => { void J; paint(g, [[40, -196], [146, -196], [140, -70], [94, -50], [48, -70]], "#0a7a74", { ink: 6, seed: 430, hc: "#6fd6b4", round: 0.15 }); }, after: (g, J) => { if (lower > 0.3) { at(g, J.wR[0], J.wR[1], pintyaC.hs, lerp(-64, -180, lower), () => { if (tuck < 0.55) at(g, 0, -112, 1.06, 8, () => T.samosa(g, 5.5, 1)); hand(g, H.PINTYA.skin, HP.grip, { ink: 5.8, flip: true, wrap: true }); }); } if (lower > 0.7) { flat(g, [[40, -190 + pat], [146, -190 + pat], [140, -64], [94, -44], [48, -64]], "#0a7a74", 0.15); paint(g, [[36, -196 + pat], [150, -196 + pat], [144, -66 + pat], [94, -40 + pat], [44, -66 + pat]], "#0c8f86", { ink: 6, seed: 431, hc: "#6fd6b4", round: 0.15 }); if (tuck > 0.8) flat(g, ellipse(94, -112, 30, 22), rgba("#c98a2a", 0.55), 1); } },
-    head: { r: -2 }, face: { t: lerp(0.15, -0.35, see), m: ch ? { ...VIS.O, o: ch * 0.4 } : { ...VIS.X, s: 0.25 }, cheek: ch * 0.8, bl: [0.2 + 0.9 * see, 0], br: [0.2 + 0.9 * see, 0], ll: 0.9 + 0.4 * see, lr: 0.9 + 0.4 * see, ir: 1 - 0.35 * see, ix: -0.8 * see } })), { drop: [22, 14] }));
+  const f = c.f, SEE = 18, S = 1.62, FL = floorFor(pintyaC, 700, S), ch = f < SEE ? Math.abs(Math.sin(f * 0.42)) : 0, inp = f >= SEE + 21; c.cam.z = 1.02 + 0.06 * c.k1(0, c.n, ease.sine);
+  room(c, { z: 1.5, x: -40, blur: 10, dim: 0.32, col: "#5a2410" }); halo(c, 540, 760, 640, "#ff9f5a", 0.36);
+  const p = act(c, [
+    [0, { x: 560, y: FL, s: S, hL: [-196, 60], hR: [140, -170], handL: HP.relax, handR: HP.grip, eR: [0.8, 1], absR: -10, lean: [0, 6], dir: 0, head: { r: 4, y: 4 }, face: { t: 0.2, p: 0.1, m: { ...VIS.X, s: 0.35 }, ix: 0.1, bl: [0.2, 0], br: [0.2, 0], ll: 0.8, lr: 0.8, cheek: 0.3 } }],
+    [3, { hR: [92, -236], absR: -34, head: { r: 6, y: 6 } }, 8],
+    [SEE, { head: { r: -3, y: -6 }, lean: [0, -8], face: { t: -0.42, p: 0, ix: -0.9, ll: 1.35, lr: 1.35, ir: 0.65, bl: [1.1, 0], br: [1.1, 0], cheek: 0 } }, 5],
+    [SEE + 10, { hR: [176, -190], absR: -130, eR: [1, 0.4] }, 9],
+    [SEE + 18, { hR: [150, -150], absR: -172 }, 6],
+    [SEE + 25, { hR: [190, 20], absR: 178, eR: [0.34, 1], handR: HP.relax, lean: [0, 0], head: { r: -5, y: 0 }, face: { ll: 0.9, lr: 0.9, ir: 1, m: { ...VIS.X, s: 0.95, w: 1.05 }, bl: [0.7, -0.2], br: [0.7, -0.2], cheek: 0.5 } }, 11]], { seed: 6, blink: false });
+  p.face = { ...p.face, m: ch > 0.02 ? { ...VIS.O, o: ch * 0.3, s: 0.2 } : p.face!.m, cheek: (p.face!.cheek ?? 0) + ch * 0.6 }; p.samosa = inp; p.inR = (q) => { if (!inp) at(q, 0, -104, 1.06, 8, () => T.samosa(q, 5.5, 1)); };
+  c.layer(1, (g) => { let J!: Joints; actor(g, (q) => { J = stand(q, pintyaC, p); if (f > SEE + 14 && f < SEE + 26) { /* the hand goes down behind the pocket's edge */ } }, { drop: [22, 14] }); void J; });
+  tag(c, "पिंट्या", "भाऊ का आदमी", 250, 1220, 4, 50);
 };
-/* 18 — "did it come?" "only the credit-card man came." */
-const cardman: Shot["draw"] = (c) => {
-  const LA = c.loud("aai"), LR = c.loud("raghu"), ask = c.k(0, 4) * (1 - c.k(18, 24)), fall = c.k(56, 64), ch = Math.sin(c.d * 0.42), look = c.k(16, 20); c.cam.z = 1.02 + 0.06 * c.k1(0, c.n, ease.sine); c.cam.x = 26 * c.k1(12, 30);
-  softHall(c, 40); c.layer(0.6, (g) => { at(g, 80, 1220, 0.78, 0, () => extra(g, 5, { t: 0.2, m: VIS.X }, { kind: 1, long: true })); at(g, 960, 1210, 0.8, 0, () => extra(g, 21, { t: -0.3 }, { kind: 0, long: true })); g.fillStyle = rgba("#4a2570", 0.38); g.fillRect(-300, -300, 1700, 2600); });
-  c.layer(1, (g) => {
-    actor(g, (g) => at(g, 760, 1650, 1.86, 0, () => person(g, aaiC, { hL: [-34, -76], hR: [62, -64], bL: 1, bR: -1, handL: HP.relax, handR: HP.relax, head: { r: -3 + 3 * LA + 4 * look, x: -10 * LA, y: Math.abs(ch) * 4 }, face: { t: lerp(-0.05, -0.32, look), p: 0.05, m: c.say("aai", { ...VIS.X, s: -0.5, o: 0.05 * Math.abs(ch) }), paan: 1.1 + 0.1 * ch, ll: 0.6 * blink(c, 10, 52), lr: 0.6 * blink(c, 10, 52), ix: lerp(0.1, -0.7, look) * (1 - fall), bl: [0.1 + 0.4 * LA, 0.1], br: [0.4 + 0.5 * LA, 0] } })), { drop: [20, 14] });
-    actor(g, (g) => at(g, 272, 1670, 1.88, 0, () => person(g, raghuC, { neck: [10 + 14 * ask, -286 + 10 * fall], sh: [16 * ask - 8 * fall, 16 * ask - 8 * fall], hL: [-160, -10], bL: 1, hR: [lerp(150, 180, ask), lerp(-20, -150, ask)], bR: -1, handR: ask > 0.4 ? HP.beckon : HP.relax, rR: -20 * ask, head: { r: 6 * ask - 5 * fall, x: 12 * ask, y: 8 * fall }, face: rag(c, { t: lerp(0.5, 0.2, fall), p: 0.25 * fall, m: { ...VIS.X, s: lerp(0.55, -0.9, fall) }, ix: lerp(0.75, 0, fall), iy: 0.5 * fall, bl: [lerp(0.9, 0.2, fall), lerp(-0.1, -0.8, fall)], br: [lerp(1.1, 0.2, fall), lerp(-0.1, -0.8, fall)], ll: lerp(1.15, 0.68, fall) * blink(c, 34, 62), lr: lerp(1.15, 0.68, fall) * blink(c, 34, 62), cheek: 0.2 + 0.2 * LR }) })), { drop: [20, 14] });
-  });
-  fore(c, [60, 420, 800, 1090], 1800);
+/* 18 — the signal */
+const signal: Shot["draw"] = (c) => {
+  const f = c.f, S = 1.66, FL = floorFor(bhauC, 720, S), rub = f < 15 ? Math.sin(f * 1.1) : 0; c.cam.z = 1.03 + 0.05 * c.k1(0, c.n, ease.sine);
+  c.layer(0.5, (g) => { HL.stagePlate(g); g.fillStyle = rgba("#4a1038", 0.5); g.fillRect(-300, -300, 1700, 2600); }); halo(c, 540, 760, 680, "#ffb03a", 0.45);
+  const money = { f: [[-6, 0.62], [4, 0.62], [14, 0.9], [26, 1]] as HandSpec["f"], th: [-16, 0.35] as [number, number] }, cut = { f: [[-8, 1], [0, 1], [8, 1], [16, 1]] as HandSpec["f"], th: [-74, 0] as [number, number] };
+  const p = act(c, [
+    [0, { x: 540, y: FL, s: S, hL: [-214, -350], handL: money, eL: [0.5, 1], absL: 4, hR: [150, 10], handR: HP.grip, eR: [0.5, 1], lean: [10, 6], bend: 6, dir: 0.4, head: { r: 5 }, face: { t: 0.42, p: 0.05, m: { ...VIS.S, w: 1.1, s: 0.4 }, ix: 1, ll: 0.62, lr: 0.62, bl: [0.2, 0.8], br: [0.9, 0.3], cheek: 0.5, tear: 0.5 } }],
+    [15, { hL: [-190, -296], handL: cut, absL: 84, eL: [1, 0.2] }, 6],
+    [21, { hL: [30, -290], absL: 92, lean: [0, 8], head: { r: -4 }, face: { m: { ...VIS.S, w: 1.2, s: 0.8 }, br: [1.1, 0.2] } }, 8]], { seed: 5, blink: false });
+  p.hL = [p.hL![0] + rub * 5, p.hL![1] + rub * 3]; p.flipL = f < 15; p.inR = (q) => at(q, 0, -36, 1.05, 180, () => T.hankie(q, 5.4, 0, 1)); p.mid = (q, J) => { tie(q, J, 6); bhauBadge(q, J); };
+  c.layer(1, (g) => actor(g, (q) => stand(q, bhauC, p), { drop: [24, 14] }));
 };
-/* 19 — the signal, and what is on the phone */
+/* 19 — and what it is about */
 export const paidScreen = (g: G, w: number, h: number, t: number) => {
   flat(g, [[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]], "#fff4dd"); flat(g, [[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, -h / 2 + h * 0.15], [-w / 2, -h / 2 + h * 0.15]], "#007D78");
   const L = (s: string, x: number, y: number, z: number, c: string, f = "Baloo") => lettering(g, s, x, y, z, { col: c, edgeW: 0, drop: [0, 0], plate: null, font: f }); L("कॉल रिकॉर्डर", 0, -h * 0.42, h * 0.062, "#fff4dd");
@@ -69,24 +114,16 @@ export const paidScreen = (g: G, w: number, h: number, t: number) => {
   row(-h * 0.17, 0); L("पैसे मिल गए", 0, -h * 0.17, h * 0.1, "#007D78"); row(h * 0.08, 1); L("सबूत वाला कॉल", 0, h * 0.08, h * 0.08, "#21132E");
   flat(g, circ(0, h * 0.33, h * 0.085), "#E3261B", 1); flat(g, [[-h * 0.026, h * 0.33 - h * 0.042], [h * 0.05, h * 0.33], [-h * 0.026, h * 0.33 + h * 0.042]], "#fff4dd"); for (let i = 0; i < 17; i++) { if (Math.abs(i - 8) < 3) continue; const x = -w * 0.42 + (i / 16) * w * 0.84, a = h * 0.016 + h * 0.035 * Math.abs(Math.sin(i * 1.7 + t * 0.9)); flat(g, [[x - 5, h * 0.33 - a], [x + 5, h * 0.33 - a], [x + 5, h * 0.33 + a], [x - 5, h * 0.33 + a]], i * 2 < t ? "#F52879" : "#9d8bb5"); }
 };
-const signal: Shot["draw"] = (c) => {
-  const CUT = 10;
-  if (c.f < CUT) {
-    const up = c.k(1, 5, ease.back), fl = c.d > 5 ? Math.sin(c.f * 2.2) : 0; c.cam.z = 1.04 + 0.05 * c.k1(0, CUT);
-    c.layer(0.4, (g) => { warmWall(g, "#ffb03a", "#e8543a", 9); at(g, 300, 520, 1.5, -2, () => HL.flexBanner(g, 1, 0.4)); g.fillStyle = rgba("#7a1238", 0.42); g.fillRect(-300, -300, 1700, 2600); });
-    c.layer(1, (g) => actor(g, (g) => at(g, 640, 1760, 2.05, 0, () => person(g, bhauC, { hL: [lerp(-190, -238, up), lerp(-80, -352, up)], bL: up > 0.4 ? -1 : 1, rL: 14 + fl * 12, flipL: true, handL: { f: [[-3, 1], [2, 1], [7, 1], [22, 0, 1.05]], th: [14, 0.8], back: true }, hR: [110, -40], bR: -1, head: { r: -4 }, face: { t: 0.32, m: { ...VIS.S, w: 1.15, s: 0.2 }, ix: 1, ll: 0.62, lr: 0.62, bl: [0, 0.95], br: [0.1, 0.8], cheek: 0.6, tear: 0.4 }, mid: (g, J) => { tie(g, J, 6); bhauBadge(g, J); }, ink: 6 })), { drop: [24, 14] }));
-    return;
-  }
-  const t = c.f - CUT, tap = c.hit(CUT + 5, 5), inn = c.k1(CUT, CUT + 4, ease.out); c.cam.z = 1.02 + 0.05 * c.k1(CUT, c.n);
-  c.layer(0.4, (g) => { warmWall(g, "#0a5f63", "#0c8f86", 5); for (let i = 0; i < 8; i++) brush(g, [[-200, 200 + i * 240], [540, 270 + i * 240], [1300, 200 + i * 240]], 40, { col: i % 2 ? "#ffc23a" : "#0a4f55", seed: 446 + i, taper: [0, 0], boil: 0 }); });
-  c.layer(1, (g) => { const y = lerp(1100, 860, inn); at(g, 760, y + 700, 4.3, -20, () => hand(g, H.PINTYA.skin, { f: [[-30, 0.1], [-16, 0.05], [-4, 0.05], [10, 0.1]], th: [-54, 0.05] }, { ink: 3.2, wrap: true })); actor(g, (g) => at(g, 500, y, 1, -4 - tap * 1.2, () => T.phone(g, 700, 1160, 10, (q) => paidScreen(q, 640, 1060, t + 4))), { drop: [26, 18] }); at(g, 812 - tap * 12, y + 880 + 120 * (1 - c.k(CUT, CUT + 5)), 3.5, -30, () => hand(g, H.PINTYA.skin, HP.point, { ink: 3.4 })); thwack(g, 500, y + 352, 90, tap > 0 ? 1 - tap : -1, "#F52879", 4); });
+const phoneInsert: Shot["draw"] = (c) => {
+  const f = c.f, TAP = 24, tap = c.hit(TAP, 7), inn = c.k1(0, 8, ease.out), y = lerp(1150, 850, inn); c.cam.z = 1.02 + 0.05 * c.k1(0, c.n, ease.sine);
+  room(c, { z: 1.8, blur: 13, dim: 0.4, col: "#5a2410" });
+  c.layer(0.85, (g) => { stand(g, pintyaC, { x: 540, y: 2620, s: 2.1, noL: true, noR: true, samosa: true, face: { t: 0, p: 0.7 } }); g.fillStyle = rgba("#3a1a30", 0.3); g.fillRect(-300, -300, 1700, 2600); });
+  c.layer(1, (g) => {
+    paint(g, tube([[1240, 1980], [1080, 1760], [810, y + 760]], [330, 300, 220], 0.7), H.PINTYA.skin, { ink: 9, seed: 455, sz: 200 }); at(g, 790, y + 720, 4.1, -18, () => hand(g, H.PINTYA.skin, { f: [[-30, 0.1], [-16, 0.05], [-4, 0.05], [10, 0.1]], th: [-54, 0.05] }, { ink: 3.2, wrap: true }));
+    actor(g, (q) => at(q, 520, y, 1, -3 - tap * 1.2, () => T.phone(q, 720, 1160, 10, (z) => paidScreen(z, 660, 1060, f * 0.5))), { drop: [26, 18] });
+    for (let i = 0; i < 4; i++) paint(g, tube([[126 - i * 3, y + 150 + i * 112], [190 - i * 3, y + 134 + i * 112], [250 - i * 3, y + 144 + i * 112]], [94, 92, 72], 0.8), H.PINTYA.skin, { ink: 8.5, seed: 456 + i, sz: 70 });
+    thwack(g, 520, y + 350, 90, tap > 0 ? 1 - tap : -1, "#F52879", 4);
+  });
 };
-export const PART3: Shot[] = [
-  { id: "E01_15", from: 552, to: 632, action: "भाऊ मंच पर रोए; बैनर की आँखें रघु-आई का पीछा करें", draw: weep },
-  { id: "E01_16", from: 632, to: 680, action: "रूमाल में ग्लिसरीन; शीशी का लेबल पढ़ा जाए", draw: drops },
-  { id: "E01_17", from: 680, to: 706, action: "पिंट्या रघु को देखे, समोसा जेब में", draw: samosa },
-  { id: "E01_18", from: 706, to: 790, action: "रघु: आए? आई: क्रेडिट कार्ड वाला आया", draw: cardman },
-  { id: "E01_19", from: 790, to: 816, action: "भाऊ का इशारा; पिंट्या का फ़ोन", draw: signal },
-];
-void INK; void PAL; void SAFARI; void dab; void dots; void hash; void pool;
-type _P = P; void (0 as unknown as _P);
+export const DRAW3 = { E01_14: weep, E01_15: cardman, E01_16: drops, E01_17: samosa, E01_18: signal, E01_19: phoneInsert };
+void person; void extra; type _P = P; void (0 as unknown as _P);

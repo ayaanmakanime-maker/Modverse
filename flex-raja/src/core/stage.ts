@@ -15,7 +15,7 @@ export interface Ctx {
   k: (a: number, b: number, e?: (t: number) => number) => number; // eased 0..1 over local frames a..b, on twos
   k1: (a: number, b: number, e?: (t: number) => number) => number; // the same on ones
   hit: (a: number, len?: number) => number; // 1 at frame a, decaying
-  say: (who: string, rest?: Mouth) => Mouth; loud: (who: string) => number;
+  say: (who: string, rest?: Mouth) => Mouth; loud: (who: string) => number; loudAt: (who: string, F: number) => number;
   shake: (a: number, len: number, amp: number) => void;
   layer: (p: number, fn: (g: G) => void) => void; screen: (fn: (g: G) => void) => void;
 }
@@ -37,7 +37,7 @@ export const loudAt = (who: string, F: number) => { const c = CUES.find((q) => q
 function base(g: G, s: number) { const k = s * OVER; g.setTransform(k, 0, 0, k, (s * W * (1 - OVER)) / 2, (s * H * (1 - OVER)) / 2); }
 export function ctx(s: Shot, F: number, g: G, scale: number): Ctx {
   const f = F - s.from, d = Math.floor(f / 2) * 2;
-  D.k = 1; D.scale = scale; D.pen = 1; D.d = Math.floor(F / 3); D.boil = 1; D.reg = [0, 0]; D.ink = INK;
+  D.k = 1; D.scale = scale; D.pen = 1; D.d = Math.floor(F / 4); D.boil = 0.7; D.reg = [0, 0]; D.ink = INK;
   LT.cur = { dir: [-0.62, -0.78], shade: "#7a3f8f", hot: "#ffd36b", rim: null, tex: 0.5 };
   resetLayers();
   const c: Ctx = {
@@ -45,7 +45,7 @@ export function ctx(s: Shot, F: number, g: G, scale: number): Ctx {
     post: { ca: 1.3, slip: 0, vig: 0.2, grain: 1, fade: 0, fadeCol: [33, 19, 46], gain: 1, sat: 1.04, mono: 0 },
     k: (a, b, e = ease.inOut) => e(inv(a, b, d)), k1: (a, b, e = ease.inOut) => e(inv(a, b, f)),
     hit: (a, len = 8) => (f < a ? 0 : Math.pow(clamp(1 - (f - a) / len), 2)),
-    say: (who, rest = VIS.X) => mouthAt(who, F, rest), loud: (who) => loudAt(who, F),
+    say: (who, rest = VIS.X) => mouthAt(who, F, rest), loud: (who) => loudAt(who, F), loudAt,
     shake: (a, len, amp) => { const h = f < a ? 0 : clamp(1 - (f - a) / len); if (h > 0) { c.cam.x += Math.sin(f * 2.9 + a) * amp * h; c.cam.y += Math.cos(f * 3.7 + a) * amp * h; c.cam.r += Math.sin(f * 2.1) * amp * 0.03 * h; } },
     layer: (p, fn) => { const m = c.cam, z = 1 + (m.z - 1) * p; g.save(); base(g, scale); g.translate(W / 2, H / 2); if (m.r) g.rotate((m.r * (0.4 + 0.6 * p) * Math.PI) / 180); g.scale(z, z); g.translate(-W / 2 - m.x * p, -H / 2 - m.y * p); fn(g); g.restore(); },
     screen: (fn) => { g.save(); g.setTransform(scale, 0, 0, scale, 0, 0); fn(g); g.restore(); },
@@ -60,7 +60,7 @@ export function plate(g: G, key: string, x: number, y: number, w: number, h: num
   if (!cv) {
     cv = createCanvas(Math.ceil(w * D.scale * OVER), Math.ceil(h * D.scale * OVER)); const q = cv.getContext("2d"), s = { ...D }, l = { ...LT.cur };
     q.scale(D.scale * OVER, D.scale * OVER); q.translate(-x, -y); D.k = 1; D.d = 0; D.pen = 1; paintIt(q); Object.assign(D, s); LT.cur = l; CACHE.set(k, cv);
-    if (CACHE.size > 26) CACHE.delete(CACHE.keys().next().value!);
+    if (CACHE.size > 22) CACHE.delete(CACHE.keys().next().value!);
   }
   g.drawImage(cv, x, y, w, h);
 }

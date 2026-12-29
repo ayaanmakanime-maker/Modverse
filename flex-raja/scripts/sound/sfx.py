@@ -186,6 +186,20 @@ def paan_spit():
     d = 0.5; y = np.zeros(int(d * SR)); put(y, click(0.02, 900, 201), 0.0, 1.0); put(y, sweep(0.03, 220, 120) * dec(0.03, 0.01), 0.0, 1.0); n = noise(0.13, 202); put(y, (res(n, 1150, 2.2) + 0.7 * res(n, 2900, 3)) * hump(0.13, 0.25, 1.4), 0.012, 2.6); put(y, splat(0.2, 203, 900), 0.2, 2.0); r = rng(9)
     for i in range(7): put(y, sweep(0.03, r.uniform(700, 1700), r.uniform(1800, 3000)) * dec(0.03, 0.008), 0.21 + r.uniform(0, 0.13), 0.7)
     put(y, modes(0.22, [610, 1420, 2350], [0.06, 0.05, 0.03], [1, 0.8, 0.5], 21), 0.2, 0.5); y = np.tanh(filt(filt(y, 320), None, 3500, 4) * 1.5); return st(y)
+@fx
+def chew():
+    """Paan in one cheek: two soft wet presses and a tongue click."""
+    d = 0.7; y = np.zeros(int(d * SR)); [put(y, filt(res(noise(0.11, 230 + i), 640 + 90 * i, 1.6), 260, 2600) * hump(0.11, 0.35, 1.6), t, g) for i, (t, g) in enumerate([(0.0, 1.0), (0.07, 0.5), (0.36, 0.9), (0.44, 0.45)])]; put(y, click(0.015, 1500, 236), 0.2, 0.5); return st(y, 0.12)
+@fx
+def crunch(): y = np.zeros(int(0.4 * SR)); r = rng(240); [put(y, filt(noise(0.03, 241 + i), 900, 5200) * dec(0.03, 0.007, 0.0004), r.uniform(0, 0.16), r.uniform(0.4, 1.0)) for i in range(14)]; return st(y, 0.05)
+@fx
+def marker():
+    """A felt marker dragged once round on glossy paper."""
+    d = 0.5; t = T(d); return st(filt(np.tanh(2 * np.sin(2 * np.pi * np.cumsum(1500 + 260 * np.sin(2 * np.pi * 2 * t) + 90 * np.sin(2 * np.pi * 37 * t)) / SR)), 900, 5000) * hump(d, 0.4, 0.8) * 0.18 + filt(noise(d, 245), 2200, 8000) * hump(d, 0.4, 0.8) * 0.3)
+@fx
+def bare_step(): y = thud(0.16, 130, 62, 0.03, 250, 1.1); put(y, slap(251, 700, 120)[: int(0.1 * SR)] * 0.25, 0.012); return st(y)
+@fx
+def cloth_swish(): d = 0.3; return st(movebp(noise(d, 255), 500, 2200, 1.0) * hump(d, 0.45, 2))
 def make(name):
     y = F[name](); y = y if y.ndim == 2 else st(y); n = int(0.004 * SR); y[-n:] *= np.linspace(1, 0, n)[:, None]; return y / (np.abs(y).max() + 1e-9) * 0.9
 if __name__ == "__main__":

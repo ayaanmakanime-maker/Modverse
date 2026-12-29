@@ -41,6 +41,9 @@ function bristles(i: number) {
   });
   return BR[i % 3];
 }
+/** One pattern per texture for the whole run: making one copies 1.6 MB, and a frame has hundreds of brush strokes. */
+const BP: ReturnType<G["createPattern"]>[] = [];
+function bristlePattern(i: number) { const k = ((i % 3) + 3) % 3; return (BP[k] ??= createCanvas(8, 8).getContext("2d").createPattern(bristles(k) as never, "repeat")); }
 /** Brush texture over the current clip. ang in degrees; anchored to the drawing so it travels with it. */
 export function texture(g: G, B: { x0: number; y0: number; w: number; h: number }, ang: number, amt: number, seed = 0, scale = 1) {
   if (amt <= 0.01) return;
@@ -48,7 +51,7 @@ export function texture(g: G, B: { x0: number; y0: number; w: number; h: number 
   g.save();
   g.translate(cx, cy); g.rotate((ang * Math.PI) / 180); g.scale(scale / k, scale / k);
   g.globalCompositeOperation = "soft-light"; g.globalAlpha = clamp(amt);
-  const p = g.createPattern(bristles(Math.round(seed) + Math.floor(D.d / 4)) as never, "repeat"); g.fillStyle = p;
+  g.fillStyle = bristlePattern(Math.round(seed) + Math.floor(D.d / 4));
   g.translate(-r + (hash(seed) * 300), -r + hash(seed + 5) * 300);
   g.fillRect(-400, -400, (2 * r + 700) / scale, (2 * r + 700) / scale);
   g.restore();
