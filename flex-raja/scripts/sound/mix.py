@@ -1,6 +1,6 @@
 """Episode 1 mix. Dry voices (audio/ep01) + synthesised effects + synthesised rooms + an original drum part.
 -> audio/mix/ep01_{voice,sfx,ambience,drums}.wav stems and ep01_mix.wav (48 kHz stereo, exactly as long as the picture, about -14 LUFS, true peak under -1 dB)."""
-import json, os, re, subprocess, numpy as np, scipy.signal as ss, soundfile as sf
+import glob, json, os, re, subprocess, numpy as np, scipy.signal as ss, soundfile as sf
 import sys; sys.path.insert(0, os.path.dirname(__file__))
 from sfx import *
 from sfx import mix as add
@@ -19,6 +19,7 @@ def inside(x): return room(st(filt(filt(x, 260), None, 2600) * 1.1) / 1.2, 0.12,
 SPACE = {"hall": hall, "nasal": nasal, "near": near, "pa": pa, "phone": phone, "inside": inside}
 key = np.zeros(N + 3 * SR)
 for c in D["cues"]:
+    if "wav" not in c: continue # a preview without voices
     x, sr = sf.read(f"{ROOT}/{c['wav']}"); assert sr == SR
     lay("voice", SPACE[c["room"]](x), c["startFrame"], c["db"]); i = S(c["startFrame"]); key[i:i + len(x)] += np.abs(x)
 # ---- effects from the cue sheet: name -> level
@@ -34,7 +35,7 @@ for i in range(900): # drops on stretched tarpaulin: small drums
     q = r.uniform(0, L - 0.1); f = r.uniform(170, 460); j = int(q * SR); z = st(sweep(0.05, f, f * 0.7) * dec(0.05, 0.012), r.uniform(-1, 1)) * r.uniform(0.01, 0.05); rain[j:j + len(z)] += z
 heavy = np.stack([filt(noise(L, 410 + i), 400, 9000) for i in (0, 1)], 1) * 0.05
 # people talking under their breath: our own synthetic voices, cut up, reversed, moved, blurred until no word survives
-mur = np.zeros((N, 2)); src = [sf.read(f"{ROOT}/audio/ep01/{c['id']}.wav")[0] for c in D["cues"]]
+mur = np.zeros((N, 2)); src = [sf.read(p)[0] for p in sorted(glob.glob(f"{ROOT}/audio/ep01/*.wav"))]
 for i in range(170):
     x = src[r.integers(len(src))]; m = int(r.uniform(0.35, 0.8) * SR)
     if len(x) <= m: continue
@@ -92,4 +93,4 @@ for _ in range(4):
 for k, v in B.items(): sf.write(f"{out}/ep01_{k}.wav", v * min(g, 1.0), SR, subtype="PCM_24")
 vr = lambda a, b, x: 20 * np.log10(np.sqrt(np.mean(x[S(a):S(b)] ** 2)) + 1e-9)
 print("samples", len(y), "=", len(y) / SR, "s"); rest = B["sfx"] + B["ambience"] + B["drums"]
-for c in D["cues"]: a, b = c["startFrame"], c["endFrame"]; print(c["id"], f"voice {vr(a, b, B['voice']):.1f}  rest {vr(a, b, rest):.1f}  difference {vr(a, b, B['voice']) - vr(a, b, rest):.1f} dB")
+for c in (q for q in D["cues"] if "wav" in q): a, b = c["startFrame"], c["endFrame"]; print(c["id"], f"voice {vr(a, b, B['voice']):.1f}  rest {vr(a, b, rest):.1f}  difference {vr(a, b, B['voice']) - vr(a, b, rest):.1f} dB")
