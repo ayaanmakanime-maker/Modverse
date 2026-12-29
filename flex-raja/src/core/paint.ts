@@ -160,20 +160,18 @@ export function actor(g: G, fn: (q: G) => void, o: { drop?: P; col?: string; a?:
   stamp(g, cv);
   used = mark;
 }
-/** The four printing plates of a layer pulled apart. k: spread in px; ang turns the spread; rev prints it mirrored about x = cx. */
-export function plates(g: G, cv: Canvas, k: number, ang = 0, o: { rev?: number | null; a?: number } = {}) {
-  const mark = used, cols: [string, number][] = [["#00a9d6", 0], ["#f52879", 1], ["#ffc20e", 2], [INK, 3]];
-  g.save();
-  for (const [c, i] of cols) {
-    const t = tint(cv, c), q = t.getContext("2d");
-    // each plate keeps the tones of the drawing: lighter where the art is light
-    q.globalCompositeOperation = "source-atop"; q.globalAlpha = i === 3 ? 0.92 : 0.55; q.globalCompositeOperation = "screen"; q.drawImage(cv, 0, 0); q.globalAlpha = 1; q.globalCompositeOperation = "source-over";
-    const a = ang + (i * Math.PI) / 2 + 0.4, dx = Math.cos(a) * k, dy = Math.sin(a) * k;
-    g.setTransform(1, 0, 0, 1, dx * D.scale, dy * D.scale);
-    if (o.rev != null) { g.translate(2 * o.rev * D.scale, 0); g.scale(-1, 1); }
-    g.globalAlpha = o.a ?? 1; g.globalCompositeOperation = "multiply"; g.drawImage(t, 0, 0);
-  }
-  g.restore();
+/**
+ * The printing plates of a layer pulled apart: real cyan, magenta and yellow separations (each keeps one channel of the art and is
+ * white elsewhere), multiplied back together. In register they rebuild the picture exactly; k is how far they have slipped, in px.
+ */
+export function plates(g: G, cv: Canvas, k: number, ang = 0, a = 1) {
+  const mark = used, w = cv.width, h = cv.height;
+  stamp(g, tint(cv, "#fff6e2"), 0, 0, a);
+  ["#00ffff", "#ff00ff", "#ffff00", "#000000"].forEach((c, i) => {
+    const t = scratch(w, h), q = t.getContext("2d"); q.drawImage(cv, 0, 0);
+    if (i < 3) { q.globalCompositeOperation = "screen"; q.fillStyle = c; q.fillRect(0, 0, w, h); q.globalCompositeOperation = "destination-in"; q.drawImage(cv, 0, 0); q.globalCompositeOperation = "source-over"; }
+    const r = ang + i * 2.1 + 0.4; stamp(g, t, Math.cos(r) * k * (i === 3 ? 0.4 : 1), Math.sin(r) * k * (i === 3 ? 0.4 : 1), i === 3 ? 0.22 * a : a, "multiply");
+  });
   used = mark;
 }
 export const circ = (x: number, y: number, r: number, n = 14) => ellipse(x, y, r, r, n);

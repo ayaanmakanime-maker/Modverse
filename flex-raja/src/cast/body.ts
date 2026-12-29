@@ -46,7 +46,6 @@ export function limb(g: G, a: P, b: P, c: P, w: number[], col: string, ink: numb
   // one soft crease where the joint closes
   if (bend > 0.7) brush(g, [[B[0] + (nx / n) * W * 0.42, B[1] + (ny / n) * W * 0.42], [B[0] + (nx / n) * W * 0.12, B[1] + (ny / n) * W * 0.12], [B[0] - (nx / n) * W * 0.08 + (v1[0] / l1) * W * 0.16, B[1] - (ny / n) * W * 0.08 + (v1[1] / l1) * W * 0.16]], ink * 0.62, { seed: seed + 3, taper: [0.02, 0.9], heavy: 0 });
 }
-}
 export function person(g: G, c: Costume, p: Body, J = joints(c, p)): Joints {
   const ink = p.ink ?? 6.5, be = p.behind ?? "";
   const arm = (L: boolean) => {

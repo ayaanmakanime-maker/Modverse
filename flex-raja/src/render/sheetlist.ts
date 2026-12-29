@@ -47,3 +47,15 @@ SHEETS.hands = (s) => board(2000, 1000, s, "renders/sheet_hands.png", (g) => {
   L.forEach((f, i) => at(g, 110 + i * 196, 830, 0.8, 0, () => f(g)));
   garland(g, [[1300, 60], [1500, 160], [1700, 80]], 26, 3, { leaf: true }); marigold(g, 1880, 100, 60, 5); smoke(g, [[1500, 640], [1540, 520], [1460, 420], [1520, 300]], 40, 1); void circ;
 });
+import * as HL from "../sets/hall";
+import * as PL from "../sets/places";
+import { extra, backView } from "../cast/extras";
+import * as FX from "../fx/portal";
+SHEETS.sets = (s) => board(4400, 1920, s, "renders/sheet_sets.png", (g) => {
+  const cell = (i: number, fn: () => void) => { g.save(); g.translate(i * 1100, 0); g.beginPath(); g.rect(0, 0, 1080, 1920); g.clip(); fn(); g.restore(); };
+  cell(0, () => { HL.hallPlate(g); at(g, 540, 800, 1, 0, () => { HL.photo(g, "live"); HL.frameBox(g); HL.nameplate(g, 306); HL.frameGarland(g); }); at(g, 540, 1130, 1, 0, () => { HL.altar(g); HL.offerings(g, 1); }); HL.hallTop(g, 0); });
+  cell(1, () => { HL.hallPlate(g); at(g, 540, 800, 1, 0, () => { HL.photo(g, "empty"); HL.frameBox(g); HL.frameGarland(g, 0, 1); }); at(g, 540, 1130, 1, 0, () => HL.altar(g)); at(g, 200, 1500, 0.8, 0, () => extra(g, 3, { t: 0.4 })); at(g, 800, 1560, 0.8, 0, () => extra(g, 11, { t: -0.4, m: VIS.O })); at(g, 520, 1640, 0.9, 0, () => extra(g, 6, { t: 0 })); });
+  cell(2, () => { HL.stagePlate(g); at(g, 540, 560, 0.86, 0, () => HL.flexBanner(g, 0.5)); for (let i = 0; i < 5; i++) at(g, 90 + i * 230, 1560 + (i % 2) * 90, 0.9, 0, () => backView(g, i + 2, i % 2)); });
+  cell(3, () => { PL.pressPlate(g); PL.bolt(g, 850, 140, 400, 4); at(g, 540, 1100, 1, 0, () => PL.pressMachine(g, 1, (q) => { at(q, 0, 120, 0.9, 0, () => { H.raghuBack(q, {}); H.raghu(q, HL.PRINT); }); })); PL.rain(g, 3); FX.flaps(g, 300, 1650, 120, 1); FX.splash(g, 800, 1650, 260, 0.5); });
+});
+SHEETS.wed = (s) => board(1080, 1920, s, "renders/sheet_wed.png", (g) => { PL.weddingPlate(g); at(g, 300, 1000, 1, 0, () => PL.ironBox(g)); at(g, 800, 700, 1, 0, () => FX.separated(g, (q) => { H.raghuBack(q, {}); H.raghu(q, HL.PRINT); }, 0.8)); at(g, 300, 600, 0.8, 0, () => extra(g, 4, { t: 0.3 }, { shades: true, kind: 4, cloth: "#c21f3a" })); });

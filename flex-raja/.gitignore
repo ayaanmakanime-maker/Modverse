@@ -3,3 +3,4 @@ node_modules/
 renders/
 *.log
 __pycache__/
+audio/takes/
