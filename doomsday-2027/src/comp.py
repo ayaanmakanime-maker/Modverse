@@ -7,7 +7,7 @@ from core import *
 import scenes, looks, trans, typo, timeline as TL
 from typo import metal, flat
 SL, sec, TXT = TL.SLOTS, TL.sec, TL.TXT; TYPE = int(os.environ.get("TYPE", 1)); N = int(round(sec(TL.BEATS) * FPS)); T0 = [sec(s["b"]) for s in SL]; T1 = [sec(s["e"]) for s in SL]
-CRISP = ("shot", "city", "hero", "zero", "pullout"); RAMP = dict(one=.45, dial=.35, city=.40, pair=.35, eclipse=.3, iris=.4, panels=.35); LEAD = dict(whip=.5, punch=.45, spin=.5, pull=.45, letters=.9, shatter=.0, paper=.08, ink=.12, wave=.06, portal=.10, slices=.2, glitch=.4)
+CRISP = ("shot", "city", "hero", "zero", "pullout"); RAMP = dict(real=.3, one=.45, dial=.35, city=.40, pair=.35, eclipse=.3, iris=.4, panels=.35); LEAD = dict(whip=.5, punch=.45, spin=.5, pull=.45, letters=.9, shatter=.0, paper=.08, ink=.12, wave=.06, portal=.10, slices=.2, glitch=.4)
 HITS = [(sec(s["b"]), s["imp"], s["i"]) for s in SL if s["imp"] >= .2] + [(sec(1.17), .8, 101), (sec(3.42), .5, 102), (sec(8.0) + .30, .5, 103), (sec(32.5), 1.2, 104), (sec(34.0), 1.2, 105), (sec(44.17), .8, 106), (sec(46.17), .8, 107), (sec(48.17), .8, 108), (sec(49.75), 1.1, 109), (sec(47.55), 1.2, 110), (sec(50.5), .35, 111), (sec(58.2), .5, 112), (sec(60.25), .6, 113)]
 if os.path.exists(f"{ROOT}/data/world_motion.json"): HITS += [(sec(52) + q * (sec(64) - sec(52)) / 7.2, .16 + .10 * (q < 2.15), 200 + k) for k, q in enumerate(sorted(set(round(v, 2) for v in json.load(open(f"{ROOT}/data/world_motion.json"))["locks"]))[::3])]
 HITS.sort()

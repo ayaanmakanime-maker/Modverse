@@ -90,6 +90,9 @@ def voice(sl):
     if m == "marble": return rubble(.35, 12, 90, 500), .7
     if s == "iris": q = t_(.22); return nrm(bq(nz(.22), 200, 1500) * np.sin(np.pi * q / .22) ** 3 + np.sin(2 * np.pi * 70 * q) * np.exp(-q * 14)), .6
     if s == "eclipse": return boom(1.1, 41, .3), .75
+    if s == "real" and sl["a"].get("disc"): q = t_(.8); return nrm(bq(nz(.8), 40, 700) * np.exp(-q * 5) + .5 * bq(nz(.8), 900, 5200) * np.exp(-q * 9) + .8 * np.sin(2 * np.pi * (46 * q + 60 * (1 - np.exp(-q * 30)) / 30)) * np.exp(-q * 6)), .85
+    if s == "real" and sl["a"]["file"].startswith("sun"): q = t_(1.2); f = bq(nz(1.2), 38, 620) * np.exp(-q * 3.2) * (1 - np.exp(-q * 60)); c = bq(nz(1.2), 1200, 7000) * (R.random(len(q)) ** 9) * np.exp(-q * 4) * 3; return nrm(f + .5 * c + .9 * boom(1.2, 34, .6)), 1.0
+    if s == "real": q = t_(1.1); return nrm(.9 * boom(1.1, 40, .9) + .75 * bq(nz(1.1), 160, 3400) * np.exp(-q * 5.5) * (1 - np.exp(-q * 90)) + .7 * rubble(1.1, 60, 140, 2600)), 1.0
     if s == "one": q = t_(.7); return nrm(np.sin(2 * np.pi * (48 * q + 70 * (1 - np.exp(-q * 30)) / 30)) * np.exp(-q * 6) + .5 * bq(nz(.7), 120, 1300) * np.exp(-q * 16)), .85
     if s in ("dial", "shot"): return clank(.6, sl["i"]), .55
     if s == "panels": return tear(.22), .5
