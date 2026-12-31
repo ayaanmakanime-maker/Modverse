@@ -22,7 +22,10 @@
   "year": "2027",
   "welcome": "WELCOME TO",
   "world": "THE LAST\nWORLD",
-  "line": "A NEW YEAR. A NEW WORLD."
+  "line": "A NEW YEAR. A NEW WORLD.",
+  "mid_1": "23:59:59",
+  "mid_2": "00:00:00",
+  "mid_3": "01.01.2027"
  },
  "footage": {
   "hook_big": "3",
@@ -41,13 +44,16 @@
   "c2": "2",
   "c1": "1",
   "end_1": "THE MULTIVERSE\nIS DEAD.",
-  "end_2": "LONG LIVE\nDOOM.",
+  "end_2": "LONG LIVE DOOM.",
   "year": "2027",
   "welcome": "WELCOME TO",
   "world": "BATTLEWORLD",
   "line": "A NEW YEAR. A NEW WORLD.",
   "stamp": "31.12.2026",
   "clock": "23:59:57",
-  "krak": "KRAAAK!"
+  "krak": "KRAAAK!",
+  "mid_1": "23:59:59",
+  "mid_2": "00:00:00",
+  "mid_3": "01.01.2027"
  }
 }

@@ -23,6 +23,9 @@ def draw_type(img, it, t, left):
     an, x, y = it["an"], it["x"], it["y"]; op, sc, dy, sx = 1.0, 1 + .018 * min(t, 3), 0.0, 1.0; prn = it["lay"] == "print"
     if it.get("flat") or an == "type":
         s = words(it); n = min(len(s), int(t / .038) + 1); full_ = flat(s, it["fnt"], it["size"], it.get("track", 0), 1.0, (.80, .95, .86), .35); w = full_.shape[1]; p = 40 * S; k = p + (w - 2 * p) * n / len(s); m = full_.copy(); m[:, int(k):] = 0; return put(img, m, x, y)
+    if it["sty"] == "fan":   # plain white letters, there on the beat and gone again
+        s = words(it); spr = flat(s, it["fnt"], round(min(it["size"], typo.fitsize(s, it["fnt"], it.get("w", 900), it.get("track", 0))), 1), it.get("track", 0), it.get("sy", 1.0), (.95, .97, .94), .05 if prn or it["key"] == "end_2" else 0, (.8, 1, .88), it.get("lead", 1.0), it.get("out", 0)); q = clamp(t / .09)
+        return put(img, spr, x, y, (1 + .16 * (1 - q) ** 2) * (1 + .012 * min(t, 3)), it.get("rot", 0), min(1, .45 + q) * clamp(left / .07))
     if prn:
         k = it["key"]; s = words(it); size = min(it["size"], typo.fitsize(s, it["fnt"], 930, .04 if k == "change" else 0)); spr = flat(s, it["fnt"], round(size, 1), .04 if k == "change" else 0, it.get("sy", 1.0), (.95, .96, .90) if k != "krak" else (1.0, .80, .22), 0, (0, 1, .55), .9, 6 if k == "change" else 9, (.008, .014, .011), (0, 0) if k == "change" else (11, 13), (0, .62, .38) if k != "krak" else (.70, .10, .04))
     else: spr = sprite(it)
@@ -49,7 +52,7 @@ def slot(i, t, n):
                 if it["lay"] == "print" or (lay and (it["lay"] or "front") != lay): continue
                 at = -9.0 if it["at"] < 0 else b2(it["at"]); draw_type(img, it, u - at if at >= 0 else u + 1.0, (b2(it["to"]) - u) if it.get("to") else 9)
         return img
-    im = (getattr(doom, s["scene"], None) if s["scene"] in ("clip", "tri", "god", "pages", "finale") else getattr(scenes, s["scene"]))(v, d, a, T); im = show(im, a.get("expo", 1.0), a.get("sat", 1.08), a.get("bloom", 1.0)); im = looks.apply(s["look"], im, n)
+    im = (getattr(doom, s["scene"], None) if s["scene"] in ("clip", "wide", "stack", "tri", "god", "pages", "finale") else getattr(scenes, s["scene"]))(v, d, a, T); im = show(im, a.get("expo", 1.0), a.get("sat", 1.08), a.get("bloom", 1.0)); im = looks.apply(s["look"], im, n)
     if s["scene"] in CRISP and not s["look"] and S > .8: im = np.clip(im + .38 * (im - blur(im, 1.15)), 0, 1.2)  # 720-line renders shown at 1080
     if a.get("neg") and 1 <= n - round(T0[i] * FPS) <= 2: im = looks.neg(im) * .72  # two frames of negative on the very biggest blows, never more
     if TYPE:
@@ -129,12 +132,12 @@ if __name__ == "__main__":
     if c == "plate": # the last picture of the film, for the reflection in the first shot
         os.makedirs(f"{ROOT}/renders/cache", exist_ok=True)
         if SL[-1]["scene"] == "finale":
-            q = SL[-1]; d = T1[-1] - T0[-1] - q["a"].get("loop", .46)
+            q = SL[-1]; d = T1[-1] - T0[-1] - q["a"].get("loop", .46); dd = q["a"].get("total", T1[-1] - T0[-1]) - q["a"].get("loop", .46)
             def T(img, lay=None):
                 for it in q["ty"] if TYPE else []:
                     at = sec(q["b"] + it["at"]) - T0[-1]
                     if (it["lay"] or "front") == (lay or "front") and not (it.get("to") and sec(q["b"] + it["to"]) - T0[-1] < d): draw_type(img, it, d - at, 9)
                 return img
-            np.save(f"{ROOT}/renders/cache/doomplate_{W}_{TYPE}.npy", scenes.hero(d, d, q["a"], T).astype(np.float16))
+            np.save(f"{ROOT}/renders/cache/doomplate_{W}_{TYPE}.npy", scenes.hero(dd, dd, q["a"], T).astype(np.float16))
         else: im = frame(N - 1, False); np.save(f"{ROOT}/renders/cache/plate_{W}_{TYPE}.npy", srgb2lin(np.clip(im, 0, 1)).astype(np.float16))
         print("plate", W)

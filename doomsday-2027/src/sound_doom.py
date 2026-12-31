@@ -10,7 +10,8 @@ def beam(d=.55): q = t_(d); f = 96 + 30 * np.exp(-q * 9); p = np.cumsum(f) / SR;
 def gold(d=2.2): return nrm(modal(d, [294, 587, 883, 1475, 2210, 3300], [1.0, .8, .6, .4, .3, .2], [1, .9, .7, .5, .4, .3]))
 def med(s):
     if s["scene"] in ("god", "pages") or s["look"] == "comic": return "comic"
-    return {"comics": "comic", "animation": "anim"}.get(CL[s["a"]["n"]]["file"].split("/")[0], "live") if s["scene"] == "clip" else "orig"
+    if s["scene"] == "stack": return "live"
+    return {"c_": "comic", "a_": "anim"}.get(s["a"]["n"][:2], "live") if s["scene"] in ("clip", "wide") else "orig"
 def voice(s, short):
     m, i = med(s), s["i"]
     if m == "comic": q = t_(.12); return mixd((tear(.12), .85), (np.sin(2 * np.pi * (150 * q + 40 * (1 - np.exp(-q * 60)) / 60)) * np.exp(-q * 34), .9), (nrm(bq(nz(.05), 2500) * np.exp(-t_(.05) * 90)), .5)), .62
@@ -23,6 +24,7 @@ for s in S:
     y, g = voice(s, short); FX.add(y, t, g * (.40 + .60 * s["imp"]) * (.85 if short else 1.1), p, .10, .22)
     if s["imp"] >= .8: FX.add(boom(1.4, 38, .9), t, .60 * min(1.25, s["imp"]), 0, .16, .10); FX.add(clank(1.2, s["i"] + 40), t, .28, -p, .16, .2)
     if s["imp"] >= 1.2: FX.add(plate(2.6, 55, s["i"]), t, .40, 0, .3); TN.add(braam(1.7, 36.71 if b < 30 else 32.7), t, .40, 0, .22)
+    if s["scene"] == "stack": [FX.add(whoosh(.26, 400, 6500, .7, ((.9, -.1), (-.9, .1))[j % 2]), sec(b + q[5]) - .12, .55, 0, .06) for j, q in enumerate(s["a"]["p"])]
     if s["tr"]:
         nm, db, k = s["tr"]; d = sec(b + db) - t
         if nm == "whip": sg = -np.sign((k.get("d") or (1, 0))[0] or 1); FX.add(whoosh(.46, 300, 6200, .52, (-.9 * sg, .9 * sg)), t - .24, .95, 0, .08)
@@ -43,7 +45,7 @@ for s in S:
         elif it["an"] == "slam" and it["lay"] != "print": FX.add(whoosh(.20, 400, 5200, .9, (0, 0)), t - .10, .32); FX.add(clank(1.0 + it["size"] / 700, 300 + len(it["key"])), t + .06, .50, 0, .2, .15)
         elif it["an"] in ("rise", "emerge", "track"): FX.add(whoosh(.55, 140, 2400, .55, (-.3, .3)), t - .12, .34, 0, .2)
 # ---- 1. hook
-A(boom(1.8, 34, .8), 0, .70, 0, .25); A(rev(plate(.7, 80, 5)), 0, .22); A(servo(.16), 1.0, .4, 0, 0, .2); A(clank(1.6, 3), 1.0, .8, 0, .2, .1); A(clank(1.8, 4), 1.17, .95, 0, .2, .2); A(boom(1.6, 36), 1.17, .7, 0, .2); A(zap(.5), 1.52, .55, -.3, .1); A(thunder(1.6), 2.0, .85, 0, .3); A(plate(3.0, 49, 8), 3.0, .5, 0, .3)
+A(boom(1.8, 34, .8), 0, .70, 0, .25); A(rev(plate(.7, 80, 5)), 0, .22); A(zap(.5), 1.0, .6, .3, .12); A(boom(1.6, 36), 1.0, .6, 0, .2); A(zap(.5), 1.52, .55, -.3, .1); A(thunder(1.6), 2.0, .85, 0, .3); A(plate(3.0, 49, 8), 3.0, .5, 0, .3)
 # ---- 2. arrival: three names, the last one is the heaviest thing so far
 A(clank(2.0, 21), 4.0, .6, 0, .25, .1); A(plate(2.4, 73, 22), 6.0, .5, 0, .3); A(clank(2.2, 23), 6.0, .7, 0, .25, .1); rise(6.9, 8.0, .60, 73.4, 1.4); A(boom(3.0, 27.5, 1.2), 8.0, 1.1, 0, .4); A(glassy(1.4, 90, 1200, 8000, .14), 8.0, .45, 0, .25); A(rubble(1.8, 120), 8.0, .70, 0, .2, .1); A(clank(2.4, 24), 8.0, .7, 0, .3, .1)
 # ---- 3. every reality
@@ -65,10 +67,10 @@ for i in range(12): # twelve faces, one pair of eyes: the metal gets smaller and
 A(boom(3.0, 27.5, 1.2), 37.0, 1.05, 0, .45); A(clank(2.6, 63), 37.0, .8, 0, .35, .1); A(plate(3.4, 36.7, 67), 37.0, .6, 0, .4); rise(38.4, 40.0, .70, 73.4, 2.0); A(zap(.4), 38.5, .5, .3, .15); A(fire(.6), 38.75, .5, -.3, .1); A(zap(.3), 39.2, .55, -.2, .15); A(thunder(.8), 39.42, .5, 0, .2)
 # ---- 6. three, two, one
 for k, (b, w) in enumerate(((40.0, 40.5), (42.0, 42.5), (44.0, 44.35))):
-    A(servo(.16), b, .45, 0, 0, .2); A(clank(1.9 + .2 * k, 80 + k), b + .12, .95, 0, .3, .2); A(boom(1.6, 34 - 2 * k, 1.0), b, .85 + .08 * k, 0, .25); A(clank(1.7, 90 + k), w, .8, 0, .25); A(boom(1.4, 38, .8), w, .75, 0, .2); TN.add(braam(1.5, [36.71, 34.65, 32.70][k], 1 + .1 * k), sec(b), .34 + .06 * k, 0, .3)
+    A(boom(1.6, 34 - 2 * k, 1.0), b, .85 + .08 * k, 0, .25); A(clank(1.7, 90 + k), w, .8, 0, .25); A(boom(1.4, 38, .8), w, .75, 0, .2); TN.add(braam(1.5, [36.71, 34.65, 32.70][k], 1 + .1 * k), sec(b), .34 + .06 * k, 0, .3)
 A(whoosh(.55, 300, 7000, .9, (-.9, .9)), 41.0, .6, 0, .1); A(rubble(1.0, 60), 42.6, .6, 0, .2); A(thunder(.8), 43.25, .5, 0, .2); rise(42.9, 44.86, .85, 98, 2.6, (300, 10000)); A(clank(2.4, 99), 44.72, .95, 0, .1, .1); A(rubble(.3, 24, 90, 2600), 44.70, .8, 0, .1)
 # ---- 7. nothing at all; then, very far away, the machine turns over and the year begins to give
-z = clank(1.6, 101); QT.add(bq(z, None, 420), sec(46.55), .22); QT.add(bq(servo(.4), None, 600), sec(46.0), .05)
+QT.add(bq(boom(1.3, 34), None, 260), sec(45.95), .34)   # midnight itself: one low thud under 00:00:00
 for b in (47.2, 47.3, 47.4, 47.55, 47.68, 47.8): QT.add(bq(rubble(.25, 8, 90, 600), None, 900), sec(b), .10 + .13 * (b - 47), float(R.uniform(-.3, .3)))
 QT.add(rev(plate(.62, 90, 12)) * .8, SIL1 - .62, .42); QT.add(whoosh(.40, 200, 5000, .97, (0, 0)), SIL1 - .395, .38)
 # ---- 8. the last world: impact, orbit, every slab locking, water, air, light, and back into his eye
@@ -77,7 +79,7 @@ FX.add(boom(3.6, 26, 1.4), H0, 1.25, 0, .5); FX.add(glassy(2.4, 200, 700, 9000, 
 for i, l in enumerate(L):
     big = 1.0 if l < 2.15 * HK else .5; r = np.random.default_rng(500 + i); k = t_(.5); f = r.uniform(44, 78); y = np.sin(2 * np.pi * (f * k + 46 * (1 - np.exp(-k * 40)) / 40)) * np.exp(-k * 10) + nrm(bq(nz(.5), 150, 1600) * np.exp(-k * 26)) * .5; FX.add(nrm(y), H0 + l, .58 * big, r.uniform(-.7, .7), .22, .12); FX.add(clank(.8, 500 + i), H0 + l, .16 * big, r.uniform(-.7, .7), .3); FX.add(whoosh(.42, 160, 2600, .92, (r.uniform(-.9, .9), 0)), H0 + l - .40, .20 * big + .04, 0, .1)
 for u, p in ((.75, -.8), (1.15, .8), (1.6, -.6), (2.2, .6)): FX.add(whoosh(.8, 90, 1500, .5, (p, -p)), H0 + u, .40, 0, .2)
-yr = sec(fin["b"] + next(i["at"] for i in fin["ty"] if i["key"] == "year")); wd = sec(fin["b"] + next(i["at"] for i in fin["ty"] if i["key"] == "world")); FX.add(boom(2.2, 32, .5), yr, .75, 0, .35); FX.add(plate(3.4, 36.7, 130), yr, .50, 0, .5); FX.add(boom(2.4, 30, .7), wd, .85, 0, .4); FX.add(plate(3.2, 43.65, 131), wd, .45, 0, .45)
+yr = sec(fin["b"] + next(i["at"] for i in fin["ty"] if i["key"] == "year")); wd = sec(fin["b"] + next(i["at"] for i in fin["ty"] if i["key"] == "end_2")); FX.add(boom(2.2, 32, .5), yr, .75, 0, .35); FX.add(plate(3.4, 36.7, 130), yr, .50, 0, .5); FX.add(boom(2.4, 30, .7), wd, .85, 0, .4); FX.add(plate(3.2, 43.65, 131), wd, .45, 0, .45)
 FX.add(whoosh(LP + .30, 160, 7200, LP / (LP + .30), (.3, -.3)), D - LP, .95, 0, .1); FX.add(riser(LP + .25, 110, 2.0, (400, 9000)), D - LP - .25, .55)
 # ---- the clock that never stops, and a low pulse on the song's own kicks
 for h in range(0, int(2 * TL.BLACK[0])):

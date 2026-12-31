@@ -1,186 +1,176 @@
 seconds,minutes:seconds:frames (60 fps),frame,kind,note,impact
 0.0000,00:00:00,0,cut,clip eye,0.0
 0.0000,00:00:00,0,bar,bar 1,
-0.0137,00:00:01,1,word,31.12.2026,
-0.1234,00:00:07,7,word,23:59:57,
-0.6858,00:00:41,41,cut,3D shot (counter_row),1.0
+0.6858,00:00:41,41,cut,whole picture prof,1.0
 0.6858,00:00:41,41,beat,beat 1,
-1.0288,00:01:02,62,cut,clip strike,0.5
-1.3717,00:01:22,82,cut,clip storm2,1.1
+1.0288,00:01:02,62,cut,whole picture strike,0.5
+1.3717,00:01:22,82,cut,whole picture mask,1.1
 1.3717,00:01:22,82,beat,beat 2,
-1.5431,00:01:33,93,cut,clip c_statue,0.35
-1.7146,00:01:43,103,cut,clip a_eyes,0.5
-1.8860,00:01:53,113,cut,clip c_mask,0.35
-2.0575,00:02:03,123,cut,clip blast,1.2
-2.0575,00:02:03,123,word,3,
+1.5431,00:01:33,93,cut,whole picture c_statue,0.35
+1.7146,00:01:43,103,cut,whole picture a_eyes,0.5
+1.8860,00:01:53,113,cut,whole picture c_mask,0.35
+2.0575,00:02:03,123,cut,whole picture blast,1.2
 2.0575,00:02:03,123,beat,beat 3,
-2.2290,00:02:14,134,word,SECONDS LEFT.,
-2.7433,00:02:45,165,cut,clip walk,1.0
+2.7433,00:02:45,165,cut,whole picture ent,1.0
 2.7433,00:02:45,165,word,VICTOR,
 2.7433,00:02:45,165,bar,bar 2,
-3.4292,00:03:26,206,cut,clip a_cape,0.4
+3.4292,00:03:26,206,cut,whole picture a_cape,0.4
 3.4292,00:03:26,206,beat,beat 5,
-3.7721,00:03:46,226,cut,clip c_trio,0.3
-3.9435,00:03:57,237,cut,clip witch,0.3
-4.1150,00:04:07,247,cut,clip throne,1.0
+3.7721,00:03:46,226,cut,whole picture c_trio,0.3
+3.9435,00:03:57,237,cut,whole picture witch,0.3
+4.1150,00:04:07,247,cut,whole picture throne,1.0
 4.1150,00:04:07,247,word,VON,
 4.1150,00:04:07,247,beat,beat 6,
-4.8008,00:04:48,288,cut,clip c_castle,0.45
+4.8008,00:04:48,288,cut,whole picture c_castle,0.45
 4.8008,00:04:48,288,beat,beat 7,
-5.1437,00:05:09,309,cut,clip hood,0.35
-5.3152,00:05:19,319,cut,clip storm,0.35
-5.4867,00:05:29,329,cut,clip begin,1.6
+5.1437,00:05:09,309,cut,whole picture green,0.35
+5.3152,00:05:19,319,cut,whole picture mask,0.35
+5.4867,00:05:29,329,cut,whole picture arms,1.6
 5.4867,00:05:29,329,word,DOOM,
 5.4867,00:05:29,329,bar,bar 3,
-6.1725,00:06:10,370,cut,clip / comic begin,0.8
+6.1725,00:06:10,370,cut,whole picture / comic arms,0.8
 6.1725,00:06:10,370,beat,beat 9,
-6.5154,00:06:31,391,cut,clip c_white1,0.4
-6.6869,00:06:41,401,cut,clip a_split,0.4
-6.8583,00:06:51,411,cut,clip thor,0.9
+6.5154,00:06:31,391,cut,whole picture c_white1,0.4
+6.6869,00:06:41,401,cut,whole picture a_split,0.4
+6.8583,00:06:51,411,cut,several pictures at once,0.9
 6.8583,00:06:51,411,beat,beat 10,
-7.2012,00:07:12,432,cut,clip c_point,0.4
-7.5442,00:07:33,453,cut,clip a_spell,0.9
+7.5442,00:07:33,453,cut,whole picture a_spell,0.9
 7.5442,00:07:33,453,beat,beat 11,
-7.8871,00:07:53,473,cut,clip thorhit,0.6
-8.0585,00:08:04,484,cut,clip bolt,0.35
-8.2300,00:08:14,494,cut,clip silh,0.9
+7.8871,00:07:53,473,cut,whole picture thor1,0.6
+8.0585,00:08:04,484,cut,whole picture forest,0.35
+8.2300,00:08:14,494,cut,whole picture silh,0.9
 8.2300,00:08:14,494,bar,bar 4,
-8.5729,00:08:34,514,cut,clip c_statue,0.5
-8.9158,00:08:55,535,cut,clip a_split,0.9
+8.5729,00:08:34,514,cut,whole picture c_statue,0.5
+8.9158,00:08:55,535,cut,whole picture a_split,0.9
 8.9158,00:08:55,535,beat,beat 13,
-9.2587,00:09:16,556,cut,clip cyc,0.35
-9.4302,00:09:26,566,cut,clip cyc,0.7
-9.6017,00:09:36,576,cut,clip a_orb,0.9
+9.2587,00:09:16,556,cut,whole picture cyc,0.35
+9.4302,00:09:26,566,cut,whole picture scream,0.5
+9.6017,00:09:36,576,cut,whole picture a_orb,0.9
 9.6017,00:09:36,576,beat,beat 14,
-9.9446,00:09:57,597,cut,clip thor,0.4
-10.1160,00:10:07,607,cut,clip ground,0.4
+9.9446,00:09:57,597,cut,whole picture thorhd,0.4
+10.1160,00:10:07,607,cut,whole picture ground,0.4
 10.2875,00:10:17,617,cut,flight through the pages,1.0
 10.2875,00:10:17,617,beat,beat 15,
-10.3561,00:10:21,621,word,EVERY UNIVERSE.,
 10.9733,00:10:58,658,bar,bar 5,
-11.3162,00:11:19,679,cut,clip back,0.5
-11.6592,00:11:40,700,cut,clip magneto,0.8
+11.3162,00:11:19,679,cut,whole picture army,0.5
+11.6592,00:11:40,700,cut,several pictures at once,0.8
 11.6592,00:11:40,700,beat,beat 17,
-11.8306,00:11:50,710,cut,clip panther,0.3
-12.0021,00:12:00,720,cut,clip cap,0.35
-12.1735,00:12:10,730,cut,clip sentinel,0.5
-12.3450,00:12:21,741,cut,clip c_white2,0.9
+12.3450,00:12:21,741,cut,whole picture c_white2,0.9
 12.3450,00:12:21,741,beat,beat 18,
-12.5507,00:12:33,753,cut,clip c_lines,0.4
-12.7565,00:12:45,765,cut,clip storm,0.3
-12.8388,00:12:50,770,word,ONE CONSTANT.,
+12.5507,00:12:33,753,cut,whole picture c_lines,0.4
+12.7565,00:12:45,765,cut,whole picture arms,0.3
 13.0308,00:13:02,782,beat,beat 19,
 13.7167,00:13:43,823,cut,two worlds,1.5
 13.7167,00:13:43,823,bar,bar 6,
-14.4025,00:14:24,864,cut,clip c_collide,0.6
+14.4025,00:14:24,864,cut,whole picture c_collide,0.6
 14.4025,00:14:24,864,beat,beat 21,
-14.7454,00:14:45,885,cut,clip night,0.4
-15.0883,00:15:05,905,cut,clip fire,0.9
+14.7454,00:14:45,885,cut,whole picture city,0.4
+15.0883,00:15:05,905,cut,whole picture fire,0.9
 15.0883,00:15:05,905,beat,beat 22,
-15.4312,00:15:26,926,cut,clip reed,0.35
-15.6027,00:15:36,936,cut,clip tower,0.4
+15.4312,00:15:26,926,cut,whole picture meet,0.35
+15.6027,00:15:36,936,cut,whole picture ship,0.4
 15.7742,00:15:46,946,cut,two worlds,1.3
 15.7742,00:15:46,946,beat,beat 23,
-16.1171,00:16:07,967,cut,clip xavier,0.35
-16.2885,00:16:17,977,cut,clip wave,0.4
-16.4600,00:16:28,988,cut,clip silh,1.0
+16.1171,00:16:07,967,cut,whole picture xavier,0.35
+16.2885,00:16:17,977,cut,whole picture wave,0.4
+16.4600,00:16:28,988,cut,whole picture bolts,1.0
 16.4600,00:16:28,988,bar,bar 7,
-16.8029,00:16:48,1008,cut,clip sue,0.5
-16.9744,00:16:58,1018,cut,clip a_chess,0.4
-17.1458,00:17:09,1029,cut,clip thor2,0.8
+16.8029,00:16:48,1008,cut,whole picture sue,0.5
+16.9744,00:16:58,1018,cut,whole picture a_chess,0.4
+17.1458,00:17:09,1029,cut,several pictures at once,0.8
 17.1458,00:17:09,1029,beat,beat 25,
-17.3173,00:17:19,1039,cut,clip c_shards,0.3
-17.4887,00:17:29,1049,cut,clip red,0.6
-17.6602,00:17:40,1060,cut,clip gold,0.4
+17.6602,00:17:40,1060,cut,whole picture beam,0.4
 17.8317,00:17:50,1070,cut,3D shot (2026_burst),1.2
 17.8317,00:17:50,1070,beat,beat 26,
-18.5175,00:18:31,1111,cut,clip throne,0.3
+18.5175,00:18:31,1111,cut,whole picture throne,0.3
 18.5175,00:18:31,1111,beat,beat 27,
-19.2033,00:19:12,1152,cut,clip eye,1.5
+19.2033,00:19:12,1152,cut,whole picture eye,1.5
 19.2033,00:19:12,1152,word,MORTAL.,
 19.2033,00:19:12,1152,bar,bar 8,
-19.8892,00:19:53,1193,cut,clip / comic walk,0.7
+19.8892,00:19:53,1193,cut,whole picture / comic ent,0.7
 19.8892,00:19:53,1193,beat,beat 29,
-20.2321,00:20:14,1214,cut,clip a_front,0.35
-20.4035,00:20:24,1224,cut,clip blast,0.35
-20.5750,00:20:34,1234,cut,clip throne,1.2
+20.2321,00:20:14,1214,cut,whole picture a_front,0.35
+20.4035,00:20:24,1224,cut,whole picture blast,0.35
+20.5750,00:20:34,1234,cut,whole picture throne,1.2
 20.5750,00:20:34,1234,word,KING.,
 20.5750,00:20:34,1234,beat,beat 30,
 21.2608,00:21:16,1276,beat,beat 31,
-21.4323,00:21:26,1286,cut,clip begin,0.4
-21.6037,00:21:36,1296,cut,clip c_seat2,0.4
-21.7752,00:21:47,1307,cut,clip a_spell,0.4
-21.9467,00:21:57,1317,cut,God Emperor,1.8
+21.4323,00:21:26,1286,cut,whole picture arms,0.4
+21.6037,00:21:36,1296,cut,whole picture c_seat,0.4
+21.7752,00:21:47,1307,cut,whole picture a_spell,0.4
+21.9467,00:21:57,1317,cut,whole picture c_god,1.8
 21.9467,00:21:57,1317,word,GOD.,
 21.9467,00:21:57,1317,bar,bar 9,
 22.6325,00:22:38,1358,beat,beat 33,
-22.7354,00:22:44,1364,cut,clip c_white1,0.5
-23.3183,00:23:19,1399,cut,clip walk,0.9
+22.7354,00:22:44,1364,cut,several pictures at once,0.5
+23.3183,00:23:19,1399,cut,whole picture ent,0.9
 23.3183,00:23:19,1399,word,REALITIES CHANGE.,
 23.3183,00:23:19,1399,beat,beat 34,
-23.4898,00:23:29,1409,cut,clip begin,0.2
-23.6612,00:23:40,1420,cut,clip blast,0.2
-23.8327,00:23:50,1430,cut,clip c_god,0.2
-24.0042,00:24:00,1440,cut,clip a_spell,0.42
+23.4898,00:23:29,1409,cut,whole picture begin,0.2
+23.6612,00:23:40,1420,cut,whole picture blast,0.2
+23.8327,00:23:50,1430,cut,whole picture c_god,0.2
+24.0042,00:24:00,1440,cut,whole picture a_front,0.42
 24.0042,00:24:00,1440,beat,beat 35,
-24.1756,00:24:11,1451,cut,clip a_front,0.2
-24.3471,00:24:21,1461,cut,clip c_lines,0.2
-24.5185,00:24:31,1471,cut,clip c_mask,0.2
-24.6900,00:24:41,1481,cut,clip c_statue,0.42
+24.1756,00:24:11,1451,cut,whole picture a_spell,0.2
+24.3471,00:24:21,1461,cut,whole picture c_statue,0.2
+24.5185,00:24:31,1471,cut,whole picture a_split,0.2
+24.6900,00:24:41,1481,cut,whole picture c_mask,0.42
 24.6900,00:24:41,1481,bar,bar 10,
-24.8614,00:24:52,1492,cut,clip a_split,0.2
-25.0329,00:25:02,1502,cut,clip storm2,0.2
-25.2044,00:25:12,1512,cut,clip a_eyes,0.2
-25.3758,00:25:23,1523,cut,clip storm,1.2
+24.8614,00:24:52,1492,cut,whole picture a_eyes,0.2
+25.0329,00:25:02,1502,cut,whole picture c_lines,0.2
+25.2044,00:25:12,1512,cut,whole picture mask,0.2
+25.3758,00:25:23,1523,cut,whole picture mask,1.2
 25.3758,00:25:23,1523,beat,beat 37,
 25.4170,00:25:25,1525,word,DOOM REMAINS.,
 26.0617,00:26:04,1564,beat,beat 38,
-26.4046,00:26:24,1584,cut,clip thor,0.5
-26.5760,00:26:35,1595,cut,clip a_orb,0.3
-26.7475,00:26:45,1605,cut,clip c_statue,0.6
+26.4046,00:26:24,1584,cut,several pictures at once,0.5
 26.7475,00:26:45,1605,beat,beat 39,
-26.8847,00:26:53,1613,cut,clip cycfire,0.35
-27.0218,00:27:01,1621,cut,clip bolt,0.3
-27.1590,00:27:10,1630,cut,clip blast,0.35
-27.2962,00:27:18,1638,cut,clip a_split,0.3
-27.4333,00:27:26,1646,cut,3D shot (sec_57),1.2
+27.0218,00:27:01,1621,cut,whole picture forest,0.3
+27.1590,00:27:10,1630,cut,whole picture blast,0.35
+27.2962,00:27:18,1638,cut,whole picture a_split,0.3
+27.4333,00:27:26,1646,cut,whole picture hammer,1.2
 27.4333,00:27:26,1646,bar,bar 11,
-27.7762,00:27:47,1667,cut,three realities,0.8
+27.7762,00:27:47,1667,cut,several pictures at once,0.8
 27.7762,00:27:47,1667,word,3,
 28.1192,00:28:07,1687,beat,beat 41,
-28.4621,00:28:28,1708,cut,clip fire,0.5
-28.6335,00:28:38,1718,cut,clip team,0.35
-28.8050,00:28:48,1728,cut,3D shot (sec_58),1.2
+28.4621,00:28:28,1708,cut,whole picture thrown,0.5
+28.6335,00:28:38,1718,cut,whole picture team,0.35
+28.8050,00:28:48,1728,cut,whole picture ruin,1.2
 28.8050,00:28:48,1728,beat,beat 42,
 29.1479,00:29:09,1749,cut,two worlds,0.9
 29.1479,00:29:09,1749,word,2,
 29.4908,00:29:29,1769,beat,beat 43,
-29.6623,00:29:40,1780,cut,clip storm2,0.5
-29.8337,00:29:50,1790,cut,clip back,0.4
-30.1766,00:30:11,1811,cut,3D shot (sec_59),1.2
+29.6623,00:29:40,1780,cut,whole picture prof,0.5
+29.8337,00:29:50,1790,cut,whole picture army,0.4
+30.1766,00:30:11,1811,cut,whole picture palm,1.2
 30.1766,00:30:11,1811,bar,bar 12,
-30.4167,00:30:25,1825,cut,clip a_spell,0.8
+30.4167,00:30:25,1825,cut,whole picture a_spell,0.8
 30.4167,00:30:25,1825,word,1,
 30.7939,00:30:48,1848,cut,"BLACK, silence",0.0
 30.8625,00:30:52,1852,beat,beat 45,
-31.1711,00:31:10,1870,cut,00:00:00,0.0
+31.1711,00:31:10,1870,cut,"BLACK, silence",0.0
+31.1711,00:31:10,1870,word,23:59:59,
+31.5140,00:31:31,1891,word,00:00:00,
+31.5140,00:31:31,1891,word,01.01.2027,
 31.5483,00:31:33,1893,beat,beat 46,
 32.2341,00:32:14,1934,beat,beat 47,
 32.3164,00:32:19,1939,cut,3D shot (2026_burst),0.0
 32.9200,00:32:55,1975,cut,"the last world, then back into the mask",1.8
 32.9200,00:32:55,1975,bar,bar 13,
-33.5372,00:33:32,2012,word,THE MULTIVERSE IS DEAD.,
 33.6058,00:33:36,2016,beat,beat 49,
 34.2916,00:34:17,2057,beat,beat 50,
-34.8746,00:34:52,2092,word,LONG LIVE DOOM.,
+34.6346,00:34:38,2078,cut,whole picture arms,0.9
+34.9775,00:34:59,2099,cut,whole picture c_god,0.6
 34.9775,00:34:59,2099,beat,beat 51,
+35.3204,00:35:19,2119,cut,whole picture army,0.6
+35.6633,00:35:40,2140,cut,whole picture a_eyes,0.6
 35.6633,00:35:40,2140,bar,bar 14,
-36.2806,00:36:17,2177,word,2027,
+36.0062,00:36:00,2160,cut,whole picture mask,0.7
+36.3492,00:36:21,2181,cut,"the last world, then back into the mask",0.9
 36.3492,00:36:21,2181,beat,beat 53,
-36.9321,00:36:56,2216,word,WELCOME TO,
+36.5206,00:36:31,2191,word,2027,
 37.0350,00:37:02,2222,beat,beat 54,
-37.2407,00:37:14,2234,word,BATTLEWORLD,
-37.6522,00:37:39,2259,word,A NEW YEAR. A NEW WORLD.,
+37.7208,00:37:43,2263,word,LONG LIVE DOOM.,
 37.7208,00:37:43,2263,beat,beat 55,
 38.4066,00:38:24,2304,bar,bar 15,
 39.0925,00:39:06,2346,beat,beat 57,
