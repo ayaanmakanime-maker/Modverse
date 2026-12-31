@@ -16,3 +16,14 @@ Caption credit you can paste:
 > Music: ALL CAPS, Madvillain. Clips: Avengers: Doomsday, Marvel Studios. Art: Secret Wars, Hickman / Ribić, Marvel Comics. Fan edit.
 
 The earlier version without Marvel material (`CUT=original`) also uses public-domain film: NASA / Solar Dynamics Observatory (2015, 2016) and *Operation Cue* (US Federal Civil Defense Administration, 1955, archive.org).
+
+## Free programs used for version 3
+
+| Program | Does | Licence |
+|---|---|---|
+| RIFE v4.6, through rife-ncnn-vulkan | Works out the pictures between two film pictures (slow motion) | MIT |
+| LaMa (big-lama) | Paints scenery above and below the film picture and in place of speech bubbles | Apache 2.0 |
+| Real-ESRGAN (realesr-general-x4v3) | Enlarges Doom's shots, comics and cartoons | BSD 3-Clause |
+| Depth Anything V2 Small | Depth map of the comic panels | Apache 2.0 |
+
+All of them ran on the computer the film was made on. No picture was sent to an outside service.
