@@ -16,3 +16,6 @@ What was actually consulted, and what was taken from it. **No reference video wa
 
 ## Doom footage, comics and animation
 Trailer breakdowns were read to find which moments to use; they are listed in `MISSING_ASSETS.md`. No trailer, comic page, episode or song was downloaded: they are copyrighted and there is no licensed download for them.
+
+## Footage that could be used
+Public-domain film was searched for real destruction instead: NASA's Solar Dynamics Observatory (images.nasa.gov) and *Operation Cue*, 1955 (archive.org). Twelve moments are in the film; `CREDITS.md` lists them.
