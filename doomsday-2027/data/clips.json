@@ -555,9 +555,9 @@
    360,
    152
   ],
+  "lr": 152,
   "sr": 1,
-  "step": 1,
-  "lr": 152
+  "step": 1
  },
  "a_chess": {
   "file": "animation/Doom_Chess.mp4",
