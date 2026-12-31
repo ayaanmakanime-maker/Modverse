@@ -1,5 +1,45 @@
 # Quality report
 
+## Version 3, the flowing cut
+
+Measured on the delivered file, 31 December 2026.
+
+| | `DOOMSDAY_2027_V3.mp4` |
+|---|---|
+| Length | 37.92 s, 2275 frames |
+| Picture | 1080 × 1920, 60 fps, H.264 High, yuv420p, bt709 |
+| Picture bit rate | 24.1 Mbps |
+| Sound | AAC 48 kHz stereo, 308 kbps, exactly in place against the mix |
+| Loudness | -14.0 LUFS |
+| Highest true peak | -2.0 dBTP |
+| Errors when decoding the whole file | none |
+| Fast start | yes |
+| Size | 115.5 MB |
+
+| Check | Result |
+|---|---|
+| Even movement | No frame repeats the one before. In a glide the picture starts by 0.7, 1.6, 2.5, 3.6, 5.0 pixels per frame, without a hop |
+| Sudden changes between two frames | Only where the light itself does it: six in the cartoon lightning (frames 1377 to 1406), two in the storm (1777 and 1786) |
+| Light flicker | At most 11 % of the picture flashes three times or more within a second (limit 25 %) |
+| Black bars | None: no row is black through the film, and no frame has a dead band above or below |
+| Loop | The last frame leads into the first: they differ by 2.9 of 255, neighbouring frames typically by 1.6 |
+| How much of each film picture is seen | Its full height and 35 to 40 % of its width at a time, while the camera drifts across it (the opening eye 29 to 32 %). Filling the screen by zooming would have left 23 % |
+| Transitions | 24, each 0.65 to 1.05 seconds long: 7 long zooms, 6 glides, 5 melts of light, 4 from face to face, 2 through the eye. The middle of 10 of them falls on a beat of the slowed song, of 5 halfway between two beats, the others flow freely |
+| Share of screen time | Film 69 %, comics 16 %, cartoons 15 %. No words, no added effects apart from soft floating dust, a light glow, fine grain, and the cartoon lightning drawn on to the edges of the screen |
+
+### What was looked at
+Overview sheets of all shots, all 24 transitions in eight steps each, frame-by-frame strips of the lively moments, full-size frames from every part, and the finished file. Fixed on the way: lightning that ended in mid-air because the small original cuts it off, a hood that tore between two drawings, two single frames that hopped sideways by about 20 pixels, light that switched on instead of swelling, a flare of green fire, painted scenery that belonged to the wrong drawing, and dark shots that would have been hard to see on a phone.
+
+### Honest limits
+- The sound was measured, not listened to.
+- What lies above and below the film pictures is painted by a program (LaMa): sky, walls, floor, darkness, cloth. It is not footage.
+- The trailers are 768 × 432 pixels, the excerpts 1280 × 720, the cartoons at most 498 pixels wide. They look clean on a phone, but detail that is not in the files cannot be added.
+- The song runs at 85 % of its speed, so it will not line up with the original sound inside Instagram or TikTok. The platforms may still mute, block or claim the song or the clips.
+
+---
+
+# Version 2, the fast cut
+
 Version 2, measured on the delivered files, 31 December 2026.
 
 | | V2 | V2_SFX_ONLY | V2_CLEAN |
