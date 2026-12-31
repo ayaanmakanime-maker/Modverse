@@ -29,3 +29,33 @@ Send the files in this chat, or add them to the folders below. Short trimmed cli
 **Animation that matters most:** mask facing the camera (2 or more), a head turn, an energy blast.
 
 For the "REALITIES CHANGE. DOOM REMAINS." sequence I need 8 to 12 different front-facing Dooms in total, from any mix of film, comics and animation.
+
+
+## Where the shots are
+
+Taken from published trailer breakdowns on 31 December 2026. I have not watched the trailers, and none of the articles gives timestamps, so scrub to each moment.
+
+**Main trailer** (20 July 2026, 2:25)
+
+| Moment | Goes into |
+|---|---|
+| Doom's first clear armour-and-mask shot, right after Professor X sees the explosion outside the X-Mansion | Opening shot, mask match cuts |
+| Professor X at the window during that explosion | Reaction, destruction section |
+| Doom kneeling in mask, hood and green robes | VICTOR / VON / DOOM |
+| Doom stopping Thor and Stormbreaker with one raised hand | The final "1", hand gesture |
+| Thor facing Doom in the ruins, two Sentinels behind | Destruction section |
+
+**Final trailer** (23 November 2026)
+
+| Moment | Goes into |
+|---|---|
+| Doom with three underlings, surrounded by Latverian witches | KING. |
+| Doom in his palace with followers | KING. / GOD. |
+| "Let's get started", as the Sentinels come to life | Countdown |
+| Cyclops firing at Sentinels | Fastest section |
+| Reactions: Mr. Fantastic shocked, Bucky, Cassie Lang in her suit | Destruction section |
+
+**Comics:** Secret Wars (2015) issues 1 to 9, by Jonathan Hickman and Esad Ribic (God Emperor Doom); One World Under Doom; the Doom homage variant covers.
+**Animation:** The Avengers: Earth's Mightiest Heroes; Fantastic Four (1994), the "Mask of Doom" episodes; Spider-Man (1994), "Secret Wars, Chapter 3: Doom".
+
+Sources: [allthings.how](https://allthings.how/avengers-doomsday-trailer-doctor-doom-s-first-look-explained/), [ScreenRant, main trailer](https://screenrant.com/avengers-doomsday-trailer-breakdown-major-moments-and-exciting-reveals/), [Gizmodo, final trailer](https://gizmodo.com/everything-we-noticed-in-the-final-trailer-for-avengers-doomsday-2000843986), [ScreenRant, final trailer](https://screenrant.com/avengers-doomsday-final-trailer-breakdown-new-scenes-ranked-explained/), [TVLine, cartoons](https://www.tvline.com/2347829/doctor-doom-best-cartoon-show-appearances-ranked/), [Marvel, Doom covers](https://marvel.com/articles/comics/doom-variant-covers-2024).

@@ -12,4 +12,7 @@ What was actually consulted, and what was taken from it. **No reference video wa
 | Trailer sound | violetrecording.com, ableton.com, krotosaudio.com, morphic.com | Hits are built from transient, body and sub; the bed ducks just before a blow; silence comes before the biggest one. |
 
 ## The song
-"ALL CAPS" was not supplied, so it was neither downloaded nor rebuilt. The only tempo figure found (94 BPM, on an AI-generated listing page) could not be verified, so the film uses a **provisional grid of 100 BPM** that is labelled as such in `data/beat_map.json`. `src/beats.py` replaces it with a real analysis as soon as the audio file is there.
+"ALL CAPS" was not supplied, so it was neither downloaded nor rebuilt. Published tempo figures disagree: SongBPM lists 86 BPM (songbpm.com/@madvillain/all-caps), an AI-generated listing says 94 (musiciwant.com/song/all-caps-mf-doom), and Deezer holds no figure. The film therefore keeps its own **100 BPM grid**, and `src/song.sh` measures the real file and bends it onto that grid beat by beat.
+
+## Doom footage, comics and animation
+Trailer breakdowns were read to find which moments to use; they are listed in `MISSING_ASSETS.md`. No trailer, comic page, episode or song was downloaded: they are copyrighted and there is no licensed download for them.
