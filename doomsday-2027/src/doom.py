@@ -106,6 +106,6 @@ def pages(u, d, a, T):
     for i in range(N): s = (-1, 1)[i % 2]; L.append((330 * i - cam, i, s * (250 + r.uniform(0, 130)), r.uniform(-520, 520), -s * r.uniform(14, 32), r.uniform(-9, 9), r.uniform(-7, 7)))
     L = sorted([q for q in L if q[0] > -1120], reverse=True)
     for z, i, x, y, ry, rx, rz in L:
-        s = typo_tilt(card(i % len(CARDS)), 540 + x * 1500 / (1500 + z), 960 + y * 1500 / (1500 + z), 1.0, rx + 3 * math.sin(u * 2 + i), ry * (1 - .35 * t), rz + 5 * t, 1500, z); f = math.exp(-max(0, z) / 1700) * sm(-1120, -520, z); s[..., :3] *= (f if z > 0 else 1) * .72; over(img, s, 1 if z > -520 else f)
+        s = typo_tilt(card(i % len(CARDS)), 540 + x * 1500 / (1500 + z), 960 + y * 1500 / (1500 + z), 1.0, rx + 3 * math.sin(u * 2 + i), ry * (1 - .35 * t), rz + 5 * t, 1500, z); f = math.exp(-max(0, z) / 1700) * sm(-1120, -520, z); s[..., :3] *= (f if z > 0 else 1) * (.72 if os.environ.get("TYPE", "1") != "0" else .60); over(img, s, 1 if z > -520 else f)
     dust(img, u, 150, 9, (.7, 1, .8), 1.0, 1, 0, 1.2); return T(img)
 from typo import tilt as typo_tilt

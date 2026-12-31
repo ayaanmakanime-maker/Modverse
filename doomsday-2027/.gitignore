@@ -12,8 +12,7 @@ assets/audio/*
 !assets/**/.gitkeep
 !assets/**/PUT_*.txt
 output/stems/*.wav
-src/t_*.py
-src/al.sh
+
 assets/textures/neb_*.npy
 previews/
 renders/

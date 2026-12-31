@@ -2,7 +2,7 @@
 
 A 39.8-second vertical fan edit (1080 × 1920, 60 frames per second), cut to **ALL CAPS** by Madvillain (MF DOOM and Madlib). Doctor Doom from the supplied *Avengers: Doomsday* clips is the backbone; *Secret Wars* pages, cartoon shots and original 3D effects are built around him.
 
-104 shots, up to 6 cuts a second. Every cut sits on a beat of the song.
+104 shots, up to 6 cuts a second. The cuts follow the beats of the song and their fractions; the big ones land on kick and snare.
 
 ## Files in `output/`
 

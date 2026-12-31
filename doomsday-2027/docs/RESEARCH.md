@@ -4,7 +4,7 @@ What was actually consulted, and what was taken from it. **No reference video wa
 
 | Topic | Read | Used in this film |
 |---|---|---|
-| Match cuts | schoolofmotion.com/tutorials/match-cuts | Doom's eyes sit on the same spot in film, comic and cartoon, so the face stays while the medium changes. |
+| Match cuts | schoolofmotion.com/tutorials/match-cuts | Doom's eyes stay at about the same height in film, comic and cartoon, so the face stays while the medium changes. |
 | Cut-out / mask transitions | higgsfield.ai blog on automated mask transitions | The next world is visible through the shape (letters, ring, torn paper) a few frames before the old one has gone. |
 | Live action to drawing | pluralsight.com, "Transitioning from live-action footage to cell-shaded drawings" | "DOOM" turns from film to print on the same frame, before the real comic pages take over. |
 | Halftone | borisfx.com, "Create an After Effects halftone" | Dot size follows tone; colour plate slightly out of register with the ink plate. |
