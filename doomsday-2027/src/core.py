@@ -40,7 +40,7 @@ def seq(name, f, flow=True):
     if a < .03: return raw(name, i)
     if a > .97: return raw(name, j)
     A, B = raw(name, i), raw(name, j)
-    if not flow or j - i > 3: return A if a < .5 else B
+    if not flow or j - i > 6: return A if a < .5 else B
     h, w = A.shape[:2]; F = _fl(name, i, j); F = cv2.resize(F, (w, h), interpolation=cv2.INTER_LINEAR); X, Y = grid(w, h); a = float(a); P = cv2.remap(A, X - a * F[..., 0], Y - a * F[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); Q = cv2.remap(B, X + (1 - a) * F[..., 0], Y + (1 - a) * F[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); return cv2.addWeighted(P, 1 - a, Q, a, 0)
 @functools.lru_cache(6)
 def grid(w, h): x, y = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32)); return x, y

@@ -1,7 +1,7 @@
 # What is missing for the Doom edit
 
 Checked on 31 December 2026: none of the material the brief calls "supplied" has arrived. No film clips, no comic scans, no animation, no song.
-Until it does, this edit has **no Avengers: Doomsday footage and no Doctor Doom in it**. Nothing fake has been put in its place.
+Until it does, this edit has **no Avengers: Doomsday footage and no Doctor Doom in it**. Nothing fake has been put in its place. The trailers, comics, cartoons and the song are on the web, but they are copyrighted, so they were not copied from there. Free-to-use footage was: see `docs/CREDITS.md`.
 
 Send the files in this chat, or add them to the folders below. Short trimmed clips are best (1 to 4 seconds each, 1080p or better).
 

@@ -2,7 +2,7 @@
 
 A 38.4-second vertical film (1080 × 1920, 60 frames per second) about the last seconds of 2026 and the birth of a new world.
 
-**Read this first.** No Avengers: Doomsday footage, comic scans, animation or song arrived, so none is in the film. Everything on screen and in the sound was made for this project: there is no Doctor Doom, no Marvel material and no copy of any song in it. `MISSING_ASSETS.md` lists what to send. The name `DOOMSDAY_2027_FINAL.mp4` is kept free for the version that contains them.
+**Read this first.** No Avengers: Doomsday footage, comic scans, animation or song arrived, so none is in the film: no Doctor Doom, no Marvel material and no copy of any song. What you see was made for this project, except twelve short cuts of real destruction from the public domain: NASA's solar eruptions and the 1955 blast-test film *Operation Cue* (`docs/CREDITS.md` has the links and the credit line). `MISSING_ASSETS.md` lists what to send. The name `DOOMSDAY_2027_FINAL.mp4` is kept free for the version that contains them.
 
 ## Files in `output/`
 
@@ -56,6 +56,7 @@ python src/qc.py output/DOOMSDAY_2027_SFX_ONLY.mp4
 | `src/blender/` | 3D: world formation, clock, 2026 numerals, city, countdown machine |
 | `src/sound.py`, `src/beat.py`, `src/remix.py`, `src/mix.py` | Effects, stand-in beat, song manipulation, mix |
 | `data/` | Beat map, words, remix moves, timeline |
-| `docs/` | Research notes and quality report |
+| `assets/public_domain/` | The real solar and blast footage, trimmed |
+| `docs/` | Research notes, footage credits and quality report |
 
 Fonts: Anton, Bebas Neue, Cinzel, Oswald, Space Grotesk and JetBrains Mono, all under the SIL Open Font License.

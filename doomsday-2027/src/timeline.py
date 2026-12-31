@@ -14,8 +14,8 @@ C(0, "pullout", len=.62)
 C(1.0, "shot", name="counter_row", imp=.9, z0=1.02, z1=1.10, r0=-2, r1=0, sp=1, disc=((.05, 1, .3), .10), bg="void")
 C(1.5, "shot", name="clock_macro", tr=("whip", .30, dict(d=(1, 0))), z0=1.0, z1=1.08, f0=0, bg="void")
 C(2.0, "dial", imp=.6, z0=1.0, z1=1.03, f0=6)
-C(2.25, "dial", look="comic", imp=.25, z0=1.03, z1=1.06, f0=8)
-C(2.5, "dial", look="cel", imp=.25, z0=1.06, z1=1.09, f0=10)
+C(2.25, "dial", look="comic", expo=2.1, imp=.25, z0=1.03, z1=1.06, f0=8)
+C(2.5, "dial", look="cel", expo=1.5, imp=.25, z0=1.06, z1=1.09, f0=10)
 C(2.75, "real", file="sun_disc_teal", disc=(965, 540, 462), mono=(.10, 1.0, .46), gain=3.4, cut=.012, halo=(.05, 1, .35), tr=("wave", .5, {}), imp=.3, r0=512, r1=535)
 C(3.25, "shot", name="clock_wide", imp=1.0, bg="emerald", f0=0, sp=.9, z0=1.12, z1=1.2, ex=.75, dy=60, ty=[ty("hook_big", .0, 540, 690, 1000, sy=1.0, bev=16, ext=(0, 60), glow=.10), ty("hook_small", .18, 540, 1345, 205, fnt="oswald", bev=5, ext=(0, 16), sty="white", an="rise")])
 # ===== 2. ARRIVAL (bars 2-3)
@@ -72,7 +72,7 @@ C(31.75, "shot", name="glass_burst", dy=-190, tr=("shatter", .75, {}), imp=1.0, 
 C(33.25, "shot", name="crown_burst", dy=-180, tr=("spin", .28, dict(deg=60)), imp=.8, bg="gold", sp=.86, z0=1.0, z1=1.07, burst=.46, dc=(1, .7, .35), ty=[ty("g2", .50, 540, 1360, 330, sy=1.2, bev=9, ext=(0, 32), sty="gold")])
 C(34.5, "eclipse", neg=1, imp=1.4, r0=470, r1=520, cy=960, w=1.6, k=1.7, ty=[ty("g3", .0, 540, 985, 520, sy=1.35, bev=14, ext=(0, 48), sty="white", glow=.10)])
 C(35.5, "real", file="sun_eruption_red", t0=.04, sp=1.85, gain=2.7, eye=(.64, .44), ey=.42, z0=1.0, z1=1.16, imp=1.0)
-_L = [(36, dict()), (36.5, dict(look="comic")), (37, dict(mat="gold")), (37.3333, dict(look="cel", mat="gold")), (37.6667, dict(mat="ice")), (38, dict(look="engrave")), (38.25, dict(mat="lava")), (38.5, dict(look="holo")), (38.75, dict(mat="marble")), (39, dict(look="glass", mat="lava")), (39.3333, dict(look="plan")), (39.6667, dict(look="digits"))]
+_L = [(36, dict()), (36.5, dict(look="comic", expo=2.3, bg="gold")), (37, dict(mat="gold")), (37.3333, dict(look="cel", mat="gold")), (37.6667, dict(mat="ice")), (38, dict(look="engrave")), (38.25, dict(mat="lava")), (38.5, dict(look="holo")), (38.75, dict(mat="marble")), (39, dict(look="glass", mat="lava")), (39.3333, dict(look="plan")), (39.6667, dict(look="digits"))]
 for i, (b, q) in enumerate(_L): C(b, "dial", imp=[.9, .5, .6, .4, .4, .6, .4, .4, .4, .6, .4, .4][i], z0=1.0 + .012 * i, z1=1.012 + .012 * i, f0=6 + i, ty=[ty("change", .12 if i == 0 else -1, 540, 1488, 96, fnt="cinzelb", an="rise" if i == 0 else "hold", lay="print")], **q)
 C(40.0, "dial", tr=("wave", .4, {}), imp=1.2, f0=0, z0=1.06, z1=1.12, rays=.16, gain=.5, ty=[ty("remain", .06, 540, 1335, 205, sy=1.15, sty="white", bev=8, ext=(0, 26), lead=.7)])
 C(41.25, "shot", name="clock_gears", tr=("whip", .25, dict(d=(1, 0))), bg="void", f0=4, sp=1.6, z0=1.1, z1=1.2, r0=8, r1=0)
@@ -92,7 +92,7 @@ C(44.75, "strips", imp=.5, ty=[ty("c3", .0, 540, 900, 1150, sy=1.05, bev=18, ext
 C(46.0, "shot", name="sec_58", imp=1.0, bg="void", z0=1.0, z1=1.06, r0=1, r1=0, disc=((.05, 1, .3), .06))
 C(46.75, "pair", imp=.6, q0=.70, q1=1.22, z0=.96, z1=1.02, n0=60, ls=9, ty=[ty("c2", .0, 540, 900, 1150, sy=1.05, bev=18, ext=(0, 64), glow=.10, to=.70)])
 C(48.0, "shot", name="sec_59", imp=1.0, bg="void", z0=1.0, z1=1.06, r0=-1, r1=0, disc=((.05, 1, .3), .06))
-C(48.75, "shot", name="clock_close", imp=.6, bg="void", f0=0, sp=.40, z0=1.0, z1=1.10, ty=[ty("c1", .0, 540, 900, 1150, sy=1.05, bev=18, ext=(0, 64), glow=.10, to=.62)])
+C(48.75, "shot", name="clock_close", imp=.6, bg="void", f0=0, sp=.75, z0=1.0, z1=1.10, ty=[ty("c1", .0, 540, 900, 1150, sy=1.05, bev=18, ext=(0, 64), glow=.10, to=.62)])
 # ===== 7. NOTHING
 C(50.0, "black")
 C(50.3333, "zero", f0=0, sp=.92, ex=.75)
