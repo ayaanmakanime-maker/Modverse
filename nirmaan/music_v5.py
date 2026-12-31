@@ -34,11 +34,17 @@ for a in (11., 12., 13.): put(whoosh(.16, True, 500, 6000), a - .16, .36); put(b
 for k in range(17): put(click(1500, 9000, 330), 12.06 + k * .046 + r.random() * .012, .26 + .14 * r.random(), r.random() * .8 - .4); put(thud(230, .05), 12.06 + k * .046, .06)
 for k in range(9): put(click(500, 4000, 200), 13.14 + k * .056, .20, r.random() * 1.4 - .7)
 put(ping(1318.5, .8), 13.52, .09)
-# G: test tone, cards whipped in on the beat
-x = T(.30); put(np.sin(2 * np.pi * 1000 * x) * np.minimum(1, x / .004) * np.minimum(1, (.30 - x) / .02), 14.0, .085); put(filt(noise(x), 1500, 14000) * np.exp(-x * 14), 14.0, .32)
-for k in range(3): put(thud(150 + 25 * k, .1), 14.0 + .25 * k, .36)
-for a, p in ((15., -.4), (16., 0.), (17., .4)): put(whoosh(.30, True, 260, 4600), a - .22, .58, p); put(thud(92, .22), a + .10, .72, p * .5); put(boom(.7, 50, 60, 6), a + .10, .34)
-for k in range(3): put(thud(190 + 40 * k, .12), 17.15 + .13 * k, .40, -.3 + .3 * k)
+# G: plug clicks home, AI chip wakes, robot arm drops a parcel, then the whole workflow ticks over
+put(whoosh(.22, False, 400, 6000), 14.0, .40); put(clunk(), 14.25, .85); put(scrape(.09), 14.25, .55); put(boom(.8, 50, 90, 5), 14.25, .50); put(ping(987.77, .5), 14.27, .10)
+for k in range(3): put(click(2600, 14000, 340), 14.04 + .06 * k, .24)
+for a, p in ((15., .4), (16., 0.)): put(whoosh(.34, True, 260, 4600), a - .30, .56, p); put(boom(.8, 50, 80, 5), a + .02, .48); put(thud(92, .2), a + .02, .50)
+for k, f in enumerate((523.25, 659.25, 783.99, 1046.5, 1318.5, 1568.)): put(ping(f, .35), 15.06 + .0625 * k, .085, -.5 + .2 * k)
+for k in range(14): put(pop(900 + 240 * (k * 5 % 7), 900 + 240 * (k * 5 % 7), .035), 15.10 + k * .032, .10, (-1) ** k * .5)
+put(ping(1174.7, .5), 15.5, .10)
+x = T(.30); sv = np.sin(2 * np.pi * np.cumsum(210 + 160 * np.sin(np.pi * x / .30)) / SR); put(filt(np.sign(sv) * .5 + sv, 200, 2600) * np.minimum(1, x / .03) * np.minimum(1, (.30 - x) / .04), 15.99, .085, -.2)
+put(thud(120, .16), 16.30, .80); put(click(500, 6000, 150), 16.30, .30); x = T(.40); put(filt(noise(x), 120, 900) * (x / .4) * (1 - x / .4) * 3, 16.38, .22, .3); put(ping(1174.7, .5), 16.42, .10)
+put(whoosh(.5, True, 220, 5200), 16.52, .50); put(boom(1.2, 46, 90, 3.6), 17.0, .72)
+for k in range(9): put(pop(620 + 70 * k, 880 + 70 * k, .08), 17.12 + k * .055, .24, -.6 + .15 * k); put(click(), 17.12 + k * .055, .20, -.6 + .15 * k)
 # H: the chair; JUST BUILD; 1 day to go; lights out
 put(whoosh(.4, True, 200, 4000), 17.62, .50); put(boom(1.9, 40, 90, 2.4), 18.0, .80); put(whoosh(.9, False, 240, 5000), 18.0, .45); put(whoosh(.2, True, 500, 6000), 19.8, .32)
 put(boom(1.0, 48, 90, 4), 20., .66); put(click(700, 12000, 120), 20., .5); put(boom(1.0, 48, 110, 4), 21., .72); put(click(700, 12000, 120), 21., .5); put(ping(783.99, .9), 21., .12)

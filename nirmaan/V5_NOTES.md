@@ -11,7 +11,7 @@ reference the client supplied; none of its picture, words or sound is used.
 | 5.5-8.0 | Dark, embers, "sparc" lands on the music's drop and becomes the club logo |
 | 8.0-11.0 | "a simple idea" (pawn) / "and grows" (king) |
 | 11-14 | "every scribble" / "every line of code" / "every late night" |
-| 14-18 | "so bring your" laptop / coffee / team, on TV colour bars |
+| 14-18 | A workflow builds itself: "connect it." (plug and socket) / "automate it." (AI chip) / "ship it." (robot arm) / "it runs itself." (the whole automation) |
 | 18-22 | "your SEAT is waiting" (plastic chair under a spotlight), "JUST BUILD.", "1 day to go." |
 | 22-28 | Countdown poster, counting 9 to 1 |
 
@@ -22,8 +22,9 @@ reference the client supplied; none of its picture, words or sound is used.
 3D objects), `music_v5.py` and `synth.py` (soundtrack).
 
 **Sources**
-- 3D models: Poly Haven, CC0 (https://polyhaven.com/license): chess_set, classic_laptop, lightbulb_01, moon_rock_01/03/05,
-  vintage_lighter, plastic_monobloc_chair_01. Downloaded as 1k glTF into `assets/v5/models/<name>/`. The mug is modelled in code.
+- 3D models: Poly Haven, CC0 (https://polyhaven.com/license): chess_set, cardboard_box_01, lightbulb_01, moon_rock_01/03/05,
+  vintage_lighter, plastic_monobloc_chair_01. Downloaded as 1k glTF into `assets/v5/models/<name>/`. The plug, chip, robot arm and
+  conveyor belt are modelled in code.
 - Photos: Unsplash via picsum.photos, into `assets/v5/photos/`: `notes.jpg` (id 4) and `code.jpg` (id 5) by Alejandro Escamilla,
   `night.jpg` (id 1078). No identifiable faces. The code on the laptop screen is added.
 - Music: "Progress" by josepharaoh99, CC0 1.0, https://opengameart.org/content/progress. Sound effects are synthesised.

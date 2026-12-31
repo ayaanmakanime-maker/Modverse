@@ -78,7 +78,15 @@ const GL3 = (() => {
     if (handle) { const [cx, cy, R, r] = handle; add(28, 14, (i, j) => { const a = lerp3(-1.45, 1.45, i / 28), b = j / 14 * Math.PI * 2, d = [Math.cos(a), Math.sin(a) * 1.15], N = [d[0] * Math.cos(b), d[1] * Math.cos(b), Math.sin(b)]; return [[cx + d[0] * R + N[0] * r, cy + d[1] * R + N[1] * r, N[2] * r * 1.5], N]; }); }
     MD[name] = [{ name, L: M.I(), prims: [{ ...mesh(new Float32Array(p), new Float32Array(n), new Float32Array(u), new Uint16Array(x)), mat: { C: WHITE, A: WHITE, N: FLAT, name: 'box' } }] }];
   }
+  const solid = (name, p, n, u, x) => { MD[name] = [{ name, L: M.I(), prims: [{ ...mesh(new Float32Array(p), new Float32Array(n), new Float32Array(u), new Uint16Array(x)), mat: { C: WHITE, A: WHITE, N: FLAT, name: 'box' } }] }]; };
+  function rbox(name, [hx, hy, hz], r) { // a box with rounded edges, half sizes hx hy hz
+    const p = [], n = [], u = [], x = [], hs = [hx, hy, hz], at = h => [-h, -h + r * .12, -h + r * .45, -h + r, h - r, h - r * .45, h - r * .12, h];
+    for (const [a, s] of [[0, 1], [0, -1], [1, 1], [1, -1], [2, 1], [2, -1]]) { const b = (a + 1) % 3, c = (a + 2) % 3, B = at(hs[b]), C = at(hs[c]), o = p.length / 3;
+      for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { const q = [0, 0, 0]; q[a] = s * hs[a]; q[b] = B[i] * s; q[c] = C[j]; const k = q.map((v, m) => Math.max(-hs[m] + r, Math.min(hs[m] - r, v))), d = q.map((v, m) => v - k[m]), l = Math.hypot(...d) || 1; p.push(...k.map((v, m) => v + d[m] / l * r)); n.push(...d.map(v => v / l)); u.push(i / 7, j / 7); }
+      for (let i = 0; i < 7; i++) for (let j = 0; j < 7; j++) { const e = o + i * 8 + j; x.push(e, e + 8, e + 9, e, e + 9, e + 1); } }
+    solid(name, p, n, u, x);
+  }
   const lerp3 = (a, b, k) => a + (b - a) * k;
   function project(w, h, cam, p) { const m = M.mul(M.persp(cam.fov, w / h, cam.near || .01, cam.far || 60), M.look(cam.eye, cam.at)), q = [0, 1, 2, 3].map(r => m[r] * p[0] + m[4 + r] * p[1] + m[8 + r] * p[2] + m[12 + r]); return [(q[0] / q[3] * .5 + .5) * w, (.5 - q[1] / q[3] * .5) * h]; }
-  return { M, load, draw, lathe, project, cv, MD };
+  return { M, load, draw, lathe, rbox, project, cv, MD };
 })();
