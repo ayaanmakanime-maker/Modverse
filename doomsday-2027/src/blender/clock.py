@@ -1,6 +1,7 @@
 """The Last Clock: a colossal dial with open gears and blade hands. Original design; radius 1, facing +z.
 shot=front|macro|gears|wide|close   look=steel|gold|ice|lava|marble"""
 from lib import *
+import json
 A = args(); SHOT = A.get("shot", "front"); LOOK = A.get("look", "steel"); s = reset(int(A.get("w", 720)), int(A.get("h", 1280)), int(A.get("spp", 14)), bounces=5); F = int(A.get("n", 60)); tt = np.arange(F) / FPS; t0 = time.time(); rng = np.random.default_rng(12)
 P = {"steel": ((.30, .32, .33), (.030, .034, .036), (.86, .55, .22), (.55, .57, .58)), "gold": ((.86, .58, .24), (.10, .055, .018), (.95, .74, .40), (.90, .64, .30)), "ice": ((.62, .84, 1.0), (.10, .24, .38), (.9, .97, 1), (.75, .92, 1)), "lava": ((.05, .042, .04), (.018, .014, .013), (.10, .05, .03), (.07, .055, .05)), "marble": ((.93, .92, .89), (.72, .70, .66), (.86, .60, .26), (.88, .62, .28))}[LOOK]
 mt = 0.0 if LOOK in ("ice", "marble", "lava") else 1.0; GL = {"steel": (.05, 1, .24), "gold": (1, .72, .30), "ice": (.25, .75, 1), "lava": (1, .20, .02), "marble": (.05, 1, .24)}[LOOK]; es = {"steel": 6, "gold": 3, "ice": 4, "lava": 11, "marble": 3}[LOOK] * (.45 if SHOT in ("macro", "close", "gears") else 1)

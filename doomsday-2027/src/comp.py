@@ -103,16 +103,18 @@ def wordy(n):
             if a - .03 <= t <= max(T1[i], w[0] + w[1] if w else 0) + .03: return True
     return False
 def film(path, a=0, b=None, step=1, w=4, size=24):
-    """finished chunks stay in <path>.parts, so a stopped render goes on where it was; REUSE=<other>.parts takes the chunks without titles from another render, ONLY=3,4 renders just those chunks again"""
+    """finished chunks stay in <path>.parts, so a stopped render goes on where it was; REUSE=<other>.parts takes the chunks without titles from another render, ONLY=3,4 renders just those chunks again, NOJOIN=1 leaves the chunks unjoined"""
     import multiprocessing as mp, subprocess, shutil
     b = b or N; fr = list(range(a, b, step)); d = path + ".parts"; os.makedirs(d, exist_ok=True); J = [(k, fr[i:i + size], f"{d}/{k:04d}.mkv") for k, i in enumerate(range(0, len(fr), size))]; t = time.time(); done = 0; ru, only = os.environ.get("REUSE"), [int(q) for q in os.environ.get("ONLY", "").split(",") if q]
     for k, f, p in J:
-        if ru and not any(wordy(n) for n in f): shutil.copy(f"{ru}/{k:04d}.mkv", p)
+        if ru and not any(wordy(n) for n in f): os.path.exists(p) and os.remove(p); os.link(f"{ru}/{k:04d}.mkv", p)
         if k in only and os.path.exists(p): os.remove(p)
     J2 = [j for j in J if not os.path.exists(j[2])]; print(f"@@ {len(J2)} of {len(J)} chunks to render", flush=True); fr = [n for j in J2 for n in j[1]]
     with mp.get_context("fork").Pool(w) as P:
         for k, m, s in P.imap_unordered(chunk, J2): done += m; print(f"@@ {done}/{len(fr)} frames, chunk {k} {s / m:.2f} s/frame, {time.time() - t:.0f} s", flush=True)
-    open(f"{d}/list.txt", "w").write("".join(f"file '{os.path.abspath(j[2])}'\n" for j in J)); subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", f"{d}/list.txt", "-c", "copy", path], check=True); print("@@ wrote", path, f"{time.time() - t:.0f} s", flush=True)
+    open(f"{d}/list.txt", "w").write("".join(f"file '{os.path.abspath(j[2])}'\n" for j in J))
+    if os.environ.get("NOJOIN"): print("@@ chunks ready in", d, f"{time.time() - t:.0f} s", flush=True); return   # encode.py reads the chunks directly: half the disk space
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", f"{d}/list.txt", "-c", "copy", path], check=True); print("@@ wrote", path, f"{time.time() - t:.0f} s", flush=True)
 def sheet(path, fr, cols=10, h=480):
     L = []
     for n in fr:

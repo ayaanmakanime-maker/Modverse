@@ -157,14 +157,16 @@ def _plasma(L, cx, cy, r, u, k, th):
             o = 1 - m; L[j, i, 0] = R_ * o + m * (.02 + .10 * t + 1.10 * hi) * t; L[j, i, 1] = G_ * o + m * (.10 + 1.25 * t + .55 * hi) * t; L[j, i, 2] = B_ * o + m * (.03 + .34 * t + .85 * hi) * t
 def hero(u, d, a, T):
     u, d = u * 7.2 / d, 7.2; f = u * 30; cx, cy, r, xa = _proj(f); an = math.degrees(math.atan2(xa[2], xa[0])); img = space("emerald", 0, -an * 5, 30 * u / d, 1.0 + .10 * (1 - u / d), 0, .60); air = sm(4.0, 5.6, u); x, y = grid(W, H); dx, dy = x / S - cx, y / S - cy; q = np.hypot(dx, dy) / r; lit = .35 + .65 * smn(-.75, .75, (-dx * .62 - dy * .78) / (r * np.maximum(q, 1e-3))); glowdisc(img, cx, cy, r * 1.5, LEM, .045 * sm(0, 2, u))
-    if air > 0: h = (np.exp(-np.clip(q - 1, 0, None) * 9) * .55 + np.exp(-np.clip(q - 1, 0, None) * 32) * 1.3) * lit * air; img += h[..., None] * np.float32([.16, .86, .62]) * .85
+    if air > 0: h = (np.exp(-np.clip(q - .985, 0, None) * 9) * .55 + np.exp(-np.clip(q - .985, 0, None) * 32) * 1.3) * lit * air; img += h[..., None] * np.float32([.16, .86, .62]) * .85
     T(img, "back"); L = fit(seq("world" if f <= 149 else "world_hold", f)); m = L[..., :3].max(2); hot = sm(4.6, 2.9, u); r0 = .74 * float(np.interp(u, [0, .5, 1.0, 1.9, 2.6], [.010, .016, .07, .55, 1.0])) * r
     if .95 < u < 3.6: _plasma(L, cx * S, cy * S, r0 * S * 1.012, u, float(np.interp(u, [.95, 1.5, 2.4, 3.2], [2.6, 1.9, 1.30, 1.0])), .22 if u < 2.35 else .22 + 3 * (u - 2.35))
     L[..., :3] /= (1 + hot * .8 * np.maximum(m - 1.2, 0) * (m < 40))[..., None]; g_ = L[..., 1]; L[..., :3] *= (1 - .42 * smn(.35, 1.6, g_) * smn(3, 9, g_ / (L[..., 0] + .02)))[..., None]; over(img, L)
-    if air > 0: h = np.exp(-np.abs(np.clip(1 - q, 0, None)) * 17) * (q < 1.003) * lit * air * .62; img += h[..., None] * np.float32([.22, .92, .70])
+    if air > 0: h = np.exp(-np.abs(np.clip(1 - q, 0, None)) * 17) * smn(1.028, 1.008, q) * lit * air * .62; img += h[..., None] * np.float32([.22, .92, .70])
+    k = sm(4.8, 5.5, u) if os.environ.get("TYPE", "1") != "0" else 0
+    if k > 0: img *= (1 - .52 * k * np.exp(-((x / S - 540) / 520) ** 4 - ((y / S - 1325) / 235) ** 4) * smn(1.0, .93, q))[..., None]   # a little shade on the planet where the last words stand
     k = sm(2.6, .1, u); 
     if k > 0: glowdisc(img, cx, cy, 60 + 60 * u, (.8, 1, .85), 2.6 * k); glowdisc(img, cx, cy, 260 + 90 * u, LEM, .20 * k); flare(img, cx, cy, 2.4 * k, (.7, 1, .85), 700, 5)
-    img = rays(img, cx, cy, .30 * sm(1.6, .2, u) + .05, 1.1); dust(img, u + 1, 150, 12, (.65, 1, .78), 1.0 - .4 * u / d, 1, 0, -.12)
+    img = rays(img, cx, cy, .30 * sm(1.6, .2, u) + .05 * sm(5.6, 4.2, u), 1.1); dust(img, u + 1, 150, 12, (.65, 1, .78), 1.0 - .4 * u / d, 1, 0, -.12)
     if u < 1.12 and a.get("burst", 1): B = seq("2026_burst", 28.4 + u * 30); o = 1 - sm(.80, 1.12, u); L = fit(B, 1 + .5 * max(0, u - .3) ** 2); img = over(img, L * o if o < 1 else L)
     T(img, "front"); return img
 def strips(u, d, a, T):
@@ -176,18 +178,26 @@ def strips(u, d, a, T):
 GRADE = dict(ember=[(0, (.001, .001, .001)), (.03, (.010, .006, .005)), (.12, (.10, .036, .014)), (.35, (.78, .30, .085)), (.7, (2.1, 1.15, .48)), (1.0, (3.4, 2.6, 1.7))], emerald=[(0, (.001, .002, .0015)), (.03, (.002, .012, .007)), (.12, (.006, .10, .045)), (.35, (.05, .66, .29)), (.7, (.55, 1.9, 1.0)), (1.0, (2.2, 3.2, 2.6))], steel=[(0, (.001, .0015, .0015)), (.05, (.012, .016, .015)), (.3, (.20, .235, .22)), (.7, (.95, 1.05, .98)), (1.0, (2.3, 2.4, 2.3))])
 def real(u, d, a, T):
     """real footage in the public domain (docs/CREDITS.md), graded into the film's palette. disc = the Sun laid exactly over the clock and the planets; otherwise it fills the frame"""
-    p = os.path.join(ROOT, "assets/public_domain", a["file"] + ".mp4"); cap = _still.get_or(("cap", p), lambda: cv2.VideoCapture(p)); fps = cap.get(cv2.CAP_PROP_FPS); n = cap.get(cv2.CAP_PROP_FRAME_COUNT); x = clamp((a.get("t0", 0) + u * a.get("sp", 1)) * fps, 0, n - 1.01); k = int(x)
-    rd = lambda k: _still.get_or(("rf", p, k), lambda: (cap.set(cv2.CAP_PROP_POS_FRAMES, k), srgb2lin(cap.read()[1][..., ::-1].astype(np.float32) / 255))[1]); f = cv2.addWeighted(rd(k), 1 - (x - k), rd(min(k + 1, int(n) - 1)), x - k, 0); f = f[:, ::-1] if a.get("flip") else f; h, w = f.shape[:2]; t = u / d
+    p = os.path.join(ROOT, "assets/public_domain", a["file"] + ".mp4"); cap = _still.get_or(("cap", p), lambda: cv2.VideoCapture(p)); fps = cap.get(cv2.CAP_PROP_FPS); n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT)); gr = a.get("grade"); pos = lambda u: clamp((a.get("t0", 0) + u * a.get("sp", 1)) * fps, 0, n - 1.01)
+    def rd(k):
+        def load():
+            cap.set(cv2.CAP_PROP_POS_FRAMES, k); f = srgb2lin(cap.read()[1][..., ::-1].astype(np.float32) / 255)
+            if not gr: return f
+            g = np.clip(f @ np.float32([.30, .59, .11]), 0, 1) ** (1 / 2.2); b1 = cv2.resize(cv2.GaussianBlur(cv2.resize(g, None, fx=.125, fy=.125, interpolation=cv2.INTER_AREA), (0, 0), 8), g.shape[::-1], interpolation=cv2.INTER_CUBIC); b2 = cv2.GaussianBlur(g, (0, 0), 3.0); return b1 * .55 + (g - b1) * a.get("local", 1.9) + (g - b2) * .7   # old film: pull the detail out of the haze first
+        return _still.get_or(("rf", p, k, gr), load)
+    def fixed():   # one black, one white and one middle for the whole shot, taken from five moments of it, so nothing flickers
+        q = np.stack([rd(int(pos(d * v / 4))) for v in range(5)]); wq, xc = q.shape[2], int(a.get("eye", (.5, .5))[0] * q.shape[2]); hw = int(q.shape[1] * 9 / 32); xc = min(max(xc, hw), wq - hw); q = q[:, :, xc - hw:xc + hw]; lo, hi = np.percentile(q[:, ::4, ::4], (a.get("lo", 10), a.get("hi", 99.6))); m = float(np.clip((q[:, ::4, ::4] - lo) / (hi - lo), 0, 1).__pow__(a.get("gam", 2.0)).mean()); return lo, hi, min(1.0, a.get("mid", .10) / m)
+    x = pos(u); k = int(x); f = cv2.addWeighted(rd(k), 1 - (x - k), rd(min(k + 1, n - 1)), x - k, 0); f = f[:, ::-1] if a.get("flip") else f; h, w = f.shape[:2]; t = u / d
+    if gr: lo, hi, e = _still.get_or(("rl", p, a.get("t0", 0), a.get("mid", .12), a["scene"] if "scene" in a else 0), fixed); f = np.clip((f - lo) / (hi - lo), 0, 1); f = e * f ** a.get("gam", 2.0) + .40 * f ** 10
     if a.get("disc"): cx, cy, r = a["disc"]; z = lerp(a.get("r0", 501), a.get("r1", 512), t) * S / r; M = np.float32([[z, 0, W / 2 - cx * z], [0, z, H / 2 - cy * z]])
     else: ax, ay = a.get("eye", (.5, .5)); z = max(W / w, H / h) * lerp(a.get("z0", 1.0), a.get("z1", 1.08), t); M = np.float32([[z, 0, clamp(W / 2 - ax * w * z, W - w * z, 0)], [0, z, clamp(H * a.get("ey", .5) - ay * h * z, H - h * z, 0)]])
-    if a.get("grade"):   # old film: pull the detail out of the haze first (local contrast), then set black and white by what is actually in the shot
-        g = np.clip(f @ np.float32([.30, .59, .11]), 0, 1) ** (1 / 2.2); g = _still.get_or(("rg", p, k, round(x - k, 2)), lambda: cv2.createCLAHE(a.get("local", 2.6), (6, 5)).apply((g * 65535).astype(np.uint16)).astype(np.float32) / 65535); g = g + .55 * (g - cv2.GaussianBlur(g, (0, 0), 14)); lo, hi = _still.get_or(("rl", p, round(a.get("t0", 0), 2)), lambda: tuple(np.percentile(g, (a.get("lo", 6), a.get("hi", 99.6))))); f = np.dstack([np.clip((g - lo) / (hi - lo), 0, 1) ** a.get("gam", 2.6)] * 3)
-    f = cv2.warpAffine(f, M, (W, H), flags=cv2.INTER_CUBIC if z > 1 else cv2.INTER_AREA); f = np.maximum(f - (0 if a.get("grade") else a.get("cut", .004)), 0)
-    if a.get("grade"): L = np.clip(f[..., 1] * a.get("lift", 1.0), 0, 1); st = GRADE[a["grade"]]; f = np.dstack([np.interp(L, [q for q, _ in st], [c[i] for _, c in st]) for i in range(3)]).astype(np.float32)
+    f = np.maximum(cv2.warpAffine(np.ascontiguousarray(f), M, (W, H), flags=cv2.INTER_CUBIC if z > 1 else cv2.INTER_AREA) - (0 if gr else a.get("cut", .004)), 0)
+    if gr: L = np.clip(f, 0, 1); st = GRADE[gr]; f = np.dstack([np.interp(L, [q for q, _ in st], [c[i] for _, c in st]) for i in range(3)]).astype(np.float32)
     if a.get("mono"): L = f @ np.float32([.45, .45, .10]); f = L[..., None] * np.float32(a["mono"]) + np.maximum(L - .30, 0)[..., None] * np.float32([1, .9, 1]) * 1.6
     f = f * np.float32(a.get("tint", (1, 1, 1))) * a.get("gain", 1.0)
-    if a.get("disc"): yy, xx = _still.get_or("rgrid", lambda: np.mgrid[:H, :W].astype(np.float32)); f = f * smn(1.42, 1.10, np.hypot(xx - W / 2, yy - H / 2) / (lerp(a.get("r0", 501), a.get("r1", 512), t) * S))[..., None]   # the picture ends in space, never at its own frame
-    if a.get("disc"): img = space(a.get("bg", "void"), a.get("sd", 1), 40 * u, 20 * u, 1.05); q = smn(.004, .05, f.max(2))[..., None]; img = img * (1 - q) + f; glowdisc(img, 540, 960, 620, a.get("halo", (1, .6, .25)), .10); dust(img, u + 3, 70, 6, np.float32(a.get("halo", (1, .6, .25))) * .6 + .4, .7)
+    if a.get("disc"):
+        yy, xx = _still.get_or("rgrid", lambda: np.mgrid[:H, :W].astype(np.float32)); f = f * smn(1.42, 1.10, np.hypot(xx - W / 2, yy - H / 2) / (lerp(a.get("r0", 501), a.get("r1", 512), t) * S))[..., None]   # the picture ends in space, never at its own frame
+        img = space(a.get("bg", "void"), a.get("sd", 1), 40 * u, 20 * u, 1.05); q = smn(.004, .05, f.max(2))[..., None]; img = img * (1 - q) + f; glowdisc(img, 540, 960, 620, a.get("halo", (1, .6, .25)), .10); dust(img, u + 3, 70, 6, np.float32(a.get("halo", (1, .6, .25))) * .6 + .4, .7)
     else: img = f; dust(img, u + 2, 90, 9, a.get("spark", (1, .70, .42)), .9, 2, -.9)
     T(img); return img
 def clip(u, d, a, T):

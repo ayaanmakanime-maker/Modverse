@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
-# every 3D shot in order of importance, only the frames the film uses; finished frames are skipped, so it can be stopped and started again
+# every 3D shot in order of importance, only the frames the film uses; finished frames are skipped, so it can be stopped and started again (src/queue.sh 5 begins at the fifth shot)
+FROM=${1:-1}; N=0
 cd "$(dirname "$0")/blender"; PY=../../.venv-bpy/bin/python; while pgrep -f "bpy/bin/python (world|numerals|clock|city|counter).py" > /dev/null; do sleep 1; done
-r() { echo "== $(date -u +%T) $*"; $PY "$@" 2>&1 | grep --line-buffered -E "@@|Error|error"; }
+r() { N=$((N + 1)); [ $N -lt $FROM ] && return; echo "== $(date -u +%T) $*"; $PY "$@" 2>&1 | grep --line-buffered -E "@@|Error|error"; }
 B="w=720 h=1280 spp=9"; H="w=1080 h=1920"
 r numerals.py -- what=2026 shot=burst n=60 cells=92 $B
-r clock.py -- shot=pull n=19 start=56 first=.52 $B
 r world.py -- $H spp=9 sub=9 a=150 b=217 step=6 out=world_hold
+r clock.py -- shot=pull n=19 start=56 first=.52 $B
 r counter.py -- shot=sec from=56 to=57 tick=.10 n=13 out=sec_57 $B
 r counter.py -- shot=sec from=57 to=58 tick=.10 n=13 out=sec_58 $B
 r counter.py -- shot=sec from=58 to=59 tick=.10 n=13 out=sec_59 $B
