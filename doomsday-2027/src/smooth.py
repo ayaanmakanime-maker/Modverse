@@ -1,6 +1,6 @@
 """Version 3, the flowing cut. Every picture fills the whole phone screen without being zoomed in, plays in true slow motion and melts into the next one.
   python src/smooth.py sheet out.jpg cols frame ...      single frames side by side             (S=.4 for small pictures)
-  python src/smooth.py film out.mkv [first last]         all frames, 4 workers, parts in out.mkv.parts
+  python src/smooth.py film out.mkv [first last]         all frames, 4 workers, parts in out.mkv.parts (finished parts are kept; REDO=10,11 makes those anew)
   python src/smooth.py need                              writes the list of in-between pictures the cut needs (renders/v3/need.json)
 The cut itself is data: src/flow.py"""
 import os, sys, json, math, time, functools, subprocess
@@ -36,21 +36,22 @@ def flow(a, b): return dis().calc(cv2.cvtColor(a, cv2.COLOR_BGR2GRAY), cv2.cvtCo
 @functools.lru_cache(8)
 def _grid(h, w): x, y = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32)); return np.dstack([x, y])
 def warp(im, f): g = _grid(*f.shape[:2]) + f; return cv2.remap(im, g[..., 0], g[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-LOWW = 960; CALM = dict(mask=1.5, silh=1.2, thorhd=1.0, prof=.9, ground=.6)   # how strongly flicker is evened out
+LOWW = 960; CALM = dict(mask=1.5, silh=1.2, thorhd=1.0, prof=.9, ground=1.7)   # how strongly flicker is evened out
 class Clip:
     """moving picture: low (geometry), hi (what is seen), ext (painted surroundings), mid (in-between pictures from RIFE)"""
     def __init__(s, n):
         s.n = n; s.dir = f"{ROOT}/renders/cf/{n}" if n.startswith("a_") else f"{ROOT}/renders/wf/{n}"; s.fr = sorted(int(f[:5]) for f in os.listdir(s.dir) if f[:5].isdigit() and f.endswith(".jpg")); s.a = s.fr[0]; s.step = max(1, s.fr[1] - s.fr[0]) if len(s.fr) > 1 else 1; s.n_ = len(s.fr)
         s.hid = f"{V3}/hi/{n}" if os.path.isdir(f"{V3}/hi/{n}") else s.dir; d = f"{V3}/ext/{n}"; s.ex = sorted(int(f[:5]) for f in os.listdir(d) if len(f) == 9) if os.path.isdir(d) else []
-        h, w = cv2.imread(f"{s.dir}/{s.fr[0]:05d}.jpg").shape[:2]; s.asp = w / h
+        h, w = cv2.imread(f"{s.dir}/{s.fr[0]:05d}.jpg").shape[:2]; s.asp = w / h; s.nat = next((cv2.imread(q).shape[0] for q in (f"{s.hid}/{f:05d}.jpg" for f in s.fr) if s.hid != s.dir and os.path.exists(q)), 0)   # height of the enhanced pictures
         q = np.array([cv2.imread(f"{s.dir}/{f:05d}.jpg", cv2.IMREAD_REDUCED_COLOR_8).astype(np.float32).mean() for f in s.fr]) if CALM.get(n) else np.ones(s.n_); k = np.exp(-.5 * (np.arange(-9, 10) / 3.5) ** 2); p = np.pad(q, 9, mode="reflect" if s.n_ > 9 else "edge"); s.gain = np.clip((np.convolve(p, k / k.sum(), "valid") / q) ** CALM.get(n, 0), .45, 2.0)
     def bright(s, f): i = int(clamp(math.floor(f), 0, s.n_ - 1)); j = min(i + 1, s.n_ - 1); u = f - i; return float(s.gain[i] * (1 - u) + s.gain[j] * u)
     def path(s, i): return f"{s.dir}/{s.fr[int(clamp(i, 0, s.n_ - 1))]:05d}.jpg"
     def low(s, i): return _low.of((s.n, i), lambda: (lambda im: cv2.resize(im, (LOWW, round(LOWW / s.asp)), interpolation=cv2.INTER_AREA))(cv2.imread(s.path(i))))
     def hi(s, i, hh):
         def f():
-            p = f"{s.hid}/{s.fr[int(clamp(i, 0, s.n_ - 1))]:05d}.jpg"; im = cv2.imread(p if os.path.exists(p) else s.path(i)); z = hh / im.shape[0]
-            if abs(z - 1) > .02: im = cv2.resize(im, (round(hh * s.asp), hh), interpolation=cv2.INTER_AREA if z < 1 else cv2.INTER_CUBIC)
+            p = f"{s.hid}/{s.fr[int(clamp(i, 0, s.n_ - 1))]:05d}.jpg"; im = cv2.imread(p if os.path.exists(p) else s.path(i)); z = hh / im.shape[0]; ww = round(hh * s.asp)   # always exactly this size: a picture that is a few pixels wider would hop
+            if im.shape[0] == hh and abs(im.shape[1] - ww) <= 2: im = im[:, :ww] if im.shape[1] >= ww else cv2.copyMakeBorder(im, 0, 0, 0, ww - im.shape[1], cv2.BORDER_REPLICATE)
+            elif im.shape[:2] != (hh, ww): im = cv2.resize(im, (ww, hh), interpolation=cv2.INTER_AREA if z < .9 else cv2.INTER_CUBIC)
             if not os.path.exists(p) or s.hid == s.dir and not s.n.startswith("a_"): im = cv2.addWeighted(im, 1.35, blur(im, 1.9 * hh / 1200), -.35, 0)
             return im
         return _hi.of((s.n, i, hh), f)
@@ -133,7 +134,7 @@ def bolt(o, c, f, P, mx, my, pw, ph, seam):
     return o
 def canvas(s, t, win, q):
     """what the camera of shot s sees at film second t inside win = (x0, y0, x1, y1), screen pixels, which may reach beyond the screen; q = output pixels per screen pixel. Linear light."""
-    x0, y0, x1, y1 = map(float, win); ow, oh = max(2, int(round((x1 - x0) * q))), max(2, int(round((y1 - y0) * q))); cx, cy, Hf = cam(s, t); c = src(s["n"]); hs = max(48, int(math.ceil(max(k[2] for k in s["cam"]) * S * s.get("res", 1.0) / 16)) * 16)
+    x0, y0, x1, y1 = map(float, win); ow, oh = max(2, int(round((x1 - x0) * q))), max(2, int(round((y1 - y0) * q))); cx, cy, Hf = cam(s, t); c = src(s["n"]); hs = max(48, int(math.ceil(max(k[2] for k in s["cam"]) * S * s.get("res", 1.0) / 16)) * 16); hs = c.nat if isinstance(c, Clip) and c.nat and abs(c.nat / hs - 1) < .02 else hs
     if isinstance(c, Still):
         P, D, top = c.load(hs); z = Hf * S / hs * q; w = hs * c.asp; mx, my = ow / 2 + (W / 2 - (x0 + x1) / 2) * q - cx * w * z, oh / 2 + (H / 2 - (y0 + y1) / 2) * q - (cy * hs + top) * z
         if D is None or not s.get("par"): o = cv2.warpAffine(P, np.float32([[z, 0, mx], [0, z, my]]), (ow, oh), flags=cv2.INTER_LINEAR if z < 1.05 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT_101)
@@ -172,8 +173,8 @@ def join(A, B, t, kind, L, o):
         z = math.log(o.get("z", 2.0)); r = o.get("rot", 0); px, py = o.get("at", (.5, .5)); px, py = px * W, py * H; ts = times(t, de * abs(z) * H * .5 * 1.1 + de * abs(math.radians(r)) * H * .5); f = lambda x, d: (math.exp(z * (E(x) - d)), r * (E(x) - d), 0, 0, px, py)
         m = sm(.30, .70, e); a = layer(A, t, [f(x, 0) for x in ts]) if m < 1 else 0; b = layer(B, t, [f(x, 1) for x in ts]) if m > 0 else 0; return a if m <= 0 else b if m >= 1 else mix(a, b, m)
     if kind == "slide":    # the camera glides from one picture to its neighbour, the seam between them is a wide blend
-        dx, dy = o.get("d", (1, 0)); D = (dx * W, dy * H); L_ = W if dx else H; g = o.get("seam", .30) * W; k = max(1, int(round(de * L_ * .66))); m = k + 3
-        def side(s, q): ox, oy = D[0] * q, D[1] * q; c = canvas(s, t, (ox - m, oy, ox + W + m, oy + H) if dx else (ox, oy - m, ox + W, oy + H + m), 1.0); z = (k, 1) if dx else (1, k); c = cv2.blur(cv2.blur(c, z), z) if k > 1 else c; return c[:, m:m + W] if dx else c[m:m + H]   # blurred twice: streaks that fade out at both ends
+        dx, dy = o.get("d", (1, 0)); D = (dx * W, dy * H); L_ = W if dx else H; g = o.get("seam", .30) * W; k = max(0, int(round(de * L_ * .66 - 1))); k1, k2 = 1 + 2 * (k // 2), 1 + 2 * ((k + 1) // 2); m = k + 4   # odd widths only: an even one would move the picture
+        def side(s, q): ox, oy = D[0] * q, D[1] * q; c = canvas(s, t, (ox - m, oy, ox + W + m, oy + H) if dx else (ox, oy - m, ox + W, oy + H + m), 1.0); z = lambda n: (n, 1) if dx else (1, n); c = cv2.blur(cv2.blur(c, z(k1)), z(k2)) if k else c; return c[:, m:m + W] if dx else c[m:m + H]   # blurred twice: streaks that fade out at both ends
         ax = np.arange(L_, dtype=np.float32); ax = ax if (dx or dy) > 0 else L_ - ax; w = smn(-g, g, ax - lerp(L_ + g, -g, e)); w = w[None, :, None] if dx else w[:, None, None]
         if w.max() <= 0: return side(A, e)
         if w.min() >= 1: return side(B, e - 1)
@@ -183,8 +184,8 @@ def join(A, B, t, kind, L, o):
         x, y = ex + (c[0] - ex) * e, ey + (c[1] - ey) * e; r = o.get("r", (.13, .055)); grow = math.exp(z * e) * sm(0, .55, e) * (1 + 2.2 * e ** 3); X = _grid(H, W); d = np.sqrt(((X[..., 0] - x) / (r[0] * W * grow + 1)) ** 2 + ((X[..., 1] - y) / (r[1] * H * grow + 1)) ** 2); m = (1 - smn(.45, 1.25, d)) * sm(0, .12, e); m = m + (1 - m) * sm(.72, .97, e); m = m[..., None]; return mix(a, b, m)
     if kind == "melt":     # the lights of one picture turn into the lights of the next
         a, b = layer(A, t, [(1 + o.get("push", .06) * e, 0, 0, 0, *c)]), layer(B, t, [(1 + o.get("push", .06) * (e - 1), 0, 0, 0, *c)]); la = blur(cv2.resize(a.max(2), (W // 8, H // 8), interpolation=cv2.INTER_AREA), 7 * S); la = la / (la + .18); la = cv2.resize(la, (W, H), interpolation=cv2.INTER_LINEAR); w = .55
-        p = P(t); m = smn(0, 1, (p * (1 + w) - w * (1 - la)) if o.get("bright", 1) else (p * (1 + w) - w * la))[..., None]; gl = math.sin(math.pi * p) * o.get("glow", .5); r = mix(a, b, m)
-        if gl > .01: s_ = cv2.resize(r, (W // 6, H // 6), interpolation=cv2.INTER_AREA); s_ = blur(s_, 16 * S); r = r + cv2.resize(s_, (W, H), interpolation=cv2.INTER_LINEAR) * gl * np.float32(o.get("tint", (1, 1, 1))[::-1])
+        p = P(t); m = smn(0, 1, (p * (1 + w) - w * (1 - la)) if o.get("bright", 1) else (p * (1 + w) - w * la))[..., None]; gl = math.sin(math.pi * p) ** 2 * o.get("glow", .5); r = mix(a, b, m)   # the light swells, it is not switched on
+        if gl > .001: s_ = cv2.resize(r, (W // 6, H // 6), interpolation=cv2.INTER_AREA); s_ = blur(s_, 16 * S); r = r + cv2.resize(s_, (W, H), interpolation=cv2.INTER_LINEAR) * gl * np.float32(o.get("tint", (1, 1, 1))[::-1])
         return r
     if kind == "face":     # same face, next reality: the eyes stay where they are while the world changes
         ax, ay, ad = anchor(A, t); bx, by, bd = anchor(B, t); x, y, d = lerp(ax, bx, e), lerp(ay, by, e), math.exp(lerp(math.log(ad), math.log(bd), e)); a = layer(A, t, [(d / ad, 0, x - ax, y - ay, ax, ay)]); b = layer(B, t, [(d / bd, 0, x - bx, y - by, bx, by)]); p = P(t); m = sm(.18, .82, p)
@@ -238,7 +239,7 @@ def frame(n): t = n / FPS; return look(words(picture(t), t), t, n)
 CH = 30
 def _work(a):
     c, out, n0, n1 = a; p = f"{out}.parts/{c:04d}.mkv"
-    if os.path.exists(p): return c
+    if os.path.exists(p) and str(c) not in os.environ.get("REDO", "").split(","): return c
     r = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-c:v", "libx264", "-preset", "veryfast", "-crf", os.environ.get("CRF", "11"), "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-threads", "1", p + ".tmp.mkv"], stdin=subprocess.PIPE)
     for n in range(n0, n1): r.stdin.write(frame(n).tobytes())
     r.stdin.close(); r.wait(); os.replace(p + ".tmp.mkv", p); return c
