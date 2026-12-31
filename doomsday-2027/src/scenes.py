@@ -23,7 +23,7 @@ def dial(u, d, a, T):
     return img
 _pull = json.load(open(f"{ROOT}/data/pull.json")) if os.path.exists(f"{ROOT}/data/pull.json") else None
 def plate():
-    p = f"{ROOT}/renders/cache/plate_{W}.npy"; q = f"{ROOT}/renders/cache/plate_1080.npy"
+    p = f"{ROOT}/renders/cache/plate_{W}_{os.environ.get('TYPE', '1')}.npy"; q = p.replace(f"plate_{W}", "plate_1080")
     if os.path.exists(p): return np.load(p).astype(np.float32)
     if os.path.exists(q): return cv2.resize(np.load(q).astype(np.float32), (W, H), interpolation=cv2.INTER_AREA)
     return np.dstack([space("emerald", 0), np.ones((H, W))]).astype(np.float32)[..., :3] + planet_layer([V((0, -.31, 0), .83, 0, 2.2, .5, cloud=.6)], K1)[..., :3]
@@ -65,11 +65,15 @@ def rocks(img, u, seed=1, n=70, cx=540, cy=960, spread=900, out=0.0, size=26, li
     return over(img, L)
 def heat(img, cx, cy, k, u): # air between the worlds shivers
     x, y = grid(W, H); n = cv2.resize(tex_noise(270, 480, 7.0, 4, 23), (W, H)); yy = (y / S - cy) / 420; a = np.exp(-yy * yy) * k * 26 * S; M = np.float32([[1, 0, 0], [0, 1, (u * 260 * S) % H]]); n = cv2.warpAffine(n, M, (W, H), borderMode=cv2.BORDER_WRAP); return cv2.remap(img, x + n * a, y + np.roll(n, 91, 1) * a, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+def limb(c, r, ang, tz=.22):
+    """screen point on a planet's near edge, in direction ang"""
+    n = np.array([math.cos(ang), math.sin(ang), tz]); p = np.array(c) + r * n / np.linalg.norm(n); s = 5 / (5 - p[2]); return 540 + 540 * p[0] * s, 960 - 540 * p[1] * s
 def pair(u, d, a, T):
     """two worlds, one point of contact. q: 0 far apart, 1 touching, beyond 1 the impact"""
     t = u / d; q = lerp(a.get("q0", 0), a.get("q1", 1), eio(t) if a.get("ease") else t); z = lerp(a.get("z0", 1), a.get("z1", 1.04), t); g = max(0, 1 - q); n = int(u * 60); im = max(0, q - 1); ya, yb = .96 + 1.05 * g ** 1.15 - im * .10, -1.10 - 1.05 * g ** 1.15 + im * .10; ox = .22 * g; cr = sm(.42, 1.0, q) * .32 + min(.36, im * .62); ca = V(((-.30 - ox) * z, ya * z, 0), 1.04 * z, 0, 2.2, .5 + u * .10, cloud=.95 * (1 - .5 * im), crack=cr, wound=(.26, -.92, .30), hot=COLD, heat=1.3 + im * .9); cb = V(((.30 + ox) * z, yb * z, .05), 1.02 * z, 1, 5.1, 1.0 - u * .12, air=.9, aircol=AIR[1], crack=cr, wound=(-.28, .92, .28), hot=HOT, heat=1.4 + im * 1.0); img = space(a.get("bg", "void"), 2, 20 * u, 30 * u, 1.08); T(img) if a.get("back") else None; cy = 960 + .07 * 540 * z; e = sm(.75, 1.0, q); glowdisc(img, 540, cy, 430, (1, .50, .20), .26 * e + .22 * min(im, .5)); glowdisc(img, 500, cy - 60, 420, LEM, .05 * e)
     over(img, planet_layer([ca, cb], [SUN((-.55, .25, .80), e=2.7), SUN((.9, .1, -.35), (.10, 1, .45), .8, .6)], .008, a.get("qr", .67)))
-    if q > .30: k = sm(.30, .9, q); lightning(img, [((330 + 60 * i, cy - 150 * g - 60), (430 + 50 * i, cy + 170 * g + 60)) for i in range(5)], n + a.get("n0", 0), a.get("ls", 3), .55 * k * (1 - .6 * min(1, im)), (.6, 1, .8))
+    if q > .30: # arcs jump from surface to surface, closer together as the gap shrinks
+        k = sm(.26, .80, q); A_, B_ = ((-.30 - ox) * z, ya * z, 0), ((.30 + ox) * z, yb * z, .05); w = math.atan2(B_[1] - A_[1], B_[0] - A_[0]); j = np.random.default_rng((n + a.get("n0", 0)) // 5 + 50); th = [(-.42 + .21 * i) + j.uniform(-.07, .07) for i in range(5)]; lightning(img, [(limb(A_, 1.04 * z, w + h * .9), limb(B_, 1.02 * z, w + math.pi - h)) for h in th], n + a.get("n0", 0), a.get("ls", 3), .60 * k * (1 - .6 * min(1, im)), (.6, 1, .8))
     if im > 0: glowdisc(img, 540, cy, 200 + 160 * im, (1, .74, .42), 3.2 * math.exp(-im * 5.0)); shock(img, 540, cy, 1150 * eout(im / .9, 2), 1.0 * math.exp(-im * 2.2), 30, (1, .85, .6), .34); shock(img, 540, cy, 900 * eout(im / .9, 2), .8 * math.exp(-im * 1.5), 26, (.3, 1, .55)); 
     rocks(img, u + a.get("n0", 0) / 60, 5, 60 if im <= 0 else 120, 540, cy, 620, out=(1 - math.exp(-im * 2.6)) * 520, size=20 + 16 * (im > 0), col=(.045, .04, .036), rim=(1, .45, .12) if im > 0 else (.08, .7, .26)); img = heat(img, 540, cy, sm(.3, .9, q), u) if q < 1.05 else img; img = rays(img, 540, cy, .10 * e + .06 * (im > 0), 1.3); T(img) if not a.get("back") else None; return img
 def city(u, d, a, T):

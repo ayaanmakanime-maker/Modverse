@@ -1,5 +1,7 @@
-"""Your song -> data/beat_map.json: tempo, beats, bar starts, kicks, snares, pauses, energy; then the 64 beats with the best arc for this film.
-   python src/beats.py assets/audio/song.mp3 [start_seconds]        then: timeline.py, comp.py, sound.py, and mux with --music (see README)"""
+"""Your song -> data/songs/<name>.json: tempo, beats, bar starts, kicks, snares, pauses, energy; then the 64 beats with the best arc for this film.
+   python src/beats.py assets/audio/song.mp3 [start_seconds] [--film]
+Without --film the song is bent to the film (remix.py) and no picture has to be rendered again. With --film the film itself is re-timed to the song: data/beat_map.json is replaced and
+everything has to be rendered again."""
 import sys, os, json, numpy as np, librosa
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def main(p, start=None):
@@ -13,5 +15,5 @@ def main(p, start=None):
     for t, x in zip(tm, q):
         if x < .10 and k is None: k = t
         if x >= .10 and k is not None: (t - k > .12) and pauses.append([round(float(k), 3), round(float(t), 3)]); k = None
-    json.dump(dict(source="analysed from " + os.path.basename(p), bpm=round(float(np.atleast_1d(tempo)[0]), 2), meter=4, section_start=round(t0, 4), section_length=round(w, 3), beats=b, downbeats=b[::4], kicks=cut(T(kick, .10)), snares=cut(T(snare, .12)), accents=cut(T(on, .22)), pauses_in_song=pauses, energy_per_beat=[round(float(z), 3) for z in e[i:i + 64]]), open(f"{ROOT}/data/beat_map.json", "w"), indent=1); print(f"{float(np.atleast_1d(tempo)[0]):.1f} BPM, section from {t0:.2f} s, {w:.2f} s long, {'OK' if 34 <= w <= 41 else 'outside 35-40 s: say so and adjust the cut'}")
-if __name__ == "__main__": main(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else None)
+    json.dump(dict(source="analysed from " + os.path.basename(p), bpm=round(float(np.atleast_1d(tempo)[0]), 2), meter=4, section_start=round(t0, 4), section_length=round(w, 3), beats=b, downbeats=b[::4], kicks=cut(T(kick, .10)), snares=cut(T(snare, .12)), accents=cut(T(on, .22)), pauses_in_song=pauses, energy_per_beat=[round(float(z), 3) for z in e[i:i + 64]]), open(o_ := f"{ROOT}/data/songs/{os.path.splitext(os.path.basename(p))[0]}.json", "w"), indent=1); "--film" in sys.argv and open(f"{ROOT}/data/beat_map.json", "w").write(open(o_).read()); print(f"{float(np.atleast_1d(tempo)[0]):.1f} BPM, section from {t0:.2f} s, {w:.2f} s long, plays {w / 38.4 * 100 - 100:+.1f} % faster in the film")
+if __name__ == "__main__": A = [a for a in sys.argv[1:] if a != "--film"]; os.makedirs(f"{ROOT}/data/songs", exist_ok=True); main(A[0], float(A[1]) if len(A) > 1 else None)

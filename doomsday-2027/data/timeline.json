@@ -179,7 +179,7 @@
    "frames": 36,
    "scene": "city",
    "look": null,
-   "transition": "punch",
+   "transition": "letters",
    "impact": 0.4,
    "words": [
     "THIS"
@@ -266,9 +266,9 @@
     "wx": -0.55,
     "wy": 0.95,
     "wr": 1.15,
-    "z0": 0.98,
-    "z1": 1.06,
-    "dy": 170,
+    "z0": 0.9,
+    "z1": 0.98,
+    "dy": 400,
     "dx": 60
    }
   },
@@ -297,7 +297,7 @@
    "frames": 18,
    "scene": "shot",
    "look": null,
-   "transition": "spin",
+   "transition": "punch",
    "impact": 0.0,
    "words": [],
    "source": "clock_macro",
@@ -400,10 +400,10 @@
    "words": [],
    "source": null,
    "args": {
-    "q0": 0.02,
-    "q1": 0.12,
-    "z0": 0.92,
-    "z1": 0.96
+    "q0": 0.3,
+    "q1": 0.4,
+    "z0": 0.94,
+    "z1": 0.98
    }
   },
   {
@@ -917,6 +917,7 @@
    "words": [],
    "source": null,
    "args": {
+    "neg": 1,
     "q0": 1.0,
     "q1": 1.55,
     "z0": 1.02,
@@ -939,6 +940,7 @@
    ],
    "source": null,
    "args": {
+    "expo": 0.24,
     "q0": 1.35,
     "q1": 1.45,
     "z0": 1.14,
@@ -1016,6 +1018,7 @@
    "source": "glass_burst",
    "args": {
     "name": "glass_burst",
+    "dy": -190,
     "bg": "emerald",
     "sp": 0.8,
     "z0": 1.0,
@@ -1039,6 +1042,7 @@
    "source": "crown_burst",
    "args": {
     "name": "crown_burst",
+    "dy": -180,
     "bg": "gold",
     "sp": 0.86,
     "z0": 1.0,
@@ -1066,6 +1070,7 @@
    ],
    "source": null,
    "args": {
+    "neg": 1,
     "r0": 470,
     "r1": 520,
     "cy": 960,
@@ -1378,8 +1383,9 @@
    "source": null,
    "args": {
     "kind": 1,
-    "c0": 0.35,
-    "c1": 0.6,
+    "c0": 0.22,
+    "c1": 0.4,
+    "heat": 2.2,
     "hot": [
      1,
      0.45,
@@ -1403,8 +1409,8 @@
    "source": "2026_burst",
    "args": {
     "name": "2026_burst",
-    "f0": 36,
-    "sp": 1.4,
+    "f0": 50,
+    "sp": -2.2,
     "z0": 1.0,
     "z1": 1.1,
     "bg": "void",
@@ -1424,6 +1430,7 @@
    "words": [],
    "source": null,
    "args": {
+    "expo": 0.6,
     "f0": 30,
     "sp": 1.2,
     "kind": 0,
@@ -1544,8 +1551,9 @@
    "source": null,
    "args": {
     "kind": 7,
-    "c0": 0.4,
-    "c1": 0.7,
+    "c0": 0.25,
+    "c1": 0.42,
+    "heat": 2.2,
     "bg": "cold",
     "r0": 1.0,
     "r1": 1.1
@@ -1762,14 +1770,15 @@
    "args": {
     "name": "2026_burst",
     "bg": "void",
-    "gain": 0.25,
-    "stars": 0.35,
-    "f0": 2,
-    "sp": 2.05,
-    "ex": 0.55,
+    "gain": 0.12,
+    "stars": 0.2,
+    "f0": 1,
+    "sp": 2.1,
+    "ex0": 0.03,
+    "ex": 0.5,
     "z0": 0.9,
     "z1": 0.96,
-    "rays": 0.12
+    "rays": 0.08
    }
   },
   {

@@ -7,7 +7,7 @@ from core import *
 import scenes, looks, trans, typo, timeline as TL
 from typo import metal, flat
 SL, sec, TXT = TL.SLOTS, TL.sec, TL.TXT; TYPE = int(os.environ.get("TYPE", 1)); N = int(round(sec(TL.BEATS) * FPS)); T0 = [sec(s["b"]) for s in SL]; T1 = [sec(s["e"]) for s in SL]
-RAMP = dict(one=.45, dial=.35, city=.40, pair=.35, eclipse=.3, iris=.4, panels=.35); LEAD = dict(whip=.5, punch=.45, spin=.5, pull=.45, letters=.9, shatter=.0, paper=.08, ink=.12, wave=.06, portal=.10, slices=.2, glitch=.4)
+CRISP = ("shot", "city", "hero", "zero", "pullout"); RAMP = dict(one=.45, dial=.35, city=.40, pair=.35, eclipse=.3, iris=.4, panels=.35); LEAD = dict(whip=.5, punch=.45, spin=.5, pull=.45, letters=.9, shatter=.0, paper=.08, ink=.12, wave=.06, portal=.10, slices=.2, glitch=.4)
 HITS = [(sec(s["b"]), s["imp"], s["i"]) for s in SL if s["imp"] >= .2] + [(sec(1.17), .8, 101), (sec(3.42), .5, 102), (sec(8.0) + .30, .5, 103), (sec(32.5), 1.2, 104), (sec(34.0), 1.2, 105), (sec(44.17), .8, 106), (sec(46.17), .8, 107), (sec(48.17), .8, 108), (sec(49.75), 1.1, 109), (sec(47.55), 1.2, 110), (sec(50.5), .35, 111), (sec(58.2), .5, 112), (sec(60.25), .6, 113)]
 if os.path.exists(f"{ROOT}/data/world_motion.json"): HITS += [(sec(52) + q * (sec(64) - sec(52)) / 7.2, .16 + .10 * (q < 2.15), 200 + k) for k, q in enumerate(sorted(set(round(v, 2) for v in json.load(open(f"{ROOT}/data/world_motion.json"))["locks"]))[::3])]
 HITS.sort()
@@ -49,6 +49,7 @@ def slot(i, t, n):
                 at = -9.0 if it["at"] < 0 else b2(it["at"]); draw_type(img, it, u - at if at >= 0 else u + 1.0, (b2(it["to"]) - u) if it.get("to") else 9)
         return img
     im = getattr(scenes, s["scene"])(v, d, a, T); im = show(im, a.get("expo", 1.0), a.get("sat", 1.08), a.get("bloom", 1.0)); im = looks.apply(s["look"], im, n)
+    if s["scene"] in CRISP and not s["look"] and S > .8: im = np.clip(im + .38 * (im - blur(im, 1.15)), 0, 1.2)  # 720-line renders shown at 1080
     if a.get("neg") and 1 <= n - round(T0[i] * FPS) <= 2: im = looks.neg(im) * .72  # two frames of negative on the very biggest blows, never more
     if TYPE:
         for it in s["ty"]:
@@ -89,15 +90,29 @@ def black_at(n): return sec(50) * FPS - .5 <= n < sec(50.3333) * FPS - .5
 def out(n): return np.zeros((H, W, 3), np.uint8) if black_at(n) else frame(n)
 def chunk(q):
     import subprocess
-    k, fr, path = q; t = time.time(); p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-vf", "scale=in_range=full:out_range=tv:out_color_matrix=bt709:flags=accurate_rnd+full_chroma_int", "-c:v", "libx264", "-preset", "ultrafast", "-crf", os.environ.get("CRF", "7"), "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-g", "30", "-threads", "1", path], stdin=subprocess.PIPE)
+    k, fr, path = q; t = time.time(); p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-vf", "scale=in_range=full:out_range=tv:out_color_matrix=bt709:flags=accurate_rnd+full_chroma_int", "-c:v", "libx264", "-preset", "ultrafast", "-crf", os.environ.get("CRF", "7"), "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-g", "30", "-threads", "1", path + ".tmp.mkv"], stdin=subprocess.PIPE)
     for n in fr: p.stdin.write(out(n).tobytes())
-    p.stdin.close(); p.wait(); return k, len(fr), time.time() - t
-def film(path, a=0, b=None, step=1, w=4, size=36):
-    import multiprocessing as mp, subprocess
-    b = b or N; fr = list(range(a, b, step)); d = path + ".parts"; os.makedirs(d, exist_ok=True); J = [(k, fr[i:i + size], f"{d}/{k:04d}.mkv") for k, i in enumerate(range(0, len(fr), size))]; t = time.time(); done = 0; J2 = sorted(J, key=lambda j: j[0])
+    p.stdin.close(); assert p.wait() == 0; os.replace(path + ".tmp.mkv", path); return k, len(fr), time.time() - t
+def wordy(n):
+    """is any title on screen (or in the reflection of the first shot) at frame n?"""
+    t = n / FPS
+    if t < T0[1] + .02: return True
+    for i, s in enumerate(SL):
+        if s["ty"]:
+            on = T0[i] + min(sec(s["b"] + max(0, y["at"])) - T0[i] for y in s["ty"]); a = window(i)[0] if s["tr"] and on <= T0[i] + .02 else on; nx = SL[i + 1] if i + 1 < len(SL) else None; w = window(i + 1) if nx and nx["tr"] else None
+            if a - .03 <= t <= max(T1[i], w[0] + w[1] if w else 0) + .03: return True
+    return False
+def film(path, a=0, b=None, step=1, w=4, size=24):
+    """finished chunks stay in <path>.parts, so a stopped render goes on where it was; REUSE=<other>.parts takes the chunks without titles from another render, ONLY=3,4 renders just those chunks again"""
+    import multiprocessing as mp, subprocess, shutil
+    b = b or N; fr = list(range(a, b, step)); d = path + ".parts"; os.makedirs(d, exist_ok=True); J = [(k, fr[i:i + size], f"{d}/{k:04d}.mkv") for k, i in enumerate(range(0, len(fr), size))]; t = time.time(); done = 0; ru, only = os.environ.get("REUSE"), [int(q) for q in os.environ.get("ONLY", "").split(",") if q]
+    for k, f, p in J:
+        if ru and not any(wordy(n) for n in f): shutil.copy(f"{ru}/{k:04d}.mkv", p)
+        if k in only and os.path.exists(p): os.remove(p)
+    J2 = [j for j in J if not os.path.exists(j[2])]; print(f"@@ {len(J2)} of {len(J)} chunks to render", flush=True); fr = [n for j in J2 for n in j[1]]
     with mp.get_context("fork").Pool(w) as P:
         for k, m, s in P.imap_unordered(chunk, J2): done += m; print(f"@@ {done}/{len(fr)} frames, chunk {k} {s / m:.2f} s/frame, {time.time() - t:.0f} s", flush=True)
-    open(f"{d}/list.txt", "w").write("".join(f"file '{os.path.abspath(j[2])}'\n" for j in J)); subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", f"{d}/list.txt", "-c", "copy", path], check=True); [os.remove(j[2]) for j in J]; os.remove(f"{d}/list.txt"); os.rmdir(d); print("@@ wrote", path, f"{time.time() - t:.0f} s", flush=True)
+    open(f"{d}/list.txt", "w").write("".join(f"file '{os.path.abspath(j[2])}'\n" for j in J)); subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", f"{d}/list.txt", "-c", "copy", path], check=True); print("@@ wrote", path, f"{time.time() - t:.0f} s", flush=True)
 def sheet(path, fr, cols=10, h=480):
     L = []
     for n in fr:
@@ -109,4 +124,4 @@ if __name__ == "__main__":
     if c == "sheet": sheet(sys.argv[2], [int(q) for q in sys.argv[3:]])
     if c == "film": film(sys.argv[2], *[int(q) for q in sys.argv[3:]])
     if c == "plate": # the last frame, for the opening
-        im = frame(N - 1, False); os.makedirs(f"{ROOT}/renders/cache", exist_ok=True); np.save(f"{ROOT}/renders/cache/plate_{W}.npy", srgb2lin(np.clip(im, 0, 1)).astype(np.float16)); print("plate", W)
+        im = frame(N - 1, False); os.makedirs(f"{ROOT}/renders/cache", exist_ok=True); np.save(f"{ROOT}/renders/cache/plate_{W}_{TYPE}.npy", srgb2lin(np.clip(im, 0, 1)).astype(np.float16)); print("plate", W)

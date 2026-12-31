@@ -1,0 +1,375 @@
+TITLE: DOOMSDAY 2027
+FCM: NON-DROP FRAME
+
+001  001      V     C        01:00:00:00 01:00:00:01 01:00:00:00 01:00:00:01
+ |C:ResolveColorGreen |M:opening |D:1
+
+002  001      V     C        01:00:00:00 01:00:00:01 01:00:00:00 01:00:00:01
+ |C:ResolveColorBlue |M:bar 1 |D:1
+
+003  001      V     C        01:00:00:36 01:00:00:37 01:00:00:36 01:00:00:37
+ |C:ResolveColorGreen |M:3D shot (counter_row) |D:1
+
+004  001      V     C        01:00:00:54 01:00:00:55 01:00:00:54 01:00:00:55
+ |C:ResolveColorGreen |M:3D shot (clock_macro) |D:1
+
+005  001      V     C        01:00:01:12 01:00:01:13 01:00:01:12 01:00:01:13
+ |C:ResolveColorGreen |M:clock face |D:1
+
+006  001      V     C        01:00:01:21 01:00:01:22 01:00:01:21 01:00:01:22
+ |C:ResolveColorGreen |M:clock face / comic |D:1
+
+007  001      V     C        01:00:01:30 01:00:01:31 01:00:01:30 01:00:01:31
+ |C:ResolveColorGreen |M:clock face / cel |D:1
+
+008  001      V     C        01:00:01:39 01:00:01:40 01:00:01:39 01:00:01:40
+ |C:ResolveColorGreen |M:world |D:1
+
+009  001      V     C        01:00:01:57 01:00:01:58 01:00:01:57 01:00:01:58
+ |C:ResolveColorGreen |M:3D shot (clock_wide) |D:1
+
+010  001      V     C        01:00:01:57 01:00:01:58 01:00:01:57 01:00:01:58
+ |C:ResolveColorYellow |M:3 |D:1
+
+011  001      V     C        01:00:02:03 01:00:02:04 01:00:02:03 01:00:02:04
+ |C:ResolveColorYellow |M:SECONDS LEFT. |D:1
+
+012  001      V     C        01:00:02:24 01:00:02:25 01:00:02:24 01:00:02:25
+ |C:ResolveColorGreen |M:city |D:1
+
+013  001      V     C        01:00:02:24 01:00:02:25 01:00:02:24 01:00:02:25
+ |C:ResolveColorBlue |M:bar 2 |D:1
+
+014  001      V     C        01:00:02:33 01:00:02:34 01:00:02:33 01:00:02:34
+ |C:ResolveColorYellow |M:THIS |D:1
+
+015  001      V     C        01:00:03:00 01:00:03:01 01:00:03:00 01:00:03:01
+ |C:ResolveColorGreen |M:city |D:1
+
+016  001      V     C        01:00:03:18 01:00:03:19 01:00:03:18 01:00:03:19
+ |C:ResolveColorGreen |M:3D shot (clock_gears) |D:1
+
+017  001      V     C        01:00:03:36 01:00:03:37 01:00:03:36 01:00:03:37
+ |C:ResolveColorGreen |M:3D shot (clock_wide) |D:1
+
+018  001      V     C        01:00:03:38 01:00:03:39 01:00:03:38 01:00:03:39
+ |C:ResolveColorYellow |M:IS |D:1
+
+019  001      V     C        01:00:04:12 01:00:04:13 01:00:04:12 01:00:04:13
+ |C:ResolveColorGreen |M:eye |D:1
+
+020  001      V     C        01:00:04:30 01:00:04:31 01:00:04:30 01:00:04:31
+ |C:ResolveColorGreen |M:3D shot (clock_macro) |D:1
+
+021  001      V     C        01:00:04:48 01:00:04:49 01:00:04:48 01:00:04:49
+ |C:ResolveColorGreen |M:city |D:1
+
+022  001      V     C        01:00:04:48 01:00:04:49 01:00:04:48 01:00:04:49
+ |C:ResolveColorYellow |M:DOOMS DAY |D:1
+
+023  001      V     C        01:00:04:48 01:00:04:49 01:00:04:48 01:00:04:49
+ |C:ResolveColorBlue |M:bar 3 |D:1
+
+024  001      V     C        01:00:05:42 01:00:05:43 01:00:05:42 01:00:05:43
+ |C:ResolveColorGreen |M:city / comic |D:1
+
+025  001      V     C        01:00:06:00 01:00:06:01 01:00:06:00 01:00:06:01
+ |C:ResolveColorGreen |M:city |D:1
+
+026  001      V     C        01:00:06:36 01:00:06:37 01:00:06:36 01:00:06:37
+ |C:ResolveColorGreen |M:two worlds |D:1
+
+027  001      V     C        01:00:07:12 01:00:07:13 01:00:07:12 01:00:07:13
+ |C:ResolveColorGreen |M:world |D:1
+
+028  001      V     C        01:00:07:12 01:00:07:13 01:00:07:12 01:00:07:13
+ |C:ResolveColorBlue |M:bar 4 |D:1
+
+029  001      V     C        01:00:07:30 01:00:07:31 01:00:07:30 01:00:07:31
+ |C:ResolveColorGreen |M:world / comic |D:1
+
+030  001      V     C        01:00:07:48 01:00:07:49 01:00:07:48 01:00:07:49
+ |C:ResolveColorGreen |M:world |D:1
+
+031  001      V     C        01:00:08:06 01:00:08:07 01:00:08:06 01:00:08:07
+ |C:ResolveColorGreen |M:world / cel |D:1
+
+032  001      V     C        01:00:08:24 01:00:08:25 01:00:08:24 01:00:08:25
+ |C:ResolveColorGreen |M:world |D:1
+
+033  001      V     C        01:00:08:33 01:00:08:34 01:00:08:33 01:00:08:34
+ |C:ResolveColorGreen |M:clock face |D:1
+
+034  001      V     C        01:00:08:42 01:00:08:43 01:00:08:42 01:00:08:43
+ |C:ResolveColorGreen |M:world |D:1
+
+035  001      V     C        01:00:08:51 01:00:08:52 01:00:08:51 01:00:08:52
+ |C:ResolveColorGreen |M:clock face / engrave |D:1
+
+036  001      V     C        01:00:09:00 01:00:09:01 01:00:09:00 01:00:09:01
+ |C:ResolveColorGreen |M:eye |D:1
+
+037  001      V     C        01:00:09:09 01:00:09:10 01:00:09:09 01:00:09:10
+ |C:ResolveColorGreen |M:world / comic |D:1
+
+038  001      V     C        01:00:09:18 01:00:09:19 01:00:09:18 01:00:09:19
+ |C:ResolveColorGreen |M:world / holo |D:1
+
+039  001      V     C        01:00:09:27 01:00:09:28 01:00:09:27 01:00:09:28
+ |C:ResolveColorGreen |M:eclipse |D:1
+
+040  001      V     C        01:00:09:36 01:00:09:37 01:00:09:36 01:00:09:37
+ |C:ResolveColorGreen |M:floating panels |D:1
+
+041  001      V     C        01:00:09:36 01:00:09:37 01:00:09:36 01:00:09:37
+ |C:ResolveColorBlue |M:bar 5 |D:1
+
+042  001      V     C        01:00:09:43 01:00:09:44 01:00:09:43 01:00:09:44
+ |C:ResolveColorYellow |M:EVERY UNIVERSE. |D:1
+
+043  001      V     C        01:00:10:30 01:00:10:31 01:00:10:30 01:00:10:31
+ |C:ResolveColorGreen |M:floating panels |D:1
+
+044  001      V     C        01:00:11:24 01:00:11:25 01:00:11:24 01:00:11:25
+ |C:ResolveColorGreen |M:world |D:1
+
+045  001      V     C        01:00:12:00 01:00:12:01 01:00:12:00 01:00:12:01
+ |C:ResolveColorGreen |M:world / comic |D:1
+
+046  001      V     C        01:00:12:00 01:00:12:01 01:00:12:00 01:00:12:01
+ |C:ResolveColorBlue |M:bar 6 |D:1
+
+047  001      V     C        01:00:12:18 01:00:12:19 01:00:12:18 01:00:12:19
+ |C:ResolveColorGreen |M:world / glass |D:1
+
+048  001      V     C        01:00:12:36 01:00:12:37 01:00:12:36 01:00:12:37
+ |C:ResolveColorGreen |M:clock face / plan |D:1
+
+049  001      V     C        01:00:12:45 01:00:12:46 01:00:12:45 01:00:12:46
+ |C:ResolveColorGreen |M:clock face |D:1
+
+050  001      V     C        01:00:12:54 01:00:12:55 01:00:12:54 01:00:12:55
+ |C:ResolveColorGreen |M:clock face / digits |D:1
+
+051  001      V     C        01:00:13:03 01:00:13:04 01:00:13:03 01:00:13:04
+ |C:ResolveColorGreen |M:clock face |D:1
+
+052  001      V     C        01:00:13:12 01:00:13:13 01:00:13:12 01:00:13:13
+ |C:ResolveColorGreen |M:clock face |D:1
+
+053  001      V     C        01:00:13:21 01:00:13:22 01:00:13:21 01:00:13:22
+ |C:ResolveColorYellow |M:ONE CONSTANT. |D:1
+
+054  001      V     C        01:00:14:24 01:00:14:25 01:00:14:24 01:00:14:25
+ |C:ResolveColorGreen |M:two worlds |D:1
+
+055  001      V     C        01:00:14:24 01:00:14:25 01:00:14:24 01:00:14:25
+ |C:ResolveColorBlue |M:bar 7 |D:1
+
+056  001      V     C        01:00:15:18 01:00:15:19 01:00:15:18 01:00:15:19
+ |C:ResolveColorGreen |M:two worlds |D:1
+
+057  001      V     C        01:00:15:36 01:00:15:37 01:00:15:36 01:00:15:37
+ |C:ResolveColorGreen |M:city |D:1
+
+058  001      V     C        01:00:16:03 01:00:16:04 01:00:16:03 01:00:16:04
+ |C:ResolveColorGreen |M:two worlds |D:1
+
+059  001      V     C        01:00:16:30 01:00:16:31 01:00:16:30 01:00:16:31
+ |C:ResolveColorGreen |M:3D shot (2026_macro) |D:1
+
+060  001      V     C        01:00:16:48 01:00:16:49 01:00:16:48 01:00:16:49
+ |C:ResolveColorGreen |M:two worlds |D:1
+
+061  001      V     C        01:00:16:48 01:00:16:49 01:00:16:48 01:00:16:49
+ |C:ResolveColorBlue |M:bar 8 |D:1
+
+062  001      V     C        01:00:17:24 01:00:17:25 01:00:17:24 01:00:17:25
+ |C:ResolveColorGreen |M:two worlds / comic |D:1
+
+063  001      V     C        01:00:17:24 01:00:17:25 01:00:17:24 01:00:17:25
+ |C:ResolveColorYellow |M:KRAAAK! |D:1
+
+064  001      V     C        01:00:17:42 01:00:17:43 01:00:17:42 01:00:17:43
+ |C:ResolveColorGreen |M:city |D:1
+
+065  001      V     C        01:00:18:00 01:00:18:01 01:00:18:00 01:00:18:01
+ |C:ResolveColorGreen |M:3D shot (2026_burst) |D:1
+
+066  001      V     C        01:00:19:03 01:00:19:04 01:00:19:03 01:00:19:04
+ |C:ResolveColorGreen |M:3D shot (glass_burst) |D:1
+
+067  001      V     C        01:00:19:12 01:00:19:13 01:00:19:12 01:00:19:13
+ |C:ResolveColorBlue |M:bar 9 |D:1
+
+068  001      V     C        01:00:19:21 01:00:19:22 01:00:19:21 01:00:19:22
+ |C:ResolveColorYellow |M:MORTAL. |D:1
+
+069  001      V     C        01:00:19:57 01:00:19:58 01:00:19:57 01:00:19:58
+ |C:ResolveColorGreen |M:3D shot (crown_burst) |D:1
+
+070  001      V     C        01:00:20:15 01:00:20:16 01:00:20:15 01:00:20:16
+ |C:ResolveColorYellow |M:KING. |D:1
+
+071  001      V     C        01:00:20:42 01:00:20:43 01:00:20:42 01:00:20:43
+ |C:ResolveColorGreen |M:eclipse |D:1
+
+072  001      V     C        01:00:20:42 01:00:20:43 01:00:20:42 01:00:20:43
+ |C:ResolveColorYellow |M:GOD. |D:1
+
+073  001      V     C        01:00:21:36 01:00:21:37 01:00:21:36 01:00:21:37
+ |C:ResolveColorGreen |M:clock face |D:1
+
+074  001      V     C        01:00:21:36 01:00:21:37 01:00:21:36 01:00:21:37
+ |C:ResolveColorBlue |M:bar 10 |D:1
+
+075  001      V     C        01:00:21:40 01:00:21:41 01:00:21:40 01:00:21:41
+ |C:ResolveColorYellow |M:REALITIES CHANGE. |D:1
+
+076  001      V     C        01:00:21:54 01:00:21:55 01:00:21:54 01:00:21:55
+ |C:ResolveColorGreen |M:clock face / comic |D:1
+
+077  001      V     C        01:00:22:12 01:00:22:13 01:00:22:12 01:00:22:13
+ |C:ResolveColorGreen |M:clock face |D:1
+
+078  001      V     C        01:00:22:24 01:00:22:25 01:00:22:24 01:00:22:25
+ |C:ResolveColorGreen |M:clock face / cel |D:1
+
+079  001      V     C        01:00:22:36 01:00:22:37 01:00:22:36 01:00:22:37
+ |C:ResolveColorGreen |M:clock face |D:1
+
+080  001      V     C        01:00:22:48 01:00:22:49 01:00:22:48 01:00:22:49
+ |C:ResolveColorGreen |M:clock face / engrave |D:1
+
+081  001      V     C        01:00:22:57 01:00:22:58 01:00:22:57 01:00:22:58
+ |C:ResolveColorGreen |M:clock face |D:1
+
+082  001      V     C        01:00:23:06 01:00:23:07 01:00:23:06 01:00:23:07
+ |C:ResolveColorGreen |M:clock face / holo |D:1
+
+083  001      V     C        01:00:23:15 01:00:23:16 01:00:23:15 01:00:23:16
+ |C:ResolveColorGreen |M:clock face |D:1
+
+084  001      V     C        01:00:23:24 01:00:23:25 01:00:23:24 01:00:23:25
+ |C:ResolveColorGreen |M:clock face / glass |D:1
+
+085  001      V     C        01:00:23:36 01:00:23:37 01:00:23:36 01:00:23:37
+ |C:ResolveColorGreen |M:clock face / plan |D:1
+
+086  001      V     C        01:00:23:48 01:00:23:49 01:00:23:48 01:00:23:49
+ |C:ResolveColorGreen |M:clock face / digits |D:1
+
+087  001      V     C        01:00:24:00 01:00:24:01 01:00:24:00 01:00:24:01
+ |C:ResolveColorGreen |M:clock face |D:1
+
+088  001      V     C        01:00:24:00 01:00:24:01 01:00:24:00 01:00:24:01
+ |C:ResolveColorBlue |M:bar 11 |D:1
+
+089  001      V     C        01:00:24:02 01:00:24:03 01:00:24:02 01:00:24:03
+ |C:ResolveColorYellow |M:TIME REMAINS. |D:1
+
+090  001      V     C        01:00:24:45 01:00:24:46 01:00:24:45 01:00:24:46
+ |C:ResolveColorGreen |M:3D shot (clock_gears) |D:1
+
+091  001      V     C        01:00:24:54 01:00:24:55 01:00:24:54 01:00:24:55
+ |C:ResolveColorGreen |M:world |D:1
+
+092  001      V     C        01:00:25:03 01:00:25:04 01:00:25:03 01:00:25:04
+ |C:ResolveColorGreen |M:3D shot (2026_burst) |D:1
+
+093  001      V     C        01:00:25:12 01:00:25:13 01:00:25:12 01:00:25:13
+ |C:ResolveColorGreen |M:city / cel |D:1
+
+094  001      V     C        01:00:25:21 01:00:25:22 01:00:25:21 01:00:25:22
+ |C:ResolveColorGreen |M:eye |D:1
+
+095  001      V     C        01:00:25:30 01:00:25:31 01:00:25:30 01:00:25:31
+ |C:ResolveColorGreen |M:two worlds |D:1
+
+096  001      V     C        01:00:25:39 01:00:25:40 01:00:25:39 01:00:25:40
+ |C:ResolveColorGreen |M:clock face |D:1
+
+097  001      V     C        01:00:25:48 01:00:25:49 01:00:25:48 01:00:25:49
+ |C:ResolveColorGreen |M:floating panels |D:1
+
+098  001      V     C        01:00:25:57 01:00:25:58 01:00:25:57 01:00:25:58
+ |C:ResolveColorGreen |M:3D shot / engrave (crown_burst) |D:1
+
+099  001      V     C        01:00:26:06 01:00:26:07 01:00:26:06 01:00:26:07
+ |C:ResolveColorGreen |M:world |D:1
+
+100  001      V     C        01:00:26:15 01:00:26:16 01:00:26:15 01:00:26:16
+ |C:ResolveColorGreen |M:eclipse / poster |D:1
+
+101  001      V     C        01:00:26:24 01:00:26:25 01:00:26:24 01:00:26:25
+ |C:ResolveColorGreen |M:3D shot (sec_57) |D:1
+
+102  001      V     C        01:00:26:24 01:00:26:25 01:00:26:24 01:00:26:25
+ |C:ResolveColorBlue |M:bar 12 |D:1
+
+103  001      V     C        01:00:26:51 01:00:26:52 01:00:26:51 01:00:26:52
+ |C:ResolveColorGreen |M:three realities |D:1
+
+104  001      V     C        01:00:26:51 01:00:26:52 01:00:26:51 01:00:26:52
+ |C:ResolveColorYellow |M:3 |D:1
+
+105  001      V     C        01:00:27:36 01:00:27:37 01:00:27:36 01:00:27:37
+ |C:ResolveColorGreen |M:3D shot (sec_58) |D:1
+
+106  001      V     C        01:00:28:03 01:00:28:04 01:00:28:03 01:00:28:04
+ |C:ResolveColorGreen |M:two worlds |D:1
+
+107  001      V     C        01:00:28:03 01:00:28:04 01:00:28:03 01:00:28:04
+ |C:ResolveColorYellow |M:2 |D:1
+
+108  001      V     C        01:00:28:48 01:00:28:49 01:00:28:48 01:00:28:49
+ |C:ResolveColorGreen |M:3D shot (sec_59) |D:1
+
+109  001      V     C        01:00:28:48 01:00:28:49 01:00:28:48 01:00:28:49
+ |C:ResolveColorBlue |M:bar 13 |D:1
+
+110  001      V     C        01:00:29:15 01:00:29:16 01:00:29:15 01:00:29:16
+ |C:ResolveColorGreen |M:3D shot (clock_close) |D:1
+
+111  001      V     C        01:00:29:15 01:00:29:16 01:00:29:15 01:00:29:16
+ |C:ResolveColorYellow |M:1 |D:1
+
+112  001      V     C        01:00:30:00 01:00:30:01 01:00:30:00 01:00:30:01
+ |C:ResolveColorGreen |M:BLACK, silence |D:1
+
+113  001      V     C        01:00:30:12 01:00:30:13 01:00:30:12 01:00:30:13
+ |C:ResolveColorGreen |M:00:00:00 |D:1
+
+114  001      V     C        01:00:30:48 01:00:30:49 01:00:30:48 01:00:30:49
+ |C:ResolveColorGreen |M:3D shot (2026_burst) |D:1
+
+115  001      V     C        01:00:31:12 01:00:31:13 01:00:31:12 01:00:31:13
+ |C:ResolveColorGreen |M:the last world |D:1
+
+116  001      V     C        01:00:31:12 01:00:31:13 01:00:31:12 01:00:31:13
+ |C:ResolveColorBlue |M:bar 14 |D:1
+
+117  001      V     C        01:00:32:06 01:00:32:07 01:00:32:06 01:00:32:07
+ |C:ResolveColorYellow |M:THE MULTIVERSE IS DEAD. |D:1
+
+118  001      V     C        01:00:33:34 01:00:33:35 01:00:33:34 01:00:33:35
+ |C:ResolveColorYellow |M:LONG LIVE THE ONE. |D:1
+
+119  001      V     C        01:00:33:36 01:00:33:37 01:00:33:36 01:00:33:37
+ |C:ResolveColorBlue |M:bar 15 |D:1
+
+120  001      V     C        01:00:35:01 01:00:35:02 01:00:35:01 01:00:35:02
+ |C:ResolveColorYellow |M:2027 |D:1
+
+121  001      V     C        01:00:35:51 01:00:35:52 01:00:35:51 01:00:35:52
+ |C:ResolveColorYellow |M:WELCOME TO |D:1
+
+122  001      V     C        01:00:36:00 01:00:36:01 01:00:36:00 01:00:36:01
+ |C:ResolveColorBlue |M:bar 16 |D:1
+
+123  001      V     C        01:00:36:09 01:00:36:10 01:00:36:09 01:00:36:10
+ |C:ResolveColorYellow |M:THE LAST WORLD |D:1
+
+124  001      V     C        01:00:36:58 01:00:36:59 01:00:36:58 01:00:36:59
+ |C:ResolveColorYellow |M:A NEW YEAR. A NEW WORLD. |D:1
+

@@ -9,7 +9,7 @@ Send the files in this chat, or add them to the folders below. Short trimmed cli
 
 | # | What | Folder | Used for |
 |---|---|---|---|
-| 1 | **ALL CAPS, Madvillain**: the audio file (MP3, WAV or M4A) | `assets/audio` | Every cut is timed to it |
+| 1 | **ALL CAPS, Madvillain**, or any other MF DOOM track you prefer: the audio file (MP3, WAV or M4A) | `assets/audio` | The only music in the film. It is cut and bent to the picture: filtered opening, stutters, a reverse, a tape stop into the silence |
 | 2 | **Doom's mask, close, facing the camera** (Avengers: Doomsday, 2 or 3 different shots) | `assets/doomsday` | Opening shot, mask match cuts, "DOOM REMAINS" sequence |
 | 3 | **Doom's hand closing**, or any strong hand gesture | `assets/doomsday` | The final "1" of the countdown |
 | 4 | **Doom: hood turn, walk, cloak movement, throne** (one of each if you have it) | `assets/doomsday` | VICTOR / VON / DOOM, cloak wipes, MORTAL / KING / GOD |

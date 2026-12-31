@@ -18,9 +18,7 @@ r counter.py -- shot=zero n=22 tick=.12 $B
 r clock.py -- shot=wide n=31 step=2 $B
 r clock.py -- shot=macro n=19 step=2 $B
 r clock.py -- shot=gears n=19 step=2 $B
-r numerals.py -- what=2027 shot=line n=2 f=0 spp=20 $H
 for L in gold lava ice marble; do r clock.py -- shot=front look=$L n=30 first=.2 tick=.4 f=4 spp=16 $H; done
 r world.py -- $H spp=12 sub=9 a=150 b=217 step=3 out=world_hold
-r numerals.py -- what=2026 shot=wide n=15 step=2 $B
 r numerals.py -- what=2026 shot=macro n=11 step=2 $B
 echo "== $(date -u +%T) ALL DONE"
