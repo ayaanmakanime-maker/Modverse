@@ -1,10 +1,11 @@
 """True slow motion: paints the picture that lies between two film pictures at exactly the moment the cut asks for. RIFE v4.6 (MIT licence, rife-ncnn-vulkan, runs on the CPU).
-   python src/smooth.py need ; python src/between.py path/to/rife-ncnn-vulkan [workers]     -> renders/v3/mid/<shot>/<source frame>_<48ths>.jpg, existing ones are kept"""
+   python src/smooth.py need ; python src/between.py path/to/rife-ncnn-vulkan [workers [shot ...]]     -> renders/v3/mid/<shot>/<source frame>_<48ths>.jpg, existing ones are kept
+Calm shots can do without: there smooth.py's own optical flow gives the same picture (measured on eye, church and cowl: 47 to 60 dB apart). Fire, lightning and waving cloth need it."""
 import os, sys, json, subprocess, time, cv2
 from concurrent.futures import ThreadPoolExecutor, as_completed
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); V3 = f"{ROOT}/renders/v3"
 def main():
-    exe = os.path.abspath(sys.argv[1]); J = int(sys.argv[2]) if len(sys.argv) > 2 else 4; need = json.load(open(f"{V3}/need.json")); T = []; t0 = time.time()
+    exe = os.path.abspath(sys.argv[1]); J = int(sys.argv[2]) if len(sys.argv) > 2 else 4; need = json.load(open(f"{V3}/need.json")); need = {n: need[n] for n in (sys.argv[3:] or need)}; T = []; t0 = time.time()
     for n, L in need.items():
         d = f"{ROOT}/renders/cf/{n}" if n.startswith("a_") else f"{ROOT}/renders/wf/{n}"; fr = sorted(int(f[:5]) for f in os.listdir(d) if f[:5].isdigit() and f.endswith(".jpg")); os.makedirs(f"{V3}/mid/{n}", exist_ok=True); os.makedirs(f"{V3}/low/{n}", exist_ok=True)
         for i in sorted({i + k for i, _ in L for k in (0, 1)}):

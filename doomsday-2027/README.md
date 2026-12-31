@@ -16,8 +16,8 @@ A 37.9-second vertical fan edit (1080 × 1920, 60 frames per second) to a slowed
 
 ## How the flowing cut is made
 
-- **Whole screen, not zoomed in.** Film pictures are wide, phones are tall. Instead of enlarging a slice, the scenery is painted on above and below (LaMa) until the picture is tall enough. The film picture itself stays about 1,150 to 1,300 pixels high, so roughly 40 to 45 % of its width shows at a time while the camera drifts across it. Only sky, walls, darkness and cloth are painted, never a face or a body part that was not there.
-- **True slow motion.** For every frame of the film the picture between two source pictures is worked out at exactly that moment (RIFE), then drawn from the full-size originals. Speed surges softly on each beat and floats in between.
+- **Whole screen, not zoomed in.** Film pictures are wide, phones are tall. Instead of enlarging a slice, the scenery is painted on above and below (LaMa) until the picture is tall enough. The film picture itself stays about 1,150 to 1,300 pixels high, so roughly 40 to 45 % of its width shows at a time while the camera drifts across it. Only sky, walls, darkness and cloth are painted, never a face or a body part that was not there. In the split-mask cartoon the lightning is drawn on to the top and bottom of the screen, because the small original cuts it off.
+- **True slow motion.** For every frame of the film the picture between two source pictures is worked out at exactly that moment, then drawn from the full-size originals. RIFE does this where fire, lightning or cloth move wildly; in calm shots plain optical flow gives the same picture. Speed surges softly on each beat and floats in between.
 - **Transitions.** Same face in the next reality (eyes aligned), flight through the eye, long zoom, sideways glide, melting light. All with real motion blur from up to 22 in-between positions, no shakes, no flashes.
 - **Song.** The supplied file from its very first note, unbroken, at 85 % speed (pitch and tempo together), drums softened, a long hall around it. No other sound.
 - **Actors:** only moved, timed and colour-graded. The sharpening program (Real-ESRGAN) ran on Doom's mask, armour and scenery, comics and cartoons, never on an actor's face or on the eye behind the mask.
@@ -31,7 +31,8 @@ Unzip your clips into `assets/doomsday`, `assets/comics` and `assets/animation`,
 python src/extend.py big-lama.pt renders/v3/ext ent church cowl ...      # paint on above and below (list of shots: src/flow.py)
 python src/enhance.py realesr-general-x4v3.pth ent church cowl ...       # Doom's shots only
 python src/still.py realesr-general-x4v3.pth big-lama.pt depth.onnx      # comic panels
-python src/smooth.py need; python src/between.py path/to/rife-ncnn-vulkan # slow motion
+python src/bolt.py                                                       # the lightning, after extend.py
+python src/smooth.py need; python src/between.py path/to/rife-ncnn-vulkan 3 a_split a_front a_spell a_eyes ground thorhd mask prof   # slow motion
 python src/mix_smooth.py                                                 # the song
 python src/smooth.py film renders/v3/film.mkv                            # all frames, about 15 minutes on 4 CPU cores
 python src/encode.py renders/v3/film.mkv renders/v3/film_h264.mp4 24

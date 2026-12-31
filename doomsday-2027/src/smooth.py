@@ -73,12 +73,14 @@ class Clip:
         return np.clip(o + .5, 0, 255).astype(np.uint8)
     def around(s, f):
         """painted surroundings at source time f -> picture 640 wide, rows above the film picture, film rows"""
-        x = s.fr[0] + clamp(f, 0, s.n_ - 1) * s.step; E = s.ex; rd = lambda k: _ext.of((s.n, k), lambda: cv2.imread(f"{V3}/ext/{s.n}/{k:05d}.jpg")); hh = round(640 / s.asp); t = int(round(hh * .40))
+        x = float(np.interp(clamp(f, 0, s.n_ - 1), np.arange(s.n_), s.fr)); E = s.ex; rd = lambda k: _ext.of((s.n, k), lambda: cv2.imread(f"{V3}/ext/{s.n}/{k:05d}.jpg")); hh = round(640 / s.asp); t = int(round(hh * .40))
         if not E: return None, t, hh
         j = int(np.searchsorted(E, x)); k0, k1 = E[max(0, j - 1)], E[min(j, len(E) - 1)]; k0 = k1 if x >= k1 else k0
         if k0 == k1 or x <= k0: return rd(k0), t, hh
         def f_():
-            a, b = rd(k0), rd(k1); u = (x - k0) / (k1 - k0); fa, fb = _ext.of((s.n, k0, k1, "f"), lambda: (flow(a, b), flow(b, a))); return cv2.addWeighted(warp(a, -u * fa), 1 - u, warp(b, -(1 - u) * fb), u, 0)
+            a, b = rd(k0), rd(k1); u = (x - k0) / (k1 - k0)
+            if s.n.startswith("a_"): u = sm(.2, .8, u); return cv2.addWeighted(a, 1 - u, b, u, 0)   # drawings jump too far from one to the next to be bent into each other
+            fa, fb = _ext.of((s.n, k0, k1, "f"), lambda: (flow(a, b), flow(b, a))); return cv2.addWeighted(warp(a, -u * fa), 1 - u, warp(b, -(1 - u) * fb), u, 0)
         return _ext.of((s.n, round(x * 48)), f_), t, hh
 class Still:
     """comic picture, already painted to full height; a depth map lets the camera slide around it"""
@@ -113,6 +115,22 @@ def cam(s, t):
     if len(K) == 2: a, b = K; return lerp(a[0], b[0], u) + dx, lerp(a[1], b[1], u) + dy, math.exp(lerp(math.log(a[2]), math.log(b[2]), u))
     if "_sp" not in s: x = [k[3] for k in K]; s["_sp"] = CubicSpline(x, [[k[0], k[1], math.log(k[2])] for k in K], bc_type="natural")
     c = s["_sp"](u); return float(c[0]) + dx, float(c[1]) + dy, math.exp(float(c[2]))
+def bolt(o, c, f, P, mx, my, pw, ph, seam):
+    """lets the lightning of the split mask run on beyond the top and bottom edge of its picture (paths measured by bolt.py; the present place, width and strength are read from the picture itself)"""
+    D = _ext.of("bolt", lambda: json.load(open(f"{V3}/bolt.json"))); i = int(f); u = f - i; oh, ow = o.shape[:2]; h, w = P.shape[:2]; px = pw / 1848
+    for side, up in (("top", True), ("bottom", False)):
+        A, B = D[side][i], D[side][min(i + 1, c.n_ - 1)]
+        if not A and not B: continue
+        A, B = A or B, B or A; m = min(len(A["x"]), len(B["x"])); X = lerp(np.array(A["x"][:m]), np.array(B["x"][:m]), u); Wd = lerp(np.array(A["w"][:m]), np.array(B["w"][:m]), u); x0 = X[0] * w; r = int(.045 * w); a = int(clamp(x0 - r, 0, w - 2 * r)); R = P[2:9] if up else P[-9:-2]; v = R[:, a:a + 2 * r, 1:].min(2).mean(0); v = np.convolve(v, np.ones(5) / 5, "same"); k = int(v.argmax()); st = sm(80, 200, float(v[k]))
+        if st <= 0: continue
+        l = q = k; cut = .82 * v[k]
+        while l > 0 and v[l - 1] > cut: l -= 1
+        while q < 2 * r - 1 and v[q + 1] > cut: q += 1
+        dx = (a + (l + q + 1) / 2) / w - X[0]; wd = (q - l + 1) / w; Y = np.arange(oh, dtype=np.float32) + .5; K = ((my - Y) if up else (Y - my - ph)) / ph; rows = np.where((K > -.027) & (K < .75))[0]
+        if not len(rows): continue
+        K = K[rows]; g = np.arange(m) * D["step"]; j = min(m - 1, 7); ko = g[j]; e = np.interp(K, g[:j + 1], X[:j + 1]) + np.maximum(K - ko, 0) * clamp((X[j] - X[0]) / ko, -.32, .32) + np.minimum(K, 0) * (X[1] - X[0]) / D["step"] + .0035 * smn(.02, .14, K) * (np.sin(K * 23 + 2 * up) + .5 * np.sin(K * 57 + 1)); xc = mx + pw * (2 * X[0] - e + dx); b = lerp(wd, np.interp(K, g, Wd), smn(0, .06, K)) * (1 - .3 * smn(.05, .6, K)) * (1 + .16 * smn(0, .05, K) * np.sin(K * 34 + 3 * up)); sl = np.gradient(xc, rows.astype(np.float32)) if len(rows) > 2 else np.zeros(len(rows)); sl = np.convolve(np.pad(sl, 4, mode="edge"), np.ones(9) / 9, "valid")
+        d = np.abs(np.arange(ow, dtype=np.float32)[None] + .5 - xc[:, None].astype(np.float32)) / np.sqrt(1 + sl ** 2)[:, None].astype(np.float32) - np.maximum(b * pw / 2 - 4.7 * px, .5 * px)[:, None].astype(np.float32); d = np.maximum(d, 0) / (13 * px); z = np.exp(-d ** 1.6) * st; y = np.dstack([.68 * z ** 1.4, .965 * z, .955 * z]) * 255; o[rows] += lin(y.astype(np.uint8)) * (1 - smn(0, seam, -K - .004))[:, None, None].astype(np.float32)   # comes in exactly as the picture fades out
+    return o
 def canvas(s, t, win, q):
     """what the camera of shot s sees at film second t inside win = (x0, y0, x1, y1), screen pixels, which may reach beyond the screen; q = output pixels per screen pixel. Linear light."""
     x0, y0, x1, y1 = map(float, win); ow, oh = max(2, int(round((x1 - x0) * q))), max(2, int(round((y1 - y0) * q))); cx, cy, Hf = cam(s, t); c = src(s["n"]); hs = max(48, int(math.ceil(max(k[2] for k in s["cam"]) * S * s.get("res", 1.0) / 16)) * 16)
@@ -129,6 +147,7 @@ def canvas(s, t, win, q):
         a = smn(0, fe, fy - .004) * smn(0, fe, .996 - fy)
         if a.min() < .999 and E is not None:
             k = w / 640; ze = z * k; e = lin(cv2.warpAffine(E, np.float32([[ze, 0, mx], [0, ze, my - tp * ze]]), (ow, oh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)); rows = np.where(a < .999)[0]; e = blur(e, 1.3 * ze) if ze > .5 else e; a = a[:, None, None]; o = o * a + e * (1 - a)
+        if s.get("bolt"): o = bolt(o, c, clamp(f, 0, c.n_ - 1), P, mx, my, w * z, h * z, fe)
     g = np.float32(s.get("rgb", (1, 1, 1))[::-1]) * s.get("g", 1.0) * (1.0 if isinstance(c, Still) else c.bright(clamp(tau(s, t), 0, c.n_ - 1))); return o * g
 def layer(s, t, X):
     """shot s at film second t, moved by the transforms X = [(scale, degrees, dx, dy, pivot x, pivot y), ...]; several transforms are averaged: that is the motion blur"""
@@ -153,8 +172,8 @@ def join(A, B, t, kind, L, o):
         z = math.log(o.get("z", 2.0)); r = o.get("rot", 0); px, py = o.get("at", (.5, .5)); px, py = px * W, py * H; ts = times(t, de * abs(z) * H * .5 * 1.1 + de * abs(math.radians(r)) * H * .5); f = lambda x, d: (math.exp(z * (E(x) - d)), r * (E(x) - d), 0, 0, px, py)
         m = sm(.30, .70, e); a = layer(A, t, [f(x, 0) for x in ts]) if m < 1 else 0; b = layer(B, t, [f(x, 1) for x in ts]) if m > 0 else 0; return a if m <= 0 else b if m >= 1 else mix(a, b, m)
     if kind == "slide":    # the camera glides from one picture to its neighbour, the seam between them is a wide blend
-        dx, dy = o.get("d", (1, 0)); D = (dx * W, dy * H); L_ = W if dx else H; g = o.get("seam", .30) * W; k = max(1, int(round(de * L_))); m = k // 2 + 3
-        def side(s, q): ox, oy = D[0] * q, D[1] * q; c = canvas(s, t, (ox - m, oy, ox + W + m, oy + H) if dx else (ox, oy - m, ox + W, oy + H + m), 1.0); c = cv2.blur(c, (k, 1) if dx else (1, k)) if k > 1 else c; return c[:, m:m + W] if dx else c[m:m + H]
+        dx, dy = o.get("d", (1, 0)); D = (dx * W, dy * H); L_ = W if dx else H; g = o.get("seam", .30) * W; k = max(1, int(round(de * L_ * .66))); m = k + 3
+        def side(s, q): ox, oy = D[0] * q, D[1] * q; c = canvas(s, t, (ox - m, oy, ox + W + m, oy + H) if dx else (ox, oy - m, ox + W, oy + H + m), 1.0); z = (k, 1) if dx else (1, k); c = cv2.blur(cv2.blur(c, z), z) if k > 1 else c; return c[:, m:m + W] if dx else c[m:m + H]   # blurred twice: streaks that fade out at both ends
         ax = np.arange(L_, dtype=np.float32); ax = ax if (dx or dy) > 0 else L_ - ax; w = smn(-g, g, ax - lerp(L_ + g, -g, e)); w = w[None, :, None] if dx else w[:, None, None]
         if w.max() <= 0: return side(A, e)
         if w.min() >= 1: return side(B, e - 1)
