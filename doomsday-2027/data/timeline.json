@@ -1,0 +1,1797 @@
+{
+ "fps": 60,
+ "size": [
+  1080,
+  1920
+ ],
+ "duration": 38.4,
+ "cuts": 85,
+ "slots": [
+  {
+   "slot": 0,
+   "beat": 0,
+   "start": 0.0,
+   "end": 0.6,
+   "frames": 36,
+   "scene": "pullout",
+   "look": null,
+   "transition": null,
+   "impact": 0.0,
+   "words": [],
+   "source": null,
+   "args": {
+    "len": 0.62
+   }
+  },
+  {
+   "slot": 1,
+   "beat": 1.0,
+   "start": 0.6,
+   "end": 0.9,
+   "frames": 18,
+   "scene": "shot",
+   "look": null,
+   "transition": null,
+   "impact": 0.9,
+   "words": [],
+   "source": "counter_row",
+   "args": {
+    "name": "counter_row",
+    "z0": 1.02,
+    "z1": 1.1,
+    "r0": -2,
+    "r1": 0,
+    "sp": 1,
+    "disc": [
+     [
+      0.05,
+      1,
+      0.3
+     ],
+     0.1
+    ],
+    "bg": "void"
+   }
+  },
+  {
+   "slot": 2,
+   "beat": 1.5,
+   "start": 0.9,
+   "end": 1.2,
+   "frames": 18,
+   "scene": "shot",
+   "look": null,
+   "transition": "whip",
+   "impact": 0.0,
+   "words": [],
+   "source": "clock_macro",
+   "args": {
+    "name": "clock_macro",
+    "z0": 1.0,
+    "z1": 1.08,
+    "f0": 0,
+    "bg": "void"
+   }
+  },
+  {
+   "slot": 3,
+   "beat": 2.0,
+   "start": 1.2,
+   "end": 1.35,
+   "frames": 9,
+   "scene": "dial",
+   "look": null,
+   "transition": null,
+   "impact": 0.6,
+   "words": [],
+   "source": null,
+   "args": {
+    "z0": 1.0,
+    "z1": 1.03,
+    "f0": 6
+   }
+  },
+  {
+   "slot": 4,
+   "beat": 2.25,
+   "start": 1.35,
+   "end": 1.5,
+   "frames": 9,
+   "scene": "dial",
+   "look": "comic",
+   "transition": null,
+   "impact": 0.25,
+   "words": [],
+   "source": null,
+   "args": {
+    "z0": 1.03,
+    "z1": 1.06,
+    "f0": 8
+   }
+  },
+  {
+   "slot": 5,
+   "beat": 2.5,
+   "start": 1.5,
+   "end": 1.65,
+   "frames": 9,
+   "scene": "dial",
+   "look": "cel",
+   "transition": null,
+   "impact": 0.25,
+   "words": [],
+   "source": null,
+   "args": {
+    "z0": 1.06,
+    "z1": 1.09,
+    "f0": 10
+   }
+  },
+  {
+   "slot": 6,
+   "beat": 2.75,
+   "start": 1.65,
+   "end": 1.95,
+   "frames": 18,
+   "scene": "one",
+   "look": null,
+   "transition": "wave",
+   "impact": 0.3,
+   "words": [],
+   "source": null,
+   "args": {
+    "kind": 6,
+    "r0": 0.93,
+    "r1": 0.97
+   }
+  },
+  {
+   "slot": 7,
+   "beat": 3.25,
+   "start": 1.95,
+   "end": 2.4,
+   "frames": 27,
+   "scene": "shot",
+   "look": null,
+   "transition": null,
+   "impact": 1.0,
+   "words": [
+    "3",
+    "SECONDS LEFT."
+   ],
+   "source": "clock_wide",
+   "args": {
+    "name": "clock_wide",
+    "bg": "emerald",
+    "f0": 0,
+    "sp": 0.9,
+    "z0": 1.12,
+    "z1": 1.2,
+    "ex": 0.75,
+    "dy": 60
+   }
+  },
+  {
+   "slot": 8,
+   "beat": 4.0,
+   "start": 2.4,
+   "end": 3.0,
+   "frames": 36,
+   "scene": "city",
+   "look": null,
+   "transition": "punch",
+   "impact": 0.4,
+   "words": [
+    "THIS"
+   ],
+   "source": null,
+   "args": {
+    "f0": 0,
+    "sp": 0.36,
+    "kind": 1,
+    "r0": 1.42,
+    "r1": 1.5,
+    "z0": 1.0,
+    "z1": 1.06
+   }
+  },
+  {
+   "slot": 9,
+   "beat": 5.0,
+   "start": 3.0,
+   "end": 3.3,
+   "frames": 18,
+   "scene": "city",
+   "look": null,
+   "transition": null,
+   "impact": 0.5,
+   "words": [
+    "THIS"
+   ],
+   "source": null,
+   "args": {
+    "f0": 5,
+    "sp": 0.36,
+    "kind": 1,
+    "r0": 1.7,
+    "r1": 1.78,
+    "z0": 1.32,
+    "z1": 1.4,
+    "dy": 120
+   }
+  },
+  {
+   "slot": 10,
+   "beat": 5.5,
+   "start": 3.3,
+   "end": 3.6,
+   "frames": 18,
+   "scene": "shot",
+   "look": null,
+   "transition": "whip",
+   "impact": 0.0,
+   "words": [],
+   "source": "clock_gears",
+   "args": {
+    "name": "clock_gears",
+    "bg": "void",
+    "z0": 1.0,
+    "z1": 1.1,
+    "r0": 0,
+    "r1": 6
+   }
+  },
+  {
+   "slot": 11,
+   "beat": 6.0,
+   "start": 3.6,
+   "end": 4.2,
+   "frames": 36,
+   "scene": "shot",
+   "look": null,
+   "transition": null,
+   "impact": 0.7,
+   "words": [
+    "IS"
+   ],
+   "source": "clock_wide",
+   "args": {
+    "name": "clock_wide",
+    "back": 1,
+    "bg": "cold",
+    "f0": 11,
+    "sp": 0.7,
+    "flip": 1,
+    "world": 0,
+    "wx": -0.55,
+    "wy": 0.95,
+    "wr": 1.15,
+    "z0": 0.98,
+    "z1": 1.06,
+    "dy": 170,
+    "dx": 60
+   }
+  },
+  {
+   "slot": 12,
+   "beat": 7.0,
+   "start": 4.2,
+   "end": 4.5,
+   "frames": 18,
+   "scene": "iris",
+   "look": null,
+   "transition": null,
+   "impact": 0.5,
+   "words": [],
+   "source": null,
+   "args": {
+    "r0": 600,
+    "r1": 640
+   }
+  },
+  {
+   "slot": 13,
+   "beat": 7.5,
+   "start": 4.5,
+   "end": 4.8,
+   "frames": 18,
+   "scene": "shot",
+   "look": null,
+   "transition": "spin",
+   "impact": 0.0,
+   "words": [],
+   "source": "clock_macro",
+   "args": {
+    "name": "clock_macro",
+    "f0": 9,
+    "bg": "void",
+    "z0": 1.04,
+    "z1": 1.12,
+    "flip": 1
+   }
+  },
+  {
+   "slot": 14,
+   "beat": 8.0,
+   "start": 4.8,
+   "end": 5.7,
+   "frames": 54,
+   "scene": "city",
+   "look": null,
+   "transition": null,
+   "impact": 1.25,
+   "words": [
+    "DOOMS DAY"
+   ],
+   "source": null,
+   "args": {
+    "f0": 8,
+    "sp": 0.62,
+    "kind": 1,
+    "r0": 1.8,
+    "r1": 1.92,
+    "crack": 0.35,
+    "rays": 0.3,
+    "z0": 1.0,
+    "z1": 1.05
+   }
+  },
+  {
+   "slot": 15,
+   "beat": 9.5,
+   "start": 5.7,
+   "end": 6.0,
+   "frames": 18,
+   "scene": "city",
+   "look": "comic",
+   "transition": null,
+   "impact": 0.6,
+   "words": [
+    "DOOMS DAY"
+   ],
+   "source": null,
+   "args": {
+    "f0": 25,
+    "sp": 0.5,
+    "kind": 1,
+    "r0": 1.92,
+    "r1": 1.95,
+    "crack": 0.4,
+    "z0": 1.12,
+    "z1": 1.15
+   }
+  },
+  {
+   "slot": 16,
+   "beat": 10.0,
+   "start": 6.0,
+   "end": 6.6,
+   "frames": 36,
+   "scene": "city",
+   "look": null,
+   "transition": null,
+   "impact": 0.6,
+   "words": [
+    "DOOMS DAY"
+   ],
+   "source": null,
+   "args": {
+    "f0": 30,
+    "sp": 0.55,
+    "kind": 1,
+    "r0": 1.98,
+    "r1": 2.1,
+    "crack": 0.55,
+    "rays": 0.3,
+    "z0": 1.22,
+    "z1": 1.32
+   }
+  },
+  {
+   "slot": 17,
+   "beat": 11.0,
+   "start": 6.6,
+   "end": 7.2,
+   "frames": 36,
+   "scene": "pair",
+   "look": null,
+   "transition": "paper",
+   "impact": 0.0,
+   "words": [],
+   "source": null,
+   "args": {
+    "q0": 0.02,
+    "q1": 0.12,
+    "z0": 0.92,
+    "z1": 0.96
+   }
+  },
+  {
+   "slot": 18,
+   "beat": 12.0,
+   "start": 7.2,
+   "end": 7.5,
+   "frames": 18,
+   "scene": "one",
+   "look": null,
+   "transition": null,
+   "impact": 0.9,
+   "words": [],
+   "source": null,
+   "args": {
+    "kind": 0,
+    "moon": 1,
+    "r0": 0.9,
+    "r1": 0.92
+   }
+  },
+  {
+   "slot": 19,
+   "beat": 12.5,
+   "start": 7.5,
+   "end": 7.8,
+   "frames": 18,
+   "scene": "one",
+   "look": "comic",
+   "transition": null,
+   "impact": 0.3,
+   "words": [],
+   "source": null,
+   "args": {
+    "kind": 0,
+    "moon": 1,
+    "r0": 0.92,
+    "r1": 0.94,
+    "spin": 0.55
+   }
+  },
+  {
+   "slot": 20,
+   "beat": 13.0,
+   "start": 7.8,
+   "end": 8.1,
+   "frames": 18,
+   "scene": "one",
+   "look": null,
+   "transition": "ink",
+   "impact": 0.0,
+   "words": [],
+   "source": null,
+   "args": {
+    "kind": 1,
+    "r0": 0.9,
+    "r1": 0.93
+   }
+  },
+  {
+   "slot": 21,
+   "beat": 13.5,
+   "start": 8.1,
+   "end": 8.4,
+   "frames": 18,
+   "scene": "one",
+   "look": "cel",
+   "transition": null,
+   "impact": 0.3,
+   "words": [],
+   "source": null,
+   "args": {
+    "kind": 1,
+    "r0": 0.93,
+    "r1": 0.95,
+    "spin": 0.6
+   }
+  },
+  {
+   "slot": 22,
+   "beat": 14.0,
+   "start": 8.4,
+   "end": 8.55,
+   "frames": 9,
+   "scene": "one",
+   "look": null,
+   "transition": null,
+   "impact": 0.5,
+   "words": [],
+   "source": null,
+   "args": {
+    "kind": 2
+   }
+  },
+  {
+   "slot": 23,
+   "beat": 14.25,
+   "start": 8.55,
+   "end": 8.7,
+   "frames": 9,
+   "scene": "dial",
+   "look": null,
+   "transition": null,
+   "impact": 0.3,
+   "words": [],
+   "source": null,
+   "args": {
+    "mat": "gold",
+    "z0": 1.0,
+    "z1": 1.03
+   }
+  },
+  {
+   "slot": 24,
+   "beat": 14.5,
+   "start": 8.7,
+   "end": 8.85,
+   "frames": 9,
+   "scene": "one",
+   "look": null,
+   "transition": null,
+   "impact": 0.3,
+   "words": [],
+   "source": null,
+   "args": {
+    "kind": 3
+   }
+  },
+  {
+   "slot": 25,
+   "beat": 14.75,
+   "start": 8.85,
+   "end": 9.0,
+   "frames": 9,
+   "scene": "dial",
+   "look": "engrave",
+   "transition": null,
+   "impact": 0.3,
+   "words": [],
+   "source": null,
+   "args": {
+    "z0": 1.0,
+    "z1": 1.03,
+    "f0": 2
+   }
+  },
+  {
+   "slot": 26,
+   "beat": 15.0,
+   "start": 9.0,
+   "end": 9.15,
+   "frames": 9,
+   "scene": "iris",
+   "look": null,
+   "transition": null,
+   "impact": 0.5,
+   "words": [],
+   "source": null,
+   "args": {}
+  },
+  {
+   "slot": 27,
+   "beat": 15.25,
+   "start": 9.15,
+   "end": 9.3,
+   "frames": 9,
+   "scene": "one",
+   "look": "comic",
+   "transition": null,
+   "impact": 0.3,
+   "words": [],
+   "source": null,
+   "args": {
+    "kind": 6
+   }
+  },
+  {
+   "slot": 28,
+   "beat": 15.5,
+   "start": 9.3,
+   "end": 9.45,
+   "frames": 9,
+   "scene": "one",
+   "look": "holo",
+   "transition": null,
+   "impact": 0.3,
+   "words": [],
+   "source": null,
+   "args": {
+    "kind": 4
+   }
+  },
+  {
+   "slot": 29,
+   "beat": 15.75,
+   "start": 9.45,
+   "end": 9.6,
+   "frames": 9,
+   "scene": "eclipse",
+   "look": null,
+   "transition": null,
+   "impact": 0.3,
+   "words": [],
+   "source": null,
+   "args": {}
+  },
+  {
+   "slot": 30,
+   "beat": 16.0,
+   "start": 9.6,
+   "end": 10.5,
+   "frames": 54,
+   "scene": "panels",
+   "look": null,
+   "transition": "punch",
+   "impact": 0.6,
+   "words": [
+    "EVERY UNIVERSE."
+   ],
+   "source": null,
+   "args": {
+    "c0": 0,
+    "c1": 1500,
+    "seed": 1,
+    "back": 0
+   }
+  },
+  {
+   "slot": 31,
+   "beat": 17.5,
+   "start": 10.5,
+   "end": 11.4,
+   "frames": 54,
+   "scene": "panels",
+   "look": null,
+   "transition": "spin",
+   "impact": 0.4,
+   "words": [
+    "EVERY UNIVERSE."
+   ],
+   "source": null,
+   "args": {
+    "c0": 1500,
+    "c1": 3300,
+    "seed": 4,
+    "dir": -1
+   }
+  },
+  {
+   "slot": 32,
+   "beat": 19.0,
+   "start": 11.4,
+   "end": 12.0,
+   "frames": 36,
+   "scene": "one",
+   "look": null,
+   "transition": "portal",
+   "impact": 0.0,
+   "words": [],
+   "source": null,
+   "args": {
+    "kind": 5,
+    "r0": 0.9,
+    "r1": 0.96
+   }
+  },
+  {
+   "slot": 33,
+   "beat": 20.0,
+   "start": 12.0,
+   "end": 12.3,
+   "frames": 18,
+   "scene": "one",
+   "look": "comic",
+   "transition": null,
+   "impact": 0.4,
+   "words": [],
+   "source": null,
+   "args": {
+    "kind": 5,
+    "r0": 0.96,
+    "r1": 0.99,
+    "spin": 0.7
+   }
+  },
+  {
+   "slot": 34,
+   "beat": 20.5,
+   "start": 12.3,
+   "end": 12.6,
+   "frames": 18,
+   "scene": "one",
+   "look": "glass",
+   "transition": null,
+   "impact": 0.4,
+   "words": [],
+   "source": null,
+   "args": {
+    "kind": 3,
+    "r0": 0.95,
+    "r1": 0.97
+   }
+  },
+  {
+   "slot": 35,
+   "beat": 21.0,
+   "start": 12.6,
+   "end": 12.75,
+   "frames": 9,
+   "scene": "dial",
+   "look": "plan",
+   "transition": null,
+   "impact": 0.4,
+   "words": [],
+   "source": null,
+   "args": {
+    "f0": 4,
+    "z0": 1.0,
+    "z1": 1.03
+   }
+  },
+  {
+   "slot": 36,
+   "beat": 21.25,
+   "start": 12.75,
+   "end": 12.9,
+   "frames": 9,
+   "scene": "dial",
+   "look": null,
+   "transition": null,
+   "impact": 0.4,
+   "words": [],
+   "source": null,
+   "args": {
+    "mat": "lava",
+    "z0": 1.03,
+    "z1": 1.06
+   }
+  },
+  {
+   "slot": 37,
+   "beat": 21.5,
+   "start": 12.9,
+   "end": 13.05,
+   "frames": 9,
+   "scene": "dial",
+   "look": "digits",
+   "transition": null,
+   "impact": 0.4,
+   "words": [],
+   "source": null,
+   "args": {
+    "f0": 8,
+    "z0": 1.06,
+    "z1": 1.09
+   }
+  },
+  {
+   "slot": 38,
+   "beat": 21.75,
+   "start": 13.05,
+   "end": 13.2,
+   "frames": 9,
+   "scene": "dial",
+   "look": null,
+   "transition": null,
+   "impact": 0.4,
+   "words": [],
+   "source": null,
+   "args": {
+    "mat": "ice",
+    "z0": 1.09,
+    "z1": 1.12
+   }
+  },
+  {
+   "slot": 39,
+   "beat": 22.0,
+   "start": 13.2,
+   "end": 14.4,
+   "frames": 72,
+   "scene": "dial",
+   "look": null,
+   "transition": null,
+   "impact": 1.0,
+   "words": [
+    "ONE CONSTANT."
+   ],
+   "source": null,
+   "args": {
+    "f0": 0,
+    "sp": 0.8,
+    "z0": 1.0,
+    "z1": 1.1,
+    "rays": 0.12,
+    "gain": 0.5
+   }
+  },
+  {
+   "slot": 40,
+   "beat": 24.0,
+   "start": 14.4,
+   "end": 15.3,
+   "frames": 54,
+   "scene": "pair",
+   "look": null,
+   "transition": "wave",
+   "impact": 0.3,
+   "words": [],
+   "source": null,
+   "args": {
+    "q0": 0.05,
+    "q1": 0.42,
+    "z0": 0.9,
+    "z1": 0.96
+   }
+  },
+  {
+   "slot": 41,
+   "beat": 25.5,
+   "start": 15.3,
+   "end": 15.6,
+   "frames": 18,
+   "scene": "pair",
+   "look": null,
+   "transition": null,
+   "impact": 0.4,
+   "words": [],
+   "source": null,
+   "args": {
+    "q0": 0.4,
+    "q1": 0.56,
+    "z0": 1.5,
+    "z1": 1.6,
+    "n0": 90,
+    "ls": 6
+   }
+  },
+  {
+   "slot": 42,
+   "beat": 26.0,
+   "start": 15.6,
+   "end": 16.05,
+   "frames": 27,
+   "scene": "city",
+   "look": null,
+   "transition": "whip",
+   "impact": 0.3,
+   "words": [],
+   "source": null,
+   "args": {
+    "f0": 2,
+    "sp": 0.45,
+    "kind": 0,
+    "r0": 1.95,
+    "r1": 2.05,
+    "crack": 0.35,
+    "y0": 1.05,
+    "rays": 0.3
+   }
+  },
+  {
+   "slot": 43,
+   "beat": 26.75,
+   "start": 16.05,
+   "end": 16.5,
+   "frames": 27,
+   "scene": "pair",
+   "look": null,
+   "transition": null,
+   "impact": 0.4,
+   "words": [],
+   "source": null,
+   "args": {
+    "q0": 0.56,
+    "q1": 0.8,
+    "z0": 1.0,
+    "z1": 1.05,
+    "n0": 140
+   }
+  },
+  {
+   "slot": 44,
+   "beat": 27.5,
+   "start": 16.5,
+   "end": 16.8,
+   "frames": 18,
+   "scene": "shot",
+   "look": null,
+   "transition": "whip",
+   "impact": 0.0,
+   "words": [],
+   "source": "2026_macro",
+   "args": {
+    "name": "2026_macro",
+    "bg": "void",
+    "f0": 0,
+    "sp": 1.0
+   }
+  },
+  {
+   "slot": 45,
+   "beat": 28.0,
+   "start": 16.8,
+   "end": 17.4,
+   "frames": 36,
+   "scene": "pair",
+   "look": null,
+   "transition": null,
+   "impact": 1.35,
+   "words": [],
+   "source": null,
+   "args": {
+    "q0": 1.0,
+    "q1": 1.55,
+    "z0": 1.02,
+    "z1": 1.14,
+    "n0": 200
+   }
+  },
+  {
+   "slot": 46,
+   "beat": 29.0,
+   "start": 17.4,
+   "end": 17.7,
+   "frames": 18,
+   "scene": "pair",
+   "look": "comic",
+   "transition": null,
+   "impact": 0.6,
+   "words": [
+    "KRAAAK!"
+   ],
+   "source": null,
+   "args": {
+    "q0": 1.35,
+    "q1": 1.45,
+    "z0": 1.14,
+    "z1": 1.18,
+    "n0": 236
+   }
+  },
+  {
+   "slot": 47,
+   "beat": 29.5,
+   "start": 17.7,
+   "end": 18.0,
+   "frames": 18,
+   "scene": "city",
+   "look": null,
+   "transition": null,
+   "impact": 0.7,
+   "words": [],
+   "source": null,
+   "args": {
+    "f0": 24,
+    "sp": 0.8,
+    "kind": 0,
+    "r0": 2.1,
+    "r1": 2.25,
+    "crack": 0.75,
+    "rays": 0.36,
+    "z0": 1.1,
+    "z1": 1.22
+   }
+  },
+  {
+   "slot": 48,
+   "beat": 30.0,
+   "start": 18.0,
+   "end": 19.05,
+   "frames": 63,
+   "scene": "shot",
+   "look": null,
+   "transition": "punch",
+   "impact": 0.9,
+   "words": [],
+   "source": "2026_burst",
+   "args": {
+    "name": "2026_burst",
+    "bg": "void",
+    "f0": 0,
+    "sp": 0.86,
+    "z0": 0.96,
+    "z1": 1.03,
+    "rays": 0.25,
+    "disc": [
+     [
+      0.05,
+      1,
+      0.3
+     ],
+     0.08
+    ]
+   }
+  },
+  {
+   "slot": 49,
+   "beat": 31.75,
+   "start": 19.05,
+   "end": 19.95,
+   "frames": 54,
+   "scene": "shot",
+   "look": null,
+   "transition": "shatter",
+   "impact": 1.0,
+   "words": [
+    "MORTAL."
+   ],
+   "source": "glass_burst",
+   "args": {
+    "name": "glass_burst",
+    "bg": "emerald",
+    "sp": 0.8,
+    "z0": 1.0,
+    "z1": 1.07,
+    "burst": 0.45
+   }
+  },
+  {
+   "slot": 50,
+   "beat": 33.25,
+   "start": 19.95,
+   "end": 20.7,
+   "frames": 45,
+   "scene": "shot",
+   "look": null,
+   "transition": "spin",
+   "impact": 0.8,
+   "words": [
+    "KING."
+   ],
+   "source": "crown_burst",
+   "args": {
+    "name": "crown_burst",
+    "bg": "gold",
+    "sp": 0.86,
+    "z0": 1.0,
+    "z1": 1.07,
+    "burst": 0.46,
+    "dc": [
+     1,
+     0.7,
+     0.35
+    ]
+   }
+  },
+  {
+   "slot": 51,
+   "beat": 34.5,
+   "start": 20.7,
+   "end": 21.6,
+   "frames": 54,
+   "scene": "eclipse",
+   "look": null,
+   "transition": null,
+   "impact": 1.4,
+   "words": [
+    "GOD."
+   ],
+   "source": null,
+   "args": {
+    "r0": 470,
+    "r1": 520,
+    "cy": 960,
+    "w": 1.6,
+    "k": 1.7
+   }
+  },
+  {
+   "slot": 52,
+   "beat": 36,
+   "start": 21.6,
+   "end": 21.9,
+   "frames": 18,
+   "scene": "dial",
+   "look": null,
+   "transition": null,
+   "impact": 0.9,
+   "words": [
+    "REALITIES CHANGE."
+   ],
+   "source": null,
+   "args": {
+    "z0": 1.0,
+    "z1": 1.012,
+    "f0": 6
+   }
+  },
+  {
+   "slot": 53,
+   "beat": 36.5,
+   "start": 21.9,
+   "end": 22.2,
+   "frames": 18,
+   "scene": "dial",
+   "look": "comic",
+   "transition": null,
+   "impact": 0.5,
+   "words": [
+    "REALITIES CHANGE."
+   ],
+   "source": null,
+   "args": {
+    "z0": 1.012,
+    "z1": 1.024,
+    "f0": 7
+   }
+  },
+  {
+   "slot": 54,
+   "beat": 37,
+   "start": 22.2,
+   "end": 22.4,
+   "frames": 12,
+   "scene": "dial",
+   "look": null,
+   "transition": null,
+   "impact": 0.6,
+   "words": [
+    "REALITIES CHANGE."
+   ],
+   "source": null,
+   "args": {
+    "z0": 1.024,
+    "z1": 1.036,
+    "f0": 8,
+    "mat": "gold"
+   }
+  },
+  {
+   "slot": 55,
+   "beat": 37.3333,
+   "start": 22.4,
+   "end": 22.6,
+   "frames": 12,
+   "scene": "dial",
+   "look": "cel",
+   "transition": null,
+   "impact": 0.4,
+   "words": [
+    "REALITIES CHANGE."
+   ],
+   "source": null,
+   "args": {
+    "z0": 1.036,
+    "z1": 1.048,
+    "f0": 9,
+    "mat": "gold"
+   }
+  },
+  {
+   "slot": 56,
+   "beat": 37.6667,
+   "start": 22.6,
+   "end": 22.8,
+   "frames": 12,
+   "scene": "dial",
+   "look": null,
+   "transition": null,
+   "impact": 0.4,
+   "words": [
+    "REALITIES CHANGE."
+   ],
+   "source": null,
+   "args": {
+    "z0": 1.048,
+    "z1": 1.06,
+    "f0": 10,
+    "mat": "ice"
+   }
+  },
+  {
+   "slot": 57,
+   "beat": 38,
+   "start": 22.8,
+   "end": 22.95,
+   "frames": 9,
+   "scene": "dial",
+   "look": "engrave",
+   "transition": null,
+   "impact": 0.6,
+   "words": [
+    "REALITIES CHANGE."
+   ],
+   "source": null,
+   "args": {
+    "z0": 1.06,
+    "z1": 1.072,
+    "f0": 11
+   }
+  },
+  {
+   "slot": 58,
+   "beat": 38.25,
+   "start": 22.95,
+   "end": 23.1,
+   "frames": 9,
+   "scene": "dial",
+   "look": null,
+   "transition": null,
+   "impact": 0.4,
+   "words": [
+    "REALITIES CHANGE."
+   ],
+   "source": null,
+   "args": {
+    "z0": 1.072,
+    "z1": 1.084,
+    "f0": 12,
+    "mat": "lava"
+   }
+  },
+  {
+   "slot": 59,
+   "beat": 38.5,
+   "start": 23.1,
+   "end": 23.25,
+   "frames": 9,
+   "scene": "dial",
+   "look": "holo",
+   "transition": null,
+   "impact": 0.4,
+   "words": [
+    "REALITIES CHANGE."
+   ],
+   "source": null,
+   "args": {
+    "z0": 1.084,
+    "z1": 1.096,
+    "f0": 13
+   }
+  },
+  {
+   "slot": 60,
+   "beat": 38.75,
+   "start": 23.25,
+   "end": 23.4,
+   "frames": 9,
+   "scene": "dial",
+   "look": null,
+   "transition": null,
+   "impact": 0.4,
+   "words": [
+    "REALITIES CHANGE."
+   ],
+   "source": null,
+   "args": {
+    "z0": 1.096,
+    "z1": 1.108,
+    "f0": 14,
+    "mat": "marble"
+   }
+  },
+  {
+   "slot": 61,
+   "beat": 39,
+   "start": 23.4,
+   "end": 23.6,
+   "frames": 12,
+   "scene": "dial",
+   "look": "glass",
+   "transition": null,
+   "impact": 0.6,
+   "words": [
+    "REALITIES CHANGE."
+   ],
+   "source": null,
+   "args": {
+    "z0": 1.108,
+    "z1": 1.12,
+    "f0": 15,
+    "mat": "lava"
+   }
+  },
+  {
+   "slot": 62,
+   "beat": 39.3333,
+   "start": 23.6,
+   "end": 23.8,
+   "frames": 12,
+   "scene": "dial",
+   "look": "plan",
+   "transition": null,
+   "impact": 0.4,
+   "words": [
+    "REALITIES CHANGE."
+   ],
+   "source": null,
+   "args": {
+    "z0": 1.12,
+    "z1": 1.1320000000000001,
+    "f0": 16
+   }
+  },
+  {
+   "slot": 63,
+   "beat": 39.6667,
+   "start": 23.8,
+   "end": 24.0,
+   "frames": 12,
+   "scene": "dial",
+   "look": "digits",
+   "transition": null,
+   "impact": 0.4,
+   "words": [
+    "REALITIES CHANGE."
+   ],
+   "source": null,
+   "args": {
+    "z0": 1.1320000000000001,
+    "z1": 1.1440000000000001,
+    "f0": 17
+   }
+  },
+  {
+   "slot": 64,
+   "beat": 40.0,
+   "start": 24.0,
+   "end": 24.75,
+   "frames": 45,
+   "scene": "dial",
+   "look": null,
+   "transition": "wave",
+   "impact": 1.2,
+   "words": [
+    "TIME REMAINS."
+   ],
+   "source": null,
+   "args": {
+    "f0": 0,
+    "z0": 1.06,
+    "z1": 1.12,
+    "rays": 0.16,
+    "gain": 0.5
+   }
+  },
+  {
+   "slot": 65,
+   "beat": 41.25,
+   "start": 24.75,
+   "end": 24.9,
+   "frames": 9,
+   "scene": "shot",
+   "look": null,
+   "transition": "whip",
+   "impact": 0.0,
+   "words": [],
+   "source": "clock_gears",
+   "args": {
+    "name": "clock_gears",
+    "bg": "void",
+    "f0": 4,
+    "sp": 1.6,
+    "z0": 1.1,
+    "z1": 1.2,
+    "r0": 8,
+    "r1": 0
+   }
+  },
+  {
+   "slot": 66,
+   "beat": 41.5,
+   "start": 24.9,
+   "end": 25.05,
+   "frames": 9,
+   "scene": "one",
+   "look": null,
+   "transition": null,
+   "impact": 0.5,
+   "words": [],
+   "source": null,
+   "args": {
+    "kind": 1,
+    "c0": 0.35,
+    "c1": 0.6,
+    "hot": [
+     1,
+     0.45,
+     0.12
+    ],
+    "r0": 1.05,
+    "r1": 1.15
+   }
+  },
+  {
+   "slot": 67,
+   "beat": 41.75,
+   "start": 25.05,
+   "end": 25.2,
+   "frames": 9,
+   "scene": "shot",
+   "look": null,
+   "transition": null,
+   "impact": 0.5,
+   "words": [],
+   "source": "2026_burst",
+   "args": {
+    "name": "2026_burst",
+    "f0": 36,
+    "sp": 1.4,
+    "z0": 1.0,
+    "z1": 1.1,
+    "bg": "void",
+    "rays": 0.2
+   }
+  },
+  {
+   "slot": 68,
+   "beat": 42.0,
+   "start": 25.2,
+   "end": 25.35,
+   "frames": 9,
+   "scene": "city",
+   "look": "cel",
+   "transition": null,
+   "impact": 0.6,
+   "words": [],
+   "source": null,
+   "args": {
+    "f0": 30,
+    "sp": 1.2,
+    "kind": 0,
+    "r0": 2.0,
+    "r1": 2.05,
+    "crack": 0.4,
+    "z0": 1.15,
+    "z1": 1.2
+   }
+  },
+  {
+   "slot": 69,
+   "beat": 42.25,
+   "start": 25.35,
+   "end": 25.5,
+   "frames": 9,
+   "scene": "iris",
+   "look": null,
+   "transition": null,
+   "impact": 0.4,
+   "words": [],
+   "source": null,
+   "args": {
+    "r0": 700,
+    "r1": 760
+   }
+  },
+  {
+   "slot": 70,
+   "beat": 42.5,
+   "start": 25.5,
+   "end": 25.65,
+   "frames": 9,
+   "scene": "pair",
+   "look": null,
+   "transition": null,
+   "impact": 0.7,
+   "words": [],
+   "source": null,
+   "args": {
+    "q0": 1.05,
+    "q1": 1.3,
+    "z0": 1.2,
+    "z1": 1.25,
+    "n0": 300
+   }
+  },
+  {
+   "slot": 71,
+   "beat": 42.75,
+   "start": 25.65,
+   "end": 25.8,
+   "frames": 9,
+   "scene": "dial",
+   "look": null,
+   "transition": null,
+   "impact": 0.4,
+   "words": [],
+   "source": null,
+   "args": {
+    "mat": "lava",
+    "z0": 1.7,
+    "z1": 1.9,
+    "r0": -8,
+    "r1": 0
+   }
+  },
+  {
+   "slot": 72,
+   "beat": 43.0,
+   "start": 25.8,
+   "end": 25.95,
+   "frames": 9,
+   "scene": "panels",
+   "look": null,
+   "transition": null,
+   "impact": 0.5,
+   "words": [],
+   "source": null,
+   "args": {
+    "c0": 2600,
+    "c1": 3300,
+    "seed": 7
+   }
+  },
+  {
+   "slot": 73,
+   "beat": 43.25,
+   "start": 25.95,
+   "end": 26.1,
+   "frames": 9,
+   "scene": "shot",
+   "look": "engrave",
+   "transition": null,
+   "impact": 0.4,
+   "words": [],
+   "source": "crown_burst",
+   "args": {
+    "name": "crown_burst",
+    "f0": 13,
+    "sp": 1.3,
+    "bg": "void",
+    "z0": 1.05,
+    "z1": 1.12
+   }
+  },
+  {
+   "slot": 74,
+   "beat": 43.5,
+   "start": 26.1,
+   "end": 26.25,
+   "frames": 9,
+   "scene": "one",
+   "look": null,
+   "transition": null,
+   "impact": 0.5,
+   "words": [],
+   "source": null,
+   "args": {
+    "kind": 7,
+    "c0": 0.4,
+    "c1": 0.7,
+    "bg": "cold",
+    "r0": 1.0,
+    "r1": 1.1
+   }
+  },
+  {
+   "slot": 75,
+   "beat": 43.75,
+   "start": 26.25,
+   "end": 26.4,
+   "frames": 9,
+   "scene": "eclipse",
+   "look": "poster",
+   "transition": null,
+   "impact": 0.5,
+   "words": [],
+   "source": null,
+   "args": {
+    "r0": 560,
+    "r1": 640
+   }
+  },
+  {
+   "slot": 76,
+   "beat": 44.0,
+   "start": 26.4,
+   "end": 26.85,
+   "frames": 27,
+   "scene": "shot",
+   "look": null,
+   "transition": null,
+   "impact": 1.0,
+   "words": [],
+   "source": "sec_57",
+   "args": {
+    "name": "sec_57",
+    "bg": "void",
+    "z0": 1.0,
+    "z1": 1.06,
+    "disc": [
+     [
+      0.05,
+      1,
+      0.3
+     ],
+     0.06
+    ]
+   }
+  },
+  {
+   "slot": 77,
+   "beat": 44.75,
+   "start": 26.85,
+   "end": 27.6,
+   "frames": 45,
+   "scene": "strips",
+   "look": null,
+   "transition": null,
+   "impact": 0.5,
+   "words": [
+    "3"
+   ],
+   "source": null,
+   "args": {}
+  },
+  {
+   "slot": 78,
+   "beat": 46.0,
+   "start": 27.6,
+   "end": 28.05,
+   "frames": 27,
+   "scene": "shot",
+   "look": null,
+   "transition": null,
+   "impact": 1.0,
+   "words": [],
+   "source": "sec_58",
+   "args": {
+    "name": "sec_58",
+    "bg": "void",
+    "z0": 1.0,
+    "z1": 1.06,
+    "r0": 1,
+    "r1": 0,
+    "disc": [
+     [
+      0.05,
+      1,
+      0.3
+     ],
+     0.06
+    ]
+   }
+  },
+  {
+   "slot": 79,
+   "beat": 46.75,
+   "start": 28.05,
+   "end": 28.8,
+   "frames": 45,
+   "scene": "pair",
+   "look": null,
+   "transition": null,
+   "impact": 0.6,
+   "words": [
+    "2"
+   ],
+   "source": null,
+   "args": {
+    "q0": 0.7,
+    "q1": 1.22,
+    "z0": 0.96,
+    "z1": 1.02,
+    "n0": 60,
+    "ls": 9
+   }
+  },
+  {
+   "slot": 80,
+   "beat": 48.0,
+   "start": 28.8,
+   "end": 29.25,
+   "frames": 27,
+   "scene": "shot",
+   "look": null,
+   "transition": null,
+   "impact": 1.0,
+   "words": [],
+   "source": "sec_59",
+   "args": {
+    "name": "sec_59",
+    "bg": "void",
+    "z0": 1.0,
+    "z1": 1.06,
+    "r0": -1,
+    "r1": 0,
+    "disc": [
+     [
+      0.05,
+      1,
+      0.3
+     ],
+     0.06
+    ]
+   }
+  },
+  {
+   "slot": 81,
+   "beat": 48.75,
+   "start": 29.25,
+   "end": 30.0,
+   "frames": 45,
+   "scene": "shot",
+   "look": null,
+   "transition": null,
+   "impact": 0.6,
+   "words": [
+    "1"
+   ],
+   "source": "clock_close",
+   "args": {
+    "name": "clock_close",
+    "bg": "void",
+    "f0": 0,
+    "sp": 0.4,
+    "z0": 1.0,
+    "z1": 1.1
+   }
+  },
+  {
+   "slot": 82,
+   "beat": 50.0,
+   "start": 30.0,
+   "end": 30.2,
+   "frames": 12,
+   "scene": "black",
+   "look": null,
+   "transition": null,
+   "impact": 0.0,
+   "words": [],
+   "source": null,
+   "args": {}
+  },
+  {
+   "slot": 83,
+   "beat": 50.3333,
+   "start": 30.2,
+   "end": 30.8,
+   "frames": 36,
+   "scene": "zero",
+   "look": null,
+   "transition": null,
+   "impact": 0.0,
+   "words": [],
+   "source": null,
+   "args": {
+    "f0": 0,
+    "sp": 0.92,
+    "ex": 0.75
+   }
+  },
+  {
+   "slot": 84,
+   "beat": 51.3333,
+   "start": 30.8,
+   "end": 31.2,
+   "frames": 24,
+   "scene": "shot",
+   "look": null,
+   "transition": null,
+   "impact": 0.0,
+   "words": [],
+   "source": "2026_burst",
+   "args": {
+    "name": "2026_burst",
+    "bg": "void",
+    "gain": 0.25,
+    "stars": 0.35,
+    "f0": 2,
+    "sp": 2.05,
+    "ex": 0.55,
+    "z0": 0.9,
+    "z1": 0.96,
+    "rays": 0.12
+   }
+  },
+  {
+   "slot": 85,
+   "beat": 52.0,
+   "start": 31.2,
+   "end": 38.4,
+   "frames": 432,
+   "scene": "hero",
+   "look": null,
+   "transition": null,
+   "impact": 1.6,
+   "words": [
+    "THE MULTIVERSE IS DEAD.",
+    "LONG LIVE THE ONE.",
+    "2027",
+    "WELCOME TO",
+    "THE LAST WORLD",
+    "A NEW YEAR. A NEW WORLD."
+   ],
+   "source": null,
+   "args": {}
+  }
+ ]
+}
