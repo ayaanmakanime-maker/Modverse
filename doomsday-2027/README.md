@@ -1,62 +1,62 @@
 # DOOMSDAY: THE END OF 2026
 
-A 38.4-second vertical film (1080 × 1920, 60 frames per second) about the last seconds of 2026 and the birth of a new world.
+A 39.8-second vertical fan edit (1080 × 1920, 60 frames per second), cut to **ALL CAPS** by Madvillain (MF DOOM and Madlib). Doctor Doom from the supplied *Avengers: Doomsday* clips is the backbone; *Secret Wars* pages, cartoon shots and original 3D effects are built around him.
 
-**Read this first.** No Avengers: Doomsday footage, comic scans, animation or song arrived, so none is in the film: no Doctor Doom, no Marvel material and no copy of any song. What you see was made for this project, except twelve short cuts of real destruction from the public domain: NASA's solar eruptions and the 1955 blast-test film *Operation Cue* (`docs/CREDITS.md` has the links and the credit line). `MISSING_ASSETS.md` lists what to send. The name `DOOMSDAY_2027_FINAL.mp4` is kept free for the version that contains them.
+104 shots, up to 6 cuts a second. Every cut sits on a beat of the song.
 
 ## Files in `output/`
 
 | File | What it is |
 |---|---|
-| `DOOMSDAY_2027_SFX_ONLY.mp4` | The film with sound effects only. Lay a song under this one. |
-| `DOOMSDAY_2027_GUIDE_BEAT.mp4` | Same picture with an original dusty hip-hop beat, bent to the cut the way your song will be. It is a stand-in, not an MF DOOM track. |
-| `DOOMSDAY_2027_CLEAN.mp4` | No words on screen. |
-| `DOOMSDAY_2027_COVER.png` | Cover picture. |
-| `beat_map.json`, `timeline.json` | Beat grid and every cut. |
-| `markers.csv`, `markers_resolve.edl` | Markers for syncing music by hand (the second one loads in DaVinci Resolve). |
-| `stems/` | Effects, tones, music and an empty music track, all 38.4 s, 48 kHz (kept out of git, included in the project zip). |
+| `DOOMSDAY_2027_FINAL.mp4` | The film with the song and the effects |
+| `DOOMSDAY_2027_SFX_ONLY.mp4` | Same picture, sound effects only. Use it to add the song inside Instagram |
+| `DOOMSDAY_2027_CLEAN.mp4` | With the song, no words on screen |
+| `DOOMSDAY_2027_COVER.png` | Cover picture |
+| `beat_map.json`, `timeline.json` | The song's beats and every cut |
+| `markers.csv`, `markers_resolve.edl` | The same as markers for an editing program (the second one loads in DaVinci Resolve) |
+| `stems/` | Song edit, effects, clock and drones as separate WAV files |
 
-## Put the real song in (a few minutes, no picture is rendered again)
+**Not on GitHub:** the clips, comic pages, song, and every video, picture or sound made from them. They belong to Disney, Marvel and the owners of the song (`docs/CREDITS.md`). This folder holds the code, the timing and the notes.
 
-```
-cp ALL_CAPS.mp3 assets/audio/
-src/song.sh assets/audio/ALL_CAPS.mp3          # add a number to choose the start second yourself
-```
+## What was done to the material
 
-This finds the song's beats, picks the best 64, lays them on the film's beats one by one, and applies the moves in `data/remix.json`: filtered opening, stutters before the big cuts, a half-second played backwards, tape stop into the silence, long echo at the end. Edit that file to change them. The film runs at 100 beats per minute, so a slower song plays a little faster and higher.
-To re-time the picture to the song instead: `python src/beats.py song.mp3 --film`, then render everything again.
+- **Song:** one unbroken stretch, from 13.0 s to 52.8 s, at its own speed and pitch. Echo in its two pauses, a tape stop as Doom's hand closes, complete silence at midnight.
+- **Actors:** only cropped, moved, timed and colour-graded. No face, body or action was changed. The sharpening program ran on Doom's mask, armour, scenery, comics and cartoons, never on an actor's face.
+- **Comics:** speech bubbles were taken out of two panels; three panels are turned into glowing line art.
+- **Clips are never stretched**, and they keep their own frame rhythm.
 
-## Put the film clips, comics and animation in
+## Render it again
 
-1. Drop them into `assets/doomsday`, `assets/live_action`, `assets/comics`, `assets/animation`, `assets/secret_wars`. They are only ever read.
-2. `python src/scan.py --assign` finds every shot, draws contact sheets into `previews/` and proposes a clip for each cut in `data/footage.json`.
-3. Look at the sheets, correct `slot`, `t0` (start second) and `eye` (where the eyes are, 0 to 1). The eyes are placed on the same point in every shot.
-4. In `data/text.json` set `"use": "footage"` for the words written for that version (VICTOR / VON / DOOM, DOOM REMAINS, BATTLEWORLD).
-5. Render.
-
-## Render
+Unzip your clips into `assets/doomsday`, `assets/comics` and `assets/animation`, and put the song at `assets/audio/ALL_CAPS.mp3`. They are only ever read.
 
 ```
-python3.12 -m venv .venv      && .venv/bin/pip install -r requirements.txt
+python3.12 -m venv .venv      && .venv/bin/pip install -r requirements.txt torch
 python3.11 -m venv .venv-bpy  && .venv-bpy/bin/pip install bpy==5.0.1 numpy
-src/run_world.sh && src/queue.sh          # 3D shots (Blender, about 1.5 hours on 4 CPU cores)
-python src/comp.py plate                  # last frame, used as the reflection in the first one
-python src/comp.py film renders/final.mkv # about 15 minutes; S=.5 for a half-size preview, TYPE=0 for no words
-python src/sound.py && python src/beat.py && python src/remix.py assets/audio/original_beat.wav && python src/mix.py sfx beat
-python src/deliver.py renders/final.mkv DOOMSDAY_2027_SFX_ONLY sfx
-python src/qc.py output/DOOMSDAY_2027_SFX_ONLY.mp4
+
+src/run_world.sh; src/queue.sh; src/queue_doom.sh       # 3D shots in Blender (about 2 hours on 4 CPU cores)
+python src/clips.py                                     # which moments are used
+python src/up.py realesr-general-x4v3.pth               # larger working pictures (weights: Real-ESRGAN project)
+python src/pages.py; python src/track.py                # comic pages, eye positions
+python src/matte.py walk begin c_god                    # cut-outs, so words can stand behind Doom
+python src/song_doom.py assets/audio/ALL_CAPS.mp3; python src/sound_doom.py; python src/mix_doom.py song sfx
+src/final.sh                                            # film, cover and all three MP4s (about 25 minutes)
+python src/qc.py output/DOOMSDAY_2027_FINAL.mp4
 ```
+
+Quick look first: `S=.4 python src/comp.py film renders/preview.mkv` renders a small film in about two minutes, and `python src/flash.py renders/preview.mkv` shows where it flashes too much. `TYPE=0` leaves the words out.
 
 ## Where things are
 
 | Path | Contents |
 |---|---|
-| `src/timeline.py` | Every cut, transition, look and word, in beats |
-| `src/scenes.py`, `src/worlds.py`, `src/looks.py`, `src/trans.py`, `src/typo.py` | Scenes, planets, drawing styles, transitions, metal type |
-| `src/blender/` | 3D: world formation, clock, 2026 numerals, city, countdown machine |
-| `src/sound.py`, `src/beat.py`, `src/remix.py`, `src/mix.py` | Effects, stand-in beat, song manipulation, mix |
-| `data/` | Beat map, words, remix moves, timeline |
-| `assets/public_domain/` | The real solar and blast footage, trimmed |
-| `docs/` | Research notes, footage credits and quality report |
+| `src/timeline.py` | Every cut, transition and word, in beats of the song |
+| `src/doom.py` | Everything made from the supplied clips, pages and cartoons |
+| `src/scenes.py`, `src/worlds.py`, `src/looks.py`, `src/trans.py`, `src/typo.py` | Planets, drawing styles, transitions, metal type |
+| `src/blender/` | 3D: birth of the last world, 2026 numerals, city, countdown machine |
+| `src/song_doom.py`, `src/sound_doom.py`, `src/mix_doom.py` | Song edit, effects, mix |
+| `data/` | Beat map, words, clip list, eye positions, timeline |
+| `docs/` | Credits, research notes, quality report |
+
+An earlier version made before the clips arrived, with no Marvel material in it, is still here: `CUT=original python src/comp.py film renders/original.mkv`.
 
 Fonts: Anton, Bebas Neue, Cinzel, Oswald, Space Grotesk and JetBrains Mono, all under the SIL Open Font License.

@@ -1,0 +1,813 @@
+{
+ "eye": {
+  "file": "doomsday/Doctor_Doom_Mask.mp4",
+  "a": 0,
+  "b": 37,
+  "box": [
+   314,
+   95,
+   734,
+   625
+  ],
+  "lr": 330,
+  "sr": 0,
+  "step": 1
+ },
+ "walk": {
+  "file": "doomsday/Doctor_Doom_Entrance.mp4",
+  "a": 0,
+  "b": 48,
+  "box": [
+   417,
+   95,
+   837,
+   625
+  ],
+  "lr": 330,
+  "sr": 1,
+  "step": 1
+ },
+ "witch": {
+  "file": "doomsday/Doctor_Doom_Entrance.mp4",
+  "a": 50,
+  "b": 58,
+  "box": [
+   321,
+   95,
+   881,
+   625
+  ],
+  "lr": 330,
+  "sr": 1,
+  "step": 1
+ },
+ "storm": {
+  "file": "doomsday/Doomsday_Special_Look.mp4",
+  "a": 2033,
+  "b": 2062,
+  "box": [
+   310,
+   57,
+   610,
+   375
+  ],
+  "sr": 1,
+  "step": 1
+ },
+ "storm2": {
+  "file": "doomsday/Doomsday_Final_Trailer.mp4",
+  "a": 2382,
+  "b": 2396,
+  "box": [
+   310,
+   57,
+   610,
+   375
+  ],
+  "sr": 1,
+  "step": 1
+ },
+ "blast": {
+  "file": "doomsday/Doomsday_Final_Trailer.mp4",
+  "a": 3157,
+  "b": 3167,
+  "box": [
+   234,
+   57,
+   564,
+   375
+  ],
+  "sr": 1,
+  "step": 1
+ },
+ "begin": {
+  "file": "doomsday/Doomsday_Final_Trailer.mp4",
+  "a": 3315,
+  "b": 3365,
+  "box": [
+   234,
+   57,
+   564,
+   375
+  ],
+  "sr": 1,
+  "step": 1
+ },
+ "back": {
+  "file": "doomsday/Doctor_Doom_Green_Energy.mp4",
+  "a": 44,
+  "b": 110,
+  "box": [
+   461,
+   95,
+   921,
+   625
+  ],
+  "lr": 330,
+  "sr": 1,
+  "step": 1
+ },
+ "ground": {
+  "file": "doomsday/Doctor_Doom_Green_Energy.mp4",
+  "a": 0,
+  "b": 19,
+  "box": [
+   302,
+   95,
+   722,
+   625
+  ],
+  "lr": 330,
+  "sr": 1,
+  "step": 1
+ },
+ "strike": {
+  "file": "doomsday/Doomsday_Special_Look.mp4",
+  "a": 1995,
+  "b": 2010,
+  "box": [
+   250,
+   57,
+   670,
+   375
+  ],
+  "sr": 1,
+  "step": 1
+ },
+ "silh": {
+  "file": "doomsday/Doctor_Doom_Lightning.mp4",
+  "a": 0,
+  "b": 26,
+  "box": [
+   422,
+   95,
+   882,
+   625
+  ],
+  "lr": 330,
+  "sr": 1,
+  "step": 1
+ },
+ "fist": {
+  "file": "doomsday/Doctor_Doom_Lightning.mp4",
+  "a": 124,
+  "b": 146,
+  "box": [
+   358,
+   95,
+   818,
+   625
+  ],
+  "lr": 330,
+  "sr": 1,
+  "step": 1
+ },
+ "throne": {
+  "file": "doomsday/Doctor_Doom_Throne.mp4",
+  "a": 40,
+  "b": 239,
+  "box": [
+   419,
+   95,
+   839,
+   625
+  ],
+  "lr": 330,
+  "sr": 1,
+  "step": 3
+ },
+ "hood": {
+  "file": "doomsday/Doomsday_Special_Look.mp4",
+  "a": 1682,
+  "b": 1732,
+  "box": [
+   254,
+   57,
+   514,
+   375
+  ],
+  "sr": 1,
+  "step": 1
+ },
+ "ruins": {
+  "file": "doomsday/Doomsday_Special_Look.mp4",
+  "a": 1110,
+  "b": 1165,
+  "box": [
+   215,
+   57,
+   475,
+   375
+  ],
+  "sr": 1,
+  "step": 2
+ },
+ "sentinel": {
+  "file": "doomsday/Doomsday_Final_Trailer.mp4",
+  "a": 3885,
+  "b": 3897,
+  "box": [
+   356,
+   57,
+   656,
+   375
+  ],
+  "sr": 1,
+  "step": 1
+ },
+ "night": {
+  "file": "doomsday/Doomsday_Final_Trailer.mp4",
+  "a": 2224,
+  "b": 2257,
+  "box": [
+   310,
+   57,
+   610,
+   375
+  ],
+  "sr": 1,
+  "step": 2
+ },
+ "tower": {
+  "file": "doomsday/Doomsday_Final_Trailer.mp4",
+  "a": 2482,
+  "b": 2520,
+  "box": [
+   269,
+   57,
+   529,
+   375
+  ],
+  "sr": 1,
+  "step": 2
+ },
+ "fire": {
+  "file": "doomsday/Doomsday_Official_Trailer.mp4",
+  "a": 1290,
+  "b": 1313,
+  "box": [
+   215,
+   57,
+   475,
+   375
+  ],
+  "sr": 1,
+  "step": 1
+ },
+ "wave": {
+  "file": "doomsday/Doomsday_Official_Trailer.mp4",
+  "a": 1549,
+  "b": 1582,
+  "box": [
+   100,
+   57,
+   360,
+   375
+  ],
+  "sr": 1,
+  "step": 2
+ },
+ "thor": {
+  "file": "doomsday/Doomsday_Final_Trailer.mp4",
+  "a": 2344,
+  "b": 2381,
+  "box": [
+   187,
+   57,
+   487,
+   375
+  ],
+  "sr": 0,
+  "step": 1
+ },
+ "thor2": {
+  "file": "doomsday/Doomsday_Special_Look.mp4",
+  "a": 1868,
+  "b": 1923,
+  "box": [
+   85,
+   57,
+   345,
+   375
+  ],
+  "sr": 0,
+  "step": 1
+ },
+ "thorhit": {
+  "file": "doomsday/Doomsday_Final_Trailer.mp4",
+  "a": 2398,
+  "b": 2413,
+  "box": [
+   157,
+   57,
+   487,
+   375
+  ],
+  "sr": 0,
+  "step": 1
+ },
+ "cyc": {
+  "file": "doomsday/Doomsday_Final_Trailer.mp4",
+  "a": 3863,
+  "b": 3885,
+  "box": [
+   126,
+   57,
+   456,
+   375
+  ],
+  "sr": 0,
+  "step": 1
+ },
+ "cycfire": {
+  "file": "doomsday/Doomsday_Special_Look.mp4",
+  "a": 1603,
+  "b": 1630,
+  "box": [
+   307,
+   57,
+   567,
+   375
+  ],
+  "sr": 0,
+  "step": 1
+ },
+ "magneto": {
+  "file": "doomsday/Doomsday_Special_Look.mp4",
+  "a": 1385,
+  "b": 1416,
+  "box": [
+   230,
+   57,
+   490,
+   375
+  ],
+  "sr": 0,
+  "step": 1
+ },
+ "reed": {
+  "file": "doomsday/Doomsday_Special_Look.mp4",
+  "a": 1189,
+  "b": 1271,
+  "box": [
+   269,
+   57,
+   529,
+   375
+  ],
+  "sr": 0,
+  "step": 1
+ },
+ "xavier": {
+  "file": "doomsday/Doomsday_Official_Trailer.mp4",
+  "a": 1865,
+  "b": 1892,
+  "box": [
+   192,
+   57,
+   452,
+   375
+  ],
+  "sr": 0,
+  "step": 1
+ },
+ "sue": {
+  "file": "doomsday/Doomsday_Final_Trailer.mp4",
+  "a": 3168,
+  "b": 3180,
+  "box": [
+   459,
+   57,
+   739,
+   375
+  ],
+  "sr": 0,
+  "step": 1
+ },
+ "field": {
+  "file": "doomsday/Doomsday_Final_Trailer.mp4",
+  "a": 3182,
+  "b": 3197,
+  "box": [
+   269,
+   57,
+   529,
+   375
+  ],
+  "sr": 0,
+  "step": 1
+ },
+ "panther": {
+  "file": "doomsday/Doomsday_Official_Trailer.mp4",
+  "a": 1093,
+  "b": 1146,
+  "box": [
+   220,
+   57,
+   500,
+   375
+  ],
+  "sr": 0,
+  "step": 1
+ },
+ "red": {
+  "file": "doomsday/Doomsday_Official_Trailer.mp4",
+  "a": 2129,
+  "b": 2153,
+  "box": [
+   269,
+   57,
+   529,
+   375
+  ],
+  "sr": 0,
+  "step": 1
+ },
+ "cap": {
+  "file": "doomsday/Doomsday_Final_Trailer.mp4",
+  "a": 1089,
+  "b": 1127,
+  "box": [
+   300,
+   57,
+   560,
+   375
+  ],
+  "sr": 0,
+  "step": 1
+ },
+ "team": {
+  "file": "doomsday/Doomsday_Final_Trailer.mp4",
+  "a": 3745,
+  "b": 3858,
+  "box": [
+   170,
+   57,
+   690,
+   375
+  ],
+  "sr": 0,
+  "step": 1
+ },
+ "gold": {
+  "file": "doomsday/Doomsday_Final_Trailer.mp4",
+  "a": 3214,
+  "b": 3224,
+  "box": [
+   280,
+   57,
+   580,
+   375
+  ],
+  "sr": 0,
+  "step": 1
+ },
+ "bolt": {
+  "file": "doomsday/Doomsday_Final_Trailer.mp4",
+  "a": 3198,
+  "b": 3212,
+  "box": [
+   177,
+   57,
+   437,
+   375
+  ],
+  "sr": 0,
+  "step": 1
+ },
+ "a_eyes": {
+  "file": "animation/Doom_Green_Eyes.mp4",
+  "a": 0,
+  "b": 22,
+  "box": [
+   0,
+   0,
+   498,
+   282
+  ],
+  "lr": 300,
+  "sr": 1,
+  "step": 1
+ },
+ "a_cape": {
+  "file": "animation/Doom_Green_Eyes.mp4",
+  "a": 28,
+  "b": 70,
+  "box": [
+   90,
+   0,
+   498,
+   282
+  ],
+  "lr": 300,
+  "sr": 1,
+  "step": 1
+ },
+ "a_front": {
+  "file": "animation/Doom_Green_Eyes.mp4",
+  "a": 74,
+  "b": 82,
+  "box": [
+   100,
+   0,
+   498,
+   282
+  ],
+  "lr": 300,
+  "sr": 1,
+  "step": 1
+ },
+ "a_split": {
+  "file": "animation/Doom_Split_Mask.mp4",
+  "a": 0,
+  "b": 74,
+  "box": [
+   120,
+   0,
+   420,
+   270
+  ],
+  "lr": 270,
+  "sr": 1,
+  "step": 1
+ },
+ "a_spell": {
+  "file": "animation/Doom_Spell.mp4",
+  "a": 0,
+  "b": 150,
+  "box": [
+   0,
+   0,
+   270,
+   480
+  ],
+  "lr": 480,
+  "sr": 1,
+  "step": 2
+ },
+ "a_orb": {
+  "file": "animation/Doom_Energy_Burst.mp4",
+  "a": 24,
+  "b": 66,
+  "box": [
+   70,
+   0,
+   330,
+   140
+  ],
+  "sr": 1,
+  "step": 1
+ },
+ "a_chess": {
+  "file": "animation/Doom_Chess.mp4",
+  "a": 0,
+  "b": 41,
+  "box": [
+   120,
+   0,
+   400,
+   274
+  ],
+  "lr": 274,
+  "sr": 1,
+  "step": 1
+ },
+ "c_statue": {
+  "file": "comics/027_Doom_Lightning.webp",
+  "a": 0,
+  "b": 0,
+  "box": [
+   0,
+   0,
+   650,
+   753
+  ],
+  "sr": 1
+ },
+ "c_eyes": {
+  "file": "comics/022_Mask_Flash.webp",
+  "a": 0,
+  "b": 0,
+  "box": [
+   0,
+   318,
+   500,
+   488
+  ],
+  "sr": 1
+ },
+ "c_dark": {
+  "file": "comics/039_Throne.webp",
+  "a": 0,
+  "b": 0,
+  "box": [
+   413,
+   0,
+   650,
+   277
+  ],
+  "sr": 1
+ },
+ "c_white1": {
+  "file": "comics/040_White_Mask.webp",
+  "a": 0,
+  "b": 0,
+  "box": [
+   0,
+   4,
+   500,
+   176
+  ],
+  "sr": 1
+ },
+ "c_white2": {
+  "file": "comics/040_White_Mask.webp",
+  "a": 0,
+  "b": 0,
+  "box": [
+   0,
+   194,
+   500,
+   364
+  ],
+  "sr": 1
+ },
+ "c_white3": {
+  "file": "comics/040_White_Mask.webp",
+  "a": 0,
+  "b": 0,
+  "box": [
+   0,
+   382,
+   500,
+   529
+  ],
+  "sr": 1
+ },
+ "c_god": {
+  "file": "comics/038_God_Emperor.webp",
+  "a": 0,
+  "b": 0,
+  "box": [
+   0,
+   0,
+   650,
+   292
+  ],
+  "sr": 1
+ },
+ "c_seat": {
+  "file": "comics/033_Doom_and_Strange.webp",
+  "a": 0,
+  "b": 0,
+  "box": [
+   0,
+   0,
+   500,
+   430
+  ],
+  "sr": 1
+ },
+ "c_trio": {
+  "file": "comics/008_Doom_and_Beyonders.webp",
+  "a": 0,
+  "b": 0,
+  "box": [
+   160,
+   0,
+   650,
+   219
+  ],
+  "sr": 1
+ },
+ "c_worlds": {
+  "file": "comics/021_Last_Incursion.webp",
+  "a": 0,
+  "b": 0,
+  "box": [
+   0,
+   0,
+   500,
+   185
+  ],
+  "sr": 1
+ },
+ "c_rubble": {
+  "file": "comics/021_Last_Incursion.webp",
+  "a": 0,
+  "b": 0,
+  "box": [
+   0,
+   190,
+   500,
+   347
+  ],
+  "sr": 1
+ },
+ "c_point": {
+  "file": "comics/036_Doom_Intervenes.webp",
+  "a": 0,
+  "b": 0,
+  "box": [
+   218,
+   0,
+   650,
+   360
+  ],
+  "sr": 1
+ },
+ "c_castle": {
+  "file": "comics/031_Castle_Doom.webp",
+  "a": 0,
+  "b": 0,
+  "box": [
+   0,
+   0,
+   550,
+   398
+  ],
+  "sr": 1
+ },
+ "c_map": {
+  "file": "comics/050_Battleworld_Map.webp",
+  "a": 0,
+  "b": 0,
+  "box": [
+   0,
+   0,
+   500,
+   355
+  ],
+  "sr": 1
+ },
+ "c_mask": {
+  "file": "comics/039_Throne.webp",
+  "a": 0,
+  "b": 0,
+  "box": [
+   413,
+   0,
+   650,
+   277
+  ],
+  "sr": 1,
+  "made_from": "c_dark",
+  "by": "src/pages.py"
+ },
+ "c_collide": {
+  "file": "comics/021_Last_Incursion.webp",
+  "a": 0,
+  "b": 0,
+  "box": [
+   0,
+   0,
+   500,
+   185
+  ],
+  "sr": 1,
+  "made_from": "c_worlds",
+  "by": "src/pages.py"
+ },
+ "c_shards": {
+  "file": "comics/021_Last_Incursion.webp",
+  "a": 0,
+  "b": 0,
+  "box": [
+   0,
+   190,
+   500,
+   347
+  ],
+  "sr": 1,
+  "made_from": "c_rubble",
+  "by": "src/pages.py"
+ },
+ "c_lines": {
+  "file": "comics/022_Mask_Flash.webp",
+  "a": 0,
+  "b": 0,
+  "box": [
+   0,
+   318,
+   500,
+   488
+  ],
+  "sr": 1,
+  "made_from": "c_eyes",
+  "by": "src/pages.py"
+ },
+ "c_seat2": {
+  "file": "comics/033_Doom_and_Strange.webp",
+  "a": 0,
+  "b": 0,
+  "box": [
+   0,
+   0,
+   500,
+   430
+  ],
+  "sr": 1,
+  "made_from": "c_seat",
+  "by": "src/pages.py"
+ }
+}

@@ -1,7 +1,7 @@
 """Markers for syncing a song by hand in any editor: output/markers.csv (every cut, beat, bar and word) and output/markers_resolve.edl (DaVinci Resolve: Timelines > Import > Timeline Markers from EDL)."""
 import csv, json, os; import timeline as TL
-ROOT = TL.ROOT; M = []; what = dict(shot="3D shot", dial="clock face", one="world", pair="two worlds", city="city", iris="eye", panels="floating panels", eclipse="eclipse", pullout="opening", strips="three realities", black="BLACK, silence", zero="00:00:00", hero="the last world", clip="supplied clip")
-for s in TL.SLOTS: M.append((TL.sec(s["b"]), "cut", f"{what.get(s['scene'], s['scene'])}{' / ' + s['look'] if s['look'] else ''}{' (' + s['a']['name'] + ')' if s['a'].get('name') else ''}", round(float(s["imp"]), 2)))
+ROOT = TL.ROOT; M = []; what = dict(shot="3D shot", dial="clock face", one="world", pair="two worlds", city="city", iris="eye", panels="floating panels", eclipse="eclipse", pullout="opening", strips="three realities", black="BLACK, silence", zero="00:00:00", hero="the last world", clip="clip", tri="three realities", god="God Emperor", pages="flight through the pages", finale="the last world, then back into the mask")
+for s in TL.SLOTS: M.append((TL.sec(s["b"]), "cut", f"{what.get(s['scene'], s['scene'])}{' / ' + s['look'] if s['look'] else ''}{' (' + s['a']['name'] + ')' if s['a'].get('name') else ''}{' ' + s['a']['n'] if 'n' in s['a'] else ''}", round(float(s["imp"]), 2)))
 for s in TL.SLOTS:
     for t in s["ty"]:
         if t["at"] >= 0: M.append((TL.sec(s["b"] + max(0, t["at"])), "word", TL.TXT.get(t["key"], t.get("raw", "")).replace("\n", " "), ""))

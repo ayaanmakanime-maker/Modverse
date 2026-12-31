@@ -5,11 +5,12 @@ import os, sys, time
 if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "film": os.environ.setdefault("NUMBA_NUM_THREADS", "1")
 from core import *
 import scenes, looks, trans, typo, timeline as TL
+import doom
 from typo import metal, flat
 SL, sec, TXT = TL.SLOTS, TL.sec, TL.TXT; TYPE = int(os.environ.get("TYPE", 1)); N = int(round(sec(TL.BEATS) * FPS)); T0 = [sec(s["b"]) for s in SL]; T1 = [sec(s["e"]) for s in SL]
-CRISP = ("shot", "city", "hero", "zero", "pullout"); RAMP = dict(real=.3, one=.45, dial=.35, city=.40, pair=.35, eclipse=.3, iris=.4, panels=.35); LEAD = dict(whip=.5, punch=.45, spin=.5, pull=.45, letters=.9, shatter=.0, paper=.08, ink=.12, wave=.06, portal=.10, slices=.2, glitch=.4)
-HITS = [(sec(s["b"]), s["imp"], s["i"]) for s in SL if s["imp"] >= .2] + [(sec(1.17), .8, 101), (sec(3.42), .5, 102), (sec(8.0) + .30, .5, 103), (sec(32.5), 1.2, 104), (sec(34.0), 1.2, 105), (sec(44.17), .8, 106), (sec(46.17), .8, 107), (sec(48.17), .8, 108), (sec(49.75), 1.1, 109), (sec(47.55), 1.2, 110), (sec(50.5), .35, 111), (sec(58.2), .5, 112), (sec(60.25), .6, 113)]
-if os.path.exists(f"{ROOT}/data/world_motion.json"): HITS += [(sec(52) + q * (sec(64) - sec(52)) / 7.2, .16 + .10 * (q < 2.15), 200 + k) for k, q in enumerate(sorted(set(round(v, 2) for v in json.load(open(f"{ROOT}/data/world_motion.json"))["locks"]))[::3])]
+CRISP = ("shot", "city", "hero", "zero", "pullout", "finale"); RAMP = dict(real=.3, one=.45, dial=.35, city=.40, pair=.35, eclipse=.3, iris=.4, panels=.35); LEAD = dict(whip=.5, punch=.45, spin=.5, pull=.45, letters=.9, shatter=.0, paper=.08, ink=.12, wave=.06, portal=.10, slices=.2, glitch=.4)
+HITS = [(sec(s["b"]), s["imp"], s["i"]) for s in SL if s["imp"] >= .2] + [(sec(b), k, 101 + i) for i, (b, k) in enumerate(TL.KICKS)]   # cuts that land hard, and drum hits inside a shot
+if os.path.exists(f"{ROOT}/data/world_motion.json"): HITS += [(sec(TL.HERO) + q * (sec(TL.BEATS) - sec(TL.HERO) - next((s["a"].get("loop", 0) for s in SL if s["scene"] == "finale"), 0)) / 7.2, .16 + .10 * (q < 2.15), 200 + k) for k, q in enumerate(sorted(set(round(v, 2) for v in json.load(open(f"{ROOT}/data/world_motion.json"))["locks"]))[::3])]
 HITS.sort()
 def words(it): return it.get("raw") or TXT[it["key"]]
 @functools.lru_cache(120)
@@ -30,7 +31,7 @@ def draw_type(img, it, t, left):
         if t < .12:
             L = np.zeros((H, W, 4), np.float32); 
             for k in range(3): q = clamp((t + (k - 1) * .005) / .12); z = sc * (1 + 1.7 * (1 - eout(q, 3))); R = np.zeros((H, W, 4), np.float32); _put4(R, spr, x, y, z, it.get("rot", 0)); L += R / 3
-            return over(img, L, min(1, t / .02 + .35) * op)
+            L[..., :3] *= .22 + .78 * clamp(t / .12) ** 2; return over(img, L, min(1, t / .02 + .35) * op)   # the word is dark while it is huge: weight without a white flash
         sc *= 1 + .030 * math.exp(-10 * (t - .12)) * math.cos(34 * (t - .12))
     if an == "rise": q = eout(t / .34, 4); dy = 210 * (1 - q); op *= min(1, t / .10); sc *= 1 + .10 * (1 - q)
     if an == "track": q = eout(t / .55, 3); sx = 1.45 - .45 * q; op *= min(1, t / .25)
@@ -48,7 +49,7 @@ def slot(i, t, n):
                 if it["lay"] == "print" or (lay and (it["lay"] or "front") != lay): continue
                 at = -9.0 if it["at"] < 0 else b2(it["at"]); draw_type(img, it, u - at if at >= 0 else u + 1.0, (b2(it["to"]) - u) if it.get("to") else 9)
         return img
-    im = getattr(scenes, s["scene"])(v, d, a, T); im = show(im, a.get("expo", 1.0), a.get("sat", 1.08), a.get("bloom", 1.0)); im = looks.apply(s["look"], im, n)
+    im = (getattr(doom, s["scene"], None) if s["scene"] in ("clip", "tri", "god", "pages", "finale") else getattr(scenes, s["scene"]))(v, d, a, T); im = show(im, a.get("expo", 1.0), a.get("sat", 1.08), a.get("bloom", 1.0)); im = looks.apply(s["look"], im, n)
     if s["scene"] in CRISP and not s["look"] and S > .8: im = np.clip(im + .38 * (im - blur(im, 1.15)), 0, 1.2)  # 720-line renders shown at 1080
     if a.get("neg") and 1 <= n - round(T0[i] * FPS) <= 2: im = looks.neg(im) * .72  # two frames of negative on the very biggest blows, never more
     if TYPE:
@@ -86,7 +87,7 @@ def frame(n, fin=True):
             if a <= t < a + D: im = trans.T[nm](slot(j - 1, t, n), slot(j, t, n), (t - a) / D, **k)
     if im is None: im = slot(i, t, n)
     return finish(im.astype(np.float32), t, n) if fin else im
-def black_at(n): return sec(50) * FPS - .5 <= n < sec(50.3333) * FPS - .5
+def black_at(n): return sec(TL.BLACK[0]) * FPS - .5 <= n < sec(TL.BLACK[1]) * FPS - .5
 def out(n): return np.zeros((H, W, 3), np.uint8) if black_at(n) else frame(n)
 def chunk(q):
     import subprocess
@@ -118,12 +119,22 @@ def film(path, a=0, b=None, step=1, w=4, size=24):
 def sheet(path, fr, cols=10, h=480):
     L = []
     for n in fr:
-        t = time.time(); im = cv2.resize(out(n), (h * 9 // 16, h), interpolation=cv2.INTER_AREA); i = max(k for k in range(len(SL)) if T0[k] <= n / FPS + 1e-6); im = im.copy(); cv2.putText(im, f"{n} b{n / 36:.2f} {SL[i]['scene']}", (5, 14), cv2.FONT_HERSHEY_SIMPLEX, .36, (255, 255, 255), 1, cv2.LINE_AA); L.append(im); print(n, round(time.time() - t, 2), end=" ", flush=True)
+        t = time.time(); im = cv2.resize(out(n), (h * 9 // 16, h), interpolation=cv2.INTER_AREA); i = max(k for k in range(len(SL)) if T0[k] <= n / FPS + 1e-6); im = im.copy(); cv2.putText(im, f"{n} b{np.interp(n / FPS, [sec(q) for q in range(TL.BEATS + 1)], range(TL.BEATS + 1)):.2f} {SL[i]['a'].get('n') or SL[i]['scene']}", (5, 14), cv2.FONT_HERSHEY_SIMPLEX, .36, (255, 255, 255), 1, cv2.LINE_AA); L.append(im); print(n, round(time.time() - t, 2), end=" ", flush=True)
     while len(L) % cols: L.append(np.zeros_like(L[0]))
     cv2.imwrite(path, np.concatenate([np.concatenate(L[i:i + cols], 1) for i in range(0, len(L), cols)])[..., ::-1], [1, 90]); print()
 if __name__ == "__main__":
     c = sys.argv[1]
     if c == "sheet": sheet(sys.argv[2], [int(q) for q in sys.argv[3:]])
     if c == "film": film(sys.argv[2], *[int(q) for q in sys.argv[3:]])
-    if c == "plate": # the last frame, for the opening
-        im = frame(N - 1, False); os.makedirs(f"{ROOT}/renders/cache", exist_ok=True); np.save(f"{ROOT}/renders/cache/plate_{W}_{TYPE}.npy", srgb2lin(np.clip(im, 0, 1)).astype(np.float16)); print("plate", W)
+    if c == "plate": # the last picture of the film, for the reflection in the first shot
+        os.makedirs(f"{ROOT}/renders/cache", exist_ok=True)
+        if SL[-1]["scene"] == "finale":
+            q = SL[-1]; d = T1[-1] - T0[-1] - q["a"].get("loop", .46)
+            def T(img, lay=None):
+                for it in q["ty"] if TYPE else []:
+                    at = sec(q["b"] + it["at"]) - T0[-1]
+                    if (it["lay"] or "front") == (lay or "front") and not (it.get("to") and sec(q["b"] + it["to"]) - T0[-1] < d): draw_type(img, it, d - at, 9)
+                return img
+            np.save(f"{ROOT}/renders/cache/doomplate_{W}_{TYPE}.npy", scenes.hero(d, d, q["a"], T).astype(np.float16))
+        else: im = frame(N - 1, False); np.save(f"{ROOT}/renders/cache/plate_{W}_{TYPE}.npy", srgb2lin(np.clip(im, 0, 1)).astype(np.float16))
+        print("plate", W)

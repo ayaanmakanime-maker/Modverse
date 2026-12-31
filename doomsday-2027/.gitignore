@@ -15,3 +15,11 @@ output/stems/*.wav
 src/t_*.py
 src/al.sh
 assets/textures/neb_*.npy
+previews/
+renders/
+output/DOOMSDAY_2027_FINAL*
+output/*SONG*
+data/songs/
+output/*.mp4
+output/*.png
+output/*.zip

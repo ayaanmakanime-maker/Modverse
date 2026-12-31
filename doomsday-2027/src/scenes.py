@@ -162,6 +162,8 @@ def hero(u, d, a, T):
     if .95 < u < 3.6: _plasma(L, cx * S, cy * S, r0 * S * 1.012, u, float(np.interp(u, [.95, 1.5, 2.4, 3.2], [2.6, 1.9, 1.30, 1.0])), .22 if u < 2.35 else .22 + 3 * (u - 2.35))
     L[..., :3] /= (1 + hot * .8 * np.maximum(m - 1.2, 0) * (m < 40))[..., None]; g_ = L[..., 1]; L[..., :3] *= (1 - .42 * smn(.35, 1.6, g_) * smn(3, 9, g_ / (L[..., 0] + .02)))[..., None]; over(img, L)
     if air > 0: h = np.exp(-np.abs(np.clip(1 - q, 0, None)) * 17) * smn(1.028, 1.008, q) * lit * air * .62; img += h[..., None] * np.float32([.22, .92, .70])
+    k = sm(2.3, 2.55, u) * sm(3.62, 3.4, u) if os.environ.get("TYPE", "1") != "0" else 0
+    if k > 0: img *= (1 - .58 * k * np.exp(-((x / S - 540) / 560) ** 4 - ((y / S - 345) / 200) ** 4))[..., None]   # shade behind the second line, where bright land passes
     k = sm(4.8, 5.5, u) if os.environ.get("TYPE", "1") != "0" else 0
     if k > 0: img *= (1 - .52 * k * np.exp(-((x / S - 540) / 520) ** 4 - ((y / S - 1325) / 235) ** 4) * smn(1.0, .93, q))[..., None]   # a little shade on the planet where the last words stand
     k = sm(2.6, .1, u); 

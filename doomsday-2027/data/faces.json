@@ -1,0 +1,130 @@
+{
+ "_": "x, y = point between the eyes, d = distance between the eyes (eye: a unit of 200 px), k = frame it was marked on; pixels of renders/cf. ref = place and size of the reflected planet on the metal, in units of d",
+ "eye": {
+  "k": 0,
+  "x": 440,
+  "y": 440,
+  "d": 200,
+  "rad": 2.4,
+  "ref": [
+   -0.1,
+   -1.42,
+   0.36
+  ]
+ },
+ "walk": {
+  "k": 8,
+  "x": 488,
+  "y": 318,
+  "d": 88
+ },
+ "begin": {
+  "k": 3340,
+  "x": 673,
+  "y": 412,
+  "d": 74
+ },
+ "blast": {
+  "k": 3164,
+  "x": 562,
+  "y": 428,
+  "d": 94
+ },
+ "storm": {
+  "k": 2050,
+  "x": 520,
+  "y": 415,
+  "d": 620,
+  "rad": 0.95
+ },
+ "storm2": {
+  "k": 2389,
+  "x": 520,
+  "y": 405,
+  "d": 620,
+  "rad": 0.95
+ },
+ "a_eyes": {
+  "k": 0,
+  "x": 1055,
+  "y": 345,
+  "d": 690,
+  "still": 1
+ },
+ "a_front": {
+  "k": 78,
+  "x": 705,
+  "y": 366,
+  "d": 230,
+  "still": 1
+ },
+ "a_split": {
+  "k": 28,
+  "x": 527,
+  "y": 352,
+  "d": 425
+ },
+ "a_spell": {
+  "k": 18,
+  "x": 577,
+  "y": 502,
+  "d": 215,
+  "still": 1
+ },
+ "c_statue": {
+  "k": 0,
+  "x": 1300,
+  "y": 505,
+  "d": 815,
+  "still": 1
+ },
+ "c_white1": {
+  "k": 0,
+  "x": 965,
+  "y": 125,
+  "d": 262,
+  "still": 1
+ },
+ "c_god": {
+  "k": 0,
+  "x": 1352,
+  "y": 322,
+  "d": 125,
+  "still": 1
+ },
+ "c_trio": {
+  "k": 0,
+  "x": 668,
+  "y": 285,
+  "d": 70,
+  "still": 1
+ },
+ "c_mask": {
+  "k": 0,
+  "x": 465,
+  "y": 490,
+  "d": 545,
+  "still": 1,
+  "win": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "fill": "dark"
+ },
+ "c_lines": {
+  "k": 0,
+  "x": 1012,
+  "y": 345,
+  "d": 1025,
+  "still": 1,
+  "win": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "fill": "dark"
+ }
+}

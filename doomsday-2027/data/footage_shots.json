@@ -1,0 +1,3612 @@
+[
+ {
+  "file": "assets/doomsday/Doctor_Doom_Entrance.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 0.0,
+  "t1": 1.752,
+  "eye": [
+   0.6234,
+   0.7028
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.6,
+  "sharp": 11.1,
+  "light": 0.131,
+  "contrast": 0.317
+ },
+ {
+  "file": "assets/doomsday/Doctor_Doom_Entrance.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 1.752,
+  "t1": 2.503,
+  "eye": [
+   0.2648,
+   0.3847
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.5,
+  "sharp": 10.7,
+  "light": 0.153,
+  "contrast": 0.382
+ },
+ {
+  "file": "assets/doomsday/Doctor_Doom_Green_Energy.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 0.0,
+  "t1": 0.584,
+  "eye": [
+   0.4602,
+   0.6569
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 12.5,
+  "sharp": 8.5,
+  "light": 0.316,
+  "contrast": 0.479
+ },
+ {
+  "file": "assets/doomsday/Doctor_Doom_Green_Energy.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 0.584,
+  "t1": 4.88,
+  "eye": [
+   0.4117,
+   0.8333
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 1.3,
+  "sharp": 12.7,
+  "light": 0.179,
+  "contrast": 0.416
+ },
+ {
+  "file": "assets/doomsday/Doctor_Doom_Lightning.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 0.0,
+  "t1": 1.001,
+  "eye": [
+   0.5055,
+   0.1375
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 9.9,
+  "sharp": 9.6,
+  "light": 0.254,
+  "contrast": 0.54
+ },
+ {
+  "file": "assets/doomsday/Doctor_Doom_Lightning.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 1.001,
+  "t1": 1.502,
+  "eye": [
+   0.2703,
+   0.1444
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 17.4,
+  "sharp": 12.1,
+  "light": 0.263,
+  "contrast": 0.535
+ },
+ {
+  "file": "assets/doomsday/Doctor_Doom_Lightning.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 1.502,
+  "t1": 2.211,
+  "eye": [
+   0.8078,
+   0.6514
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 11.2,
+  "sharp": 18.0,
+  "light": 0.459,
+  "contrast": 0.748
+ },
+ {
+  "file": "assets/doomsday/Doctor_Doom_Lightning.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 2.211,
+  "t1": 2.836,
+  "eye": [
+   0.2789,
+   0.1472
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 9.8,
+  "sharp": 11.9,
+  "light": 0.294,
+  "contrast": 0.638
+ },
+ {
+  "file": "assets/doomsday/Doctor_Doom_Lightning.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 2.836,
+  "t1": 3.295,
+  "eye": [
+   0.5711,
+   0.4514
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 8.2,
+  "sharp": 5.4,
+  "light": 0.124,
+  "contrast": 0.243
+ },
+ {
+  "file": "assets/doomsday/Doctor_Doom_Lightning.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 3.295,
+  "t1": 3.545,
+  "eye": [
+   0.0328,
+   0.1528
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 20.7,
+  "sharp": 5.2,
+  "light": 0.146,
+  "contrast": 0.302
+ },
+ {
+  "file": "assets/doomsday/Doctor_Doom_Lightning.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 3.545,
+  "t1": 4.463,
+  "eye": [
+   0.3859,
+   0.85
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 15.1,
+  "sharp": 14.7,
+  "light": 0.377,
+  "contrast": 0.577
+ },
+ {
+  "file": "assets/doomsday/Doctor_Doom_Lightning.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 4.463,
+  "t1": 5.756,
+  "eye": [
+   0.6461,
+   0.7056
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 2.6,
+  "sharp": 5.9,
+  "light": 0.13,
+  "contrast": 0.255
+ },
+ {
+  "file": "assets/doomsday/Doctor_Doom_Lightning.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 5.756,
+  "t1": 6.089,
+  "eye": [
+   0.9195,
+   0.2694
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 14.0,
+  "sharp": 7.5,
+  "light": 0.181,
+  "contrast": 0.306
+ },
+ {
+  "file": "assets/doomsday/Doctor_Doom_Lightning.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 6.089,
+  "t1": 7.007,
+  "eye": [
+   0.5273,
+   0.1486
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 6.8,
+  "sharp": 3.5,
+  "light": 0.109,
+  "contrast": 0.247
+ },
+ {
+  "file": "assets/doomsday/Doctor_Doom_Mask.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 0.0,
+  "t1": 1.668,
+  "eye": [
+   0.3188,
+   0.5208
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 1.6,
+  "sharp": 5.6,
+  "light": 0.09,
+  "contrast": 0.214
+ },
+ {
+  "file": "assets/doomsday/Doctor_Doom_Throne.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 0.0,
+  "t1": 10.01,
+  "eye": [
+   0.3562,
+   0.3694
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.4,
+  "sharp": 14.9,
+  "light": 0.124,
+  "contrast": 0.343
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 0.0,
+  "t1": 3.754,
+  "eye": [
+   0.4792,
+   0.5741
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.8,
+  "sharp": 10.6,
+  "light": 0.266,
+  "contrast": 0.472
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 3.754,
+  "t1": 7.216,
+  "eye": [
+   0.7174,
+   0.2477
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.4,
+  "sharp": 2.1,
+  "light": 0.028,
+  "contrast": 0.084
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 7.216,
+  "t1": 9.301,
+  "eye": [
+   0.2253,
+   0.1412
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 1.6,
+  "sharp": 6.8,
+  "light": 0.118,
+  "contrast": 0.405
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 9.301,
+  "t1": 14.973,
+  "eye": [
+   0.3984,
+   0.4861
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.7,
+  "sharp": 3.5,
+  "light": 0.064,
+  "contrast": 0.138
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 14.973,
+  "t1": 16.934,
+  "eye": [
+   0.5013,
+   0.1319
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 1.5,
+  "sharp": 8.4,
+  "light": 0.31,
+  "contrast": 0.631
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 16.934,
+  "t1": 20.187,
+  "eye": [
+   0.4453,
+   0.6644
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 3.8,
+  "sharp": 8.4,
+  "light": 0.193,
+  "contrast": 0.449
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 20.187,
+  "t1": 20.771,
+  "eye": [
+   0.3099,
+   0.7986
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 4.6,
+  "sharp": 5.9,
+  "light": 0.148,
+  "contrast": 0.44
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 20.771,
+  "t1": 26.276,
+  "eye": [
+   0.5846,
+   0.5208
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.6,
+  "sharp": 2.9,
+  "light": 0.053,
+  "contrast": 0.14
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 26.276,
+  "t1": 28.779,
+  "eye": [
+   0.5091,
+   0.2894
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 8.7,
+  "sharp": 12.3,
+  "light": 0.15,
+  "contrast": 0.364
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 28.779,
+  "t1": 30.197,
+  "eye": [
+   0.1914,
+   0.4144
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 7.3,
+  "sharp": 5.7,
+  "light": 0.129,
+  "contrast": 0.301
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 30.197,
+  "t1": 31.073,
+  "eye": [
+   0.9987,
+   0.1319
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 5.5,
+  "sharp": 8.3,
+  "light": 0.281,
+  "contrast": 0.561
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 31.073,
+  "t1": 33.283,
+  "eye": [
+   0.349,
+   0.5625
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 4.0,
+  "sharp": 18.3,
+  "light": 0.238,
+  "contrast": 0.357
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 33.283,
+  "t1": 34.66,
+  "eye": [
+   0.4792,
+   0.1389
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 4.5,
+  "sharp": 8.5,
+  "light": 0.226,
+  "contrast": 0.561
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 34.66,
+  "t1": 37.579,
+  "eye": [
+   0.5573,
+   0.1667
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.8,
+  "sharp": 2.4,
+  "light": 0.054,
+  "contrast": 0.146
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 37.579,
+  "t1": 38.956,
+  "eye": [
+   0.6237,
+   0.4282
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.8,
+  "sharp": 8.5,
+  "light": 0.231,
+  "contrast": 0.508
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 38.956,
+  "t1": 40.374,
+  "eye": [
+   0.5247,
+   0.3333
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 2.6,
+  "sharp": 9.1,
+  "light": 0.2,
+  "contrast": 0.444
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 40.374,
+  "t1": 45.337,
+  "eye": [
+   0.3542,
+   0.4931
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 2.1,
+  "sharp": 10.1,
+  "light": 0.281,
+  "contrast": 0.538
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 45.337,
+  "t1": 47.089,
+  "eye": [
+   0.556,
+   0.3796
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.8,
+  "sharp": 5.7,
+  "light": 0.186,
+  "contrast": 0.355
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 47.089,
+  "t1": 55.18,
+  "eye": [
+   0.5742,
+   0.6412
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 1.2,
+  "sharp": 3.3,
+  "light": 0.042,
+  "contrast": 0.097
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 55.18,
+  "t1": 58.35,
+  "eye": [
+   0.4271,
+   0.1412
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 4.3,
+  "sharp": 11.2,
+  "light": 0.32,
+  "contrast": 0.614
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 58.35,
+  "t1": 62.688,
+  "eye": [
+   0.9987,
+   0.338
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 4.7,
+  "sharp": 31.1,
+  "light": 0.314,
+  "contrast": 0.59
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 62.688,
+  "t1": 64.064,
+  "eye": [
+   0.6888,
+   0.1551
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 6.8,
+  "sharp": 11.2,
+  "light": 0.25,
+  "contrast": 0.493
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 64.064,
+  "t1": 80.914,
+  "eye": [
+   0.3906,
+   0.7847
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.7,
+  "sharp": 3.4,
+  "light": 0.065,
+  "contrast": 0.166
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 80.914,
+  "t1": 85.919,
+  "eye": [
+   0.4948,
+   0.5093
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.8,
+  "sharp": 6.5,
+  "light": 0.117,
+  "contrast": 0.266
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 85.919,
+  "t1": 86.67,
+  "eye": [
+   0.2669,
+   0.375
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.5,
+  "sharp": 8.4,
+  "light": 0.152,
+  "contrast": 0.381
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 86.67,
+  "t1": 87.921,
+  "eye": [
+   0.3464,
+   0.6181
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.7,
+  "sharp": 3.1,
+  "light": 0.032,
+  "contrast": 0.088
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 87.921,
+  "t1": 89.464,
+  "eye": [
+   0.7487,
+   0.4861
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 1.4,
+  "sharp": 4.0,
+  "light": 0.128,
+  "contrast": 0.321
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 89.464,
+  "t1": 90.299,
+  "eye": [
+   0.8893,
+   0.287
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 1.6,
+  "sharp": 6.5,
+  "light": 0.181,
+  "contrast": 0.376
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 90.299,
+  "t1": 91.633,
+  "eye": [
+   0.431,
+   0.6505
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.7,
+  "sharp": 2.7,
+  "light": 0.056,
+  "contrast": 0.172
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 91.633,
+  "t1": 92.301,
+  "eye": [
+   0.6211,
+   0.4213
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 1.1,
+  "sharp": 6.7,
+  "light": 0.091,
+  "contrast": 0.289
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 92.301,
+  "t1": 95.095,
+  "eye": [
+   0.5846,
+   0.6435
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.6,
+  "sharp": 17.1,
+  "light": 0.064,
+  "contrast": 0.148
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 95.095,
+  "t1": 97.222,
+  "eye": [
+   0.4779,
+   0.1481
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 10.7,
+  "sharp": 7.5,
+  "light": 0.336,
+  "contrast": 0.572
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 97.222,
+  "t1": 97.723,
+  "eye": [
+   0.2734,
+   0.1435
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 17.8,
+  "sharp": 9.2,
+  "light": 0.269,
+  "contrast": 0.557
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 97.723,
+  "t1": 99.349,
+  "eye": [
+   0.4388,
+   0.2269
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 12.8,
+  "sharp": 8.7,
+  "light": 0.256,
+  "contrast": 0.62
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 99.349,
+  "t1": 99.6,
+  "eye": [
+   0.543,
+   0.4722
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 22.2,
+  "sharp": 5.4,
+  "light": 0.162,
+  "contrast": 0.348
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 99.6,
+  "t1": 99.975,
+  "eye": [
+   0.4896,
+   0.4491
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 11.9,
+  "sharp": 4.1,
+  "light": 0.083,
+  "contrast": 0.188
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 99.975,
+  "t1": 100.684,
+  "eye": [
+   0.4154,
+   0.838
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 11.3,
+  "sharp": 10.5,
+  "light": 0.429,
+  "contrast": 0.616
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 100.684,
+  "t1": 101.81,
+  "eye": [
+   0.224,
+   0.8125
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 2.8,
+  "sharp": 5.4,
+  "light": 0.115,
+  "contrast": 0.238
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 101.81,
+  "t1": 102.144,
+  "eye": [
+   0.9219,
+   0.2685
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 12.9,
+  "sharp": 4.5,
+  "light": 0.136,
+  "contrast": 0.247
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 102.144,
+  "t1": 103.437,
+  "eye": [
+   0.4674,
+   0.1481
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 6.9,
+  "sharp": 4.5,
+  "light": 0.071,
+  "contrast": 0.189
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 103.437,
+  "t1": 105.147,
+  "eye": [
+   0.5638,
+   0.3681
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 4.2,
+  "sharp": 19.1,
+  "light": 0.174,
+  "contrast": 0.37
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 105.147,
+  "t1": 105.564,
+  "eye": [
+   0.4206,
+   0.5625
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 5.8,
+  "sharp": 13.0,
+  "light": 0.329,
+  "contrast": 0.567
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 105.564,
+  "t1": 106.023,
+  "eye": [
+   0.5378,
+   0.4815
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 19.9,
+  "sharp": 9.6,
+  "light": 0.178,
+  "contrast": 0.423
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 106.023,
+  "t1": 106.857,
+  "eye": [
+   0.3477,
+   0.4421
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 3.3,
+  "sharp": 14.9,
+  "light": 0.35,
+  "contrast": 0.655
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 106.857,
+  "t1": 107.691,
+  "eye": [
+   0.7539,
+   0.2616
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 1.8,
+  "sharp": 16.0,
+  "light": 0.138,
+  "contrast": 0.306
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 107.691,
+  "t1": 108.901,
+  "eye": [
+   0.6003,
+   0.3843
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.9,
+  "sharp": 2.6,
+  "light": 0.052,
+  "contrast": 0.171
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 108.901,
+  "t1": 110.152,
+  "eye": [
+   0.0,
+   0.5995
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 7.4,
+  "sharp": 21.0,
+  "light": 0.262,
+  "contrast": 0.471
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 110.152,
+  "t1": 112.154,
+  "eye": [
+   0.4531,
+   0.6181
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.5,
+  "sharp": 14.7,
+  "light": 0.122,
+  "contrast": 0.33
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 112.154,
+  "t1": 113.113,
+  "eye": [
+   0.4427,
+   0.1667
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.6,
+  "sharp": 2.7,
+  "light": 0.046,
+  "contrast": 0.103
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 113.113,
+  "t1": 114.99,
+  "eye": [
+   0.4844,
+   0.8565
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 2.5,
+  "sharp": 4.2,
+  "light": 0.062,
+  "contrast": 0.143
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 114.99,
+  "t1": 115.282,
+  "eye": [
+   0.5026,
+   0.4236
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 8.3,
+  "sharp": 7.2,
+  "light": 0.201,
+  "contrast": 0.393
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 115.282,
+  "t1": 115.532,
+  "eye": [
+   0.3867,
+   0.6366
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 10.0,
+  "sharp": 6.7,
+  "light": 0.208,
+  "contrast": 0.492
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 115.532,
+  "t1": 115.866,
+  "eye": [
+   0.4596,
+   0.1366
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 23.7,
+  "sharp": 10.6,
+  "light": 0.562,
+  "contrast": 0.709
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 115.866,
+  "t1": 116.074,
+  "eye": [
+   0.3893,
+   0.2801
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 13.3,
+  "sharp": 4.1,
+  "light": 0.131,
+  "contrast": 0.318
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 116.074,
+  "t1": 117.034,
+  "eye": [
+   0.5807,
+   0.8356
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 19.8,
+  "sharp": 7.2,
+  "light": 0.174,
+  "contrast": 0.506
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 117.034,
+  "t1": 117.492,
+  "eye": [
+   0.6484,
+   0.1343
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 15.4,
+  "sharp": 6.6,
+  "light": 0.214,
+  "contrast": 0.414
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 117.492,
+  "t1": 117.743,
+  "eye": [
+   0.8932,
+   0.8241
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 3.8,
+  "sharp": 4.3,
+  "light": 0.124,
+  "contrast": 0.325
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 117.743,
+  "t1": 119.745,
+  "eye": [
+   0.9023,
+   0.3796
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 2.0,
+  "sharp": 9.0,
+  "light": 0.137,
+  "contrast": 0.319
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 119.745,
+  "t1": 122.873,
+  "eye": [
+   0.888,
+   0.5069
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 3.3,
+  "sharp": 8.8,
+  "light": 0.125,
+  "contrast": 0.352
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 122.873,
+  "t1": 126.21,
+  "eye": [
+   0.6914,
+   0.2245
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 1.5,
+  "sharp": 15.8,
+  "light": 0.182,
+  "contrast": 0.466
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 126.21,
+  "t1": 129.087,
+  "eye": [
+   0.1836,
+   0.4491
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 3.6,
+  "sharp": 19.8,
+  "light": 0.35,
+  "contrast": 0.623
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 129.087,
+  "t1": 130.506,
+  "eye": [
+   0.7305,
+   0.1921
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 1.3,
+  "sharp": 8.8,
+  "light": 0.111,
+  "contrast": 0.336
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 130.506,
+  "t1": 130.923,
+  "eye": [
+   0.5,
+   0.6481
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 4.6,
+  "sharp": 6.1,
+  "light": 0.212,
+  "contrast": 0.43
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 130.923,
+  "t1": 131.673,
+  "eye": [
+   0.4661,
+   0.5926
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 2.8,
+  "sharp": 15.1,
+  "light": 0.206,
+  "contrast": 0.448
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 131.673,
+  "t1": 132.132,
+  "eye": [
+   0.5078,
+   0.4606
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 9.9,
+  "sharp": 6.0,
+  "light": 0.223,
+  "contrast": 0.355
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 132.132,
+  "t1": 132.674,
+  "eye": [
+   0.9362,
+   0.2338
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 7.6,
+  "sharp": 13.6,
+  "light": 0.523,
+  "contrast": 0.696
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 132.674,
+  "t1": 133.383,
+  "eye": [
+   0.4792,
+   0.8032
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 4.5,
+  "sharp": 11.3,
+  "light": 0.433,
+  "contrast": 0.674
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 133.383,
+  "t1": 134.009,
+  "eye": [
+   0.388,
+   0.5
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 14.3,
+  "sharp": 8.5,
+  "light": 0.094,
+  "contrast": 0.27
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 134.009,
+  "t1": 134.51,
+  "eye": [
+   0.6159,
+   0.3727
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 17.6,
+  "sharp": 9.4,
+  "light": 0.306,
+  "contrast": 0.559
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 134.51,
+  "t1": 135.385,
+  "eye": [
+   0.457,
+   0.2245
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 7.7,
+  "sharp": 2.7,
+  "light": 0.052,
+  "contrast": 0.1
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 135.385,
+  "t1": 135.969,
+  "eye": [
+   0.6341,
+   0.1667
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 15.0,
+  "sharp": 12.5,
+  "light": 0.485,
+  "contrast": 0.68
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 135.969,
+  "t1": 136.762,
+  "eye": [
+   0.2708,
+   0.3565
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 18.4,
+  "sharp": 7.2,
+  "light": 0.343,
+  "contrast": 0.513
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 136.762,
+  "t1": 140.39,
+  "eye": [
+   0.6315,
+   0.5625
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.9,
+  "sharp": 7.9,
+  "light": 0.206,
+  "contrast": 0.439
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 140.39,
+  "t1": 155.489,
+  "eye": [
+   0.5065,
+   0.1343
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 5.7,
+  "sharp": 9.0,
+  "light": 0.287,
+  "contrast": 0.422
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 155.489,
+  "t1": 161.078,
+  "eye": [
+   0.4193,
+   0.6111
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 4.0,
+  "sharp": 5.7,
+  "light": 0.14,
+  "contrast": 0.267
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 161.078,
+  "t1": 161.537,
+  "eye": [
+   0.3516,
+   0.8102
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 3.9,
+  "sharp": 5.7,
+  "light": 0.137,
+  "contrast": 0.256
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 161.537,
+  "t1": 162.037,
+  "eye": [
+   0.6888,
+   0.1319
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 24.3,
+  "sharp": 8.2,
+  "light": 0.374,
+  "contrast": 0.594
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 162.037,
+  "t1": 162.579,
+  "eye": [
+   0.9987,
+   0.1343
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 11.3,
+  "sharp": 10.7,
+  "light": 0.467,
+  "contrast": 0.63
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 162.579,
+  "t1": 169.962,
+  "eye": [
+   0.5612,
+   0.2431
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 1.4,
+  "sharp": 12.6,
+  "light": 0.11,
+  "contrast": 0.304
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 169.962,
+  "t1": 182.182,
+  "eye": [
+   0.5807,
+   0.8009
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 5.1,
+  "sharp": 8.5,
+  "light": 0.219,
+  "contrast": 0.42
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 182.182,
+  "t1": 193.61,
+  "eye": [
+   0.487,
+   0.8125
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.2,
+  "sharp": 16.4,
+  "light": 0.091,
+  "contrast": 0.33
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Final_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 193.61,
+  "t1": 195.112,
+  "eye": [
+   0.0,
+   0.0
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.0,
+  "sharp": 0.0,
+  "light": 0.0,
+  "contrast": 0.0
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 0.0,
+  "t1": 12.638,
+  "eye": [
+   0.4648,
+   0.8171
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 1.7,
+  "sharp": 13.7,
+  "light": 0.017,
+  "contrast": 0.098
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 12.638,
+  "t1": 24.441,
+  "eye": [
+   0.5039,
+   0.8171
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.7,
+  "sharp": 14.7,
+  "light": 0.035,
+  "contrast": 0.124
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 24.441,
+  "t1": 24.691,
+  "eye": [
+   0.9987,
+   0.1829
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 19.0,
+  "sharp": 18.1,
+  "light": 0.601,
+  "contrast": 0.712
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 24.691,
+  "t1": 24.942,
+  "eye": [
+   0.0,
+   0.8102
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 16.0,
+  "sharp": 21.6,
+  "light": 0.654,
+  "contrast": 0.769
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 24.942,
+  "t1": 29.863,
+  "eye": [
+   0.7513,
+   0.3889
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 7.6,
+  "sharp": 21.8,
+  "light": 0.147,
+  "contrast": 0.428
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 29.863,
+  "t1": 35.202,
+  "eye": [
+   0.5195,
+   0.8032
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 1.0,
+  "sharp": 33.8,
+  "light": 0.165,
+  "contrast": 0.346
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 35.202,
+  "t1": 40.457,
+  "eye": [
+   0.9987,
+   0.2384
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 1.3,
+  "sharp": 3.5,
+  "light": 0.023,
+  "contrast": 0.056
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 40.457,
+  "t1": 41.792,
+  "eye": [
+   0.5078,
+   0.8171
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.2,
+  "sharp": 11.6,
+  "light": 0.062,
+  "contrast": 0.156
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 41.792,
+  "t1": 45.462,
+  "eye": [
+   0.4727,
+   0.8241
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 1.9,
+  "sharp": 7.8,
+  "light": 0.159,
+  "contrast": 0.35
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 45.462,
+  "t1": 47.923,
+  "eye": [
+   0.4714,
+   0.3356
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 6.4,
+  "sharp": 11.8,
+  "light": 0.135,
+  "contrast": 0.351
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 47.923,
+  "t1": 48.382,
+  "eye": [
+   0.5234,
+   0.1366
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 12.5,
+  "sharp": 6.1,
+  "light": 0.215,
+  "contrast": 0.372
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 48.382,
+  "t1": 53.762,
+  "eye": [
+   0.4844,
+   0.1667
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 2.8,
+  "sharp": 2.7,
+  "light": 0.124,
+  "contrast": 0.202
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 53.762,
+  "t1": 54.805,
+  "eye": [
+   0.2266,
+   0.5764
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 8.9,
+  "sharp": 14.1,
+  "light": 0.299,
+  "contrast": 0.528
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 54.805,
+  "t1": 56.181,
+  "eye": [
+   0.8711,
+   0.4074
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 1.3,
+  "sharp": 3.3,
+  "light": 0.115,
+  "contrast": 0.175
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 56.181,
+  "t1": 56.64,
+  "eye": [
+   0.8737,
+   0.1597
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 6.0,
+  "sharp": 3.7,
+  "light": 0.098,
+  "contrast": 0.179
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 56.64,
+  "t1": 57.516,
+  "eye": [
+   0.3516,
+   0.5116
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 9.3,
+  "sharp": 5.6,
+  "light": 0.081,
+  "contrast": 0.153
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 57.516,
+  "t1": 61.812,
+  "eye": [
+   0.3125,
+   0.7755
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 3.7,
+  "sharp": 4.5,
+  "light": 0.089,
+  "contrast": 0.211
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 61.812,
+  "t1": 64.523,
+  "eye": [
+   0.4583,
+   0.8148
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 2.1,
+  "sharp": 21.2,
+  "light": 0.158,
+  "contrast": 0.34
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 64.523,
+  "t1": 67.109,
+  "eye": [
+   0.5729,
+   0.8171
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 1.8,
+  "sharp": 18.0,
+  "light": 0.343,
+  "contrast": 0.507
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 67.109,
+  "t1": 69.528,
+  "eye": [
+   0.2044,
+   0.4259
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.9,
+  "sharp": 19.1,
+  "light": 0.337,
+  "contrast": 0.596
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 69.528,
+  "t1": 71.363,
+  "eye": [
+   0.6029,
+   0.8194
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 3.5,
+  "sharp": 17.5,
+  "light": 0.149,
+  "contrast": 0.387
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 71.363,
+  "t1": 75.617,
+  "eye": [
+   0.4557,
+   0.2153
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 3.2,
+  "sharp": 5.5,
+  "light": 0.062,
+  "contrast": 0.151
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 75.617,
+  "t1": 77.744,
+  "eye": [
+   0.6016,
+   0.8102
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 1.1,
+  "sharp": 17.8,
+  "light": 0.153,
+  "contrast": 0.471
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 77.744,
+  "t1": 78.954,
+  "eye": [
+   0.4128,
+   0.7431
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.7,
+  "sharp": 3.7,
+  "light": 0.064,
+  "contrast": 0.241
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 78.954,
+  "t1": 80.497,
+  "eye": [
+   0.5221,
+   0.8079
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.5,
+  "sharp": 13.6,
+  "light": 0.128,
+  "contrast": 0.398
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 80.497,
+  "t1": 81.832,
+  "eye": [
+   0.6224,
+   0.4282
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.9,
+  "sharp": 6.5,
+  "light": 0.108,
+  "contrast": 0.291
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 81.832,
+  "t1": 83.166,
+  "eye": [
+   0.5143,
+   0.8194
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.9,
+  "sharp": 17.3,
+  "light": 0.549,
+  "contrast": 0.742
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 83.166,
+  "t1": 84.501,
+  "eye": [
+   0.457,
+   0.8171
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.9,
+  "sharp": 22.5,
+  "light": 0.45,
+  "contrast": 0.648
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 84.501,
+  "t1": 85.669,
+  "eye": [
+   0.8034,
+   0.6713
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 2.8,
+  "sharp": 13.9,
+  "light": 0.236,
+  "contrast": 0.555
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 85.669,
+  "t1": 87.129,
+  "eye": [
+   0.4922,
+   0.8565
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 1.6,
+  "sharp": 4.6,
+  "light": 0.06,
+  "contrast": 0.135
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 87.129,
+  "t1": 88.505,
+  "eye": [
+   0.5026,
+   0.3935
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 3.3,
+  "sharp": 9.7,
+  "light": 0.164,
+  "contrast": 0.372
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 88.505,
+  "t1": 88.755,
+  "eye": [
+   0.4544,
+   0.8634
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 19.3,
+  "sharp": 8.2,
+  "light": 0.344,
+  "contrast": 0.587
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 88.755,
+  "t1": 89.798,
+  "eye": [
+   0.5977,
+   0.1319
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 9.7,
+  "sharp": 11.7,
+  "light": 0.389,
+  "contrast": 0.556
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 89.798,
+  "t1": 91.175,
+  "eye": [
+   0.3776,
+   0.1366
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 8.4,
+  "sharp": 10.9,
+  "light": 0.437,
+  "contrast": 0.588
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 91.175,
+  "t1": 91.383,
+  "eye": [
+   0.4479,
+   0.1574
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 12.3,
+  "sharp": 9.3,
+  "light": 0.225,
+  "contrast": 0.472
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 91.383,
+  "t1": 91.592,
+  "eye": [
+   0.4492,
+   0.1829
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 13.3,
+  "sharp": 9.7,
+  "light": 0.211,
+  "contrast": 0.484
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 91.592,
+  "t1": 91.8,
+  "eye": [
+   0.7617,
+   0.1366
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 15.6,
+  "sharp": 10.6,
+  "light": 0.323,
+  "contrast": 0.538
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 91.8,
+  "t1": 92.009,
+  "eye": [
+   0.4596,
+   0.8171
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 16.2,
+  "sharp": 17.1,
+  "light": 0.238,
+  "contrast": 0.547
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 92.009,
+  "t1": 92.259,
+  "eye": [
+   0.5482,
+   0.8171
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 22.5,
+  "sharp": 16.9,
+  "light": 0.252,
+  "contrast": 0.551
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 92.259,
+  "t1": 92.843,
+  "eye": [
+   0.4609,
+   0.8171
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 16.6,
+  "sharp": 14.1,
+  "light": 0.207,
+  "contrast": 0.437
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 92.843,
+  "t1": 93.26,
+  "eye": [
+   0.2318,
+   0.8611
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 11.6,
+  "sharp": 8.1,
+  "light": 0.326,
+  "contrast": 0.483
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 93.26,
+  "t1": 93.635,
+  "eye": [
+   0.4727,
+   0.8611
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 22.6,
+  "sharp": 11.3,
+  "light": 0.462,
+  "contrast": 0.665
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 93.635,
+  "t1": 95.304,
+  "eye": [
+   0.487,
+   0.162
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 9.1,
+  "sharp": 6.5,
+  "light": 0.261,
+  "contrast": 0.501
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 95.304,
+  "t1": 95.804,
+  "eye": [
+   0.5716,
+   0.7778
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 14.3,
+  "sharp": 11.2,
+  "light": 0.355,
+  "contrast": 0.579
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 95.804,
+  "t1": 96.305,
+  "eye": [
+   0.2656,
+   0.1435
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 17.8,
+  "sharp": 8.5,
+  "light": 0.258,
+  "contrast": 0.538
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 96.305,
+  "t1": 97.806,
+  "eye": [
+   0.306,
+   0.1829
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 11.4,
+  "sharp": 8.5,
+  "light": 0.253,
+  "contrast": 0.613
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 97.806,
+  "t1": 98.056,
+  "eye": [
+   0.5716,
+   0.4421
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 4.7,
+  "sharp": 3.0,
+  "light": 0.083,
+  "contrast": 0.164
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 98.056,
+  "t1": 98.307,
+  "eye": [
+   0.5391,
+   0.4838
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 20.7,
+  "sharp": 4.4,
+  "light": 0.147,
+  "contrast": 0.303
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 98.307,
+  "t1": 98.64,
+  "eye": [
+   0.4883,
+   0.4583
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 11.8,
+  "sharp": 3.0,
+  "light": 0.077,
+  "contrast": 0.157
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 98.64,
+  "t1": 99.308,
+  "eye": [
+   0.1901,
+   0.8611
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 10.7,
+  "sharp": 11.1,
+  "light": 0.453,
+  "contrast": 0.652
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 99.308,
+  "t1": 106.899,
+  "eye": [
+   0.6198,
+   0.1458
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 1.7,
+  "sharp": 1.4,
+  "light": 0.059,
+  "contrast": 0.14
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 106.899,
+  "t1": 115.073,
+  "eye": [
+   0.6576,
+   0.8032
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 1.2,
+  "sharp": 7.0,
+  "light": 0.079,
+  "contrast": 0.228
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 115.073,
+  "t1": 118.619,
+  "eye": [
+   0.4154,
+   0.5347
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.8,
+  "sharp": 5.9,
+  "light": 0.089,
+  "contrast": 0.186
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 118.619,
+  "t1": 143.31,
+  "eye": [
+   0.6159,
+   0.5671
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.6,
+  "sharp": 19.8,
+  "light": 0.115,
+  "contrast": 0.378
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Official_Trailer.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 143.31,
+  "t1": 145.771,
+  "eye": [
+   0.0,
+   0.0
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.0,
+  "sharp": 0.0,
+  "light": 0.0,
+  "contrast": 0.0
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Special_Look.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 0.0,
+  "t1": 10.511,
+  "eye": [
+   0.362,
+   0.3773
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.4,
+  "sharp": 11.3,
+  "light": 0.125,
+  "contrast": 0.343
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Special_Look.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 10.511,
+  "t1": 19.144,
+  "eye": [
+   0.7031,
+   0.4514
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.5,
+  "sharp": 8.3,
+  "light": 0.043,
+  "contrast": 0.174
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Special_Look.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 19.144,
+  "t1": 23.565,
+  "eye": [
+   0.5378,
+   0.3796
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 1.2,
+  "sharp": 3.9,
+  "light": 0.049,
+  "contrast": 0.115
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Special_Look.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 23.565,
+  "t1": 26.61,
+  "eye": [
+   0.7708,
+   0.6713
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.5,
+  "sharp": 5.5,
+  "light": 0.093,
+  "contrast": 0.264
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Special_Look.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 26.61,
+  "t1": 30.447,
+  "eye": [
+   0.5664,
+   0.7338
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.9,
+  "sharp": 8.8,
+  "light": 0.122,
+  "contrast": 0.242
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Special_Look.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 30.447,
+  "t1": 34.868,
+  "eye": [
+   0.5625,
+   0.3495
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.8,
+  "sharp": 3.0,
+  "light": 0.061,
+  "contrast": 0.154
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Special_Look.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 34.868,
+  "t1": 45.254,
+  "eye": [
+   0.5898,
+   0.5278
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.7,
+  "sharp": 5.0,
+  "light": 0.067,
+  "contrast": 0.154
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Special_Look.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 45.254,
+  "t1": 49.007,
+  "eye": [
+   0.3021,
+   0.8056
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 1.2,
+  "sharp": 7.4,
+  "light": 0.117,
+  "contrast": 0.158
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Special_Look.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 49.007,
+  "t1": 53.262,
+  "eye": [
+   0.4258,
+   0.1736
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.8,
+  "sharp": 3.1,
+  "light": 0.079,
+  "contrast": 0.164
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Special_Look.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 53.262,
+  "t1": 54.805,
+  "eye": [
+   0.6289,
+   0.4213
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.8,
+  "sharp": 6.2,
+  "light": 0.106,
+  "contrast": 0.289
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Special_Look.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 54.805,
+  "t1": 56.64,
+  "eye": [
+   0.4219,
+   0.8032
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.9,
+  "sharp": 15.1,
+  "light": 0.564,
+  "contrast": 0.803
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Special_Look.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 56.64,
+  "t1": 57.724,
+  "eye": [
+   0.3724,
+   0.4028
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.1,
+  "sharp": 1.3,
+  "light": 0.021,
+  "contrast": 0.05
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Special_Look.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 57.724,
+  "t1": 59.101,
+  "eye": [
+   0.4401,
+   0.287
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 2.1,
+  "sharp": 5.1,
+  "light": 0.117,
+  "contrast": 0.249
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Special_Look.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 59.101,
+  "t1": 60.561,
+  "eye": [
+   0.7904,
+   0.1366
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 4.1,
+  "sharp": 7.5,
+  "light": 0.301,
+  "contrast": 0.586
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Special_Look.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 60.561,
+  "t1": 61.562,
+  "eye": [
+   0.1901,
+   0.7801
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.7,
+  "sharp": 5.3,
+  "light": 0.193,
+  "contrast": 0.314
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Special_Look.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 61.562,
+  "t1": 64.314,
+  "eye": [
+   0.5417,
+   0.5648
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.4,
+  "sharp": 2.3,
+  "light": 0.042,
+  "contrast": 0.134
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Special_Look.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 64.314,
+  "t1": 65.44,
+  "eye": [
+   0.0,
+   0.1898
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.5,
+  "sharp": 7.1,
+  "light": 0.192,
+  "contrast": 0.529
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Special_Look.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 65.44,
+  "t1": 66.817,
+  "eye": [
+   0.4141,
+   0.6921
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 1.4,
+  "sharp": 15.7,
+  "light": 0.116,
+  "contrast": 0.233
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Special_Look.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 66.817,
+  "t1": 68.068,
+  "eye": [
+   0.6406,
+   0.3819
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 1.8,
+  "sharp": 4.2,
+  "light": 0.112,
+  "contrast": 0.23
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Special_Look.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 68.068,
+  "t1": 73.657,
+  "eye": [
+   0.5977,
+   0.6273
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 4.4,
+  "sharp": 7.2,
+  "light": 0.177,
+  "contrast": 0.483
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Special_Look.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 73.657,
+  "t1": 75.742,
+  "eye": [
+   0.5951,
+   0.1412
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 2.5,
+  "sharp": 3.8,
+  "light": 0.092,
+  "contrast": 0.168
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Special_Look.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 75.742,
+  "t1": 77.828,
+  "eye": [
+   0.2826,
+   0.1481
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 3.4,
+  "sharp": 4.9,
+  "light": 0.221,
+  "contrast": 0.361
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Special_Look.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 77.828,
+  "t1": 80.33,
+  "eye": [
+   0.5768,
+   0.794
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 6.9,
+  "sharp": 3.8,
+  "light": 0.168,
+  "contrast": 0.251
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Special_Look.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 80.33,
+  "t1": 80.706,
+  "eye": [
+   0.6003,
+   0.8588
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 22.4,
+  "sharp": 10.8,
+  "light": 0.46,
+  "contrast": 0.664
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Special_Look.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 80.706,
+  "t1": 82.165,
+  "eye": [
+   0.4935,
+   0.1551
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 10.0,
+  "sharp": 6.8,
+  "light": 0.301,
+  "contrast": 0.537
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Special_Look.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 82.165,
+  "t1": 82.666,
+  "eye": [
+   0.5625,
+   0.7546
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 14.6,
+  "sharp": 12.1,
+  "light": 0.355,
+  "contrast": 0.574
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Special_Look.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 82.666,
+  "t1": 83.166,
+  "eye": [
+   0.2734,
+   0.1458
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 17.4,
+  "sharp": 8.7,
+  "light": 0.263,
+  "contrast": 0.535
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Special_Look.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 83.166,
+  "t1": 83.876,
+  "eye": [
+   0.776,
+   0.6435
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 11.1,
+  "sharp": 12.8,
+  "light": 0.446,
+  "contrast": 0.748
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Special_Look.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 83.876,
+  "t1": 84.751,
+  "eye": [
+   0.3516,
+   0.4259
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 9.9,
+  "sharp": 8.6,
+  "light": 0.258,
+  "contrast": 0.609
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Special_Look.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 84.751,
+  "t1": 85.169,
+  "eye": [
+   0.5716,
+   0.4514
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 8.5,
+  "sharp": 3.4,
+  "light": 0.084,
+  "contrast": 0.163
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Special_Look.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 85.169,
+  "t1": 85.419,
+  "eye": [
+   0.5404,
+   0.4769
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 20.6,
+  "sharp": 4.7,
+  "light": 0.147,
+  "contrast": 0.302
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Special_Look.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 85.419,
+  "t1": 86.044,
+  "eye": [
+   0.4661,
+   0.4815
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 7.8,
+  "sharp": 3.8,
+  "light": 0.082,
+  "contrast": 0.166
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Special_Look.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 86.044,
+  "t1": 88.172,
+  "eye": [
+   0.4661,
+   0.1412
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 12.4,
+  "sharp": 10.0,
+  "light": 0.36,
+  "contrast": 0.556
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Special_Look.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 88.172,
+  "t1": 89.423,
+  "eye": [
+   0.6719,
+   0.6921
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 2.7,
+  "sharp": 4.9,
+  "light": 0.129,
+  "contrast": 0.256
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Special_Look.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 89.423,
+  "t1": 89.756,
+  "eye": [
+   0.9089,
+   0.2616
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 13.6,
+  "sharp": 6.1,
+  "light": 0.201,
+  "contrast": 0.319
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Special_Look.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 89.756,
+  "t1": 90.674,
+  "eye": [
+   0.5065,
+   0.1505
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 6.9,
+  "sharp": 3.2,
+  "light": 0.11,
+  "contrast": 0.247
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Special_Look.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 90.674,
+  "t1": 93.427,
+  "eye": [
+   0.0,
+   0.0
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.0,
+  "sharp": 0.0,
+  "light": 0.0,
+  "contrast": 0.0
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Special_Look.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 93.427,
+  "t1": 94.261,
+  "eye": [
+   0.7591,
+   0.8148
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 17.7,
+  "sharp": 7.7,
+  "light": 0.421,
+  "contrast": 0.576
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Special_Look.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 94.261,
+  "t1": 101.476,
+  "eye": [
+   0.556,
+   0.5532
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 1.1,
+  "sharp": 9.4,
+  "light": 0.182,
+  "contrast": 0.416
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Special_Look.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 101.476,
+  "t1": 126.126,
+  "eye": [
+   0.6133,
+   0.5648
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.6,
+  "sharp": 20.1,
+  "light": 0.114,
+  "contrast": 0.378
+ },
+ {
+  "file": "assets/doomsday/Doomsday_Special_Look.mp4",
+  "group": "doomsday",
+  "kind": "video",
+  "t0": 126.126,
+  "t1": 129.63,
+  "eye": [
+   0.0,
+   0.0
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 0.0,
+  "sharp": 0.0,
+  "light": 0.0,
+  "contrast": 0.0
+ },
+ {
+  "file": "assets/comics/008_Doom_and_Beyonders.webp",
+  "group": "comics",
+  "kind": "image",
+  "t0": 0,
+  "t1": 0,
+  "eye": [
+   0.0754,
+   0.2922
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "sharp": 28.6,
+  "light": 0.325,
+  "contrast": 0.393
+ },
+ {
+  "file": "assets/comics/021_Last_Incursion.webp",
+  "group": "comics",
+  "kind": "image",
+  "t0": 0,
+  "t1": 0,
+  "eye": [
+   0.876,
+   0.1037
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "sharp": 25.4,
+  "light": 0.915,
+  "contrast": 0.249
+ },
+ {
+  "file": "assets/comics/022_Mask_Flash.webp",
+  "group": "comics",
+  "kind": "image",
+  "t0": 0,
+  "t1": 0,
+  "eye": [
+   0.51,
+   0.4344
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "sharp": 25.2,
+  "light": 0.976,
+  "contrast": 0.165
+ },
+ {
+  "file": "assets/comics/027_Doom_Lightning.webp",
+  "group": "comics",
+  "kind": "image",
+  "t0": 0,
+  "t1": 0,
+  "eye": [
+   0.4892,
+   0.9987
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "sharp": 32.7,
+  "light": 0.373,
+  "contrast": 0.435
+ },
+ {
+  "file": "assets/comics/031_Castle_Doom.webp",
+  "group": "comics",
+  "kind": "image",
+  "t0": 0,
+  "t1": 0,
+  "eye": [
+   0.1964,
+   0.1131
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "sharp": 22.8,
+  "light": 0.424,
+  "contrast": 0.417
+ },
+ {
+  "file": "assets/comics/033_Doom_and_Strange.webp",
+  "group": "comics",
+  "kind": "image",
+  "t0": 0,
+  "t1": 0,
+  "eye": [
+   0.082,
+   0.2698
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "sharp": 40.5,
+  "light": 0.41,
+  "contrast": 0.534
+ },
+ {
+  "file": "assets/comics/036_Doom_Intervenes.webp",
+  "group": "comics",
+  "kind": "image",
+  "t0": 0,
+  "t1": 0,
+  "eye": [
+   0.9062,
+   0.6667
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "sharp": 33.4,
+  "light": 0.475,
+  "contrast": 0.457
+ },
+ {
+  "file": "assets/comics/038_God_Emperor.webp",
+  "group": "comics",
+  "kind": "image",
+  "t0": 0,
+  "t1": 0,
+  "eye": [
+   0.1462,
+   0.3973
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "sharp": 49.9,
+  "light": 0.442,
+  "contrast": 0.574
+ },
+ {
+  "file": "assets/comics/039_Throne.webp",
+  "group": "comics",
+  "kind": "image",
+  "t0": 0,
+  "t1": 0,
+  "eye": [
+   0.9246,
+   0.7292
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "sharp": 54.5,
+  "light": 0.494,
+  "contrast": 0.568
+ },
+ {
+  "file": "assets/comics/040_White_Mask.webp",
+  "group": "comics",
+  "kind": "image",
+  "t0": 0,
+  "t1": 0,
+  "eye": [
+   0.0,
+   0.7467
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "sharp": 53.8,
+  "light": 0.536,
+  "contrast": 0.548
+ },
+ {
+  "file": "assets/comics/050_Battleworld_Map.webp",
+  "group": "comics",
+  "kind": "image",
+  "t0": 0,
+  "t1": 0,
+  "eye": [
+   0.0,
+   0.9775
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "sharp": 33.4,
+  "light": 0.547,
+  "contrast": 0.57
+ },
+ {
+  "file": "assets/animation/Doom_Chess.mp4",
+  "group": "animation",
+  "kind": "video",
+  "t0": 0.0,
+  "t1": 4.2,
+  "eye": [
+   0.7108,
+   0.5073
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 4.6,
+  "sharp": 13.0,
+  "light": 0.269,
+  "contrast": 0.374
+ },
+ {
+  "file": "assets/animation/Doom_Energy_Burst.mp4",
+  "group": "animation",
+  "kind": "video",
+  "t0": 0.0,
+  "t1": 3.55,
+  "eye": [
+   0.0583,
+   0.9934
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 11.2,
+  "sharp": 6.7,
+  "light": 0.31,
+  "contrast": 0.5
+ },
+ {
+  "file": "assets/animation/Doom_Green_Eyes.mp4",
+  "group": "animation",
+  "kind": "video",
+  "t0": 0.0,
+  "t1": 1.3,
+  "eye": [
+   0.494,
+   0.0
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 5.1,
+  "sharp": 2.6,
+  "light": 0.207,
+  "contrast": 0.402
+ },
+ {
+  "file": "assets/animation/Doom_Green_Eyes.mp4",
+  "group": "animation",
+  "kind": "video",
+  "t0": 1.3,
+  "t1": 2.5,
+  "eye": [
+   0.1647,
+   0.1702
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 9.4,
+  "sharp": 3.3,
+  "light": 0.192,
+  "contrast": 0.363
+ },
+ {
+  "file": "assets/animation/Doom_Green_Eyes.mp4",
+  "group": "animation",
+  "kind": "video",
+  "t0": 2.5,
+  "t1": 6.6,
+  "eye": [
+   0.6566,
+   0.3652
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 2.3,
+  "sharp": 7.9,
+  "light": 0.208,
+  "contrast": 0.438
+ },
+ {
+  "file": "assets/animation/Doom_Green_Eyes.mp4",
+  "group": "animation",
+  "kind": "video",
+  "t0": 6.6,
+  "t1": 8.3,
+  "eye": [
+   0.998,
+   0.617
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 6.0,
+  "sharp": 8.6,
+  "light": 0.308,
+  "contrast": 0.475
+ },
+ {
+  "file": "assets/animation/Doom_Spell.mp4",
+  "group": "animation",
+  "kind": "video",
+  "t0": 0.0,
+  "t1": 5.033,
+  "eye": [
+   0.9963,
+   0.998
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 2.5,
+  "sharp": 17.5,
+  "light": 0.494,
+  "contrast": 0.583
+ },
+ {
+  "file": "assets/animation/Doom_Split_Mask.mp4",
+  "group": "animation",
+  "kind": "video",
+  "t0": 0.0,
+  "t1": 2.567,
+  "eye": [
+   0.4317,
+   0.6525
+  ],
+  "eye_found": false,
+  "size": 0.0,
+  "motion": 8.8,
+  "sharp": 8.3,
+  "light": 0.152,
+  "contrast": 0.353
+ }
+]

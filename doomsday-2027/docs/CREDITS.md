@@ -1,13 +1,18 @@
-# Footage found on the web and used here
+# Credits
 
-Everything below is in the public domain. Nothing else in the film came from the web: every other picture and every sound was made for it.
+This is a fan edit. Nothing below was licensed for it, and the supplied notes say "No publication rights included". Instagram or YouTube may mute, block or claim the video.
 
-| Files in `assets/public_domain/` | Source | Rights |
+| Used | From | Belongs to |
 |---|---|---|
-| `blast_*.mp4` (seven short moments) | *Operation Cue*, US Federal Civil Defense Administration, 1955. Prelinger Archives: https://archive.org/details/Operatio1955 | Marked public domain at the source |
-| `sun_disc_*.mp4` (three) | NASA / Solar Dynamics Observatory, solar flare, April 2016: https://images.nasa.gov/details/GSFC_20160426_SDO_m12224_SolarFlare_4K | NASA material, not copyrighted |
-| `sun_eruption_*.mp4` (two) | NASA / Solar Dynamics Observatory, "Phoenix" prominence, May 2015: https://images.nasa.gov/details/GSFC_20150501_SDO_m11864_Phoenix | NASA material, not copyrighted |
+| Doctor Doom, Avengers, X-Men and Fantastic Four shots | Three *Avengers: Doomsday* trailers (final trailer, official trailer, special look) and five promotional Doctor Doom clips, supplied by you. Source noted in your files: movies.disney.com/avengers-doomsday | Disney / Marvel Studios |
+| Comic panels and the Battleworld map | *Secret Wars* (2015), Jonathan Hickman and Esad Ribić, supplied by you. Source noted in your files: comicsarcheology.com | Marvel Comics |
+| Five cartoon and game shots of Doom | Supplied by you. Source noted in your files: tenor.com; three are labelled as the game *Marvel Rivals* | Marvel and the makers of each work |
+| **ALL CAPS** | Madvillain (MF DOOM and Madlib), album *Madvillainy*, 2004, supplied by you | Stones Throw Records and the writers |
 
-Caption credit if you want one: **Solar footage: NASA/SDO. Blast footage: Operation Cue (1955).** NASA does not endorse this video, and no NASA logo appears in it.
+Made for this film: every 3D shot (countdown machine, colliding planets, 2026 numerals, the birth of Battleworld), every transition, all lettering, and every sound effect. No sound effect is a sample.
 
-What was changed: trimmed, sped up, cropped to vertical without stretching, cleaned of noise, regraded in the film's palette, and in one shot turned into comic print. The untouched downloads are at the links above.
+Caption credit you can paste:
+
+> Music: ALL CAPS, Madvillain. Clips: Avengers: Doomsday, Marvel Studios. Art: Secret Wars, Hickman / Ribić, Marvel Comics. Fan edit.
+
+The earlier version without Marvel material (`CUT=original`) also uses public-domain film: NASA / Solar Dynamics Observatory (2015, 2016) and *Operation Cue* (US Federal Civil Defense Administration, 1955, archive.org).

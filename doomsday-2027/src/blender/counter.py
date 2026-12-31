@@ -37,7 +37,7 @@ def row(txt0, txt1, times, y, w, R, act):
     for sx in (-1, 1): b = mesh("end", *boxes(np.array([[sx * (X / 2 + w * .16), y, -R]]), np.array([[1., 0, 0]]), np.array([[0, 1., 0]]), np.array([[0, 0, 1.]]), np.array([w * .20]), np.array([R * 1.9]), np.array([R * 2.02])), plate); m = b.modifiers.new("b", "BEVEL"); m.width = .015; m.segments = 2
     return X
 world_env(ROOT + "/assets/textures/env_dark.exr", .55); area((-2.4, 2.6, 3.4), (0, 0, .5), .8, 120, (.92, .97, 1), 3); area((2.8, -2.0, 2.2), (0, 0, .5), .8, 60, (.05, 1, .3), 2.6); area((0, 3.2, 1.2), (0, 0, .6), 3.6, 90, (1, .97, .92), .25)
-k = tt / tt[-1]; cam = camera(lens=50); fr0 = A.get("from", "23:59:57"); to = A.get("to", "23:59:58"); TK = float(A.get("tick", .5))
+k = tt / ((float(A["kn"]) - 1) / 30 if "kn" in A else tt[-1]); cam = camera(lens=50); fr0 = A.get("from", "23:59:57"); to = A.get("to", "23:59:58"); TK = float(A.get("tick", .5))
 if SHOT == "row":
     row(fr0, to, {"*": TK, 7: TK}, 0, .56, .95, True); row("31.12.2026", "31.12.2026", {"*": 9}, 1.30, .36, .62, False); d = 10.6 - .9 * k; anim_cam(cam, np.stack([-.9 + .5 * k, -1.1 + .5 * k, d], 1), np.repeat([[0, .52, .5]], F, 0), np.repeat([[-.05, 1, 0]], F, 0))
 if SHOT == "sec": X = row(fr0[-2:], to[-2:], {"*": TK, 1: TK}, 0, .74, 1.12, True); hitp = np.exp(-np.clip(tt - TK, 0, None) * 12) * (tt >= TK); d = 5.6 - .5 * k - .16 * hitp; anim_cam(cam, np.stack([.50 - .42 * k, -.42 + .30 * k, d], 1), np.repeat([[0, 0, .9]], F, 0), np.stack([.05 - .02 * hitp, np.ones(F), 0 * k], 1))
