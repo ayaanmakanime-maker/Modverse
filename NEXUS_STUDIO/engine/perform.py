@@ -17,11 +17,11 @@ def so2(T, X, F, Z, R, n, sub, dt):
     return out
 # ------------------------------------------------------------------ arms: wrist (chest space, metres), fingers point, palm faces, elbow points, shoulder (up, forwards), fingers. Left side; the right one is mirrored.
 ARM = {
-    "down": ((.268, -.040, .955), (.03, -.22, -1), (-1, .10, 0), (.30, 1, .05), (0, 0), dict(relaxed=1)),
-    "hang": ((.275, -.075, .962), (-.06, -.30, -1), (-.85, .50, 0), (.45, 1, .05), (0, 2), dict(relaxed=1)),
-    "pocket": ((.170, -.180, 1.118), (-.985, -.10, -.10), (.05, 1, -.06), (1, .50, -.25), (3, 4), dict(grip=.75, tuck=.25)),
+    "down": ((.305, -.040, .958), (.03, -.22, -1), (-1, .10, 0), (.30, 1, .05), (0, 0), dict(relaxed=1)),
+    "hang": ((.312, -.075, .964), (-.06, -.30, -1), (-.85, .50, 0), (.45, 1, .05), (0, 2), dict(relaxed=1)),
+    "pocket": ((.222, -.186, 1.128), (-.985, -.05, .02), (.05, 1, -.06), (1, .50, -.25), (3, 4), dict(grip=.75, tuck=.25)),
     "present": ((.235, -.385, 1.190), (.10, -.95, .30), (-.34, .22, .92), (.60, .35, -1), (1, 3), dict(relaxed=.62, open=.38)),
-    "offer": ((.345, -.290, 1.300), (.34, -.62, .70), (-.34, -.40, .85), (.65, .25, -1), (3, 2), dict(relaxed=.55, open=.45)),
+    "offer": ((.385, -.285, 1.285), (.66, -.52, .44), (-.34, -.30, .90), (.70, .30, -1), (3, 2), dict(relaxed=.50, open=.50)),
     "wide": ((.470, -.250, 1.240), (.58, -.72, .34), (-.36, -.30, .88), (.60, .55, -.9), (3, -2), dict(relaxed=.35, open=.65)),
     "frame": ((.210, -.400, 1.300), (.05, -.88, .42), (-.97, .0, .10), (.75, .35, -1), (2, 3), dict(flat=.55, relaxed=.45)),
     "count": ((.220, -.340, 1.420), (.02, -.28, 1), (-.25, -1, -.15), (.80, .10, -1), (2, 2), dict(point=1)),
@@ -39,8 +39,8 @@ ARM = {
     "swipe_in": ((-.060, -.400, 1.340), (-.70, -.66, .22), (.62, -.70, .05), (1, .15, -.6), (2, 8), dict(flat=.6, open=.4)),
     "swipe_out": ((.500, -.240, 1.360), (.90, -.35, .18), (.35, -.90, .05), (.45, .65, -.8), (3, -3), dict(flat=.4, open=.6)),
     "salute": ((.215, -.240, 1.700), (-.62, .00, .72), (-.20, -.90, -.25), (1, -.05, -.35), (9, 2), dict(point=.35, flat=.65)),
-    "knee": ((.165, -.430, .905), (-.10, -.95, -.28), (.0, .25, -1), (1, .35, -.05), (0, 5), dict(relaxed=1)),
-    "lean_knee": ((.120, -.500, .860), (-.42, -.78, -.46), (.45, .55, -.55), (1, .10, -.1), (0, 9), dict(relaxed=1)),
+    "knee": ((.150, -.400, 1.120), (-.06, -.93, -.36), (.0, .30, -1), (1, .25, .05), (1, 5), dict(relaxed=.9, flat=.1)),
+    "lean_knee": ((.060, -.440, 1.085), (-.62, -.60, -.50), (.30, .62, -.60), (1, .10, .02), (1, 9), dict(relaxed=1)),
     "release": ((.300, -.420, 1.480), (.20, -.70, .72), (-.10, -.75, .55), (.75, .25, -.9), (4, 4), dict(open=1))}
 FN = list(S.REST)
 # ------------------------------------------------------------------ faces: lids (close squint wide angry sad smile) and brows (raise lower angry sad); 'a' is the expressive side, 'b' the other one
@@ -60,7 +60,7 @@ DEF = dict(hips=(1.3, .95, 0), hips_r=(1.4, .9, 0), chest=(1.8, .74, .1), head=(
 class Perf:
     """p = Perf(4.0); p.arm(.5, 'L', 'present'); p.look(.4, 'cam'); D, X = p.solve(cam)"""
     def __init__(s, dur, seed=0, at=(0, 0, 0), yaw=0.0, stance=.125, life=1.0):
-        s.n = int(round(dur * FPS)); s.t = np.arange(s.n) / FPS; s.seed, s.at, s.yaw, s.life, s.stance = seed, np.array(at, float), yaw, life, stance; s.k = {}; s.beats, s.blinks, s.locks, s.looks, s.extra, s.noblink = [], [], [], [(0, "cam", .55, .12)], {}, []; s.walkd = None; s.seat = None
+        s.n = int(round(dur * FPS)); s.t = np.arange(s.n) / FPS; s.seed, s.at, s.yaw, s.life, s.stance = seed, np.array(at, float), yaw, life, stance; s.k = {}; s.beats, s.blinks, s.locks, s.looks, s.extra, s.noblink = [], [], [], [(0, "cam", .55, .12)], {}, []; s.walkd = None; s.seat = None; s.turns = []; s.knee = []
         s.set(0, hips=(0, 0, -.012), hips_r=(0, 0, 0), chest=(0, 1.5, 0), head=(0, 0, 0)); s.arm(0, "L", "down"); s.arm(0, "R", "down"); s.face(0, "neutral")
     def key(s, c, t, v, f=None, z=None, r=None): b = c.split(".")[0]; q = DEF.get(b, (2.5, .8, 0)); s.k.setdefault(c, []).append((t, np.atleast_1d(np.asarray(v, float)), f or q[0], z or q[1], q[2] if r is None else r)); return s
     def set(s, t, f=None, z=None, r=None, **kw):
@@ -84,6 +84,23 @@ class Perf:
         g = lambda a: np.array([a(t) for t in s.t]) if callable(a) else np.broadcast_to(np.asarray(a, float), (s.n, 3)).copy(); s.locks.append((side, t0, t1, g(pos), g(hdir), g(palm), ease))
         if fing: s.key("fing." + side, t0 - .05, [fing.get(x, 0) for x in FN], 7)
         return s
+    def knees(s, sides, t0=0.0, t1=1e3, fwd=.0, out=0.0, drop=0.0):
+        """rests the hands on the knees (the place follows the real knee joint)"""
+        s.knee += [(q, t0, t1, fwd, out, drop) for q in sides]; return s
+    def turn(s, t0, t1, yaw, lead="R", lean=7):
+        """turns on the spot with two real steps; the chest and head lead"""
+        s.turns.append((t0, t1, yaw, lead, lean)); return s
+    def _turn(s, P):
+        t, n = s.t, s.n; Y = np.full(n, float(s.yaw)); fy = {q: np.full(n, float(s.yaw)) for q in "LR"}; up = {q: np.zeros(n) for q in "LR"}; y0 = float(s.yaw); P["foot_world"] = True
+        for (a, b, y1, lead, lean) in s.turns:
+            d = y1 - y0; T = b - a; Y = np.where(t >= a, y0 + d * s5(a + .02 * T, b - .05 * T, t), Y); other = "L" if lead == "R" else "R"; w = lambda u0, u1: (a + u0 * T, a + u1 * T)
+            for q, (u0, u1) in ((lead, w(.10, .55)), (other, w(.45, .95))): x = s5(u0, u1, t); fy[q] = np.where(t >= u0, y0 + d * x, fy[q]); up[q] = np.maximum(up[q], np.sin(np.pi * np.clip((t - u0) / (u1 - u0), 0, 1)) ** 1.3 * .055 * min(1, abs(d) / 60))
+            e = np.sin(np.pi * np.clip((t - a) / T, 0, 1)) ** 1.2; sg = np.sign(d); P["chest_r"] = P["chest_r"] + e[:, None] * V(min(abs(d) * .22, 26) * sg, 2, -lean * .5 * sg); P["head_r"] = P["head_r"] + e[:, None] * V(min(abs(d) * .30, 34) * sg, 1, -lean * .4 * sg); P["hips"] = P["hips"] + e[:, None] * V(0, 0, -.022)
+            for q, g in (("L", 1), ("R", -1)): dn = P["_down." + q] * e; P["hand." + q] = P["hand." + q] + dn[:, None] * V(g * .055 * min(1, abs(d) / 90), .05 * g * sg, .035)
+            y0 = y1
+        for q, g in (("L", 1), ("R", -1)):
+            st = V(g * s.stance, .048 + .016 * g, S.AN[2]); R_ = S.rot(V(0, 0, 1), fy[q]); P["foot." + q] = P["root"] + S.ap(R_, np.broadcast_to(st, (n, 3))) + up[q][:, None] * V(0, 0, 1); P["foot_r." + q] = np.c_[fy[q] - Y - 3.0 * g, 14 * (up[q] / .055)]
+        P["root_yaw"] = Y; return P
     def run(s, c):
         k = sorted(s.k[c], key=lambda q: q[0]); z_ = [i for i, q in enumerate(k) if q[0] <= 0]; k = k[z_[-1]:] if z_ else k; T = np.array([q[0] for q in k], float); T[0] = min(T[0], 0); return so2(T, np.array([q[1] for q in k]), np.array([q[2] for q in k], float), np.array([q[3] for q in k], float), np.array([q[4] for q in k], float), s.n, 8, 1 / FPS)
     # -------------------------------------------------------------- walking: feet stay planted, heels strike, toes push off
@@ -92,7 +109,7 @@ class Perf:
         s.walkd = dict(t0=t0, t1=t1, a=np.array([*a, 0.0][:3], float), b=np.array([*b, 0.0][:3], float), step=step, lead=lead, swing=swing); return s
     def _walk(s, P):
         w = s.walkd; n, t = s.n, s.t; L = np.linalg.norm(w["b"] - w["a"]); d = (w["b"] - w["a"]) / L; yaw = np.degrees(np.arctan2(d[0], -d[1])); N = max(2, int(round(L / w["step"]))); st = L / N; T = (w["t1"] - w["t0"]) / N; rt = V(-d[1], d[0], 0) * -1; left = V(np.cos(np.radians(yaw)), np.sin(np.radians(yaw)), 0)          # left: his left hand side while walking
-        prog = np.clip((t - w["t0"]) / (w["t1"] - w["t0"]), 0, 1); R_ = S.rot(V(0, 0, 1), yaw); ease = ss(0, 1.1 * T, t - w["t0"]) * (1 - ss(-1.1 * T, 0, t - w["t1"])); pr = np.cumsum(.35 + .65 * ease); pr = np.where((t >= w["t0"]) & (t <= w["t1"]), 1, 0) * (.35 + .65 * ease); pr = np.cumsum(pr); pr = pr / max(pr[-1], 1e-9); root = w["a"] + d * (L * pr)[:, None]; ph = pr * N                              # steps done
+        prog = np.clip((t - w["t0"]) / (w["t1"] - w["t0"]), 0, 1); R_ = S.rot(V(0, 0, 1), yaw); ease = ss(0, 1.1 * T, t - w["t0"]) * (1 - ss(-1.1 * T, 0, t - w["t1"])); pr = np.cumsum(.35 + .65 * ease); pr = np.where((t >= w["t0"]) & (t <= w["t1"]), 1, 0) * (.35 + .65 * ease); pr = np.cumsum(pr); pr = pr / max(pr[-1], 1e-9); root = w["a"] + d * (L * pr - .40 * st * ease)[:, None]; ph = pr * N                              # steps done
         first = w["lead"]; off = {first: 0, ("R" if first == "L" else "L"): 1}; BA, HE = S.BALL - S.AN, V(-.024, .068, -S.AN[2]); out = {}
         for sd in "LR":
             g = 1 if sd == "L" else -1; lat = .088; plants = [0.0 if off[sd] == 0 else 0.0]; land = []                                # places where this foot stands (distance along the path)
@@ -117,6 +134,7 @@ class Perf:
             for sd, g in (("L", 1), ("R", -1)): P["foot." + sd] = np.tile(V(g * fx[0], fx[1] + (.07 if g > 0 else -.03), S.AN[2]), (n, 1))
         for k, v in s.extra.items(): P[k] = P[k] + v
         if s.walkd: P = s._walk(P)
+        if s.turns: P = s._turn(P)
         # stressed words: a small dip of the head and chest just before the word
         be = np.zeros((n, 3)); 
         if s.beats:
@@ -132,13 +150,17 @@ class Perf:
             for a, e in ls[1:]: x = np.where((t >= a + delay)[:, None], e, x)
             return so2(np.arange(n) / FPS, x, np.full(n, f), np.full(n, z), np.zeros(n), n, 8, 1 / FPS)
         P["head_r"] = P["head_r"] + follow(hl, 2.1, .84, .07); P["chest_r"] = P["chest_r"] + follow(clv, 1.3, .95, .14)
-        for (sd, a, b, po, di, pa, ea) in s.locks:
+        locks = list(s.locks)
+        if s.knee:
+            D, X = S.solve(P)
+            for (sd, a, b, fw, ou, dr_) in s.knee: g = 1 if sd == "L" else -1; K = X["shin." + sd]; H = X["thigh." + sd]; u = nrm(K - H); side = nrm(np.cross(u, V(0, 0, 1))); up_ = nrm(np.cross(side, u)); locks.append((sd, a, b, K - u * (.075 - fw) + up_ * (.168 - dr_) - side * (g * (.012 + ou)), nrm(u * .90 - V(0, 0, 1) * .46), np.broadcast_to(-up_, (n, 3)) + side * (g * .18), .22))
+        for (sd, a, b, po, di, pa, ea) in locks:
             w = s5(a - ea, a, t) * (1 - s5(b, b + ea * 1.4, t)); o = P.get("world." + sd)
             if o is None: P["world." + sd], P["hand_w." + sd], P["hdir_w." + sd], P["hpalm_w." + sd] = w, po, di, pa
             else: m = (w > o)[:, None]; P["hand_w." + sd], P["hdir_w." + sd], P["hpalm_w." + sd] = np.where(m, po, P["hand_w." + sd]), np.where(m, di, P["hdir_w." + sd]), np.where(m, pa, P["hpalm_w." + sd]); P["world." + sd] = np.maximum(o, w)
         D, X = S.solve(P); cords(D, X, P, s.seed); D, X = S.solve(P); s.P = P
         # eyes
-        r = np.random.default_rng(s.seed + 5); hm = X["head"] + S.ap(D["head"], V(0, -.11, 1.768) - S.HEAD["head"]); d = S.ap(np.swapaxes(D["head"], 1, 2), nrm(tg - hm)); gz = np.c_[np.clip(.036 * d[:, 0], -.0205, .0205), np.clip(.024 * d[:, 2], -.0085, .0085)]; js = [0.0]
+        r = np.random.default_rng(s.seed + 5); hm = X["head"] + S.ap(D["head"], V(0, -.11, 1.722) - S.HEAD["head"]); d = S.ap(np.swapaxes(D["head"], 1, 2), nrm(tg - hm)); gz = np.c_[np.clip(.036 * d[:, 0], -.0205, .0205), np.clip(.024 * d[:, 2], -.0085, .0085)]; js = [0.0]
         while js[-1] < t[-1] + 1: js.append(js[-1] + r.uniform(.45, 1.7))
         ji = np.searchsorted(js, t, side="right"); jv = np.c_[r.normal(0, .0011, len(js) + 2), r.normal(0, .0006, len(js) + 2)] * L; gz = gz + jv[ji]; gz = so2(np.arange(n) / FPS, gz, np.full(n, 11.0), np.full(n, 1.0), np.zeros(n), n, 8, 1 / FPS); s.gaze = gz
         fc = W["face"].copy(); fc[:, [0, 10]] = np.clip(fc[:, [0, 10]], 0, 1); bl = list(s.blinks); tt = r.uniform(.9, 2.2) if L > 0 else 1e9
@@ -182,8 +204,8 @@ class Perf:
         np.savez_compressed(path, **o, **extra)
 # ------------------------------------------------------------------ cords: six links each, gravity, chest as an obstacle
 @nb.njit(cache=True)
-def verlet(A, B0, Cx, Cr, g, n, NS, ln, sub, dt):
-    """A: anchor places (n,3); Cx, Cr: chest place and rotation; returns points in the world"""
+def verlet(A, B0, Cx, Cr, Sf, g, n, NS, ln, sub, dt):
+    """A: anchor places (n,3); Cx, Cr: chest place and rotation; Sf: front of the cloth in chest space per frame, x and z; returns points in the world"""
     p = B0.copy(); q = B0.copy(); out = np.zeros((n, NS + 1, 3)); h = dt / sub
     for i in range(n):
         a0 = A[max(i - 1, 0)]; c0 = Cx[max(i - 1, 0)]
@@ -200,7 +222,7 @@ def verlet(A, B0, Cx, Cr, g, n, NS, ln, sub, dt):
                     else: p[k] = p[k] + d * e * .5; p[k + 1] = p[k + 1] - d * e * .5
                 for k in range(1, NS + 1):                                        # stay in front of the chest: a smooth curved shield in chest space
                     w = p[k] - cx; x = w[0] * Cr[i, 0, 0] + w[1] * Cr[i, 1, 0] + w[2] * Cr[i, 2, 0]; y = w[0] * Cr[i, 0, 1] + w[1] * Cr[i, 1, 1] + w[2] * Cr[i, 2, 1]; z = w[0] * Cr[i, 0, 2] + w[1] * Cr[i, 1, 2] + w[2] * Cr[i, 2, 2]
-                    lim = -.186 - .010 * np.exp(-((z - .02) / .10) ** 2) + 1.1 * x * x
+                    fx = min(max((x + .11) / .0275, 0.0), 7.999); fz = min(max((z + .11) / .0275, 0.0), 11.999); ix, iz = int(fx), int(fz); fx -= ix; fz -= iz; lim = ((Sf[i, ix, iz] * (1 - fz) + Sf[i, ix, iz + 1] * fz) * (1 - fx) + (Sf[i, ix + 1, iz] * (1 - fz) + Sf[i, ix + 1, iz + 1] * fz) * fx) - .0085
                     if y > lim:
                         for j in range(3): p[k, j] += Cr[i, j, 1] * (lim - y)
         for k in range(NS + 1): out[i, k] = p[k]
@@ -208,12 +230,28 @@ def verlet(A, B0, Cx, Cr, g, n, NS, ln, sub, dt):
 _AN = {}
 def anchor(D, X, sd):
     """place where a cord leaves the hood hem, carried by the same bones as the hem"""
-    if not _AN: d = np.load(S.__file__.rsplit("/", 2)[0] + "/character/build/anchors.npz"); _AN.update({k: d[k] for k in d.files})
+    if "names" not in _AN: d = np.load(S.__file__.rsplit("/", 2)[0] + "/character/build/anchors.npz"); _AN.update({k: d[k] for k in d.files})
     h0 = S.HEAD["string1." + sd]; return sum(w * (X[str(b)] + S.ap(D[str(b)], h0 - S.HEAD[str(b)])) for b, w in zip(_AN["names"], _AN[sd]) if w > 1e-3)
+def cloth_front(D, X):
+    """how far forward the hoodie reaches in front of the chest: (frames, 9 places across, 13 places up), in chest space"""
+    if "cv" not in _AN:
+        d = np.load(S.__file__.rsplit("/", 2)[0] + "/character/models/skin.npz"); v = d["v"]; m = (d["part"] == 0) & (v[:, 1] < -.08) & (np.abs(v[:, 0]) < .13) & (v[:, 2] > 1.20) & (v[:, 2] < 1.57); _AN.update(cv=v[m].astype(float), ci=d["i"][m], cw=d["w"][m], cn=[str(x) for x in d["bones"]] if "bones" in d.files else None)
+    v, I_, W_ = _AN["cv"], _AN["ci"], _AN["cw"]; names = _AN["cn"] or S.NAMES; n = len(X["chest"]); o = np.zeros((n, len(v), 3))
+    for b in np.unique(I_[W_ > 1e-3]):
+        w = np.where(I_ == b, W_, 0).sum(1); k = w > 1e-3; nm = names[b]; o[:, k] += w[k][None, :, None] * (np.einsum("nij,mj->nmi", D[nm], v[k] - S.HEAD[nm]) + X[nm][:, None])
+    q = np.einsum("nji,nmj->nmi", D["chest"], o - X["chest"][:, None]); r0 = v - S.HEAD["chest"]; G_ = np.full((n, 9, 13), np.nan)
+    for a in range(9):
+        for b in range(13):
+            k = (np.abs(r0[:, 0] + .11 - a * .0275) < .020) & (np.abs(r0[:, 2] + .11 - b * .0275) < .020)
+            if k.any(): G_[:, a, b] = q[:, k, 1].min(1)
+    for b in range(13):
+        for a in range(9):
+            if np.isnan(G_[0, a, b]): G_[:, a, b] = -.17
+    return G_
 def cords(D, X, P, seed):
-    n = len(X["chest"]); c, R = X["chest"], D["chest"]
+    n = len(X["chest"]); c, R = X["chest"], D["chest"]; Sf = cloth_front(D, X); S40 = np.concatenate([np.repeat(Sf[:1], 40, 0), Sf])
     for sd, g in (("L", 1), ("R", -1)):
-        h0 = S.HEAD["string1." + sd]; A = anchor(D, X, sd); P["anchor." + sd] = A; b0 = np.array([A[0] + R[0] @ V(g * .004 * k, -.004 * min(k, 2), -.042 * k) for k in range(S.NS + 1)]); o = verlet(A, b0, c, R, V(0, 0, -9.81), n, S.NS, .0422, 6, 1 / FPS); o = verlet(np.concatenate([np.repeat(A[:1], 40, 0), A]), o[0], np.concatenate([np.repeat(c[:1], 40, 0), c]), np.concatenate([np.repeat(R[:1], 40, 0), R]), V(0, 0, -9.81), n + 40, S.NS, .0422, 6, 1 / FPS)[40:]
+        h0 = S.HEAD["string1." + sd]; A = anchor(D, X, sd); P["anchor." + sd] = A; b0 = np.array([A[0] + R[0] @ V(g * .004 * k, -.004 * min(k, 2), -.042 * k) for k in range(S.NS + 1)]); o = verlet(A, b0, c, R, Sf, V(0, 0, -9.81), n, S.NS, .0422, 6, 1 / FPS); o = verlet(np.concatenate([np.repeat(A[:1], 40, 0), A]), o[0], np.concatenate([np.repeat(c[:1], 40, 0), c]), np.concatenate([np.repeat(R[:1], 40, 0), R]), S40, V(0, 0, -9.81), n + 40, S.NS, .0422, 6, 1 / FPS)[40:]
         d = nrm(np.diff(o, axis=1)); St = np.empty((n, S.NS, 3, 3))
         for k in range(S.NS): y0 = nrm(S.B[f"string{k+1}." + sd][2] - S.B[f"string{k+1}." + sd][1]); St[:, k] = S.frames3(d[:, k], S.ap(R, V(0, -1, 0))) @ S.frames3(y0, V(0, -1, 0)).T
         P["str." + sd] = St

@@ -21,7 +21,11 @@ def big_hands(p):
     """scales everything beyond the wrist; works for points on both sides"""
     p = np.array(p, float); g = np.where(p[..., 0] < 0, -1.0, 1.0); q = p.copy(); q[..., 0] *= g; ax = nrm(WR - EL); al = (q - WR) @ ax; u = np.clip((al + .012) / .050, 0, 1); k = 1 + (HAND - 1) * u * u * (3 - 2 * u); o = WR + (q - WR) * k[..., None]; o = np.where((np.linalg.norm(q - WR, axis=-1) < .32)[..., None], o, q); o[..., 0] *= g; return o
 FING = {k: [big_hands(j) for j in v] for k, v in FING.items()}
-KNUCKLES = FING["pinky"][0] - FING["index"][0]; HDIR = nrm(FING["middle"][0] - WR); DORSAL = nrm(np.cross(HDIR, KNUCKLES)); STR_TOP, NS = V(.046, -.172, 1.572), 6
+WIDE = .034                                                         # broader shoulders: everything from the collar bones outwards moves out
+def widen(p):
+    p = np.array(p, float); f = lambda a, b, x: (lambda u: u * u * (3 - 2 * u))(np.clip((x - a) / (b - a), 0, 1)); a = np.abs(p[..., 0]); w = f(.09, .20, a) * np.maximum(f(1.20, 1.36, p[..., 2]), f(.33, .41, a) * f(.98, 1.0, p[..., 2] + .35 * (a - .33))); p[..., 0] = p[..., 0] + np.sign(p[..., 0]) * WIDE * w; return p
+SH, EL, WR = widen(SH), widen(EL), widen(WR); FING = {k: [widen(j) for j in v] for k, v in FING.items()}
+KNUCKLES = FING["pinky"][0] - FING["index"][0]; HDIR = nrm(FING["middle"][0] - WR); DORSAL = nrm(np.cross(HDIR, KNUCKLES)); STR_TOP, NS = V(.053, -.163, 1.545), 6
 B = {}                                                              # name: (parent, head, tail, z0, deform)
 def bone(n, p, h, t, z, d=True): B[n] = (p, np.array(h, float), np.array(t, float), np.array(z, float), d)
 F_ = V(0, -1, 0)
