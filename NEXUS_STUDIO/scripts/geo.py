@@ -32,3 +32,11 @@ if __name__ == "__main__":
     for n, u in (("blue_marble.jpg", "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography-bathymetry/december/world.topo.bathy.200412.3x5400x2700.jpg"), ("black_marble.jpg", "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/144000/144898/BlackMarble_2016_3km.jpg")):
         try: p = get(u, RAW + n); i = cv2.imread(p); print(n, i.shape)
         except Exception as e: print(n, "FAILED", e)
+    # silhouettes of Africa and Greenland (filled as one shape, no borders are ever drawn)
+    d = json.load(open(get(NE + "ne_50m_admin_0_countries.geojson", RAW + "ne_50m_admin_0_countries.geojson"))); P, n, c = [], [], []
+    for f in d["features"]:
+        p = f["properties"]; k = 1 if p.get("CONTINENT") == "Africa" else 2 if p.get("ADMIN") == "Greenland" else 0
+        if k:
+            g = f["geometry"]
+            for q in ([g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]): a = np.array(q[0], np.float32)[:, :2]; P.append(a); n.append(len(a)); c.append(k)
+    np.savez_compressed(G + "countries", pts=np.concatenate(P), n=np.array(n), c=np.array(c)); print("countries", len(n))

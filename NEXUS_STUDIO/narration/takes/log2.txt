@@ -1,0 +1,12 @@
+voxcpm_model_path: /root/.cache/huggingface/hub/models--openbmb--VoxCPM2/snapshots/7936080b41163874f38610f46f438e2c0757f9fd, zipenhancer_model_path: None, enable_denoiser: False
+Loading AudioVAE from pytorch: /root/.cache/huggingface/hub/models--openbmb--VoxCPM2/snapshots/7936080b41163874f38610f46f438e2c0757f9fd/audiovae.pth
+[voxcpm2] adjusted dtype bfloat16 -> float32 for device cpu
+Running on device: cpu, dtype: float32
+Loading model from safetensors: /root/.cache/huggingface/hub/models--openbmb--VoxCPM2/snapshots/7936080b41163874f38610f46f438e2c0757f9fd/model.safetensors
+Loaded VoxCPM2Model
+ready 48000
+N21 0 3.20s in 54s
+N22 0 3.04s in 61s
+N23 0 3.84s in 50s
+N24 0 6.72s in 108s
+N25 0 9.28s in 103s
