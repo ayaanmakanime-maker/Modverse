@@ -32,3 +32,23 @@ scope: 180 frames
 fest: 210 frames 
 stage: 240 frames 
 gigphone: 211 frames 
+gig: 180 frames 
+city_hk: 240 frames 
+city_top: 190 frames 
+shibuya: 240 frames 
+city_dusk: 241 frames 
+bigben: 150 frames 
+a2_ignite: 600 frames 
+a2_rise: 600 frames 
+a2_trail: 360 frames 
+a2_pad: 300 frames 
+a2_pad2: 240 frames 
+a2_splash: 330 frames 
+a2_chutes: 240 frames 
+a2_water: 240 frames 
+a2_moon: 1080 frames 
+voy_light: 420 frames 
+fw_gruen: no source yet
+marathon: no source yet
+blockade: no source yet
+tripoli: no source yet

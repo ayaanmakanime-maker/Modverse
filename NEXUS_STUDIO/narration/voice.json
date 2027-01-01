@@ -9,5 +9,47 @@
   "n5": "A mysterious charismatic male narrator in his late twenties, warm low voice with soft grain, neutral Indian English accent, deadpan humour, unhurried, intimate, very human"
  },
  "chosen": "n5_0",
- "why": "warm, medium-low (median pitch 107 Hz), 147 words per minute, lively (3.5 semitones), no word errors, naturalness 4.72 of 5"
+ "why": "warm, medium-low (median pitch 107 Hz), 147 words per minute, lively (3.5 semitones), no word errors, naturalness 4.72 of 5",
+ "crowd": {
+  "c1": [
+   "A young woman in a huge street party, shouting a countdown at the top of her lungs, thrilled, laughing",
+   "Three! ... Two! ... One!"
+  ],
+  "c2": [
+   "A young man shouting a countdown loudly outdoors with friends, excited, big voice",
+   "Three! ... Two! ... One!"
+  ],
+  "c3": [
+   "A middle-aged man yelling a countdown with joy, rough loud voice, outdoors",
+   "Three! ... Two! ... One!"
+  ],
+  "c4": [
+   "A teenage girl screaming a countdown happily, high bright voice",
+   "Three! ... Two! ... One!"
+  ],
+  "c5": [
+   "A group leader with a deep booming voice shouting a countdown, very loud and happy",
+   "Three! ... Two! ... One!"
+  ],
+  "c6": [
+   "A cheerful woman with an Indian accent shouting a countdown, loud and proud, outdoors",
+   "Three! ... Two! ... One!"
+  ],
+  "h1": [
+   "A young woman screaming with joy at midnight, very loud",
+   "Happy New Year!"
+  ],
+  "h2": [
+   "A young man shouting with joy at midnight, very loud, big voice",
+   "Happy New Year!"
+  ],
+  "h3": [
+   "A cheerful man with an Indian accent shouting happily, very loud",
+   "Happy New Year!"
+  ],
+  "h4": [
+   "A woman laughing and shouting happily, loud, outdoors",
+   "Happy New Year!"
+  ]
+ }
 }

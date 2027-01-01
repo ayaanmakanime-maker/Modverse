@@ -10,3 +10,7 @@ N22 0 3.04s in 61s
 N23 0 3.84s in 50s
 N24 0 6.72s in 108s
 N25 0 9.28s in 103s
+N26 0 6.24s in 92s
+N27 0 2.88s in 43s
+N28 0 2.72s in 39s
+N29 0 2.72s in 59s

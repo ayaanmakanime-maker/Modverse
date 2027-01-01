@@ -79,7 +79,7 @@ def world(s, O, scale, morph, curl, spin=0.0, tilt=0.0, mode="chart", hi=0.0, gr
     if r: s.layer(d, arr_img(r[0]), r[1], r[2], blur=blur)
     def where(lon, lat):
         """place of a town on the current shape"""
-        u, v = (lon + 180) / 360 * (nx - 1), (84 - lat) / 168 * (ny - 1) if curl < .999 or True else 0; i, j = int(np.clip(u, 0, nx - 2)), int(np.clip(v, 0, ny - 2)); fu, fv = u - i, v - j; Q = W0.reshape(ny, nx, 3); return (Q[j, i] * (1 - fu) + Q[j, i + 1] * fu) * (1 - fv) + (Q[j + 1, i] * (1 - fu) + Q[j + 1, i + 1] * fu) * fv
+        m_ = 84 if curl < .999 else 90; u, v = (lon + 180) / 360 * (nx - 1), (m_ - lat) / (2 * m_) * (ny - 1); i, j = int(np.clip(u, 0, nx - 2)), int(np.clip(v, 0, ny - 2)); fu, fv = u - i, v - j; Q = W0.reshape(ny, nx, 3); return (Q[j, i] * (1 - fu) + Q[j, i + 1] * fu) * (1 - fv) + (Q[j + 1, i] * (1 - fu) + Q[j + 1, i + 1] * fu) * fv
     s.where = where; return s
 # ------------------------------------------------------------------ relief maps (height data: AWS open terrain tiles)
 class Relief:
@@ -114,14 +114,16 @@ def football_dirs():
                 if min(P5[i] @ P5[j], P5[j] @ P5[k], P5[i] @ P5[k]) > .44: P6.append(nrm(P5[i] + P5[j] + P5[k]))
     return P5 / .9393, np.array(P6) / .9149
 def ball(s, O, r, Rm, kind="football", key=(-.45, -.65, .62), mix=1.0, amb=.05, rim=(.35, .5, 1.0), a=1.0, depth=None, blur=None, gain=1.0):
-    """a lit ball; Rm: rotation matrix; kind: football (classic 32 panels) or cricket (red leather, white seam)"""
+    """a lit ball; Rm: rotation matrix; kind: football (classic 32 panels), cricket (red leather, white seam) or white (the white ball of T20 cricket)"""
     V, F = ball_mesh(); W0 = V @ np.asarray(Rm).T * r + np.asarray(O, float); k1 = nrm(np.array(key, float)); pd = football_dirs()
     def shade(at, zb, m, ray):
         p = at[..., :3]; p = p / (np.linalg.norm(p, axis=-1, keepdims=True) + 1e-9); n = p @ np.asarray(Rm).T; D = ray(); nl = np.clip((n * k1).sum(-1), 0, 1)[..., None]; h = nrm(k1 - D); sp = np.clip((n * h).sum(-1), 0, 1)[..., None] ** 42; fr = (1 - np.clip(-(n * D).sum(-1), 0, 1))[..., None] ** 3
         if kind == "football":
             d5, d6 = (p @ pd[0].T).max(-1), np.sort(p @ pd[1].T, -1)[..., -2:]; pen = np.clip((d5 - d6[..., 1]) / .006 + .5, 0, 1)[..., None]; top = np.sort(np.stack([d5, d6[..., 1], d6[..., 0]], -1), -1); seam = np.clip(1 - np.abs(top[..., 2:3] - top[..., 1:2]) / .012, 0, 1); al = np.array([.80, .80, .82]) * (1 - pen) + np.array([.006, .006, .008]) * pen; al = al * (1 - .72 * seam); o = al * (amb + 1.5 * nl) + sp * .35
         else:
-            z = np.abs(p[..., 2:3]); th = np.arctan2(p[..., 1:2], p[..., 0:1]); st = (np.sin(th * 62) > .1); line = np.clip(1 - np.abs(z - .075) / .016, 0, 1) * st + np.clip(1 - np.abs(z - .035) / .013, 0, 1) * (np.sin(th * 62 + 1.5) > .1) + np.clip(1 - z / .006, 0, 1) * .5; nz = .92 + .08 * np.sin(p[..., :1] * 41 + 3 * np.sin(p[..., 1:2] * 37)); al = np.array([.33, .008, .010]) * nz * (1 - np.clip(line, 0, 1)) + np.array([.78, .74, .66]) * np.clip(line, 0, 1); o = al * (amb + 1.55 * nl) + sp * .55
+            z = np.abs(p[..., 2:3]); th = np.arctan2(p[..., 1:2], p[..., 0:1]); st = (np.sin(th * 62) > .1); line = np.clip(1 - np.abs(z - .075) / .016, 0, 1) * st + np.clip(1 - np.abs(z - .035) / .013, 0, 1) * (np.sin(th * 62 + 1.5) > .1) + np.clip(1 - z / .006, 0, 1) * .5; nz = .92 + .08 * np.sin(p[..., :1] * 41 + 3 * np.sin(p[..., 1:2] * 37)); al = np.array([.33, .008, .010]) * nz * (1 - np.clip(line, 0, 1)) + np.array([.78, .74, .66]) * np.clip(line, 0, 1)
+            if kind == "white": al = np.array([.78, .775, .74]) * (.985 + .015 * np.sin(p[..., :1] * 23 + 5 * p[..., 1:2])) * (1 - np.clip(line, 0, 1)) + np.where(p[..., 2:3] > 0, np.array([[.42, .012, .016]]), np.array([[.010, .10, .045]])) * np.clip(line, 0, 1)
+            o = al * (amb + 1.55 * nl) + sp * (.55 if kind == "cricket" else .30)
         return np.dstack([((o + fr * np.array(rim) * .35) * gain).astype(np.float32), np.ones(m.shape, np.float32)]) * a
     r_ = draw(s, W0, F, V, shade); d = s.depth(O) if depth is None else depth
     if r_: s.layer(d, arr_img(r_[0]), r_[1], r_[2], blur=blur)

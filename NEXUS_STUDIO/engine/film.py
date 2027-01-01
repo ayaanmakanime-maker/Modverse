@@ -8,7 +8,7 @@ def W(line, word=None, k=0, end=False):
     l = LN[line]
     if word is None: return l["t1"] if end else l["t0"]
     if isinstance(word, int): w = l["words"][word]; return w[2] if end else w[1]
-    m = [w for w in l["words"] if _n(w[0]).startswith(_n(word))]
+    m = [w for w in l["words"] if _n(w[0]) == _n(word)] or [w for w in l["words"] if _n(w[0]).startswith(_n(word))]
     if len(m) <= k: raise KeyError(f"{line}: {word}")
     return m[k][2] if end else m[k][1]
 def E(line): return LN[line]["t1"]
@@ -34,3 +34,25 @@ def nx(s, name, t, start, depth, **k):
     return nexus(s, d, j, depth, **k) if abs(j - i) <= int(os.environ.get("NXTOL", 1)) else s
 @functools.lru_cache(64)
 def _have(d): return frozenset(int(f[:-4]) for f in os.listdir(d) if f.endswith(".exr") and f[:-4].isdigit())
+# ------------------------------------------------------------------ labels that always stay inside the calm area of the picture (64 .. 1016 px)
+def pin(s, p, head, sub=None, size=54, dx=60, dy=-70, t=9.0, a=1.0, col=WHITE, al="l", lead=True, k=1.0, subc=(.68, .76, .90), red=True):
+    """a label tied to a place in space by a thin line; its text is always sharp and never leaves the picture"""
+    e = float(expo(0, .55, t))
+    if a * e <= .004: return s
+    q = 1080 / s.W; x0, y0, z = s.xy(p)
+    if z < .05: return s
+    x0, y0 = x0 * q, y0 * q; w = max(text_w(head, size, "A", 800, 106), text_w(sub, size * .46, "I", 500, track=.01) if sub else 0) + size * .42; x = x0 + dx - (w if al == "r" else 0); x = min(max(x, 68), 1012 - w); y = y0 + dy; h = size * (.80 + (.66 if sub else 0))
+    def go(c):
+        ex = x if x > x0 else x + w if x + w < x0 else min(max(x0, x), x + w); ey = y + h * .5 if ex in (x, x + w) else (y + h if y + h < y0 else y)
+        if lead: c.drawLine(x0, y0, x0 + (ex - x0) * e, y0 + (ey - y0) * e, pt((.75, .84, 1), .75 * a, 1.0, stroke=2)); c.drawCircle(x0, y0, 5, pt((1, 1, 1), a, 1.4))
+        if red: c.drawRect(skia.Rect.MakeXYWH(x, y, size * .13, h * e), pt(HOT, a, 2.4))
+        text(c, head, x + size * .36, y + size * .72, size, "A", 800, 106, 0, "l", pt(col, a, 1.12 * k), lambda i, n: (0, (1 - float(expo(0, .5, t - i * .014))) * size * .5, 1, 0, float(ss(0, .18, t - i * .014))))
+        if sub: text(c, sub, x + size * .36, y + size * 1.34, size * .46, "I", 500, track=.01, paint=pt(subc, a * float(ss(.12, .45, t)), 1.0))
+    return hud(s, go)
+def head(s, txt, y, size, t=9.0, x=540, al="c", col=WHITE, k=1.0, a=1.0, wght=900, wdth=106, track=-.01, fam="A", gap=.02, sub=None, subs=.34):
+    """big type in front of the picture; the letters arrive one after the other"""
+    if t <= 0 or a <= .004: return s
+    def go(c):
+        text(c, txt, x, y, size, fam, wght, wdth, track, al, pt(col, a, k), lambda i, n: (0, (1 - float(spring(t - i * gap, 2.9, .62)) if t > i * gap else 1) * size * .55, 1, 0, float(ss(0, .10, t - i * gap))))
+        if sub: text(c, sub, x, y + size * subs * 1.45, size * subs, "I", 600, track=.01, al=al, paint=pt((.68, .76, .90), a * float(ss(.15, .5, t))))
+    return hud(s, go)

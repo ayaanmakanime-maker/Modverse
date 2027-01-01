@@ -41,6 +41,18 @@ def lights(s, L, d, world=(.006, .007, .010)):
         hd = d["head"]
         o = point((0, 0, 0), .35, (1, .05, .03), .03); channel(o, "location", hd + [0, -.26, .09]); o.data.use_shadow = False
     return out
+def props(P, d):
+    """things he touches, rendered together with him so that contact, shadows and light are real. P: {name: {kind: box|ball|plane, size, center, col, emit, rough, holdout, image}}; their movement comes from the performance file"""
+    for nm, q in (P or {}).items():
+        w, t, h = q["size"]; c = q.get("center", (0, 0, 0))
+        if q.get("kind") == "ball": bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=32, radius=w / 2); o = bpy.context.object; o.name = nm; bpy.ops.object.shade_smooth()
+        else:
+            v = [(c[0] + x * w / 2, c[1] + y * t / 2, c[2] + z * h / 2) for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)]; o = mesh(nm, v, [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)], None)
+            if q.get("bevel"): b = o.modifiers.new("edge", "BEVEL"); b.width = q["bevel"]; b.segments = 3
+        m = bpy.data.materials.new(nm); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = (*q.get("col", (.02, .02, .025)), 1); b.inputs["Roughness"].default_value = q.get("rough", .3); b.inputs["Metallic"].default_value = q.get("metal", 0)
+        if q.get("emit"): b.inputs["Emission Color"].default_value = (*q.get("ecol", q.get("col", (1, 1, 1))), 1); b.inputs["Emission Strength"].default_value = q["emit"]
+        o.data.materials.clear(); o.data.materials.append(m); o.is_holdout = bool(q.get("holdout")); o.is_shadow_catcher = bool(q.get("catch")); o.visible_camera = q.get("seen", True); o.rotation_mode = "QUATERNION"; channel(o, "location", d[f"prop|{nm}|loc"]); channel(o, "rotation_quaternion", d[f"prop|{nm}|q"])
+        if f"prop|{nm}|on" in d.files: channel(o, "scale", np.repeat(d[f"prop|{nm}|on"][:, None], 3, 1))
 def render(s, out, frames, boxes=None, tag=""):
     os.makedirs(out, exist_ok=True); t0 = time.time(); k = 0; W, H = s.render.resolution_x, s.render.resolution_y
     for f in frames:
@@ -48,15 +60,21 @@ def render(s, out, frames, boxes=None, tag=""):
         if os.path.exists(p): continue
         s.frame_set(int(f))
         if boxes is not None:
-            x0, y0, x1, y1 = boxes[int(f)]
+            x0, y0, x1, y1 = [float(v) for v in boxes[int(f)]]                                  # in pixels of the full 1080 x 1920 picture
             if x1 <= x0 or y1 <= y0: continue
-            s.render.use_border = s.render.use_crop_to_border = True; s.render.border_min_x, s.render.border_max_x = x0 / W, x1 / W; s.render.border_min_y, s.render.border_max_y = 1 - y1 / H, 1 - y0 / H
+            s.render.use_border = s.render.use_crop_to_border = True; s.render.border_min_x, s.render.border_max_x = x0 / 1080, x1 / 1080; s.render.border_min_y, s.render.border_max_y = 1 - y1 / 1920, 1 - y0 / 1920
         s.render.filepath = p[:-4] + ".part.exr"; bpy.ops.render.render(write_still=True); os.replace(p[:-4] + ".part.exr", p); k += 1; print(tag, "frame", f, f"{(time.time()-t0)/k:.1f} s each", flush=True)
 RIG = {"portrait": [dict(loc=(-2.0, 1.25, 2.45), look=(0, 0, 1.45), size=.8, e=150, col=(.30, .50, 1.0)), dict(loc=(1.9, 1.35, 2.2), look=(0, 0, 1.4), size=.8, e=120, col=(1, .10, .09)), dict(loc=(1.5, -2.6, 2.9), look=(0, 0, 1.45), size=1.3, e=95, col=(1, .93, .90)), dict(loc=(-2.6, -2.2, 1.5), look=(0, 0, 1.3), size=1.8, e=13, col=(.62, .76, 1))]}
+_F = [dict(loc=(-1.45, 1.35, 2.55), look=(0, 0, 1.50), size=.5, e=330, col=(.08, .27, 1.0)), dict(loc=(-2.0, .50, 1.35), look=(0, 0, 1.25), size=.35, sy=1.4, e=85, col=(.10, .30, 1.0)), dict(loc=(1.6, 1.35, 2.1), look=(0, 0, 1.4), size=.5, e=120, col=(1, .05, .05)), dict(loc=(-1.25, -1.30, 3.15), look=(0, 0, 1.40), size=.45, e=66, col=(1, .93, .90)), dict(loc=(2.0, -2.3, 1.5), look=(0, 0, 1.3), size=1.4, e=6, col=(1, .70, .66))]
+def _var(k=1.0, blue=1.0, red=1.0, fill=1.0, extra=()): return [dict(l, e=l["e"] * m) for l, m in zip(_F, (blue, blue, red, k, fill))] + list(extra)
+RIG.update(film=_F,                                                                              # the light of the channel picture: hard blue edge from the left, red edge from the right, small key from above
+    clock=_var(1.15, 1.0, 1.25, 2.2, [dict(loc=(0, 2.2, 3.1), look=(0, 0, 1.6), size=1.6, e=90, col=(1, .30, .14))]), walk=_var(1.25, 1.0, 1.0, 2.0, [dict(loc=(0, -2.6, 2.7), look=(0, 0, 1.0), size=1.2, e=34, col=(1, .95, .93))]),
+    table=_var(.85, 1.0, .9, 1.2, [dict(loc=(0, -.62, .98), look=(0, -.1, 1.7), size=1.1, e=9, col=(.45, .62, 1.0), follow=False)]), moon=_var(.9, 1.25, .45, 1.5, [dict(loc=(.6, 2.6, 2.6), look=(0, 0, 1.0), size=1.4, e=120, col=(.55, .72, 1.0))]),
+    quiet=_var(.55, .75, .55, 1.0), phone=_var(.9, 1.0, 1.0, 1.0), day=_var(1.2, 1.0, 1.1, 2.0), close=_var(.8, 1.0, 1.0, 1.4))
 if __name__ == "__main__":
     J = json.load(open(sys.argv[1])); J = J if isinstance(J, list) else [J]
     for j in J:
-        d = np.load(j["perf"]); s = scene(j.get("spp", 12), j.get("scale", 1.0), j.get("blur", .5), threads=j.get("threads", 4)); play(s, d, j.get("cache")); L = j.get("lights", "portrait"); lights(s, RIG[L] if isinstance(L, str) else L, d, j.get("world", (.006, .007, .010))); fr = j.get("frames") or list(range(len(d["root"])))
+        d = np.load(j["perf"]); s = scene(j.get("spp", 12), j.get("scale", 1.0), j.get("blur", .5), threads=j.get("threads", 4)); play(s, d, j.get("cache")); L = j.get("lights", "portrait"); lights(s, RIG[L] if isinstance(L, str) else L, d, j.get("world", (.006, .007, .010))); props(j.get("props"), d); fr = j.get("frames") or list(range(len(d["root"])))
         if j.get("floor"): mesh("floor", [(-9, -9, 0), (9, -9, 0), (9, 9, 0), (-9, 9, 0)], [(0, 1, 2, 3)], Mat("floor", (.012, .013, .017), 0, .32).m)
         if j.get("keep"): bpy.ops.wm.save_as_mainfile(filepath=j["keep"], compress=True)
         render(s, j["out"], fr, np.load(j["boxes"])["b"] if j.get("boxes") else None, j.get("tag", ""))

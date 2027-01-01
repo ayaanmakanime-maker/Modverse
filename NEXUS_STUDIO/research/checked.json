@@ -60,7 +60,7 @@
    "title": "IEA Warns Hormuz Largest Oil Disruption in History | gCaptain",
    "published": "2026-03-12",
    "found": true,
-   "evidence": "network — trusted by our 105,165 members Stock Photo: SOMKIET POOMSIRIPAIBOON / Shutterstock IEA Warns: Hormuz Crisis Triggering Largest Oil Supply Disruption in History Mike Schuler Total Views: 1398 March 12, 2026 The escalating Middle East conflict has triggered what the International"
+   "evidence": "network — trusted by our 105,165 members Stock Photo: SOMKIET POOMSIRIPAIBOON / Shutterstock IEA Warns: Hormuz Crisis Triggering Largest Oil Supply Disruption in History Mike Schuler Total Views: 1399 March 12, 2026 The escalating Middle East conflict has triggered what the International"
   },
   "https://www.eia.gov/todayinenergy/detail.php?id=65504": {
    "url": "https://www.eia.gov/todayinenergy/detail.php?id=65504",
@@ -82,6 +82,19 @@
    "published": "2001-11-30",
    "found": true,
    "evidence": "e from the Persian Gulf to the open ocean and is one of the world's most strategically important choke points . During 2023–2025, 20% of the world's liquefied natural gas and 25% of seaborne oil trade passed through the strait annually. It is a major route of petroleum products for Europe and Asia and is critical for Europe's energy supply. It is also the only maritime route for several Gulf coun"
+  },
+  "https://globalnation.inquirer.net/314714/how-many-cargo-ships-are-passing-hormuz-strait": {
+   "url": "https://globalnation.inquirer.net/314714/how-many-cargo-ships-are-passing-hormuz-strait",
+   "http": 403,
+   "found": false
+  },
+  "https://www.al-monitor.com/originals/2026/03/how-many-cargo-ships-are-passing-hormuz-strait": {
+   "url": "https://www.al-monitor.com/originals/2026/03/how-many-cargo-ships-are-passing-hormuz-strait",
+   "http": 200,
+   "title": "How many cargo ships are passing Hormuz strait?",
+   "published": "2026-03-18",
+   "found": true,
+   "evidence": "since the war broke out with US-Israeli strikes on Iran on February 28. - Shipping near zero - The channel typically sees around 120 daily transits, according to shipping industry intelligence site Lloyd's List. From March 1 to 18, commodities carriers made just 105 c"
   }
  },
  "unmap": {

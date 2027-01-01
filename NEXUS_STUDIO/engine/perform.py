@@ -74,7 +74,9 @@ class Perf:
         return s
     def fingers(s, t, sides, **mix): [s.key("fing." + q, t, [mix.get(x, 0) for x in FN]) for q in sides]; return s
     def face(s, t, name, side="L", k=1.0, f=None): return s.key("face", t, face_vec(name, side, k), f)
-    def look(s, t, target, head=.55, chest=.12): s.looks.append((t, target, head, chest)); return s
+    def look(s, t, target, head=.55, chest=.12):
+        if t <= 0: s.looks = [q for q in s.looks if q[0] > 0]
+        s.looks.append((t, target, head, chest)); return s
     def beat(s, t, k=1.0, yaw=0.0, roll=0.0): s.beats.append((t, k, yaw, roll)); return s
     def nod(s, t, k=1.0): return s.beat(t, k).beat(t + .26, k * .7)
     def shake(s, t, k=1.0): [s.beats.append((t + i * .17, .1, (9 if i % 2 else -9) * k * (1 - i * .15), 0)) for i in range(4)]; return s
@@ -82,7 +84,7 @@ class Perf:
     def lock(s, side, t0, t1, pos, hdir, palm, fing=None, ease=.14):
         """keeps a hand on a place in the world from t0 to t1; pos, hdir, palm: constant or (n,3) or a function of time"""
         g = lambda a: np.array([a(t) for t in s.t]) if callable(a) else np.broadcast_to(np.asarray(a, float), (s.n, 3)).copy(); s.locks.append((side, t0, t1, g(pos), g(hdir), g(palm), ease))
-        if fing: s.key("fing." + side, t0 - .05, [fing.get(x, 0) for x in FN], 7)
+        if fing: s.key("fing." + side, 0 if t0 <= .05 else t0 - .05, [fing.get(x, 0) for x in FN], 7)
         return s
     def knees(s, sides, t0=0.0, t1=1e3, fwd=.0, out=0.0, drop=0.0):
         """rests the hands on the knees (the place follows the real knee joint)"""
@@ -212,7 +214,7 @@ def verlet(A, B0, Cx, Cr, Sf, g, n, NS, ln, sub, dt):
         for s in range(sub):
             u = (s + 1) / sub; a = a0 + (A[i] - a0) * u; cx = c0 + (Cx[i] - c0) * u
             for k in range(NS + 1):
-                v = (p[k] - q[k]) * .972; q[k] = p[k].copy(); p[k] = p[k] + v
+                v = (p[k] - q[k]) * .958; q[k] = p[k].copy(); p[k] = p[k] + v
                 for j in range(3): p[k, j] += g[j] * h * h * (1.0 if k < NS else 1.5)
             for it in range(7):
                 p[0] = a

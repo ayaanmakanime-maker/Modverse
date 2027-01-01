@@ -19,6 +19,8 @@ ev("hormuz", "Global economics", "Traffic through the Strait of Hormuz nearly st
    ("https://www.iea.org/reports/oil-market-report-march-2026", r"largest supply disruption in the history"),
    ("https://gcaptain.com/iea-warns-hormuz-crisis-triggering-largest-oil-supply-disruption-in-history/", r"largest.{0,80}disruption"),
    ("https://www.eia.gov/todayinenergy/detail.php?id=65504", r"20%|one-fifth"),
+   ("https://globalnation.inquirer.net/314714/how-many-cargo-ships-are-passing-hormuz-strait", r"(120 daily|2,652|142 transits)"),
+   ("https://www.al-monitor.com/originals/2026/03/how-many-cargo-ships-are-passing-hormuz-strait", r"(120 daily|2,652|142 transits)"),
    ("https://en.wikipedia.org/wiki/2026_Iran_war_fuel_crisis", r"largest.{0,120}(disruption|history)"), ("https://en.wikipedia.org/wiki/Strait_of_Hormuz", r"(20%|fifth|20 percent|25%).{0,200}(oil|petroleum)"))
 ev("unmap", "International affairs", "UN General Assembly votes 164 to 1 for maps that show countries at their true size", "2026-09-04", "Chapter 1",
    "On 4 September 2026 the UN General Assembly adopted the 'Correct the Map' resolution by 164 votes to 1, with six abstentions.", "The resolution is not binding: it encourages equal-area maps such as Equal Earth and does not ban the Mercator map.",

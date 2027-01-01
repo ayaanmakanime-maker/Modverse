@@ -1,0 +1,15 @@
+DistillMOS variant 7 weights loaded from: /home/user/Modverse/flex-raja/.venv/lib/python3.13/site-packages/distillmos/weights/distill_mos_v7.pt
+N01_1 wer 0.0 mos 3.96 dur 2.46 wpm 171 f0 120.0 sd 4.89 | Sorry, can we go back a second?
+N01_2 wer 0.0 mos 4.3 dur 2.1 wpm 200 f0 114.1 sd 3.51 | Sorry, can we go back a second?
+N02_1 wer 0.0 mos 3.86 dur 2.26 wpm 159 f0 101.5 sd 4.73 | Okay, slightly more than a second.
+N02_2 wer 0.167 mos 4.2 dur 2.64 wpm 136 f0 182.3 sd 3.22 | Okay, uh, slightly more than a second.
+N04_1 wer 0.0 mos 3.93 dur 2.55 wpm 212 f0 123.4 sd 3.75 | And chances are, you've already forgotten half of it.
+N04_2 wer 0.0 mos 3.97 dur 3.01 wpm 179 f0 93.1 sd 2.7 | And chances are, you've already forgotten half of it.
+N07_1 wer 0.0 mos 4.25 dur 2.47 wpm 170 f0 123.4 sd 3.36 | The largest oil supply disruption in history.
+N07_2 wer 0.0 mos 4.27 dur 2.92 wpm 144 f0 113.2 sd 4.3 | The largest oil supply disruption in history.
+N22_1 wer 0.0 mos 3.51 dur 2.5 wpm 216 f0 111.1 sd 2.59 | A man ran a marathon in under two hours.
+N22_2 wer 0.0 mos 3.59 dur 2.74 wpm 197 f0 98.6 sd 3.6 | A man ran a marathon in under two hours.
+N27_1 wer 0.25 mos 4.06 dur 2.11 wpm 227 f0 129.5 sd 3.99 | Alright, you can have your second back.
+N27_2 wer 0.25 mos 3.68 dur 2.5 wpm 192 f0 127.1 sd 3.07 | Alright, you can have your second back.
+N29_1 wer 0.0 mos 4.3 dur 1.92 wpm 219 f0 103.3 sd 2.5 | Let's see what humanity does this time.
+N29_2 wer 0.0 mos 4.25 dur 1.98 wpm 212 f0 72.9 sd 2.59 | Let's see what humanity does this time.

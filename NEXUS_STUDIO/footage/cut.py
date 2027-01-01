@@ -2,6 +2,7 @@
 import os, sys, subprocess, json; R = os.path.dirname(os.path.abspath(__file__))
 # name: (source, start, seconds, width[, extra filter])
 C = {
+ "runlow": ("mk_32809.mp4", 5.2, 7.2, 1080), "caps": ("mk_20509.mp4", 0, 6, 1280), "runsil": ("mk_608.mp4", 2, 5, 1280),
  "fw_beach": ("mk_4155.mp4", 23.3, 8, 1920), "fw_sea": ("mk_4157.mp4", 5, 7, 1920), "fw_gold": ("mk_4064.mp4", .4, 8, 1920), "fw_palm": ("mk_4151.mp4", 3, 9, 1920), "fw_white": ("mk_28374.mp4", 3, 9, 1280), "fw_red": ("mk_29418.mp4", 11, 6, 1280), "fw_rise": ("mk_4244.mp4", 2, 8, 1280),
  "crowd_sil": ("mk_14084.mp4", 5, 5, 1280), "party": ("mk_51541.mp4", 20, 6, 960), "party2": ("mk_51539.mp4", 10, 6, 960), "cheers": ("mk_48636.mp4", 1, 5, 960), "glasses_c": ("mk_51554.mp4", 2, 4, 960),
  "tanker": ("mk_11937.mp4", 22, 12, 1280), "tanker_top": ("mk_35454.mp4", 2, 12, 1280), "tanker_far": ("mk_17210.mp4", 2, 8, 1280), "pump": ("mk_31961.mp4", 1.4, 5.5, 960), "strait": ("mk_11938.mp4", 2, 6, 960),

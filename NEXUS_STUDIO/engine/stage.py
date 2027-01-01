@@ -179,7 +179,7 @@ def line3(s, P, width=.012, col=HOT, k=3.0, a=1.0, halo=1.0, d=None, blur=None, 
             Q = P[j0:j1 + 1] * ([1, 1, -1] if s.mirror else [1, 1, 1]); q = Q @ s.P[[0, 1, 3], :3].T + s.P[[0, 1, 3], 3]; ok = q[:, 2] > .04
             if ok.sum() < 2: return
             q = q[ok]; x, y = q[:, 0] / q[:, 2], q[:, 1] / q[:, 2]; wd = max(width * s.f / float(q[:, 2].mean()), .9); p = skia.Path(); p.moveTo(x[0], y[0]); [p.lineTo(u, v) for u, v in zip(x[1:], y[1:])]
-            if halo: c.drawPath(p, pt(col, .055 * a * halo, k, stroke=wd * 7, add=True, cap=skia.Paint.kRound_Cap)); c.drawPath(p, pt(col, .14 * a * halo, k, stroke=wd * 2.8, add=True, cap=skia.Paint.kRound_Cap))
+            if halo: c.drawPath(p, pt(col, .16 * a * halo, k, stroke=wd * 4.2, blur=wd * 2.6, add=True, cap=skia.Paint.kRound_Cap)); c.drawPath(p, pt(col, .22 * a * halo, k, stroke=wd * 1.9, blur=wd * .7, add=True, cap=skia.Paint.kRound_Cap))
             c.drawPath(p, pt(col, a, k, stroke=wd, cap=skia.Paint.kRound_Cap))
             if core: c.drawPath(p, pt((1, .42, .36), a * .9, k * .9, stroke=wd * .38, cap=skia.Paint.kRound_Cap))
         s.add(dd, go, blur)

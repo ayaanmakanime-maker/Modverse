@@ -192,7 +192,7 @@ for sd in "LR": ww[:, IX["hips"]] += ww[:, IX["thigh." + sd]] * .92; ww[:, IX["t
 bind(wo, ww); log("cuffs, hem")
 # ---- kangaroo pocket
 ZT, ZB, ZS = 1.172, zt + .004, 1.040; HWT, HWB = .134, .196; nu, nz = 88, 46; U = np.linspace(-1, 1, nu); ZZ = np.linspace(ZB, ZT, nz); px, pz = [], []
-hw = np.where(ZZ > ZS, HWB + (HWT - HWB) * ((ZZ - ZS) / (ZT - ZS)) ** .92, HWB); X_ = U[None] * hw[:, None]; Z_ = np.repeat(ZZ[:, None], nu, 1); Y_ = np.array([[(lambda r: r[0].y if r[0] else -.10)(BV.ray_cast(Vector((X_[i, j], -1, Z_[i, j])), Vector((0, 1, 0)))) for j in range(nu)] for i in range(nz)])
+hw = np.where(ZZ > ZS, HWB + (HWT - HWB) * ((ZZ - ZS) / (ZT - ZS)) ** .92, HWB); X_ = U[None] * hw[:, None]; Z_ = np.repeat(ZZ[:, None], nu, 1); Y_ = np.array([[(lambda r: r[0].y if r[0] and r[0].y < .02 else np.nan)(BV.ray_cast(Vector((X_[i, j], -1, Z_[i, j])), Vector((0, 1, 0)))) for j in range(nu)] for i in range(nz)]); Y_ = np.array([np.interp(np.arange(nu), np.where(~np.isnan(r))[0], r[~np.isnan(r)]) for r in Y_])
 def blur2(a, k):
     for _ in range(k): p = np.pad(a, 1, "edge"); a = (p[:-2, 1:-1] + p[2:, 1:-1] + p[1:-1, :-2] + p[1:-1, 2:] + 2 * a) / 6
     return a
@@ -275,7 +275,7 @@ b1 = np.load(D + "body.npz"); bv, bf = big0(b1["v"]), b1["f"]
 for k_, g in (("L", 1), ("R", -1)):
     w_, e_ = S.WR * [g, 1, 1], S.EL * [g, 1, 1]; ax = (w_ - e_) / np.linalg.norm(w_ - e_); al = (bv - w_) @ ax; m = (bv[:, 0] * g > .28) & (al > -.085) & (bv[:, 2] < 1.2); ff = bf[m[bf].all(1)]; u, inv = np.unique(ff, return_inverse=True); v = bv[u]; f = inv.reshape(-1, 4); W = inherit(v, v0, W0, 4); W = smooth(W, f, 2, .4); v2 = smooth(v, f, 2, .35)
     o = mesh("hand." + k_, v2, f, M_SK, smooth=True); vec_attr(o, "rest", v2); bind(o, W); q = o.modifiers.new("smooth", "SUBSURF"); q.levels = 0; q.render_levels = 1
-nz_ = np.linspace(1.43, 1.61, 12); nr_ = np.interp(nz_, [1.43, 1.50, 1.56, 1.61], [.105, .088, .078, .070]); na = np.linspace(0, 2 * np.pi, 48, endpoint=False); v = np.stack([np.cos(na)[None] * nr_[:, None], .018 - .06 * (nz_[:, None] - 1.5) + np.sin(na)[None] * nr_[:, None] * .95, np.repeat(nz_[:, None], 48, 1)], -1).reshape(-1, 3); i, j = np.meshgrid(np.arange(11), np.arange(48), indexing="ij"); nf = np.stack([i * 48 + j, i * 48 + (j + 1) % 48, (i + 1) * 48 + (j + 1) % 48, (i + 1) * 48 + j], -1).reshape(-1, 4); o = mesh("neck", v, nf, M_FACE, smooth=True); bind(o, inherit(v, v0, W0, 4)); log("hands")
+nz_ = np.linspace(1.43, 1.575, 12); nr_ = np.interp(nz_, [1.43, 1.50, 1.54, 1.575], [.080, .062, .052, .044]); na = np.linspace(0, 2 * np.pi, 48, endpoint=False); v = np.stack([np.cos(na)[None] * nr_[:, None], .018 - .06 * (nz_[:, None] - 1.5) + np.sin(na)[None] * nr_[:, None] * .95, np.repeat(nz_[:, None], 48, 1)], -1).reshape(-1, 3); i, j = np.meshgrid(np.arange(11), np.arange(48), indexing="ij"); nf = np.stack([i * 48 + j, i * 48 + (j + 1) % 48, (i + 1) * 48 + (j + 1) % 48, (i + 1) * 48 + j], -1).reshape(-1, 4); o = mesh("neck", v, nf, M_FACE, smooth=True); bind(o, inherit(v, v0, W0, 4)); log("hands")
 # ================================================================== face, eyes, brows
 # the face is a smooth black shield that fills the hood and runs to a point at the throat: (height, half width, front)
 FP = np.array([[1.515, .006, -.098], [1.545, .036, -.100], [1.580, .076, -.103], [1.620, .112, -.106], [1.660, .137, -.108], [1.700, .149, -.109], [1.735, .152, -.108], [1.770, .146, -.103], [1.800, .128, -.092], [1.825, .096, -.074], [1.843, .040, -.050]])

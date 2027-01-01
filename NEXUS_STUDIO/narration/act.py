@@ -1,5 +1,6 @@
 """Casting and acting with VoxCPM2 (Apache 2.0). NEXUS' voice is invented from a written description; no real person is recorded or copied.
 usage: act.py cast <worker> <workers> [takes]              -> narration/auditions/<who>_<n>.wav
+       act.py crowd 0 1                                   -> narration/crowd/<voice>.wav
        act.py act  <worker> <workers> [line,line] [takes]  -> narration/takes/<line>_<n>.wav   (episode: EPISODE=file, default scripts/nexus_2026.json)
 Run it with a Python that has the package voxcpm (see docs/SETUP.md). Model files come from Hugging Face: openbmb/VoxCPM2."""
 import sys, os, json, time, warnings, logging
@@ -35,6 +36,8 @@ if mode == "cast":
     T = int(sys.argv[4]) if len(sys.argv) > 4 else 3
     for k in range(T):
         for w, how in V["cast"].items(): jobs.append((w, k, f"{ROOT}/narration/auditions/{w}_{k}.wav", how, V["piece"], None, [2.0, 2.5, 1.7][k % 3], 10))
+elif mode == "crowd":                                                                         # many short shouts by invented voices, mixed into a street crowd
+    for w, (how, text) in V["crowd"].items(): jobs.append((w, 0, f"{ROOT}/narration/crowd/{w}.wav", how, text, None, 2.5, 10))
 else:
     S = json.load(open(os.environ.get("EPISODE", f"{ROOT}/scripts/nexus_2026.json"))); only = sys.argv[4].split(",") if len(sys.argv) > 4 and sys.argv[4] != "all" else None; T = int(sys.argv[5]) if len(sys.argv) > 5 else 4; K0 = int(os.environ.get("FIRST", 0))
     for k in range(K0, K0 + T):
