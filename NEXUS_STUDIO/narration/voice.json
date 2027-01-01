@@ -1,0 +1,13 @@
+{
+ "note": "NEXUS' voice is invented from written descriptions with VoxCPM2 (Apache 2.0). No recording of any real person is used or imitated.",
+ "piece": "Sorry. Can we go back a second? Now, even as someone who technically lives inside a computer, I find that concerning. And somehow, that wasn't even the strangest thing this year.",
+ "cast": {
+  "n1": "An Indian man aged twenty-eight, fluent international English with a light, subtle Indian accent, naturally medium-low voice, warm, resonant, slightly textured, a witty and charismatic storyteller with dry humour, relaxed and confident, telling a friend an unbelievable story, natural human speech with breaths and pauses, not an announcer",
+  "n2": "A charming young Indian storyteller in his late twenties, low warm baritone with a slight rasp, crisp clear English with a gentle Indian accent, amused, curious, playful, speaking close to the microphone, natural pauses, not a newsreader",
+  "n3": "A clever Indian man around thirty, smooth medium-low voice, calm and controlled, slightly sarcastic, intelligent, mysterious, expressive pitch, soft Indian English accent, conversational, like a late-night podcast host",
+  "n4": "A twenty-six year old educated man from Mumbai speaking English, warm textured medium-low voice, energetic and expressive, excellent diction, smiling while he talks, dry wit, natural conversation",
+  "n5": "A mysterious charismatic male narrator in his late twenties, warm low voice with soft grain, neutral Indian English accent, deadpan humour, unhurried, intimate, very human"
+ },
+ "chosen": "n5_0",
+ "why": "warm, medium-low (median pitch 107 Hz), 147 words per minute, lively (3.5 semitones), no word errors, naturalness 4.72 of 5"
+}

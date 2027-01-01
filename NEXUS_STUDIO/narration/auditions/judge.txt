@@ -1,0 +1,6 @@
+DistillMOS variant 7 weights loaded from: /home/user/Modverse/flex-raja/.venv/lib/python3.13/site-packages/distillmos/weights/distill_mos_v7.pt
+n1_0 wer 0.0 mos 4.72 dur 11.87 wpm 157 f0 167.4 sd 4.22 | Sorry. Can we go back a second? Now, even as someone who technically lives inside a computer, I find that concerning. And somehow, that wasn't even th
+n2_0 wer 0.0 mos 4.74 dur 10.44 wpm 178 f0 137.0 sd 5.42 | Sorry, can we go back a second? Now even as someone who technically lives inside a computer, I find that concerning. And somehow that wasn't even the 
+n3_0 wer 0.032 mos 4.41 dur 9.69 wpm 192 f0 174.0 sd 2.52 | Okay, can we go back a second? Now, even as someone who technically lives inside a computer, I find that concerning. And somehow, that wasn't even the
+n4_0 wer 0.0 mos 4.59 dur 11.19 wpm 166 f0 136.5 sd 5.1 | Sorry. Can we go back a second? Now, even as someone who technically lives inside a computer, I find that concerning. And somehow, that wasn't even th
+n5_0 wer 0.0 mos 4.72 dur 12.64 wpm 147 f0 106.7 sd 3.45 | Sorry, can we go back a second? Now, even as someone who technically lives inside a computer, I find that concerning. And somehow, that wasn't even th

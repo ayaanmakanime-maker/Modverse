@@ -1,0 +1,23 @@
+# tools (see docs/SETUP.md)
+.venv-nx/
+.venv-bpy
+.venv-bpy/
+__pycache__/
+*.pyc
+# heavy or re-creatable working data
+renders/
+previews/work/
+footage/raw/
+footage/work/
+research/raw/
+character/base/
+character/build/body_base.npz
+character/build/hoodie.npz
+character/build/trousers.npz
+character/models/skin.npz
+narration/auditions/log.txt
+narration/takes/log.txt
+*.pc2
+*.blend1
+# files too big for the repository are delivered directly
+exports/*.zip
