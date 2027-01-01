@@ -1,5 +1,5 @@
 """THE WORLD IN MOTION: Caracas, Hormuz, the map of the world. One red line runs through everything."""
-from film import *; import ch0
+from film import *; import ch0, acts as AC
 T5 = ch0.T5; T6 = W("N06") - .40; T6b = W("N06", "one") - .30; T7 = W("N07") - .25; T8 = W("N08") - .40; T8b = W("N08", "it") - .28; T9 = W("N09") - .30
 def arc(a, b, n=60, h=.35, t0=0.0, t1=1.0):
     """a line that rises from a and lands on b"""
@@ -43,13 +43,12 @@ def s07(t, q):
     d1 = W("N06", "weeks"); head(s, "28 FEB 2026", 420, 104, t - d1, 72, "l", a=1 - sm(ho - .25, ho, t), sub="US and Israeli strikes on Iran begin", subs=.36) if t > d1 else None
     if t > ho: pin(s, g, "STRAIT OF HORMUZ", "ship positions are illustrative", 62, -330, -250, t=t - ho); ring(s, g, .16 + .05 * math.sin(t * 5), 3.0, min(1, (t - ho) * 4), .007)
     A = s.render(); return dust(s, A, 220, t=t, k=.7)
-def cam7(t): z = (t - T6b) / (T7 - T6b); return np.array([.22 - .34 * z, -3.15 + .22 * z, 2.02]), np.array([.02, -.25, 1.20]), 40
-TABLE = np.array([0, -.62, .92])
+TABLE = AC.TABLE
 @shot("S07b", T6b, T7)
 def s07b(t, q):
-    loc, lk, le = cam7(t); s = stage(loc, lk, le, 0, t, q, focus=2.75, fstop=.8, bg=(.0009, .0012, .0024)); M = relief("hormuz", 1.62, 7.0); M.draw(s, TABLE, tint=(1.25, 1.2, 1.15), fade=.10, depth=2.45); g = M.at(*GAP, TABLE, .01); ships(s, M, TABLE, t, .06, size=.006, n=46); ring(s, g, .085, 3.2, 1, .005, bias=-.1); r, up = turn(0)
-    for sgn in (-1, 1): s.on(TABLE + [sgn * .86, 0, -.03], [0, 1, 0], [0, 0, 1], lambda c: c.drawRect(skia.Rect.MakeXYWH(-.62, -.02, 1.24, .05), pt((.02, .03, .05))))
-    x_ = t - T6b; backdrop(s, clip("strait", x_), (0, 8, 3.2), 16, sat=.20, gain=.20, soft=.35, blur=9); f5 = W("N06", "fifth"); nx(s, "S07", t, T6b, 2.9)
+    loc, lk, le = AC.CAMS["S07"](t); s = stage(loc, lk, le, 0, t, q, focus=2.45, fstop=.8, bg=(.0009, .0012, .0024)); M = relief("hormuz", AC.TW, 7.0); M.draw(s, TABLE, tint=(1.25, 1.2, 1.15), fade=.10, depth=2.45); g = M.at(*GAP, TABLE, .01); ships(s, M, TABLE, t, .06, size=.006, n=46); ring(s, g, .070, 3.2, 1, .005, bias=-.1); r, up = turn(0)
+    for sgn in (-1, 1): s.on(TABLE + [sgn * .74, 0, -.03], [0, 1, 0], [0, 0, 1], lambda c: c.drawRect(skia.Rect.MakeXYWH(-.53, -.02, 1.06, .05), pt((.02, .03, .05))))
+    x_ = t - T6b; backdrop(s, clip("strait", x_), (0, 8, 3.2), 16, sat=.20, gain=.20, soft=.35, blur=9); f5 = W("N06", "fifth"); nx(s, "S07", t, T6b, 1.6, blur=0)
     def drops(c):
         for i in range(5):
             e = sp(t - f5 - i * .05, 3.2, .55)
@@ -79,9 +78,8 @@ def s08(t, q):
         s.on([0, -1.1, 1.20], r_, up, dots, bias=-.5, mir=False); s.on([0, -1.1, 1.40], r_, up, lambda c: (text(c, f"{min(164, int(vis))}", -.07, 0, .21, "A", 900, 108, -.02, "r", pt(WHITE, fade, 1.15)), text(c, "FOR", -.07, .075, .052, "I", 600, track=.08, al="r", paint=pt((.66, .74, .88), fade)), text(c, "1" if vis >= 165 else "0", .10, 0, .21, "A", 900, 108, -.02, "l", pt(HOT, fade, 2.4)), text(c, "AGAINST", .10, .075, .052, "I", 600, track=.08, al="l", paint=pt((.66, .74, .88), fade))), bias=-.5, mir=False)
     if mo > .02: g = wh(-40, 73); a = wh(19, 5); label(s, a + [.10, -.15, .02], "AFRICA", "30.4 million km²", .100, t=t - tr2 + .15, k=1.2); label(s, g + [-.22, -.15, .10], "GREENLAND", "2.2 million km²", .062, t=t - tr2, k=1.0)
     hud(s, lambda c: (text(c, "MERCATOR, 1569", 540, 470, 30, "I", 600, track=.10, al="c", paint=pt((.66, .74, .88), sm(.3, .7, x) * (1 - sm(.0, .25, mo)))), text(c, "EQUAL EARTH", 540, 470, 30, "I", 600, track=.10, al="c", paint=pt((.66, .74, .88), sm(.5, .95, mo))))); source(s, "UN General Assembly, 4 September 2026 (non-binding; 6 abstentions)", sm(.4, .8, x)); return s.render(floor=.34, glow=[(0, 0, (.006, .008, .014), 1.6)])
-def cam8(t): z = (t - T8b) / (T9 - T8b); return np.array([-.32 + .10 * z, -2.55 + .12 * z, 1.58]), np.array([-.02, 0, 1.54]), 52
 @shot("S08b", T8b, T9)
 def s08b(t, q):
     """457 years: the counter runs, he waits for it to finish"""
-    loc, lk, le = cam8(t); s = stage(loc, lk, le, 0, t, q, focus=2.45, fstop=1.0, bg=(.0008, .0011, .0022)); world(s, (.05, 1.9, 1.75), 1.75, 1.0, 0.0, yaw=-8, hi=.55, green=.3); a, b = W("N08", "only") - .1, W("N08", "years", end=True) - .15; y = 1569 + 457 * float(u(a, b, t) ** .8); nx(s, "S08", t, T8b, 2.45); r_, up = turn(-6)
-    s.on([.10, -.95, 1.13], r_, up, lambda c: (text(c, str(int(round(y))), 0, 0, .165, "A", 900, 108, -.02, "c", pt(HOT, 1, 2.3)), c.drawRect(skia.Rect.MakeXYWH(-.36, .055, .72, .010), pt((.16, .20, .28), 1)), c.drawRect(skia.Rect.MakeXYWH(-.36, .055, .72 * (y - 1569) / 457, .010), pt(HOT, 1, 3)), text(c, "1569", -.36, .115, .040, "I", 600, paint=pt((.62, .70, .84))), text(c, "2026", .36, .115, .040, "I", 600, al="r", paint=pt((.62, .70, .84)))), bias=-.3, mir=False); return s.render(floor=.3)
+    loc, lk, le = AC.CAMS["S08"](t); s = stage(loc, lk, le, 0, t, q, focus=2.45, fstop=1.0, bg=(.0008, .0011, .0022)); world(s, (.05, 1.9, 1.75), 1.75, 1.0, 0.0, yaw=-8, hi=.55, green=.3); a, b = W("N08", "only") - .1, W("N08", "years", end=True) - .15; y = 1569 + 457 * float(u(a, b, t) ** .8); nx(s, "S08", t, T8b, 2.45); x = sm(T8b, T8b + .25, t)
+    hud(s, lambda c: (text(c, str(int(round(y))), 540, 400, 190, "A", 900, 108, -.02, "c", pt(HOT, x, 1.25)), c.drawRect(skia.Rect.MakeXYWH(210, 440, 660, 7), pt((.16, .20, .28), x)), c.drawRect(skia.Rect.MakeXYWH(210, 440, 660 * (y - 1569) / 457, 7), pt(HOT, x, 2.6)), text(c, "1569", 210, 492, 34, "I", 600, paint=pt((.66, .74, .88), x)), text(c, "2026", 870, 492, 34, "I", 600, al="r", paint=pt((.66, .74, .88), x)))); return s.render(floor=.3)

@@ -21,8 +21,8 @@ def hand_on(p, hdir, palm, along=.098, out=.030):
 # ------------------------------------------------------------------ the year clock and its second hand
 YC, ZC, RC = .25, 1.27, 1.25; BY = YC - .091 * RC; RHO = .50
 T1 = W("N01") - .20; T2 = W("N02") - .28; PUSH = W("N02", "slightly") + .05; LET = PUSH + .46; T3 = W("N03") - .30; T4 = W("N04") - .28; HIT = E("N04") + .06; T5 = W("N05") - .32; TG = FREEZE - .44
-def sec_at(t): return -24 + 6 * sum(sp(t - c, 5.5, .50) for c in COUNT[:3]) + 4.6 * sm(2.2, FREEZE, t)
-SEC0 = -24 + 18 + 4.6
+def sec_at(t): return -24 + 6 * sum(sp(t - c, 5.5, .50) for c in COUNT[:3]) + 1.0 * sm(2.2, FREEZE, t)
+SEC0 = -24 + 18 + 1.0
 def bar(t):
     """angle of the red second hand in the opening: ticks, is caught, is pushed backwards"""
     if t < FREEZE: return sec_at(t)
@@ -31,7 +31,7 @@ def on_bar(an, rho=RHO): a = math.radians(an); return V(rho * math.sin(a), BY, Z
 def bar_prop(p, an):
     """the red hand as a solid object: loc and rotation for every frame"""
     n = len(an); a = np.radians(an) / 2; return {"prop|bar|loc": np.tile(V(0, BY, ZC), (n, 1)), "prop|bar|q": np.c_[np.cos(a), 0 * a, np.sin(a), 0 * a]}
-BAR = {"bar": dict(kind="box", size=(.022, .012, 1.40), center=(0, 0, .425), col=(1, .02, .03), emit=7.0, ecol=(1, .022, .030), bevel=.003)}
+BAR = {"bar": dict(kind="box", size=(.022, .012, 1.40), center=(0, 0, .425), col=(.8, .01, .015), emit=2.3, ecol=(1, .012, .020), bevel=.003)}
 def grip(p, side, an, t0=-1, t1=99, ease=.14, rho=RHO, fing=None):
     """the hand holds the second hand: thumb up, fingers around it"""
     f = an if callable(an) else (lambda t: an); rad = lambda t: V(math.sin(math.radians(f(t))), 0, math.cos(math.radians(f(t)))); g = 1 if side == "L" else -1
@@ -64,7 +64,7 @@ def _(p, L, cam):
     p.arm(f - .30, "L", "swipe_in", off=(.05, 0, .04), f=3.4); p.arm(f + .04, "L", "swipe_out", off=(.02, 0, .02), f=4.0); p.arm(f + .55, "L", "down", f=2.2); p.beat(f + .05, 1.0); p.arm(h - .05, "LR", "wide", off=(-.02, 0, -.10), f=3.0); p.set(h - .05, chest=(0, -3, 0), head=(0, -3, 0)); p.face(h, "amused", side="L"); p.arm(h + .95, "LR", "hang", f=1.8); p.set(h + .9, chest=(0, 1, 0), head=(0, 1, 4)); p.blink(h + .5)
 # ------------------------------------------------------------------ the strait of Hormuz on the table
 T6 = W("N06") - .40; T6b = W("N06", "one") - .30; T7 = W("N07") - .25; T8 = W("N08") - .40; T8b = W("N08", "it") - .28; T9 = W("N09") - .30
-TABLE = V(0, -.50, .90); TW = 1.40; GAPP = V(-.07, -.50, .925)
+TABLE = V(0, -.50, .90); TW = 1.40; GAPP = V(-.043, -.459, .922)
 @camera("S07")
 def _(t): z = zt(t, T6b, T7); return V(.34 - .46 * z, -2.75 + .16 * z, 1.92 - .04 * z), V(-.01, -.22, 1.255), 42
 @act("S07", T6b, T7, "table", props={"table": dict(kind="box", size=(1.46, 1.02, .04), center=(0, 0, -.028), holdout=True)})
@@ -76,7 +76,7 @@ def _(p, L, cam):
 def _(t): z = zt(t, T8b, T9); return V(-.30 + .10 * z, -2.45 + .14 * z, 1.60), V(.0, 0, 1.50), 50
 @act("S08", T8b, T9, "film", scale=.8)
 def _(p, L, cam):
-    a = L(W("N08", "it")); y = L(W("N08", "years")); p.yaw = -5; p.arm(0, "L", "fold_over"); p.arm(0, "R", "fold_under"); p.set(0, chest=(3, -1, 0), hips=(.02, 0, -.016)); p.face(0, "neutral"); p.look(0, V(.55, -1.0, 1.05), .7, .1); p.face(a, "deadpan"); p.look(y - .55, "cam", .85, .12); p.set(y - .5, head=(0, 3, 8)); p.face(y - .1, "sarcastic", side="L"); p.beat(y + .05, .9); p.blink(y - .60)
+    a = L(W("N08", "it")); y = L(W("N08", "years")); p.yaw = -5; p.arm(0, "L", "fold_over"); p.arm(0, "R", "fold_under"); p.set(0, chest=(3, -1, 0), hips=(.02, 0, -.016)); p.face(0, "neutral"); p.look(0, V(.06, -1.5, 2.62), .7, .15); p.face(a, "deadpan"); p.look(y - .55, "cam", .85, .12); p.set(y - .5, head=(0, 3, 8)); p.face(y - .1, "sarcastic", side="L"); p.beat(y + .05, .9); p.blink(y - .60)
 # ------------------------------------------------------------------ sitting above the Earth
 T9b = W("N09", "farther") - .20; T9c = W("N09", "considering") - .38; T10 = W("N10") - .30
 @camera("S09")
@@ -132,7 +132,7 @@ def ball_at(t):
     if t < TOSS: return c + V(0, 0, -.07 * math.sin(math.pi * np.clip((t - TOSS + .30) / .30, 0, 1)) if t > TOSS - .30 else 0)
     x = t - TOSS; return c + V(-.06 * x, .0, 5.4 * x - 1.2 * x * x)
 @camera("S18")
-def _(t): z = zt(t, T18b, T19); e = u(TOSS + .02, T19, t); g = .10 * math.log(1 + math.exp(min((ball_at(t)[2] - 2.02) / .10, 50))); return V(-.30 + .12 * z, -2.55 + .1 * z, 1.52 + .25 * e), V(.07 + .24 * e, 0, 1.44 + g), 48
+def _(t): z = zt(t, T18b, T19); e = u(TOSS + .02, T19, t); g = .10 * math.log(1 + math.exp(min((ball_at(t)[2] - 2.02) / .10, 50))); return V(-.30 + .12 * z, -2.55 + .1 * z, 1.52 + .25 * e), V(.07 + .24 * e, 0, 1.555 + g), 46
 @act("S18", T18b, T19, "day", scale=.8, props={"ball": dict(kind="ball", size=(BALLR * 2,) * 3, holdout=True)})
 def _(p, L, cam):
     n, th, to = L(W("N18", "no", 1)), L(W("N18", "three")), L(TOSS); p.yaw = 4; p.arm(0, "R", "pocket"); d, pa = nrm(V(.10, -1, .12)), V(0, .10, 1.0); bp = lambda t: (ball_at(t + T18b) if t < to else V(.33, -.40, 1.235) + V(0, 0, .10 * math.exp(-(t - to) * 3) * math.sin(min((t - to) * 9, math.pi)))); p.lock("L", -1, to + .45, lambda t: bp(t) - d * .112 - pa * (BALLR + .016), d, pa); p.fingers(0, "L", claw=.55, relaxed=.45); p.key("fing.L", to, [dict(open=1).get(x, 0) for x in S.REST], 6, .8); p.look(0, lambda t: ball_at(t + T18b), .7, .1); p.look(n + .12, "cam", .85, .1); p.face(0, "amused", side="R"); p.beat(n + .05, .8); p.beat(th + .02, 1.0); p.look(to - .02, lambda t: ball_at(t + T18b), .9, .1); p.face(to, "surprised", k=.55); p.arm(to + .5, "L", "offer", f=2.0)
@@ -155,11 +155,16 @@ T26 = W("N26") - .55; T27 = W("N27") - .32; LETGO = E("N27") + .22; T28 = W("N28
 def _(p, L, cam):
     a, s_, o = L(W("N25", "so")), L(W("N25", "shouldn't")), L(W("N25", "one")); _hold(p); grip(p, "R", SEC0); p.look(0, on_bar(SEC0) + V(0, 0, .05), .75, .1); p.face(0, "curious"); p.look(a + .25, "cam", .85, .1); p.face(a + .2, "neutral"); p.beat(L(W("N25", "technically")), .8); p.set(s_, head=(2, 3, 8)); p.face(s_ - .05, "amused", side="L"); p.look(o - .32, on_bar(SEC0) + V(0, 0, .05), .5, .08); p.look(o + .28, "cam", .85, .1); p.beat(o, .7); p.face(o + .2, "sarcastic", side="L"); p.blink(o + .25); return bar_prop(p, np.full(p.n, SEC0))
 # ------------------------------------------------------------------ twelve panels around him
+def ring26(t):
+    """twelve months stand like the hours of a clock around him: radius of the ring, its turn in degrees, tilt of the panels"""
+    return 2.55 + 1.75 * u(T26 + .9, T26 + 4.3, t), 56 + 12 * u(T26 + 1.5, T26 + 4.3, t), -52 * (1 - u(T26 + 1.0, T26 + 3.6, t))
 @camera("S26")
-def _(t): z = zt(t, T26, T27); e = float(s5(0, 1, z)); a = math.radians(-118 + 104 * e); r = 5.0 - 1.9 * e; return V(r * math.sin(a), -r * math.cos(a), 2.15 - .75 * e), V(0, 0, 1.18 + .17 * e), 34 + 6 * e
+def _(t):
+    """from high above (the months are a clock face) down between two panels to his eyes"""
+    z = zt(t, T26, T27); e = u(T26 + .7, T26 + 4.6, t); az = math.radians(-124 + 38 * e + 72 * z); el = math.radians(58 * (1 - e) + 4.5 * e); d = 9.8 * (1 - e) + 3.05 * e; g = V(0, 0, .95 + .42 * e); return g + d * V(math.cos(el) * math.sin(az), -math.cos(el) * math.cos(az), math.sin(el)), g, 30 + 10 * e
 @act("S26", T26, T27, "film")
 def _(p, L, cam):
-    a, b, c, s_ = L(W("N26")), L(W("N26", "billions")), L(W("N26", "and")), L(W("N26", "still")); p.arm(0, "LR", "hang"); p.look(0, V(-3, -1.5, 2.1), .8, .3); p.face(0, "soft"); p.look(a + .65, V(0, -3, 3.1), .7, .1); p.look(b + .1, V(3.2, -1.2, 2.2), .8, .35); p.look(c - .1, V(.6, -3, 1.2), .6, .1); p.set(c, head=(0, 6, 0)); p.arm(s_ - .55, "L", "chest", f=2.0); p.look(s_ - .30, "cam", .9, .15); p.face(s_ - .2, "soft"); p.beat(s_ + .03, .8); p.beat(L(W("N26", "here")), .7); p.blink(c - .05, slow=1.5)
+    a, b, c, s_ = L(W("N26")), L(W("N26", "billions")), L(W("N26", "and")), L(W("N26", "still")); p.yaw = -14; p.arm(0, "LR", "hang"); p.look(0, V(2.2, -1.6, 1.3), .7, .3); p.face(0, "soft"); p.look(a + .15, V(-1.2, -2.2, 1.5), .75, .35); p.look(a + .75, V(-2.6, -.6, 1.7), .75, .35); p.look(b + .15, lambda t: CAMS["S26"](t + T26)[0], .8, .3); p.blink(b + .10, slow=1.3); p.look(c - .25, V(-.4, -3.2, .7), .6, .1); p.set(c - .2, head=(0, 7, 0)); p.arm(s_ - .55, "L", "chest", f=2.0); p.look(s_ - .30, "cam", .9, .15); p.set(s_ - .3, head=(0, 0, 3)); p.face(s_ - .2, "soft"); p.beat(s_ + .03, .8); p.beat(L(W("N26", "here")), .7); p.blink(c + .30, slow=1.5)
 @camera("S27")
 def _(t): z = zt(t, T27, T28); e = u(LETGO - .1, T28 + .1, t); return V(-.30 + .24 * z, -2.95 - .5 * e, 1.50), V(.17, 0, 1.50), 47
 def bar_end(t):

@@ -95,6 +95,15 @@ class Scene:
         def get(I, v, zz, k, w0):
             mx, my = x + v[..., 0] - .5, y + v[..., 1] - .5; p = cv2.remap(I, mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT); zk, gk = s.depth(k); vis = seen(g, zz, mx, my, gk, zk); ins = (mx > 1) & (my > 1) & (mx < s.cam.W - 2) & (my < s.cam.H - 2); return p, (vis * np.where(ins, 1.0, .02) + .002) * w0
         pa, wa = get(A, va, za, a, (b - i) / (b - a)); pb, wb = get(B, vb, zb, b, (i - a) / (b - a)); o = (pa * wa[..., None] + pb * wb[..., None]) / (wa + wb)[..., None]; o[..., 3] = np.clip(o[..., 3], 0, 1); o[..., :3] = np.maximum(o[..., :3], 0); return o
+def mblur(s, I, i, shutter=.5, N=9):
+    """blur of movement for half a frame time, along the real path of every point of the body"""
+    a, b = max(i - 1, 0), min(i + 1, s.n - 1); P, Z = s.verts(i); Pa, _ = s.verts(a); Pb, _ = s.verts(b); v = (Pb - Pa) / max(b - a, 1)
+    if np.percentile(np.abs(v), 99.8) < 3: return I
+    z, at, g = raster(P, Z, s.F, v.astype(np.float32), s.cam.W, s.cam.H, s.G); hit = z < 1e8
+    if not hit.any(): return I
+    _, lab = cv2.distanceTransformWithLabels((~hit).astype(np.uint8), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL); idx = np.zeros(lab.max() + 1, np.int64); ys, xs = np.where(hit); idx[lab[ys, xs]] = ys * s.cam.W + xs; w = at.reshape(-1, 2)[idx[lab]]; w = cv2.GaussianBlur(w, (0, 0), 3.0); y, x = np.mgrid[0:s.cam.H, 0:s.cam.W].astype(np.float32); o = np.zeros_like(I)
+    for k in np.linspace(-shutter / 2, shutter / 2, N, dtype=np.float32): o += cv2.remap(I, x + w[..., 0] * k, y + w[..., 1] * k, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    return o / N
 def keys(s, px=34.0, most=4):
     """key frames: close together where he moves fast, blinks or looks somewhere else, up to four frames apart when he is calm"""
     sel = np.arange(0, len(s.q.v), 23); D, X = s.bones; P = []
@@ -123,7 +132,7 @@ if __name__ == "__main__":
                 if not todo: continue
                 A, B = s.full(read(pa), a), s.full(read(pb), b)
                 for i in todo:
-                    I = A if i == a else B if i == b else s.fill(i, a, b, A, B); x0, y0, x1, y1 = [int(round(v * s.scale)) for v in s.box[i]]
+                    I = A if i == a else B if i == b else s.fill(i, a, b, A, B); I = mblur(s, I, i); x0, y0, x1, y1 = [int(round(v * s.scale)) for v in s.box[i]]
                     if x1 > x0 and y1 > y0: write(f"{out}/{i:05d}.exr", I[y0:y1, x0:x1])
             print(nm, "filled", flush=True)
     if mode == "keys": print("total", f"{tot:.0f} Mpx")

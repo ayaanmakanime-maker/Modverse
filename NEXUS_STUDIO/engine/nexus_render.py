@@ -68,9 +68,9 @@ RIG = {"portrait": [dict(loc=(-2.0, 1.25, 2.45), look=(0, 0, 1.45), size=.8, e=1
 _F = [dict(loc=(-1.45, 1.35, 2.55), look=(0, 0, 1.50), size=.5, e=330, col=(.08, .27, 1.0)), dict(loc=(-2.0, .50, 1.35), look=(0, 0, 1.25), size=.35, sy=1.4, e=85, col=(.10, .30, 1.0)), dict(loc=(1.6, 1.35, 2.1), look=(0, 0, 1.4), size=.5, e=120, col=(1, .05, .05)), dict(loc=(-1.25, -1.30, 3.15), look=(0, 0, 1.40), size=.45, e=66, col=(1, .93, .90)), dict(loc=(2.0, -2.3, 1.5), look=(0, 0, 1.3), size=1.4, e=6, col=(1, .70, .66))]
 def _var(k=1.0, blue=1.0, red=1.0, fill=1.0, extra=()): return [dict(l, e=l["e"] * m) for l, m in zip(_F, (blue, blue, red, k, fill))] + list(extra)
 RIG.update(film=_F,                                                                              # the light of the channel picture: hard blue edge from the left, red edge from the right, small key from above
-    clock=_var(1.15, 1.0, 1.25, 2.2, [dict(loc=(0, 2.2, 3.1), look=(0, 0, 1.6), size=1.6, e=90, col=(1, .30, .14))]), walk=_var(1.25, 1.0, 1.0, 2.0, [dict(loc=(0, -2.6, 2.7), look=(0, 0, 1.0), size=1.2, e=34, col=(1, .95, .93))]),
+    clock=_var(1.0, 1.0, 1.2, 1.4, [dict(loc=(0, 2.2, 3.1), look=(0, 0, 1.6), size=1.6, e=90, col=(1, .30, .14))]), walk=_var(1.1, 1.0, 1.0, 1.4, [dict(loc=(0, -2.6, 2.7), look=(0, 0, 1.0), size=1.2, e=24, col=(1, .95, .93))]),
     table=_var(.85, 1.0, .9, 1.2, [dict(loc=(0, -.62, .98), look=(0, -.1, 1.7), size=1.1, e=9, col=(.45, .62, 1.0), follow=False)]), moon=_var(.9, 1.25, .45, 1.5, [dict(loc=(.6, 2.6, 2.6), look=(0, 0, 1.0), size=1.4, e=120, col=(.55, .72, 1.0))]),
-    quiet=_var(.55, .75, .55, 1.0), phone=_var(.9, 1.0, 1.0, 1.0), day=_var(1.2, 1.0, 1.1, 2.0), close=_var(.8, 1.0, 1.0, 1.4))
+    quiet=_var(.55, .75, .55, 1.0), phone=_var(.9, 1.0, 1.0, 1.0), day=_var(1.05, 1.0, 1.1, 1.3), close=_var(.8, 1.0, 1.0, 1.4))
 if __name__ == "__main__":
     J = json.load(open(sys.argv[1])); J = J if isinstance(J, list) else [J]
     for j in J:

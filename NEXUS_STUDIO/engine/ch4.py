@@ -76,7 +76,7 @@ def s18d(t, q):
     loc, lk, le = AC.CAMS["S18"](t); e = u(AC.TOSS + .05, T19 + .05, t); s = stage(loc, lk, le, 0, t, q, focus=2.5, fstop=.7, bg=(.0009, .0010, .0018)); bowl(s, t, O=(0, 8.5, -.3), gain=.95, blur=10 * q, cheer=1); b = AC.ball_at(t); x = t - AC.TOSS; Rm = AC.S.rot(nrm(np.array([1.0, .2, .3])), 40 + 620 * max(x, 0)); ball(s, b, AC.BALLR, Rm, "white", key=(-.5, -.6, .65), rim=(1, .6, .3), gain=1.05, depth=s.depth(b) - .05); d = s.depth((0, 0, 1.4)); nx(s, "S18", t, T18b, d)
     if x > 0: P = np.array([AC.ball_at(v) for v in np.linspace(AC.TOSS, t, 24)]); line3(s, P, .006 + .003 * e, k=2.6, d=d - .05)
     wt = [W("N18", "team"), W("N18", "ever", 1), W("N18", "three")]; fd = 1 - sm(AC.TOSS + .25, T19 - .05, t)
-    hud(s, lambda c: [(star(c, 290 + 250 * i, 400, 74 * sp(t - a_ + .08, 3.4, .45), SAFFRON if i < 2 else HOT, 1.9 if i < 2 else 2.6, fd), text(c, y, 290 + 250 * i, 540, 50, "A", 800, 104, al="c", paint=pt(WHITE, sm(a_, a_ + .15, t) * fd, 1.05))) for i, (a_, y) in enumerate(zip(wt, ("2007", "2024", "2026"))) if t > a_ - .08]); A = s.render(floor=.35, glow=[(0, 0, (.030, .012, .002), 1.5)]); return dust(s, A, 180, t=t, col=(1, .8, .55)) * (1 + 2.2 * sm(T19 - .12, T19, t) ** 2)
+    hud(s, lambda c: [(star(c, 290 + 250 * i, 318, 70 * sp(t - a_ + .08, 3.4, .45), SAFFRON if i < 2 else HOT, 1.9 if i < 2 else 2.6, fd), text(c, y, 290 + 250 * i, 448, 48, "A", 800, 104, al="c", paint=pt(WHITE, sm(a_, a_ + .15, t) * fd, 1.05))) for i, (a_, y) in enumerate(zip(wt, ("2007", "2024", "2026"))) if t > a_ - .08]); A = s.render(floor=.35, glow=[(0, 0, (.030, .012, .002), 1.5)]); return dust(s, A, 180, t=t, col=(1, .8, .55)) * (1 + 2.2 * sm(T19 - .12, T19, t) ** 2)
 # ------------------------------------------------------------------ the rocket (own 3D model, labelled as an illustration)
 @functools.lru_cache(1)
 def rocket():
@@ -168,5 +168,5 @@ def chat(c, w, h, t, k=1.0):
 @shot("S20c", T20b, T21)
 def s20c(t, q):
     loc, lk, le = AC.CAMS["S20"](t); g = W("N20", "group"); s = stage(loc, lk, le, 0, t, q, focus=2.8, fstop=.6, bg=(.0008, .0010, .0018)); e = sp(t - g + .55, 2.6, .62); shot_panel(s, (-1.7, 4.4, 2.1), 2.2, 2.9, clip("city_dusk", t - T20b), -14, 0, gain=.55, blur=6 * q)
-    if t > g - .55: glass(s, (.335, -.05, 1.60), .66, .86 * min(e, 1) + 1e-3, -10, 0, lambda c, w, h: (c.scale(w / .98, w / .98), chat(c, .98, .86 * .98 / .66, t - g + .25, 1.25)), .035, min(1.0, e), 1.2, bias=.2)
+    if t > g - .55: glass(s, (.262, -.05, 1.62), .60, .80 * min(e, 1) + 1e-3, -8, 0, lambda c, w, h: (c.scale(w / .98, w / .98), chat(c, .98, .80 * .98 / .60, t - g + .25, 1.25)), .035, min(1.0, e), 1.2, bias=.2)
     nx(s, "S20", t, T20b, 2.75); A = s.render(floor=.4, glow=[(0, 0, (.022, .012, .004), 1.5)]); return dust(s, A, 150, t=t, k=.6)

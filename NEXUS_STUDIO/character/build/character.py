@@ -66,9 +66,9 @@ M_CORD = fleece("cord", tuple(x * 1.05 for x in RED), DARKRED, 2.2, .6); M_MET =
 def skin():
     m = Mat("matte black hands", (.0075, .008, .0095), 0, .58, spec=.42); r = m.attr("rest").outputs["Vector"]; m.bump(m.noise(520, 4, .6, vec=r), .16, .0012); m.set("Roughness", m.ramp(m.noise(40, 4, .6, vec=r), .3, .7, .50, .68)); return m.m
 M_SK = skin(); mf = Mat("deep black face", (.0004, .0004, .0005), 0, .9, spec=.03); M_FACE = mf.m
-def cloth(name, base, sc): m = Mat(name, base, 0, .82, spec=.3); r = m.attr("rest").outputs["Vector"]; n = m.noise(700 * sc, 3, .6, vec=r); m.bump(n, .25, .0012); i = m.b.inputs; i["Sheen Weight"].default_value = .22; i["Sheen Roughness"].default_value = .45; return m.m
-M_TR = cloth("black cotton", (.010, .0105, .0125), 1.0); ms = Mat("sneaker", (.012, .012, .014), 0, .5, spec=.45); a = ms.attr("tint").outputs["Fac"]; hh = ms.attr("sole").outputs["Fac"]; rl = ms.math("MULTIPLY", ms.math("GREATER_THAN", hh, .30), ms.math("LESS_THAN", hh, .47)); cc_ = ms.mix(ms.math("GREATER_THAN", a, 1.5), ms.mix(ms.math("GREATER_THAN", a, .5), (.011, .011, .013), (.50, .010, .018)), (.155, .158, .170)); ms.set("Base Color", ms.mix(rl, cc_, (.55, .010, .018))); ms.set("Roughness", ms.ramp(a, .2, 1.2, .46, .70)); M_SH = ms.m
-M_N = Mat("black satin thread", (.006, .006, .007), 0, .34, spec=.6).m
+def cloth(name, base, sc): m = Mat(name, base, 0, .88, spec=.16); r = m.attr("rest").outputs["Vector"]; n = m.noise(700 * sc, 3, .6, vec=r); m.bump(n, .25, .0012); i = m.b.inputs; i["Sheen Weight"].default_value = .045; i["Sheen Roughness"].default_value = .45; return m.m
+M_TR = cloth("black cotton", (.0036, .0038, .0046), 1.0); ms = Mat("sneaker", (.012, .012, .014), 0, .5, spec=.45); a = ms.attr("tint").outputs["Fac"]; hh = ms.attr("sole").outputs["Fac"]; rl = ms.math("MULTIPLY", ms.math("GREATER_THAN", hh, .30), ms.math("LESS_THAN", hh, .47)); cc_ = ms.mix(ms.math("GREATER_THAN", a, 1.5), ms.mix(ms.math("GREATER_THAN", a, .5), (.011, .011, .013), (.50, .010, .018)), (.155, .158, .170)); ms.set("Base Color", ms.mix(rl, cc_, (.55, .010, .018))); ms.set("Roughness", ms.ramp(a, .2, 1.2, .46, .70)); M_SH = ms.m
+M_N = Mat("black satin thread", (.004, .004, .005), 0, .52, spec=.28).m
 # ================================================================== hoodie
 def outward(v, f):
     """flips the faces when they point towards the inside"""

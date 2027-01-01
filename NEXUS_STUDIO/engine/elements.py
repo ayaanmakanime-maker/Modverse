@@ -79,16 +79,19 @@ def clock(s, O, rad=1.0, yaw=0.0, pitch=0.0, hour=0.0, minute=0.0, sec=0.0, a=1.
 @functools.lru_cache(8)
 def _conf(n, seed): r = np.random.default_rng(seed); return r.random((n, 3)), r.normal(size=(n, 3)), r.random((n, 4)), r.random((n, 3))
 CONF = np.array([HOT, (.85, .85, .88), (.10, .14, .24), (.75, .02, .03), (.95, .62, .22), (.45, .52, .65)], float)
-def confetti(s, t, n=240, seed=3, box=((-2.6, 2.6), (-1.6, 3.5), (0, 4.4)), size=(.020, .034), fall=.75, split=None, k=1.0, key=(-.4, -.5, .8), up=0.0, a=1.0):
+def confetti(s, t, n=240, seed=3, box=((-2.6, 2.6), (-1.6, 3.5), (0, 4.4)), size=(.020, .034), fall=.75, split=None, k=1.0, key=(-.4, -.5, .8), up=0.0, a=1.0, avoid=None):
     """split: list of depths that cut the cloud into groups, so some pieces are in front of NEXUS and some behind"""
     p, v, q, w = _conf(n, seed); b = np.array(box, float); L = b[:, 1] - b[:, 0]; z = (p[:, 2] * L[2] - (fall * (.6 + .8 * q[:, 0])) * t + up * t) % L[2]; pos = np.stack([b[0, 0] + p[:, 0] * L[0] + .10 * np.sin(2.1 * t * (.6 + q[:, 1]) + 6.28 * q[:, 2]), b[1, 0] + p[:, 1] * L[1] + .08 * np.cos(1.7 * t * (.6 + q[:, 2]) + 6.28 * q[:, 1]), b[2, 0] + z], 1); ax = nrm(v); an = 360 * (w[:, 0] + t * (.5 + 1.4 * w[:, 1])); Rm = np.stack([np.eye(3)] * n)
-    K = np.zeros((n, 3, 3)); K[:, 0, 1], K[:, 0, 2], K[:, 1, 0], K[:, 1, 2], K[:, 2, 0], K[:, 2, 1] = -ax[:, 2], ax[:, 1], ax[:, 2], -ax[:, 0], -ax[:, 1], ax[:, 0]; A_ = np.radians(an)[:, None, None]; Rm = Rm + np.sin(A_) * K + (1 - np.cos(A_)) * (K @ K); sz = (.6 + .8 * w[:, 2])[:, None]; U, V_ = Rm[:, :, 0] * size[0] * sz, Rm[:, :, 1] * size[1] * sz; N = Rm[:, :, 2]; C = np.stack([pos - U - V_, pos + U - V_, pos + U + V_, pos - U + V_], 1); P, Z = s.c.project(C, 0); d = Z.mean(1); ok = Z.min(1) > .12; l = np.abs(N @ nrm(np.array(key, float))); col = CONF[(q[:, 3] * len(CONF)).astype(int)] * (.18 + 1.1 * l[:, None]) * k; sp = np.clip(l - .93, 0, 1)[:, None] * 22 * k; col = col + sp; cuts = [0] + sorted(split or [3.0]) + [1e3]
+    K = np.zeros((n, 3, 3)); K[:, 0, 1], K[:, 0, 2], K[:, 1, 0], K[:, 1, 2], K[:, 2, 0], K[:, 2, 1] = -ax[:, 2], ax[:, 1], ax[:, 2], -ax[:, 0], -ax[:, 1], ax[:, 0]; A_ = np.radians(an)[:, None, None]; Rm = Rm + np.sin(A_) * K + (1 - np.cos(A_)) * (K @ K); sz = (.6 + .8 * w[:, 2])[:, None]; U, V_ = Rm[:, :, 0] * size[0] * sz, Rm[:, :, 1] * size[1] * sz; N = Rm[:, :, 2]; C = np.stack([pos - U - V_, pos + U - V_, pos + U + V_, pos - U + V_], 1); P, Z = s.c.project(C, 0); d = Z.mean(1); ok = Z.min(1) > .12; l = np.abs(N @ nrm(np.array(key, float))); col = CONF[(q[:, 3] * len(CONF)).astype(int)] * (.18 + 1.1 * l[:, None]) * k; sp = np.clip(l - .93, 0, 1)[:, None] * 22 * k; col = col + sp; av = np.ones(n); cuts = [0] + sorted(split or [3.0]) + [1e3]
+    for q_, r_ in avoid or ():                                                        # nothing may fly in front of his face
+        x0, y0, z0 = s.xy(q_); e = np.hypot(P[..., 0].mean(1) - x0, P[..., 1].mean(1) - y0) / (s.px(z0) * r_); av = np.where(d < z0, av * np.clip((e - 1) / .45, 0, 1), av)
+    ok = ok & (av > .01)
     for j in range(len(cuts) - 1):
         m = np.where(ok & (d >= cuts[j]) & (d < cuts[j + 1]))[0]
         if not len(m): continue
         for bn in np.array_split(m[np.argsort(-d[m])], max(1, len(m) // 50)):
             def go(c, bn=bn):
-                for i in bn: p_ = skia.Path(); p_.addPoly([skia.Point(float(x), float(y)) for x, y in P[i]], True); c.drawPath(p_, pt(tuple(col[i]), a))
+                for i in bn: p_ = skia.Path(); p_.addPoly([skia.Point(float(x), float(y)) for x, y in P[i]], True); c.drawPath(p_, pt(tuple(col[i]), a * float(av[i])))
             s.add(float(d[bn].mean()), go, None, False)
     return s
 def sparks(s, base, O, t, n=220, seed=1, sp=2.2, life=1.0, col=(1, .55, .22), k=6.0, g=2.2, size=.006):
@@ -138,7 +141,7 @@ def digit_cells(txt="20\n26", cols=34, wdth=96, wght=900, cell=1.5):
             if f > .46: o.append(((i + .5) * cw / h - w / h / 2, .5 - (j + .5) * ch / h, f))
     return np.array(o), cw / h, ch / h
 # ------------------------------------------------------------------ NEXUS (pictures rendered with Cycles, linear light, transparent)
-def exr(p): a = cv2.imread(p, cv2.IMREAD_UNCHANGED); return None if a is None else a[..., [2, 1, 0, 3]].astype(np.float32)
+def exr(p): return look.read(p) if os.path.exists(p) else None
 def nexus(s, folder, i, depth, a=1.0, gain=1.0, tint=None, shadow=True, blur=None, box=None):
     """puts a rendered frame on the stage; folder holds <frame>.npy or .exr and box.npz with the crop of every frame"""
     p = f"{folder}/{i:05d}.exr"; x = exr(p)
