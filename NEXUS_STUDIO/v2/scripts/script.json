@@ -1,0 +1,399 @@
+{
+ "title": "2026 WAS ACTUALLY INSANE",
+ "channel": "NEXUS",
+ "episode": "001",
+ "version": 2,
+ "language": "en",
+ "perspective": "2 January 2027",
+ "chapters": {
+  "1": "THE INTERRUPTION",
+  "2": "THE WORLD IN MOTION",
+  "3": "THE FUTURE ARRIVED EARLY",
+  "4": "THE INTERNET LOST ITS MIND",
+  "5": "INDIA'S YEAR",
+  "6": "THE STORIES WE ALMOST FORGOT",
+  "7": "THE FINAL COUNTDOWN"
+ },
+ "lines": [
+  {
+   "id": "N01",
+   "chapter": 1,
+   "text": "Sorry. Can we go back a second?",
+   "say": "Sorry. Can we go back a second?",
+   "mood": [
+    "politely interrupting a whole party, amused, close to the microphone, a clear pause after sorry, rising at the end",
+    "cheeky, innocent, as if he had just stopped the whole world by accident"
+   ]
+  },
+  {
+   "id": "N02",
+   "chapter": 1,
+   "text": "Okay. Slightly more than a second.",
+   "say": "Okay. Slightly more than a second.",
+   "mood": [
+    "caught in a lie, sheepish okay, then dry understatement with a smirk, drawn out slightly",
+    "deadpan, casually admitting it, a tiny sigh before slightly"
+   ]
+  },
+  {
+   "id": "N03",
+   "chapter": 1,
+   "text": "Because this year completely lost its mind.",
+   "say": "Because this year completely lost its mind.",
+   "mood": [
+    "incredulous, energetic, hitting the word completely hard, telling a friend an unbelievable story",
+    "bursting out, amazed, rising energy, big stress on lost its mind"
+   ]
+  },
+  {
+   "id": "N04",
+   "chapter": 1,
+   "text": "And you've already forgotten half of it.",
+   "say": "And you've already forgotten half of it.",
+   "mood": [
+    "leaning in, teasing, lower and slower, knowing smile",
+    "playful accusation, a raised eyebrow in the voice"
+   ]
+  },
+  {
+   "id": "N05",
+   "chapter": 2,
+   "text": "Day three. American forces raid Caracas, and fly out with Venezuela's president.",
+   "say": "Day three. American forces raid Caracas, and fly out with Venezuela's president.",
+   "mood": [
+    "suddenly serious, a heavy pause after day three, controlled, tense",
+    "grave, low, steady, every word clear"
+   ]
+  },
+  {
+   "id": "N06a",
+   "chapter": 2,
+   "text": "Eight weeks later, the US and Israel strike Iran, and the Strait of Hormuz nearly empties.",
+   "say": "Eight weeks later, the U.S. and Israel strike Iran, and the Strait of Hormuz nearly empties.",
+   "mood": [
+    "tense, urgent, serious, growing pressure",
+    "grave, quick, like breaking news told by a worried friend"
+   ]
+  },
+  {
+   "id": "N06b",
+   "chapter": 2,
+   "text": "One narrow gap that carried a fifth of the world's oil.",
+   "say": "One narrow gap that carried a fifth of the world's oil.",
+   "mood": [
+    "pointing at a map, intense, slower, stressing one narrow gap",
+    "quiet intensity, explaining something important, stress on a fifth"
+   ]
+  },
+  {
+   "id": "N07",
+   "chapter": 2,
+   "text": "The largest oil supply disruption in history.",
+   "say": "The largest oil supply disruption in history.",
+   "mood": [
+    "slow, heavy, low, letting every word sink in",
+    "very quiet, serious, weight on largest"
+   ]
+  },
+  {
+   "id": "N08a",
+   "chapter": 2,
+   "text": "In September, the UN even voted on the map itself.",
+   "say": "In September, the U.N. even voted on the map itself.",
+   "mood": [
+    "lighter, curious, can you believe it",
+    "amused disbelief, stress on the map itself"
+   ]
+  },
+  {
+   "id": "N08b",
+   "chapter": 2,
+   "text": "One sixty-four to one, for showing Africa at its true size.",
+   "say": "One sixty-four to one, for showing Africa at its true size.",
+   "mood": [
+    "clear, a little triumphant, stress on to one",
+    "bright, pleased, stressing true size"
+   ]
+  },
+  {
+   "id": "N08c",
+   "chapter": 2,
+   "text": "It only took four hundred and fifty-seven years.",
+   "say": "It only took four hundred and fifty-seven years.",
+   "mood": [
+    "very sarcastic, bone dry, slow, rolling his eyes",
+    "deadpan sarcasm, flat, drawn out, stress on only"
+   ]
+  },
+  {
+   "id": "N09a",
+   "chapter": 3,
+   "text": "In April, four people flew around the Moon, farther from home than any human before them.",
+   "say": "In April, four people flew around the Moon, farther from home than any human before them.",
+   "mood": [
+    "full of wonder, soft, slowly opening up",
+    "awed, warm, breathy, looking up at the sky"
+   ]
+  },
+  {
+   "id": "N09b",
+   "chapter": 3,
+   "text": "Considering how the year had started, I understand the impulse.",
+   "say": "Considering how the year had started... I understand the impulse.",
+   "mood": [
+    "dry, sarcastic, a long pause in the middle, then deadpan",
+    "wry, tired smile, low voice, very deadpan at the end"
+   ]
+  },
+  {
+   "id": "N10a",
+   "chapter": 3,
+   "text": "Then a mathematician and an AI published a proof of a problem that had beaten humanity for a hundred and sixty-seven years.",
+   "say": "Then a mathematician and an A.I. published a proof of a problem that had beaten humanity for a hundred and sixty-seven years.",
+   "mood": [
+    "intrigued, mysterious, building up, clear",
+    "fascinated, quicker, leaning in with a secret"
+   ]
+  },
+  {
+   "id": "N10b",
+   "chapter": 3,
+   "text": "Seventeen million lines of code. And so far, no human fully understands it.",
+   "say": "Seventeen million lines of code. And so far, no human fully understands it.",
+   "mood": [
+    "amazed at the number, then a worried hush, slower",
+    "impressed, pause, then quiet and uneasy"
+   ]
+  },
+  {
+   "id": "N11",
+   "chapter": 3,
+   "text": "Now, even as someone who technically lives inside a computer, I find that concerning.",
+   "say": "Now, even as someone who technically lives inside a computer... I find that concerning.",
+   "mood": [
+    "self-aware, confessing, a pause, then flat and deadpan",
+    "honest, slightly offended, dry, funny, slow on concerning"
+   ]
+  },
+  {
+   "id": "N12a",
+   "chapter": 4,
+   "text": "I would love to tell you that humanity learned its lesson.",
+   "say": "I would love to tell you that humanity learned its lesson.",
+   "mood": [
+    "warm, sincere, hopeful, almost emotional",
+    "kind, gentle, wanting it to be true"
+   ]
+  },
+  {
+   "id": "N12b",
+   "chapter": 4,
+   "text": "Unfortunately, I have access to the internet.",
+   "say": "Unfortunately... I have access to the internet.",
+   "mood": [
+    "a tired sigh, then a sarcastic punchline, flat",
+    "deadpan, exhausted, stress on internet"
+   ]
+  },
+  {
+   "id": "N13",
+   "chapter": 4,
+   "text": "For thirty-nine days, the planet was a football. Spain won, in extra time.",
+   "say": "For thirty-nine days, the planet was a football. Spain won, in extra time.",
+   "mood": [
+    "fast, excited, smiling, like a commentator",
+    "joyful, quick, punchy, big energy"
+   ]
+  },
+  {
+   "id": "N14a",
+   "chapter": 4,
+   "text": "Bulgaria won Eurovision with a song called Bangaranga.",
+   "say": "Bulgaria won Eurovision with a song called Bangaranga.",
+   "mood": [
+    "cheeky, loving the word Bangaranga, almost singing it",
+    "laughing voice, quick, savouring Bangaranga"
+   ]
+  },
+  {
+   "id": "N14b",
+   "chapter": 4,
+   "text": "And somehow, that wasn't even the strangest thing this year.",
+   "say": "And somehow, that wasn't even the strangest thing this year.",
+   "mood": [
+    "sarcastic, lower, conspiratorial",
+    "incredulous, shaking his head, stress on wasn't even"
+   ]
+  },
+  {
+   "id": "N15",
+   "chapter": 4,
+   "text": "Someone built a social network where only AIs can post, and humans just watch. No comment.",
+   "say": "Someone built a social network where only A.I.s can post, and humans just watch... No comment.",
+   "mood": [
+    "quick, incredulous, then a long pause and a completely flat no comment",
+    "gossiping, amused, then suddenly stiff and deadpan"
+   ]
+  },
+  {
+   "id": "N16",
+   "chapter": 4,
+   "text": "And after thirteen years, GTA Six made almost four billion dollars. In one day.",
+   "say": "And after thirteen years, G.T.A. Six made almost four billion dollars... In one day.",
+   "mood": [
+    "fast, impressed, a pause, then stunned disbelief on in one day",
+    "energetic, shocked, stressing four billion, then quiet"
+   ]
+  },
+  {
+   "id": "N17",
+   "chapter": 5,
+   "text": "Now, India. One in six humans alive.",
+   "say": "Now, India. One in six humans alive.",
+   "mood": [
+    "warm, proud, smiling, slower",
+    "affectionate, proud, a little pause after India"
+   ]
+  },
+  {
+   "id": "N18",
+   "chapter": 5,
+   "text": "In March, India won the T20 World Cup at home. No host had ever done that. No team had ever won three.",
+   "say": "In March, India won the T-Twenty World Cup at home. No host had ever done that. No team had ever won three.",
+   "mood": [
+    "proud, loud, rhythmic, building like a stadium announcer",
+    "thrilled, punchy short sentences, rising each time"
+   ]
+  },
+  {
+   "id": "N19",
+   "chapter": 5,
+   "text": "In July, a startup from Hyderabad reached orbit on its very first try.",
+   "say": "In July, a startup from Hyderabad reached orbit on its very first try.",
+   "mood": [
+    "admiring, bright, stress on very first try",
+    "impressed, upbeat, a laugh in the voice"
+   ]
+  },
+  {
+   "id": "N20a",
+   "chapter": 5,
+   "text": "And in December, India and Europe signed a trade deal for two billion people, nineteen years after talks began.",
+   "say": "And in December, India and Europe signed a trade deal for two billion people, nineteen years after talks began.",
+   "mood": [
+    "informative, clear, then pointedly slower on nineteen years",
+    "smiling, a teasing stress on nineteen years"
+   ]
+  },
+  {
+   "id": "N20b",
+   "chapter": 5,
+   "text": "Still faster than any group chat planning a trip to Goa.",
+   "say": "Still faster than any group chat planning a trip to Goa.",
+   "mood": [
+    "cheeky, very sarcastic, a grin, joking with friends",
+    "playful, dry punchline, stress on Goa"
+   ]
+  },
+  {
+   "id": "N21",
+   "chapter": 6,
+   "text": "But some of the biggest stories were quiet.",
+   "say": "But some of the biggest stories were quiet.",
+   "mood": [
+    "soft, slow, intimate, almost a whisper",
+    "gentle, sincere, everything calms down"
+   ]
+  },
+  {
+   "id": "N22",
+   "chapter": 6,
+   "text": "A man ran a marathon in under two hours.",
+   "say": "A man ran a marathon in under two hours.",
+   "mood": [
+    "quiet wonder, slow, soft",
+    "gentle awe, a little breathless"
+   ]
+  },
+  {
+   "id": "N23",
+   "chapter": 6,
+   "text": "A pill nearly doubled survival in one of the deadliest cancers.",
+   "say": "A pill nearly doubled survival in one of the deadliest cancers.",
+   "mood": [
+    "hopeful, tender, sincere, slow",
+    "soft, moved, careful with every word"
+   ]
+  },
+  {
+   "id": "N24",
+   "chapter": 6,
+   "text": "And a spacecraft from 1977 went so far that even light needs a full day to reach it.",
+   "say": "And a spacecraft from nineteen seventy-seven went so far, that even light needs a full day to reach it.",
+   "mood": [
+    "quiet wonder, slow, poetic, fading into the distance",
+    "soft, awed, intimate, lonely"
+   ]
+  },
+  {
+   "id": "N25a",
+   "chapter": 7,
+   "text": "And in October, the world's timekeepers voted to abolish the leap second. No more extra seconds.",
+   "say": "And in October, the world's timekeepers voted to abolish the leap second. No more extra seconds.",
+   "mood": [
+    "calm, intrigued, telling a secret, then final",
+    "quiet, clever, matter of fact"
+   ]
+  },
+  {
+   "id": "N25b",
+   "chapter": 7,
+   "text": "So technically, I shouldn't even have this one.",
+   "say": "So, technically... I shouldn't even have this one.",
+   "mood": [
+    "guilty, amused confession, smiling, slower",
+    "whispering a secret, cheeky, a little guilty"
+   ]
+  },
+  {
+   "id": "N26",
+   "chapter": 7,
+   "text": "Twelve months. Billions of stories. And somehow, we're still here.",
+   "say": "Twelve months... Billions of stories... And somehow, we're still here.",
+   "mood": [
+    "reflective, moved, slow, warm, long pauses",
+    "soft, sincere, hopeful, a small laugh of relief"
+   ]
+  },
+  {
+   "id": "N27",
+   "chapter": 7,
+   "text": "All right. You can have your second back.",
+   "say": "All right... You can have your second back.",
+   "mood": [
+    "warm, generous, a small smile, letting go",
+    "gentle, amused, a soft sigh before you can"
+   ]
+  },
+  {
+   "id": "N28",
+   "chapter": 7,
+   "text": "Welcome to 2027.",
+   "say": "Welcome to twenty twenty-seven.",
+   "mood": [
+    "grand but intimate, smiling, bright",
+    "confident, inviting, warm"
+   ]
+  },
+  {
+   "id": "N29",
+   "chapter": 7,
+   "text": "Let's see what humanity does this time.",
+   "say": "Let's see what humanity does this time.",
+   "mood": [
+    "mysterious, a knowing smirk, slow, low",
+    "dry, curious, playful, a little dangerous"
+   ]
+  }
+ ]
+}

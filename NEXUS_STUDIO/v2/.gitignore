@@ -1,0 +1,11 @@
+motion/raw/
+renders/
+assets/tex/
+assets/raw/
+footage/raw/
+footage/work/
+narration/takes/*.wav
+narration/act.log
+audio/stems/
+audio/work/
+*.log
