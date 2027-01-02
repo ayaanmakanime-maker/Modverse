@@ -3,7 +3,7 @@ from gfx2 import *; import gfx2 as _G; from cam import Cam
 from sh1 import clock_room, pieces, readout, wt, cam01, flash, SKY0
 from sh3 import bed, spot, panel
 from sh4 import photo
-borrow("ch5", "capsule", "ecg", into=globals())
+borrow("ch5", "ecg", into=globals())
 def frame(A_): """a full picture (linear array) as a stage for type""" ; h, w = A_.shape[:2]; s = Stage([0, 0, 0], [0, 1, 0], 50, 0, w, h, 0); s.layer(1e6, arr_img(A_), 0, 0, w, h); return s
 def veil(c, y0, y1, a, top=True):
     """the picture gets darker towards its upper or lower edge, so type can be read on real pictures"""
@@ -37,21 +37,26 @@ def _(S, t, q):
     x = t - T0["S23"]; k = float(ss(.05, .40, x)); s = room(S, t, q, focus=.62 + .62 * (1 - k), fstop=.55); s.see(); s.him(); d = float(np.clip((t - T1["S23"] + .17) / .17, 0, 1)) ** 2; P = s.xy(V(-.030, -1.92, 1.552)); A = motes(s, s.render(), 220, k=.5); return zoomblur(A, .75 * d, P[0] / s.W, P[1] / s.H, 11, 1 + 2.2 * d) * (1 + .9 * d)
 @L2.camera("S23b")
 def _(t): u_ = float(np.clip((t - T0["S23b"]) / (T1["S23b"] - T0["S23b"]), 0, 1)); e = float(s5(-.15, 1.1, u_)); a = math.radians(-34 + 50 * e); d = 2.35 + 1.55 * e; return V(math.sin(a) * d, -math.cos(a) * d, 1.66 + .22 * e), V(.06 - .06 * e, 0, 1.60 + .44 * e), 29, 4 - 5 * e
+def oval(c, w, h): p = skia.Path(); [(p.moveTo if i == 0 else p.lineTo)(w / 2 * math.copysign(abs(math.cos(a)) ** .86, math.cos(a)), h / 2 * math.copysign(abs(math.sin(a)) ** .86, math.sin(a))) for i, a in enumerate(np.linspace(0, 2 * math.pi, 72, endpoint=False))]; p.close(); return p
+def tablet(c, x, y, w, h, col, k, a=1.0):
+    """an oval film-coated tablet seen from the front: domed, lit from the upper left"""
+    lo, hi = tuple(v * .30 for v in col), tuple(min(v * 1.25 + .10, 1) for v in col); p = oval(c, w, h); c.save(); c.translate(x, y); c.drawPath(p, pt(a=a, shader=rgrad((-w * .16, -h * .20), h * .72, [(0, hi, 1, k), (.42, col, 1, k), (1, lo, 1, k)]))); c.save(); c.clipPath(p, doAntiAlias=True); c.drawPath(p, pt(tuple(v * .22 for v in col), .55 * a, k, stroke=w * .13, blur=w * .05)); c.restore()
+    c.save(); c.rotate(7); c.drawOval(skia.Rect.MakeXYWH(-w * .27, -h * .36, w * .20, h * .34), pt((1, 1, 1), .50 * a, k, blur=w * .050)); c.restore(); c.restore()
 def months_row(c, y, n, val, name, hot, t, t0, dt):
-    """one capsule is one month; both rows use the same scale"""
-    X0, st, w, h = 78, 66.5, 46, 128; g = float(ss(t0 - .25, t0 + .05, t)); text(c, name, X0 - 2, y - h / 2 - 20, 42, "I", 700, paint=pt(WHITE if hot else (.76, .84, .98), g, 1.05))
+    """one tablet symbol is one month; both rows use the same scale"""
+    X0, st, w, h = 78, 66.5, 54, 112; g = float(ss(t0 - .25, t0 + .05, t)); text(c, name, X0 - 2, y - h / 2 - 20, 42, "I", 700, paint=pt(WHITE if hot else (.76, .84, .98), g, 1.05))
     for i in range(14 if hot else 7):
         f = min(max(n - i, 0), 1); e = float(np.clip((t - t0 - i * dt) / .14, 0, 1)); x0 = X0 + i * st + w / 2
         if f <= 0: continue
-        c.drawRRect(rrect(x0 - w / 2, y - h / 2, w, h, w / 2), pt((.40, .48, .66), .50 * g, .7, stroke=2.4))
-        if e > 0: c.save(); c.clipRect(skia.Rect.MakeXYWH(x0 - w, y + h / 2 - h * f, 2 * w, h * f + 4)); capsule(c, x0, y, w, h, (.95, .030, .040) if hot else (.45, .55, .74), (.95, .93, .92) if hot else (.66, .74, .88), (1.05 + 1.6 * math.exp(-max(t - t0 - i * dt, 0) * 6)) * (1.1 if hot else .72), e); c.restore()
+        c.save(); c.translate(x0, y); c.drawPath(oval(c, w, h), pt((.40, .48, .66), .50 * g, .7, stroke=2.4)); c.restore()
+        if e > 0: c.save(); c.clipRect(skia.Rect.MakeXYWH(x0 - w, y + h / 2 - h * f, 2 * w, h * f + 4)); tablet(c, x0, y, w, h, (.050, .230, .950) if hot else (.34, .36, .41), (1.05 + 1.6 * math.exp(-max(t - t0 - i * dt, 0) * 6)) * (1.15 if hot else .80), e); c.restore()
     v = float(ss(t0 + n * dt - .1, t0 + n * dt + .18, t)); text(c, val, 1006, y - h / 2 - 20, 62 if hot else 50, "A", 900, 102, al="r", paint=pt(HOT if hot else (.80, .87, 1), v, 1.25 if hot else 1.0))
 @shot2("S23b", T0["S23b"], T1["S23b"], set="cell", mv=cell_mv, plates=[0, .2, .4, .65, 1], room=dict(haze=.6, fog=.02))
 def _(S, t, q):
     x = t - T0["S23b"]; s = room(S, t, q, focus=float(np.linalg.norm(L2.CAMS["S23b"](t)[0] - V(0, -.25, 1.5))), fstop=.14, gains=dict(prac=1.25 + 1.2 * math.exp(-max(t - DBL - .36, 0) * 4) * (t > DBL + .36))); s.see(); g = t - DBL - .36
     if 0 < g < .7: s.on(V(0, -.2, 1.5), *s.face_cam(), lambda c: c.drawCircle(0, 0, .25 + 2.2 * g, pt((1, .78, .45), (1 - g / .7) * .8, 2.5, stroke=.014)), blur=0, mir=False)
-    def go(c): a = float(ss(DBL - .25, DBL + .05, t)); bed(c, 120, 1010, .72 * a); text(c, "MEDIAN SURVIVAL", 76, 318, 74, "A", 900, 104, paint=pt(WHITE, a, 1.1)); months_row(c, 520, 6.7, "6.7 months", "Chemotherapy", False, t, DBL + .02, .050); months_row(c, 770, 13.2, "13.2 months", "The pill: daraxonrasib", True, t, DBL + .34, .068); text(c, "one capsule is one month", 76, 888, 36, "I", 600, paint=pt((.76, .84, .98), float(ss(SURV, SURV + .3, t))))
-    hud(s, go); tagline(s, V(.0, -.35, 1.50), "THE DRUG", "holds the KRAS protein still", t - SURV - .15, -420, 60, 46, zone=(1020, 1360)); src(s, "500 patients, pancreatic cancer treated before. Molecule: PDB 9AX6", t, DBL + .2); A = motes(s, s.render(), 200, k=.5); return A * (1 + 1.6 * math.exp(-x * 12))
+    def go(c): a = float(ss(DBL - .25, DBL + .05, t)); bed(c, 120, 1010, .72 * a); text(c, "MEDIAN SURVIVAL", 76, 318, 74, "A", 900, 104, paint=pt(WHITE, a, 1.1)); months_row(c, 520, 6.7, "6.7 months", "Chemotherapy", False, t, DBL + .02, .050); months_row(c, 770, 13.2, "13.2 months", "The pill: daraxonrasib", True, t, DBL + .34, .068); text(c, "one symbol = one month", 76, 888, 36, "I", 600, paint=pt((.76, .84, .98), float(ss(SURV, SURV + .3, t))))
+    hud(s, go); tagline(s, V(.13, -.33, 1.43), "THE DRUG", "blocks the KRAS protein", t - SURV - .15, -130, 60, 46, al="r", zone=(1020, 1360)); src(s, "500 patients, pancreatic cancer treated before. Molecule: PDB 9AX6", t, DBL + .2); A = motes(s, s.render(), 200, k=.5); return A * (1 + 1.6 * math.exp(-x * 12))
 # ------------------------------------------------------------------ Voyager 1
 Y77, WENT, EVEN, LIG, REACH = W("N24", "1977"), W("N24", "went"), W("N24", "even"), W("N24", "light"), W("N24", "reach")
 @functools.lru_cache(2)

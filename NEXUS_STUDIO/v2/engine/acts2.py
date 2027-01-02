@@ -213,7 +213,7 @@ def finger_up(p, side, t0, t1, pos, tilt=(0, 0, 1), palm=None, ease=.30): s_ = 1
 def _(t): u = mv(t, "S21"); return V(-.30 + .16 * u, 12.62 + .16 * u, 1.60 + .02 * u), V(.02, 14, 1.63), 48, 0
 @act("S21", T0["S21"], T1["S21"], set="corridor", lights=lambda p, c: [dict(l, keys=[[0, l["e"]], [26, l["e"]], [40, l["e"] * .45], [70, l["e"] * .30]]) if i in (0, 1, 2) else l for i, l in enumerate(RIM(1, 1.0, .9, .9, 1.2))], scale=.8)
 def _(p, T, c): p.at = V(0, 14, 0); p.yaw = -4; p.mocap(SWAY, [(0, 10.0), (5, 13.6)]); b = T(W("N21", "biggest")); k = T(W("N21", "quiet")); finger_up(p, "R", k - .18, k + 1.0, lambda t: V(-.040, 13.700, 1.438), ease=.42); p.look(0, V(.9, 12.8, 1.7), .5); p.look(.34, "cam", .8); p.look(k + .85, V(-.8, 13.2, 1.5), .6); p.face(0, "serious"); p.face(b, "soft", "L"); p.face(k - .1, "suspicious", "L", .8); p.face(k + .7, "soft", "L"); p.set(k - .2, chest=(0, 7, 0), hips=(0, -.03, -.01))
-PILL = {"pill": dict(kind="box", size=(.0250, .0105, .0140), col=(.86, .85, .82), rough=.32, bevel=.0046)}
+PILL = {"pill": dict(kind="box", form="tablet", size=(.0245, .0140, .0084), center=(0, -.0011, 0), col=(.016, .100, .520), rough=.24)}                  # like the real medicine: a blue, oval, film-coated tablet (US label, section 3); no imprint
 @camera("S23")
 def _(t): u = mv(t, "S23", e=.2); return V(.0 - .02 * u, -2.54 + .10 * u, 1.548), V(-.052, -1.3, 1.60), 50, 0
 @act("S23", T0["S23"], T1["S23"] + .07, set="cell", lights=RIM(1, .7, 1.3, 1.2, 1.5, bc=(.25, .30, 1)), scale=.85, props=PILL)
