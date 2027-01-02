@@ -191,7 +191,7 @@ def light_at(s, P, size, col, k, a=1.0, d=None, blur=None):
     s.add(float(np.median(z[i_])) if d is None else d, go, blur, False); return s
 # ------------------------------------------------------------------ pictures of the twelve months
 def _rep(n, alt): return n if has(n) else alt
-MPIC = [("tripoli", "city_dusk", 1.1), ("blockade", "tanker", 1.0), ("tiranga", "fans", 1.0), ("a2_ignite", "a2_rise", 1.0), ("stage", "gig", 1.0), ("kick", "dribble", 1.15), ("stadium", "fans", 1.0), ("lab", "scope", 1.15), ("city_hk", "shibuya", 1.2), ("bigben", "bigben", .9), ("code_eye", "code", 1.15), ("fw_gold", "fw_palm", 1.3)]
+MPIC = [("city_dusk", "city_hk", 1.1), ("tanker", "strait", 1.0), ("tiranga", "fans", 1.0), ("a2_ignite", "a2_rise", 1.0), ("stage", "gig", 1.0), ("kick", "dribble", 1.15), ("stadium", "fans", 1.0), ("lab", "scope", 1.15), ("city_hk", "shibuya", 1.2), ("bigben", "bigben", .9), ("code_eye", "code", 1.15), ("fw_gold", "fw_palm", 1.3)]
 def month_pic(i, t, h=620):
     n, alt, g = MPIC[i]; n = _rep(n, alt); w = int(h * 2.56 / 3.55); return sat(crop(lf(n, t, int(h * 1.25 * (16 / 9 if True else 1)) // 2 * 2 if h < 700 else 1280), w, h, .5, .45), .88, 1.5 * g)
 def months(t, dim=None, rate=1.0, h=520, glowk=1.0):

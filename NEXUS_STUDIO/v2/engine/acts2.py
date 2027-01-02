@@ -71,9 +71,14 @@ def _(p, T, c):
     M = PL.terrain("hormuz"); d = M.hgt / 2 + .07; p.at = V(-.01, d + .28, 0); p.yaw = -4; p.mocap(SWAY, [(0, 2.0), (4, 5.0)]); g = M.at(56.42, 26.52); w = T(W("N06b", "gap")); f = T(W("N06b", "fifth")); up_ = lambda t: .034 * (1 - float(s5(w - .30, w, t))) + .10 * float(s5(f - .1, f + .55, t)); h = nrm(V(.24, -.52, -.82)); q = nrm(V(.40, -.70, .55)); q = nrm(q - h * (q @ h)); p.lock("R", 0, 9, lambda t: g + V(0, 0, .012 + up_(t)) - h * .172 - q * .012, h, q, fing=dict(open=.45, pinch=.55)); p.fingers(w - .25, "R", pinch=1.0)
     p.lock("L", 0, 9, V(.34, d + .075, PL.TOP + .085), V(.2, -.95, -.18), V(0, -.10, -1), fing=dict(grip=.30, relaxed=.70)); p.set(0, hips=(0, -.13, -.09), hips_r=(0, 35, 0), chest=(14, 54, 4)); p.look(0, lambda t: g, .8); p.look(f - .25, "cam", .6); p.face(0, "serious", "L"); p.face(f - .2, "suspicious", "L")
 @camera("S07")
-def _(t): u = mv(t, "S07"); return V(-1.55 + .35 * u, -2.9 + .2 * u, .86 + .12 * u), V(.34, .2, 1.62), 27, -3 + 2 * u
-@act("S07", T0["S07"], T1["S07"], set="warroom", lights=RIM(1, .8, 1.6, .40, 1.2) + [BACK((0, 0, 2.9), (.9, .9, 1.3), 110, (1, .84, .68), 1.7)], scale=.7)
-def _(p, T, c): p.at = V(1.22, .30, 0); p.yaw = -52; p.mocap(SWAY, [(0, 6.0), (4, 9.4)]); p.arm(0, "L", "fold_over"); p.arm(0, "R", "fold_under"); p.look(0, V(0, 0, 2.0), .8); k = T(W("N07", "history")); p.look(k + .1, "cam", .8); p.face(0, "concerned", "L"); p.face(k + .1, "deadpan", "L")
+def _(t):
+    """begins inside the real footage on the wall of light and pulls back: below the ring lamp, through the hanging barrels, past his shoulder"""
+    a = T0["S07"]; c = flow(t, [(a - .2, V(-.32, 1.04, 2.90)), (a + .28, V(-.30, .90, 2.86)), (a + .60, V(-.20, -.55, 2.42)), (a + .90, V(-.16, -2.10, 1.94)), (a + 1.30, V(.10, -3.30, 1.70)), (a + 2.2, V(.24, -3.66, 1.64)), (a + 3.5, V(.30, -3.80, 1.62))])[0]
+    return c, flow(t, [(a - .2, V(-.32, 4.9, 3.02)), (a + .40, V(-.26, 4.9, 2.96)), (a + .90, V(.06, 4.9, 2.45)), (a + 1.35, V(.28, 4.9, 2.02)), (a + 3.5, V(.36, 4.9, 1.92))])[0], 36, float(flow(t, [(a - .2, 0), (a + .4, .4), (a + .85, -2.6), (a + 1.4, -.6), (a + 3.5, .3)])[0, 0])
+@act("S07", T0["S07"], T1["S07"], set="warroom", lights=RIM(1, 1.3, 1.5, .35, 1.0) + [BACK((0, 0, 3.6), (.5, -1.6, 1.4), 130, (1, .84, .68), 1.7), BACK((-.3, 4.6, 3.0), (.5, -1.8, 1.4), 420, (.42, .60, 1), 3.4)], scale=.7)
+def _(p, T, c):
+    p.at = V(.61, -1.86, 0); p.yaw = -152; p.mocap(SWAY, [(0, 6.0), (4, 9.4)]); k = T(W("N07", "history")); p.look(0, V(-.2, 4.9, 2.7), .9); p.look(k - .12, "cam", .95, .3); p.arm(0, "L", "fold_over"); p.arm(0, "R", "fold_under")
+    p.set(0, chest=(-6, 0, 0)); p.set(k - .30, chest=(30, 4, 2), hips_r=(14, 0, 0)); p.face(0, "concerned", "L"); p.face(k, "deadpan", "L"); p.blink(k + .05)
 # ---------------------------------------------------------------- the map of the world
 @camera("S08")
 def _(t): u = mv(t, "S08"); return V(-3.0 + 1.9 * u, -7.4 + 5.0 * u, 4.3 - 1.5 * u), V(0, 7.6, 2.9 - .5 * u), 30, 2 - 2 * u
@@ -85,7 +90,7 @@ def _(t): u = mv(t, "S08b"); return V(1.25 - 1.6 * u, 8.25 - .15 * u, 1.62 + .10
 def _(p, T, c):
     p.at = V(0, 5.1, .2); p.yaw = 180; p.mocap(SWAY, [(0, 5.0), (4, 9.0)]); a, b = T(W("N08b", "showing")) - .10, T(W("N08b", "size")) + .10; w = lambda t: .16 + .30 * float(s5(a, b, t)); z = lambda t: 1.47 + .0 * t
     for s, x in (("L", -1), ("R", 1)): p.lock(s, 0, 9, (lambda t, x=x: V(x * w(t), 5.64, z(t) + .2 - .10)), nrm(V(-x * .05, .78, .62)), nrm(V(-x, .0, .0)), fing=dict(open=.45, claw=.55))
-    p.look(0, V(0, 6.0, 1.55), .7); p.look(T(W("N08b", "one")) - .1, "cam", .75); p.look(a - .15, V(0, 6.0, 1.55), .7); p.look(b - .15, "cam", .8); p.face(0, "amused", "L"); p.face(a, "curious", "R"); p.face(b - .1, "happy", "L"); p.set(a, chest=(0, 3, 0)); p.set(b, chest=(0, -3, 0), hips=(0, .02, 0))
+    p.look(0, V(0, 6.0, 1.55), .7); p.look(T(W("N08b", "one", 1)) - .14, "cam", .75); p.look(a - .15, V(0, 6.0, 1.55), .7); p.look(b - .15, "cam", .8); p.face(0, "amused", "L"); p.face(a, "curious", "R"); p.face(b - .1, "happy", "L"); p.set(a, chest=(0, 3, 0)); p.set(b, chest=(0, -3, 0), hips=(0, .02, 0))
 @camera("S08c")
 def _(t): u = mv(t, "S08c"); return V(-.60 + .18 * u, 7.05 - .10 * u, 1.78), V(.04, 5.1, 1.76), 42, 0
 @act("S08c", T0["S08c"], T1["S08c"], set="unhall", lights=RIM(1, 1.1, 1.0, 1.2, 1.4, bc=(.25, .45, 1)))

@@ -64,12 +64,13 @@ def _(S, t, q):
 FLY = W("N05", "fly")
 @functools.lru_cache(1)
 def _out(): K_ = [(0, CA.at(-66.91, 10.445, .012)), (.16, CA.at(-66.89, 10.56, .07)), (.34, (.38, .60, 1.16)), (.52, (.86, 1.25, 1.66)), (.74, (.88, 2.9, 2.10)), (1, (.18, 4.80, 1.93))]; return flow(np.linspace(0, 1, 260), K_)
-def war_walls(t, mid, w=560): h = int(w * 1.72 / 2.9); g = lambda n, o: sat(crop(lf(n, t + o, int(w * 1.15)), w, h), .7, 3.2); return dict(wall0=g(first("tripoli", "city_dusk"), 1), wall1=mid, wall2=g(first("blockade", "strait"), 2))
+WG = dict(city_dusk=3.2, tanker=.85, strait=.75, tripoli=.8)                                      # the brightness of each film on the side screens
+def war_walls(t, mid, w=560, l="city_dusk", r="strait"): h = int(w * 1.72 / 2.9); g = lambda n, o: sat(crop(lf(n, t + o, int(w * 1.15)), w, h), .7, WG.get(n, 1.5)); return dict(wall0=g(l, 1), wall1=mid, wall2=g(r, 2))
 @shot2("S05b", T0["S05b"], T1["S05b"], plates=3, acts=["S05b"], **CW_, room=dict(haze=.32, gains=dict(key=(.72, .78, .95))))
 def _(S, t, q):
     e = float(s5(FLY - .05, FLY + 1.25, t)); v = float(ss(FLY + 1.0, FLY + 2.0, t)); m = chart(BOX_ATL, 620, 368, [(great(CCS, NYC), v, HOT)], [(*CCS, "CARACAS", 1.0), (*NYC, "NEW YORK", float(ss(FLY + 1.55, FLY + 1.9, t)))]); s = room(S, t, q, focus=3.6, fstop=.13, screens=war_walls(t, m * (2.4 + 2.4 * float(ss(FLY + .9, FLY + 1.2, t))))); s.see(); P, r = _lights(); light_at(s, P[::2], .0026, (1.0, .62, .30), .9 + 1.6 * r[::2, 1]); s.him(); R_ = _out(); trail(s, R_, .0075, e, max(0, e - .55) if e < 1 else .45 * min(1, (t - FLY - 1.25) * 2) + .45, 3.4)
     if e > 0: light_at(s, R_[int(e * 259)][None], .013, (1, .55, .45), 9 * (1 - float(ss(.97, 1, e)) * .6))
-    light_at(s, CA.at(-66.91, 10.445, .012)[None], .010, HOT, 6 * (.6 + .4 * math.sin(t * 7))); big(s, "NICOLÁS MADURO", 440, 92, t - FLY - .30, "in US custody, flown to New York", out=9); src(s, "Route schematic. He pleaded not guilty, trial set for June 2027", t, T0["S05b"] + .4, solid_=.965); return motes(s, s.render(), 180, k=.45)
+    light_at(s, CA.at(-66.91, 10.445, .012)[None], .010, HOT, 6 * (.6 + .4 * math.sin(t * 7))); big(s, "NICOLÁS MADURO", 364, 92, t - FLY - .30, "in US custody, flown to New York", out=9); src(s, "Route schematic. He pleaded not guilty, trial set for June 2027", t, T0["S05b"] + .4, solid_=.965); return motes(s, s.render(), 180, k=.45)
 # ------------------------------------------------------------------ Hormuz
 STRK, NARR = W("N06a", "strike"), W("N06a", "Strait"); EMP = W("N06a", "empties"); GAP = (56.45, 26.56)
 LANE = [(54.7, 25.85), (55.35, 26.13), (55.85, 26.36), (56.25, 26.58), (56.52, 26.60), (56.74, 26.38), (56.86, 26.02), (57.10, 25.62), (57.55, 25.28), (57.95, 25.08)]
@@ -85,10 +86,10 @@ def fleet(s, t, dens, n=44, L=.030, k=1.0):
     return s
 @shot2("S06", T0["S06"], T1["S06"], plates=3, acts=["S06"], **HW_, room=dict(haze=.32))
 def _(S, t, q):
-    x = t - STRK; m = sat(crop(lf("tanker", t, 720), 620, 368, .5, .45), .75, 3.0); s = room(S, t, q, focus=2.2, fstop=.22, screens=war_walls(t, m)); s.see(); s.him(); fleet(s, t, 1.0); solid(s, "IRAN", HZ.at(56.75, 27.30, .115), .17, t - T0["S06"] - .15, 0, 0, .022, WHITE, .95, (.10, .12, .17), mir=False); c0 = HZ.at(56.4, 27.55, .10)
+    x = t - STRK; m = sat(crop(lf(first("tripoli", "tanker"), t, 720), 620, 368, .5, .55), .75, .62); s = room(S, t, q, focus=2.2, fstop=.22, screens=war_walls(t, m, l="tanker")); s.see(); s.him(); fleet(s, t, 1.0); solid(s, "IRAN", HZ.at(56.75, 27.30, .115), .17, t - T0["S06"] - .15, 0, 0, .022, WHITE, .95, (.10, .12, .17), mir=False); c0 = HZ.at(56.4, 27.55, .10)
     if x > -.1:
         for j in range(3): g = ((x + .1) * .62 - j * .22); ringon(s, c0, .05 + 1.0 * g, 3.2, float(np.clip(1 - g, 0, 1) * (g > 0)) * .8, .008)
-    big(s, "28 FEBRUARY 2026", 320, 96, t - W("N06a", "US") + .05, "US and Israeli strikes on Iran begin", out=9); return motes(s, s.render(), 180, k=.4)
+    big(s, "28 FEBRUARY 2026", 330, 96, t - W("N06a", "US") + .05, "US and Israeli strikes on Iran begin", out=9, bed=.55, subc=(.95, .97, 1.0)); return motes(s, s.render(), 180, k=.4)
 @L2.camera("S06b")
 def _(t): a, b = T0["S06b"], T1["S06b"]; u_ = (t - a) / (b - a); g = HZ.at(*GAP); return flow(t, [(a - .1, HZ.at(57.75, 25.06, .17)), (a + 1.1, HZ.at(57.12, 25.72, .22)), (b + .1, HZ.at(56.90, 25.86, .46))])[0], flow(t, [(a - .1, HZ.at(56.95, 25.95, .0)), (a + 1.1, HZ.at(56.62, 26.35, .0)), (b + .1, g + V(-.04, .02, -.02))])[0], 30, -5 + 6 * u_
 @shot2("S06b", T0["S06b"], T1["S06b"], plates=[0, .33, .66, 1], **HW_, room=dict(haze=.3))
@@ -103,18 +104,23 @@ def _(S, t, q):
         e = sp(x, 2.8, .6); h_ = float(ss(FIF - .10, FIF + .18, t)) * (i == 2); up1 = sp(t - FIF + .05, 2.4, .5) * (i == 2) if t > FIF - .05 else 0; P = X0 + r_ * ((i - 2) * 150 / pxm) + up * ((1 - e) * -420 / pxm + up1 * 46 / pxm); s.on(P, r_, up, lambda c, h_=h_, x=x: barrel(c, 0, 0, 58 / pxm, 152 / pxm, k=1.0 + .5 * h_, a=min(1, x * 8), hot=h_), blur=0, mir=False)
     hud(s, lambda c: bed(c, 1120, 1480, .80 * float(ss(FIF - .1, FIF + .2, t)))); big(s, "1 IN 5", 1292, 138, t - FIF + .12, "barrels of the world's oil passed here", col=HOT, k=1.2, subs=42); src(s, "Before the war. Source: US Energy Information Administration", t, FIF + .1, y=140); return motes(s, s.render(), 120, k=.35)
 LRG, HIST = W("N07", "largest"), W("N07", "history")
-@shot2("S07", T0["S07"], T1["S07"], plates=3, acts=["S07"], **HW_, room=dict(haze=.42))
+@functools.lru_cache(4)
+def _hd(name, i, w): a = cv2.imread(f"{R}/footage/work/{name}/{i:04d}.jpg"); return look.lin(cv2.resize(a, (w, int(round(a.shape[0] * w / a.shape[1]))), interpolation=cv2.INTER_AREA)[..., ::-1].astype(np.float32) / 255)
+@shot2("S07", T0["S07"], T1["S07"], plates=[0, .09, .15, .19, .23, .27, .32, .38, .5, 1], acts=["S07"], set="warroom", geo="war_hormuz_big", args=dict(land="hormuz", big=True), room=dict(haze=.34))
 def _(S, t, q):
-    a = T0["S07"]; w = 560; h = 332; g = lambda n, o, k: sat(crop(lf(n, t + o, 660), w, h), .8, 1.9 * k); s = room(S, t, q, focus=3.6, fstop=.22, screens=dict(wall0=g("pump", 0, 1.7), wall1=g("tanker_top", 1, 1.5), wall2=g("tanker_far", 2, 1.5))); s.see(); s.him(); r_, up = s.face_cam(); D0 = LRG + .20
+    """real footage of the blockade fills the picture, then the camera pulls back out of it into the map room"""
+    a = T0["S07"]; x = t - a; i = int(math.floor(x * 30 + 1e-6)) + 42; near = float(1 - ss(.45, 1.1, x)); w = 1160 if x < .75 else 760; foot_ = sat(_hd("blockade_v", min(i, 160), w), .96, 1.15 + .25 * (1 - near)); h = foot_.shape[0]; tw, th = int(round(h * 3.0 / 4.4)), h; x0 = max((w - tw) // 2, 0); tex = foot_[:, x0:x0 + tw]
+    s = room(S, t, q, focus=float(flow(t, [(a - .1, 3.9), (a + .6, 5.4), (a + 1.2, 4.6), (HIST - .1, 4.4), (HIST + .35, 1.95), (a + 3.4, 1.95)])[0, 0]), fstop=.10 + .16 * float(ss(.6, 1.4, x)), screens=dict(wall0=sat(crop(lf("tripoli", t, 660), 560, 332), .7, .7), wall1=tex, wall2=sat(crop(lf("strait", t, 660), 560, 332), .7, .55))); s.see(); s.him(); r_, up = s.face_cam(); D0 = a + 1.02
     for i in range(16):
-        an = 2 * math.pi * i / 16 + .25 * (t - a); p0 = V(.62 * math.cos(an), .62 * math.sin(an), 2.32 + .05 * math.sin(t * 1.7 + i)); v = max(t - D0 - .095 * ((i * 5) % 16), 0); z = p0[2] - .5 * 5.2 * v * v; 
-        if z > PL.TOP + .05: s.on(V(p0[0], p0[1], z), r_, up, lambda c, v=v: (c.rotate(v * 160 * (-1) ** i), barrel(c, 0, .055, .046, .118, (.10, .11, .14), 1.5, min(1, (t - a + .3) * 4), .85 * min(1, v * 6))), mir=False)
-        elif v < 1.6: x = v - math.sqrt(2 * (p0[2] - PL.TOP - .05) / 5.2); ringon(s, V(p0[0], p0[1], PL.TOP + .03), .03 + .30 * x, 2.2, max(0, 1 - x * 1.8) * .7, .004)
-    n = 16.1 * float(expo(LRG - .05, LRG + .95, t))
-    def go(c):
-        k = float(ss(LRG - .1, LRG + .1, t))
-        if k > 0: c.drawRect(skia.Rect.MakeXYWH(0, 300, 960, 1120), pt(a=k, shader=rgrad((300, 860), 560, [(0, (.002, .003, .006), .74, 1), (.55, (.002, .003, .006), .42, 1), (1, (.002, .003, .006), 0, 1)]))); text(c, f"{n:.1f}", 66, 872, 214, "A", 900, 104, paint=pt(HOT, k, 1.2)); text(c, "MILLION BARRELS", 72, 944, 56, "A", 900, 106, paint=pt(WHITE, k, 1.1)); text(c, "A DAY, GONE", 72, 1006, 56, "A", 900, 106, paint=pt(WHITE, k, 1.1)); text(c, "at the worst point", 74, 1054, 36, "I", 650, paint=pt((.80, .86, .96), float(ss(LRG + .25, LRG + .6, t))))
-    hud(s, go); src(s, "International Energy Agency, World Energy Outlook 2026", t, LRG + .2, y=1096); return motes(s, s.render(), 180, k=.45)
+        an = 2 * math.pi * i / 16 + .25 * x; z0 = 2.13 + .05 * math.sin(t * 1.7 + i); p0 = V(.66 * math.cos(an), .60 * math.sin(an), z0); v = max(t - D0 - .088 * ((i * 5) % 16), 0); z = p0[2] - .5 * 5.2 * v * v
+        if s.depth(p0) < .12: continue
+        if z > PL.TOP + .05: s.on(V(p0[0], p0[1], z), r_, up, lambda c, v=v: (c.rotate(v * 160 * (-1) ** i), barrel(c, 0, .055, .046, .118, (.10, .11, .14), 1.5, 1, .85 * min(1, v * 6))), mir=False)
+        elif v < 1.6: y = v - math.sqrt(2 * (p0[2] - PL.TOP - .05) / 5.2); ringon(s, V(p0[0], p0[1], PL.TOP + .03), .03 + .30 * y, 2.2, max(0, 1 - y * 1.8) * .7, .004)
+    n = 16.1 * float(expo(a + .95, a + 1.95, t)); k = float(ss(a + .92, a + 1.15, t)); M_ = 1 / 226.0
+    def go(c):                                                                                      # the number stands in the room, a hand's width in front of the wall of light
+        c.scale(M_, M_); text(c, f"{n:.1f}", 0, 0, 236, "A", 900, 106, al="c", paint=pt(HOT, k, 1.35)); text(c, "MILLION BARRELS A DAY", 0, 68, 46.5, "A", 900, 104, al="c", paint=pt(WHITE, k, 1.5)); text(c, "gone at the worst point", 0, 118, 39, "I", 700, al="c", paint=pt((.86, .92, 1), float(ss(a + 1.35, a + 1.65, t)), 1.3))
+    if k > 0: s.on(V(-.03, 4.55, 4.22), V(1, 0, 0), V(0, 0, 1), lambda c: c.drawRect(skia.Rect.MakeXYWH(-1.5, -1.35, 3.0, 2.2), pt(a=k, shader=grad((0, -1.35), (0, .85), [(0, (.002, .004, .012), .0, 1), (.30, (.002, .004, .012), .74, 1), (.80, (.002, .004, .012), .74, 1), (1, (.002, .004, .012), .35, 1)]))), blur=0, mir=False); s.on(V(-.03, 4.5, 4.22), V(1, 0, 0), V(0, 0, 1), go, blur=0, mir=False)
+    src(s, "Real footage: US Navy, Arabian Sea, April 2026", t, a + .10, a + 1.30); src(s, "International Energy Agency, World Energy Outlook 2026", t, a + 1.50); return motes(s, s.render(), 180, k=.45 * (1 - near))
 # ------------------------------------------------------------------ the map of the world
 def maptex(m, w=1500, h=844, hi=0.0, gr=0.0, t=0.0, k=1.0):
     """the whole world on the big wall, between the old map (m = 0, Mercator) and the new one (m = 1, Equal Earth); only coast lines, no borders"""
@@ -125,7 +131,7 @@ def votes():
     r = np.random.default_rng(11); o = r.permutation(193); k = np.zeros(193, int); k[o[:164]] = 1; k[o[164]] = 2; k[o[165:171]] = 3; return k
 @shot2("S08", T0["S08"], T1["S08"], set="unhall", plates=[0, .3, .6, 1], acts=["S08"], room=dict(haze=.5, gains=dict(fx=1.15)))
 def _(S, t, q): g = float(ss(MAPW - .25, MAPW + .25, t)); s = room(S, t, q, focus=9, fstop=.10, screens=dict(map=maptex(0, hi=.0 + .30 * g, t=t, k=.75 + .45 * g))); s.see(); s.him(); big(s, "4 SEPTEMBER 2026", 430, 92, t - W("N08a", "September") + .1, "the UN votes on how we draw the world", out=9, bed=.5); src(s, "Illustration of the hall, not the real room", t, T0["S08"] + .5); return motes(s, s.render(), 200, k=.4)
-ONE, SHW, SIZ = W("N08b", "one"), W("N08b", "showing"), W("N08b", "size")
+ONE, SHW, SIZ = W("N08b", "one", 1), W("N08b", "showing"), W("N08b", "size")
 @functools.lru_cache(4)
 def _shape(which):
     """outline of Africa (1) or Greenland (2) as it looks when its size is right, in units of 1000 km, centred"""

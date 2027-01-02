@@ -2,7 +2,7 @@
 from gfx2 import *; from cam import Cam; import gfx2 as _G; globals().update({k: v for k, v in vars(_G).items() if not k.startswith("__")})
 borrow("ch2", "moon_map", "moon", "lunar", "earthset", "stars", into=globals()); ME, EE = np.array([0, 0, 1.55]), np.array([-.55, 13.0, 4.3])
 # ------------------------------------------------------------------ the real lift-off; the name stands in the sky behind the rocket
-FLEW = W("N09a", "flew") - .06; APR = W("N09a", "April")
+FLEW = W("N09a", "people") - .12; APR = W("N09a", "April")
 @functools.lru_cache(4)
 def _sky(h, w): return np.meshgrid(np.linspace(-1, 1, w), np.linspace(-1, 1, h))
 def launch(t, q, x):
@@ -17,21 +17,31 @@ def launch(t, q, x):
     T = np.asarray(S_.makeImageSnapshot().toarray(colorType=skia.ColorType.kRGBA_F16_ColorType), np.float32); al = T[..., 3:4] * (1 - m[..., None]); A = A * (1 - al) + (T[..., :3] * (1 - m[..., None])) + gl * al * .9; A = A * np.float32([1.22, 1.20, 1.26]); s = Stage(V(0, 0, 0), V(0, 1, 0), 50, 0, W_, H_2, t); s.layer(40, arr_img(A), 0, 0, W_, H_2)
     hud(s, lambda c: (text(c, "LIFT-OFF, 1 APRIL 2026", 540, 420, 44, "I", 750, track=.10, al="c", paint=pt(WHITE, float(ss(.25, .5, x)), 1.1)))); src(s, "Footage: NASA", t, T0["S09"] + .15, FLEW - .1); return s.render()
 from stage import F16 as ST_F16
-def orbitcam(v):
-    """the camera follows the capsule around the far side of the Moon; v = 0..1"""
-    e = float(s5(-.25, 1.05, v)); A, B = V(.30, -2.55, 1.38), V(2.05, -5.15, 1.62); return A + (B - A) * e + V(0, 0, .25 * math.sin(math.pi * e)), V(.02, .0, 1.55) * (1 - e) + V(.62, 3.2, 2.34) * e, 26 + 5 * e, 10 - 12 * e
+@functools.lru_cache(6)
+def _fly(i, w): a = cv2.imread(f"{R}/footage/work/flyby/{i:04d}.jpg"); return look.lin((a if a.shape[1] == w else cv2.resize(a, (w, int(round(a.shape[0] * w / a.shape[1]))), interpolation=cv2.INTER_AREA))[..., ::-1].astype(np.float32) / 255)
+EIN = (.5145, .0610)                                                                              # where Earth stands in the film of the capsule
+def flyby(t, q, v):
+    """NASA's camera on Orion's solar wing: Earth sets behind the Moon, two minutes in one and a half seconds. The picture is turned upright (there is no up out there); at the end the camera dives to Earth, where the crew's own photograph takes over"""
+    W_, H_2 = int(round(1080 * q)), int(round(1920 * q)); f = 36 + 109 * v; i = int(f); b = f - i; a = _fly(i, W_) * (1 - b) + _fly(min(i + 1, 145), W_) * b; h = a.shape[0]; y = np.linspace(0, 1, h, dtype=np.float32)[:, None, None]
+    a = a * (1 + 2.1 * (1 - ss(.40, .60, y)) - .28 * ss(.62, .72, y)).astype(np.float32); d = T1["S09"] - FLEW; r_ = float(np.clip((v * d - (d - .30)) / .30, 0, 1)); e = r_ ** 2.6; z = 1 + .045 * v + 2.3 * e; E0 = np.array([EIN[0] * W_, EIN[1] * h]); ex, ey = earth_at(0, 0); Pt = np.array([560 + (ex - 560) * e, 330 - 16 * v + (ey - 330) * e]) * q
+    M = np.float32([[z, 0, Pt[0] - z * E0[0]], [0, z, Pt[1] - z * E0[1]]]); A = cv2.warpAffine(a, M, (W_, H_2), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT, borderValue=tuple(float(x) for x in np.median(a[:4], (0, 1)))); A = np.maximum(A, 0)
+    if r_ > 0: A = zoomblur(A, .30 * r_ ** 2, Pt[0] / W_, Pt[1] / H_2, 9)
+    s = Stage(V(0, 0, 0), V(0, 1, 0), 50, 0, W_, H_2, t); s.layer(40, arr_img(A), 0, 0, W_, H_2); x = t - FLEW; X, Y = Pt / q; u_ = float(expo(.16, .50, x)) * (1 - float(ss(0, .25, r_)))
+    hud(s, lambda c: (c.drawLine(X - 40, Y, X - 40 - 110 * u_, Y, pt(HOT, u_, 2, stroke=3)), text(c, "EARTH", X - 166, Y + 15, 42, "A", 850, 106, al="r", paint=pt(WHITE, u_, 1.15)))) if u_ > .01 else None
+    src(s, "Real footage: camera on Orion, 6 April 2026 (NASA), sped up", t, FLEW + .10, T1["S09"] - .12, y=1120); return s.render()
 @shot2("S09", T0["S09"], T1["S09"])
 def _(S, t, q):
     x = t - T0["S09"]
     if t < FLEW: A = launch(t, q, x); d = float(np.clip((t - FLEW + .20) / .20, 0, 1)) ** 2; return zoomblur(A, .5 * d, .5, .56, 9, 1 + 1.1 * d) * (1 + 3.0 * d + 2.5 * math.exp(-x * 13))
-    v = (t - FLEW) / (T1["S09"] - FLEW); loc, lk, le, ro = orbitcam(v); s = stage(loc, lk, le, ro, t, q, focus=3.0, fstop=.30, bg=(.0003, .0004, .0008)); moon(s, ME, 1.0, 190 + 20 * v, sun=(.93, -.06, .30), gain=.72); L = lunar(); n = int((.43 + .25 * v) * 399); line3(s, L[max(0, n - 240):n + 1], .010, k=3.4); dot3(s, L[n], .022, k=8, d=s.depth(L[n]) - .05); planet(s, EE, 1.25, 20, 10, sun=(.90, -.25, .30), atm=1); A = s.render(); A = stars(s, A, 1.0); sp_ = math.exp(-(t - FLEW) * 9); return zoomblur(A, .35 * sp_, .5, .5, 9, 1 + .3 * sp_) * (1 + 5 * sp_)
+    v = (t - FLEW) / (T1["S09"] - FLEW); A = flyby(t, q, min(v, 1)); sp_ = math.exp(-(t - FLEW) * 9); return zoomblur(A, .35 * sp_, .5, .5, 9, 1 + .3 * sp_) * (1 + 4 * sp_)
 # ------------------------------------------------------------------ the crew's own photograph, and the distance as a line that one can follow
 FAR = W("N09a", "farther"); HOMEW = W("N09a", "home"); KM = 406771
+def earth_at(z, _=0): ar = earthset()[2]; k = 1.16 - .15 * float(s5(-.3, 1.3, z)); w = 1080 * 1.16; return 540 + (EARTH[0] - .5) * w * k, 1030 + 30 + 40 * z + (EARTH[1] - .5) * w * ar * k
 @shot2("S09b", T0["S09b"], T1["S09b"])
 def _(S, t, q):
     x, d = t - T0["S09b"], T1["S09b"] - T0["S09b"]; z = x / d; im, fg, ar, lim = earthset(); s = stage([0, 0, 0], [0, 1, 0], 50, 0, t, q, bg=(0, 0, 0)); w = 1080 * 1.16; k = 1.16 - .15 * float(s5(-.3, 1.3, z)); end = HOMEW + .25
     def pic(im_, dy, kk, gain): return lambda c: (c.save(), c.translate(540, 1030 + dy), c.scale(kk, kk), c.drawImageRect(im_, skia.Rect.MakeWH(im_.width(), im_.height()), skia.Rect.MakeXYWH(-w / 2, -w * ar / 2, w, w * ar), SMP, pt(filt=grade(1.08, gain))), c.restore())
-    ex, ey = 540 + (EARTH[0] - .5) * w * k, 1030 + 30 + 40 * z + (EARTH[1] - .5) * w * ar * k; g = float(s5(FAR - .15, end, t)); bx, by = 540, 1900
+    ex, ey = earth_at(z, 0); g = float(s5(FAR - .15, end, t)); bx, by = 540, 1900
     def line(c):
         for i in range(1, 41):                                                                       # every mark is 10,000 km; far away the marks stand closer together
             f = 1 - 1 / (1 + i * .19); f = f / (1 - 1 / (1 + 40.68 * .19))
@@ -41,7 +51,7 @@ def _(S, t, q):
         X, Y = bx + (ex - bx) * g, by + (ey - by) * g; c.drawLine(bx, by, X, Y, pt(HOT, .95, 2.4, stroke=3)); c.drawCircle(X, Y, 7, pt((1, .8, .76), 1, 4)); r_ = (x * 1.3) % 1; c.drawCircle(ex, ey, 46 + 60 * r_, pt(HOT, (1 - r_) * .8 * (g > .97), 2, stroke=3))
     hud(s, pic(im, 30 + 40 * z, k, 1.5)); hud(s, pic(fg, 30 - 34 * z, k + .06 * z, 1.5)); hud(s, line); cnt = KM * g if g < .9995 else KM
     def num(c): a = float(ss(.02, .2, x)); c.drawRect(skia.Rect.MakeXYWH(0, 200, 1080, 480), pt(a=a, shader=grad((0, 200), (0, 680), [(0, (0, 0, .003), 0, 1), (.35, (0, 0, .003), .55, 1), (.65, (0, 0, .003), .50, 1), (1, (0, 0, .003), 0, 1)]))); odo(c, 540, 440, 168, cnt, 6, a=a, k=1.1); text(c, "KILOMETRES FROM HOME", 540, 516, 42, "A", 850, 108, track=.05, al="c", paint=pt(HOT, a, 1.25)); text(c, "252,756 miles, 6 April 2026", 540, 572, 36, "I", 650, al="c", paint=pt((.82, .89, 1.0), float(ss(end - .1, end + .2, t))))
-    hud(s, num); src(s, "Real photo: Artemis II crew (NASA). Scale line: graphic", t, T0["S09b"] + .2); A = s.render(); return A * (1 + 2.6 * math.exp(-x * 12))
+    hud(s, num); src(s, "Real photo: Artemis II crew (NASA). Scale line: graphic", t, T0["S09b"] + .2); A = s.render(); sp_ = math.exp(-x * 11); return zoomblur(A, .22 * sp_, ex / 1080, ey / 1920, 9) * (1 + .5 * sp_)
 @functools.lru_cache(1)
 def _earthpos():
     """where the Earth is in the photograph: middle of the brightest part above the Moon's edge"""
