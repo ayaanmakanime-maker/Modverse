@@ -27,7 +27,7 @@ Narration: 432 words. Events researched and confirmed: 33, with 100 source entri
 | Repeated transitions | list of all 51 cuts | the red line carries the change each time in a different form |
 | Captions | times against the spoken words, two lines at most, outside the buttons of the platforms | no card overlaps another; soft shadow instead of a box |
 | Narration | recognised again by a second program and compared with the script; several takes per line judged by listening model and pitch range | words match; pauses follow the meaning |
-| Sound | loudness, true peak, mono sum, distance of voice to music | voice 9 to 20 dB above the bed |
+| Sound | loudness, true peak, mono sum, distance of voice to music; a speech recogniser listened to the finished mix (`docs/speech_in_mix.txt`) | voice 9 to 20 dB above the bed; every word was understood, only the spelling of numbers and of the word US differs |
 | Claims | every event needs two independent confirmations | see `exports/NEXUS_SOURCES.csv`, with the uncertainty of each claim |
 | Footage | every real picture carries a source line; illustrations and reconstructions are labelled on screen | no generated picture is shown as evidence |
 | Flashing light | `scripts/flash.py`, rule of WCAG 2.3.1: at most 3 flashes per second on a quarter of the screen | at most 2.5 per second (at 87.23 s, concert), red at most 1.0 |

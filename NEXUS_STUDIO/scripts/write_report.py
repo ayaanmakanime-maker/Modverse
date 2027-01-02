@@ -45,7 +45,7 @@ def main():
          "| Repeated transitions | list of all 51 cuts | the red line carries the change each time in a different form |",
          "| Captions | times against the spoken words, two lines at most, outside the buttons of the platforms | no card overlaps another; soft shadow instead of a box |",
          "| Narration | recognised again by a second program and compared with the script; several takes per line judged by listening model and pitch range | words match; pauses follow the meaning |",
-         "| Sound | loudness, true peak, mono sum, distance of voice to music; a speech recogniser listened to the finished mix (`docs/speech_in_mix.txt`) | voice 9 to 20 dB above the bed; every word was understood, only the spelling of numbers and "US" differs |",
+         "| Sound | loudness, true peak, mono sum, distance of voice to music; a speech recogniser listened to the finished mix (`docs/speech_in_mix.txt`) | voice 9 to 20 dB above the bed; every word was understood, only the spelling of numbers and of the word US differs |",
          "| Claims | every event needs two independent confirmations | see `exports/NEXUS_SOURCES.csv`, with the uncertainty of each claim |",
          "| Footage | every real picture carries a source line; illustrations and reconstructions are labelled on screen | no generated picture is shown as evidence |",
          flash(),
