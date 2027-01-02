@@ -152,7 +152,7 @@ def cricket(**k):
     for s in (-1, 1):
         y = s * 10.06; [tube(f"stump{s}{i}", (i * .114, y, 0), (i * .114, y, .711), .018, mat("wood", flat=(.72, .46, .20), rough=(.35, .5)), 12) for i in (-1, 0, 1)]; [tube(f"bail{s}{i}", (i * .057 - .05, y, .722), (i * .057 + .05, y, .722), .010, glow("bail", (1, .10, .06), 7), 8, group="prac") for i in (-1, 1)]; box(f"cr{s}", (0, y, .009), (2.64, .05, .003), W_); box(f"pc{s}", (0, y - s * 1.22, .009), (3.66, .05, .003), W_); [box(f"rc{s}{i}", (i * 1.32, y - s * .0, .009), (.05, 2.44, .003), W_) for i in (-1, 1)]
     t = np.linspace(0, 2 * np.pi, 200, endpoint=False); pipe("rope", np.stack([63.5 * np.cos(t), 57.5 * np.sin(t), 0 * t + .07], 1), .07, glow("rope", (1, .92, .85), .8), 8, group="key"); ring("c30", (0, 0, .006), 27.40, 27.52, .004, W_, 160, "z"); boxes("boards", [((66.0) * math.cos(u), (60.0) * math.sin(u), .5) for u in np.linspace(0, 2 * np.pi, 120, endpoint=False)], (.9, .9, .9), glow("adb2", (.03, .10, .55), 1.4), group="prac", cast=False)
-    quad("big", (0, b + 24, 23), (1, 0, 0), (0, 0, 1), 22, 10.4, glow("bigs", (.10, .13, .22), 1.0), screen="board", group="fx", cast=False); box("bigf", (0, b + 24.4, 23), (23, .5, 11.4), M["black"]); world((.010, .014, .032)); floods(a, b, zt + 12, 420000, .02, 6, .25)
+    quad("big", (0, b + 18.6, 22.6), (1, 0, 0), (0, 0, 1), 22, 10.4, glow("bigs", (.10, .13, .22), 1.0), screen="board", group="fx", cast=False); box("bigf", (0, b + 19.0, 22.6), (23, .5, 11.4), M["black"]); world((.010, .014, .032)); floods(a, b, zt + 12, 420000, .02, 6, .25)
 @setfn
 def concert(posts=True, **k):
     """the song contest: trusses, moving lights, a wall of light"""

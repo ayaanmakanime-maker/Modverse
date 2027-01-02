@@ -96,6 +96,14 @@ def mask_type(c, txt, x, y, size, t, fam="A", wght=900, wdth=108, track=-.015, a
         else: c.drawPath(p, pt(col, a, k * (1 + 1.6 * math.exp(-u_ * 11))) if shade is None else pt(a=a, shader=shade))
         c.restore()
     return w
+def footword(c, txt, x, y, size, t, pic, out=9e9, wdth=106, gap=.045, d=.50, k=1.0, zoom=1.0):
+    """a word whose letters are windows into a real film clip; pic: linear picture as wide as the word needs (w : h about 4.6)"""
+    g, w = glyphs(txt, "A", 900, round(float(wdth), 1), -.01); z = size / 100; w *= z; x0 = x - w / 2; im = arr_img(pic); hh = size * .78; W_ = max(w * 1.04, hh * im.width() / im.height()) * zoom; H_ = W_ * im.height() / im.width(); box = skia.Rect.MakeXYWH(x - W_ / 2, y - hh / 2 + size * .03 - H_ / 2, W_, H_)
+    for i, (p, gx, gw) in enumerate(g):
+        u_ = t - i * gap; v = max(t - out - i * .02, 0)
+        if u_ <= 0 or v > d * .8 or p is None: continue
+        e = 1 - 2 ** (-10 * min(u_ / d, 1)) * (1 - min(u_ / d, 1)); f = v / (d * .8); q = skia.Path(p); M = skia.Matrix(); M.postScale(z, z); M.postRotate((1 - e) * 7); M.postTranslate(x0 + gx * z, y + size * 1.06 * ((1 - e) - f * f)); q.transform(M); c.save(); c.clipRect(skia.Rect.MakeXYWH(x0 + gx * z - size * .25, y - size * .98, gw * z + size * .5, size * 1.24)); c.save(); c.clipPath(q, skia.ClipOp.kIntersect, True); c.drawRect(box, pt((.35, .35, .36), 1, 1)); c.drawImageRect(im, skia.Rect.MakeWH(im.width(), im.height()), box, SMP, pt(filt=grade(1.0, k * (1 + 1.4 * math.exp(-u_ * 9))))); c.restore(); c.drawPath(q, pt(WHITE, .85, 1.2, stroke=size * .010)); c.restore()
+    return w
 def fit(txt, size, wmax, fam="A", wght=900, wdth=108, track=-.015): w = text_w(txt, size, fam, wght, wdth, track); return size if w <= wmax else size * wmax / w
 def big(s, txt, y, size, t, sub=None, col=WHITE, k=1.0, out=9e9, al="c", x=540, a=1.0, wdth=108, subs=34, bed=0.0, subc=(.80, .86, .96), rule=True, subk=1.0):
     """headline on the glass of the lens: letters out of an edge, a red line that draws itself, a clear second line"""

@@ -25,18 +25,45 @@ def _(S, t, q):
     if x > -.05:
         P_ = np.array([GO_ + PL.sph(a, b, GR_ * 1.006, spin=lon, tilt=12) for a, b, _k in outline()]); k = np.array([c for _, _, c in outline()]); light_at(s, P_, .020 + .016 * k, (1, .62, .28), (2.0 + 2.6 * k) * float(ss(0, .3, x))); g = GO_ + PL.sph(79, 22, GR_ * 1.01, spin=lon, tilt=12); nn = nrm(g - GO_); a_ = nrm(np.cross((0, 0, 1), nn)); b_ = np.cross(nn, a_)
         for j in range(2): v = (x * .8 - j * .4); 0 < v < 1 and s.on(g, a_, b_, lambda c, v=v: c.drawCircle(0, 0, .05 + .42 * v, pt(HOT, (1 - v) * .9, 2.6, stroke=.006)), mir=False)
-    s.him(); big(s, "INDIA", 420, 190, x + .08, None, out=ONE6 - IND - .05); y = ONE6
+    s.him(); y = ONE6; oi = ONE6 - IND - .05
+    if x > -.08 and x < oi + .5: pic = sat(crop(lf("ghat", 1.5 + x, 1280)[262:566], 1180, 280, .5, .5, 1.0 + .05 * x), 1.1, 1.45); hud(s, lambda c: (bed(c, 120, 640, .55 * float(ss(-.08, .2, x) * (1 - ss(oi, oi + .3, x)))), footword(c, "INDIA", 540, 450, 290, x + .08, pic, out=oi), [c.drawRect(skia.Rect.MakeXYWH(85, 486 + 11 * j, 910 * float(expo(.10 + .05 * j, .62 + .05 * j, x) * (1 - ss(oi, oi + .25, x))), 8), pt(col_, 1, 1.3)) for j, col_ in enumerate((SAFFRON, WHITE, GREEN))]))
     hud(s, lambda c: (bed(c, 190, 720, .62 * float(ss(y - .1, y + .2, t))), sixpeople(c, t, 306, 408, 150), text(c, "1 IN 6 HUMANS", 540, 508, 92, "A", 900, 104, al="c", paint=pt(WHITE, float(ss(W("N17", "six") - .1, W("N17", "six") + .1, t)), 1.15)), chip(c, "lives here", 540, 582, 46, float(ss(W("N17", "six") + .1, W("N17", "six") + .38, t)))) if t > y - .15 else None); src(s, "Share of world population: United Nations estimate", t, y + .2); return motes(s, s.render(), 180, k=.45)
 # ------------------------------------------------------------------ the ball
 @L2.camera("S18")
 def _(t):
     h = K.HIT; b = K.crick(min(t, K.CATCH)); w = V(-.95, -12.6, .72), V(.25, 2.0, 1.02); u_ = float(s5(h + .02, h + .75, t)); ch = b + V(1.5 * (1 - .4 * u_), -5.2 + 1.0 * u_, .25 - 1.1 * u_); ch[2] = max(ch[2], .6); loc = w[0] * (1 - u_) + ch * u_; lk = w[1] * (1 - u_) + (b + V(-.2, 2.5, .2)) * u_; j = .045 * math.exp(-max(t - h, 0) * 6) * (t > h); return loc + V(math.sin(t * 77) * j, 0, math.sin(t * 91) * j), lk, 30 - 3 * u_, -3 + 9 * u_
-def batsman(s, t, O, h=1.82):
-    """a batsman of light, drawn as a sign (no real person): body, pads, bat that comes through at the moment of the hit"""
-    rr, up = s.face_cam(); v = float(s5(K.HIT - .26, K.HIT + .22, t)); a = math.radians(150 - 250 * v); L_ = lambda c, P, w_, col=(.02, .05, .16), k=1.0: [c.drawPath(_pl(P), pt((.35, .6, 1.0), .9, 1.5 * k, stroke=w_ + .022, cap=skia.Paint.kRound_Cap)), c.drawPath(_pl(P), pt(col, 1, 1.0 * k, stroke=w_, cap=skia.Paint.kRound_Cap))]
+RIMW, RIMB = (.72, .86, 1.0), (.20, .42, 1.0)
+def limb(c, p, q, r1, r2, col, k=1.0, up=(-.55, -.84)):
+    """a rounded part of the body between two joints: lit from the floodlights, dark in the middle, a second cooler edge of light"""
+    p, q = np.array(p, float), np.array(q, float); d = q - p; L_ = math.hypot(*d) + 1e-6; d /= L_; n = np.array([-d[1], d[0]]); n = n if n @ up > 0 else -n; r = max(r1, r2); a0 = math.atan2(d[1], d[0]); pa = skia.Path()
+    for m, (o, rr, b) in enumerate(((q, r2, a0 - math.pi / 2), (p, r1, a0 + math.pi / 2))):
+        for i in range(13): v = b + math.pi * i / 12; x, y = o[0] + rr * math.cos(v), o[1] + rr * math.sin(v); pa.lineTo(x, y) if (m or i) else pa.moveTo(x, y)
+    pa.close(); e = (p + q) / 2; g = lambda f: tuple(min(x * f, 1.2) for x in col); c.drawPath(pa, pt(shader=grad(tuple(e + n * r), tuple(e - n * r), [(0, RIMW, 1, 2.1 * k), (.10, RIMW, 1, 1.15 * k), (.20, g(1.25), 1, k), (.52, g(.62), 1, k), (.84, g(.26), 1, k), (.95, tuple(.55 * x + .22 * y for x, y in zip(g(.4), RIMB)), 1, k), (1, RIMB, 1, .9 * k)])))
+def elbow(a, b, l1, l2, s_=1):
+    """the joint between two bones of known length"""
+    a, b = np.array(a, float), np.array(b, float); d = b - a; L_ = min(max(math.hypot(*d), 1e-3), (l1 + l2) * .999); d /= math.hypot(*d) + 1e-9; x = (l1 * l1 - l2 * l2 + L_ * L_) / (2 * L_); return a + d * x + np.array([-d[1], d[0]]) * s_ * math.sqrt(max(l1 * l1 - x * x, 0))
+JER, TRO, PAD_, GLO, WOOD = (.035, .13, .62), (.022, .070, .34), (.66, .70, .78), (.60, .64, .72), (.74, .50, .27)
+def batsman(s, t, O):
+    """a batsman drawn for this film (no real person, no team badge), lit by the floodlights; the bat comes through exactly at the moment of the hit"""
+    def pose(tt):
+        x = tt - K.HIT; w = float(ss(-.34, -.02, x)) ** 1.7; f = float(1 - (1 - np.clip(x / .46, 0, 1)) ** 2.4); a = 212 - 152 * w - 176 * f; H1, H2, H3 = np.array([-.17, -1.25]), np.array([.19, -1.00]), np.array([.17, -1.60]); hand = H1 * (1 - w) + H2 * w + (H3 - H2) * f + np.array([.22, .0]) * math.sin(math.pi * f) * .9 - np.array([0, -.10]) * math.sin(math.pi * w) * .6; m = .6 * w + .4 * f; return dict(a=math.radians(a), hand=hand, hip=np.array([-.02 + .05 * m, -.90 + .02 * w * (1 - f)]), chest=np.array([.05 + .07 * m, -1.28]), neck=np.array([.10 + .08 * m, -1.43]), kn1=np.array([.19 + .07 * m, -.49]), an1=np.array([.33 + .05 * m, -.09]), kn2=np.array([-.17 + .04 * m, -.48]), an2=np.array([-.34 + .06 * m, -.10 - .03 * f]), w=w, f=f)
+    def bat(c, p, al=1.0):
+        h, a = p["hand"], p["a"]; c.save(); c.translate(*map(float, h)); c.rotate(math.degrees(a)); c.drawRRect(rrect(-.13, -.017, .36, .034, .015), pt((.06, .06, .07), al, 1)); [c.drawRect(skia.Rect.MakeXYWH(-.11 + .035 * i, -.017, .010, .034), pt((.35, .05, .06), al, 1)) for i in range(7)]; b = skia.Path(); [b.lineTo(*z) if i else b.moveTo(*z) for i, z in enumerate(((.20, -.020), (.27, -.052), (.74, -.056), (.79, -.040), (.795, .030), (.75, .052), (.27, .050), (.20, .020)))]; b.close(); c.drawPath(b, pt(shader=grad((0, -.056), (0, .056), [(0, (1, .90, .74), al, 2.0), (.12, WOOD, al, 1.35), (.45, WOOD, al, .95), (.55, tuple(.55 * v for v in WOOD), al, .9), (1, tuple(.30 * v for v in WOOD), al, .8)]))); c.restore()
     def go(c):
-        hip, neck = (0, -.90), (.10, -1.42); kn1, ft1, kn2, ft2 = (.16, -.50), (.28, -.03), (-.16, -.50), (-.30, -.03); hand = (.36 + .05 * v, -1.02 - .10 * v); tip = (hand[0] + .80 * math.cos(a), hand[1] + .80 * math.sin(a)); [L_(c, P_, w_, col) for P_, w_, col in (((hip, kn2, ft2), .15, (.02, .05, .16)), ((kn2, ft2), .17, (.75, .80, .9)), ((hip, kn1, ft1), .15, (.02, .05, .16)), ((kn1, ft1), .17, (.75, .80, .9)), ((hip, neck), .30, (.02, .08, .30)), ((neck, (.34, -1.24), hand), .085, (.02, .08, .30)), ((neck, (.10, -1.16), hand), .085, (.02, .08, .30)))]; c.drawCircle(.15, -1.63, .125, pt((.35, .6, 1), 1, 1.5)); c.drawCircle(.15, -1.63, .112, pt((.02, .05, .18), 1)); c.drawPath(_pl((((hand[0] + .25 * math.cos(a)), (hand[1] + .25 * math.sin(a))), tip)), pt((.80, .58, .34), 1, 1.1, stroke=.115, cap=skia.Paint.kRound_Cap)); c.drawPath(_pl((hand, ((hand[0] + .25 * math.cos(a)), (hand[1] + .25 * math.sin(a))))), pt((.05, .05, .06), 1, 1, stroke=.045))
-    return s.on(O, rr * nrm(V(1, 0, 0)) @ rr * V(1, 0, 0) if False else V(1, 0, 0), V(0, 0, 1), go, mir=True)
+        p = pose(t); sh1, sh2 = p["chest"] + [-.16, -.05], p["chest"] + [.17, -.03]; hb, hf = p["hand"] + .06 * np.array([math.cos(p["a"]), math.sin(p["a"])]), p["hand"] - .05 * np.array([math.cos(p["a"]), math.sin(p["a"])]); e1, e2 = elbow(sh1, hb, .30, .29, -1 if p["f"] < .5 else 1), elbow(sh2, hf, .29, .28, -1)
+        c.drawOval(skia.Rect.MakeXYWH(-.52, -.035, 1.10, .07), pt((0, 0, 0), .55, blur=.03))
+        for kn, an, dk in ((p["kn2"], p["an2"], .72), (p["kn1"], p["an1"], 1.0)):
+            limb(c, p["hip"] + ([.07, .02] if dk == 1 else [-.07, .02]), kn, .118, .082, TRO, dk); limb(c, an + [.02, .045], an + [.155, .055], .046, .034, (.70, .72, .78), dk); up_ = (an - kn) / (math.hypot(*(an - kn)) + 1e-6); limb(c, kn - up_ * .10, an + up_ * .02, .104, .080, PAD_, dk); nn = np.array([-up_[1], up_[0]])
+            for o in (-.045, 0, .045): a_, b_ = kn - up_ * .05 + nn * o, an - up_ * .03 + nn * o * .8; c.drawLine(*map(float, a_), *map(float, b_), pt((.20, .24, .34), .9 * dk, 1, stroke=.007))
+            for z in (.28, .72): m_ = kn * (1 - z) + an * z; c.drawLine(*map(float, m_ - nn * .092), *map(float, m_ + nn * .092), pt((.10, .12, .20), .9, 1, stroke=.020))
+        limb(c, sh2, e2, .066, .052, JER, .62); limb(c, e2, hf, .050, .040, (.34, .22, .16), .62)
+        limb(c, p["hip"] + [0, .02], p["chest"] + [0, .02], .158, .188, JER); limb(c, p["chest"] + [-.10, -.045], p["chest"] + [.12, -.035], .125, .120, JER, 1.0, (-.3, -.95)); c.drawLine(*map(float, p["hip"] + [-.155, -.02]), *map(float, p["chest"] + [-.185, .03]), pt((1, .36, .04), .95, 1.3, stroke=.022))
+        ne = p["neck"]; limb(c, ne + [0, .03], ne + [.01, -.05], .052, .050, (.30, .19, .14), .7); hd = ne + [.035, -.165]; limb(c, hd + [-.012, .01], hd + [.018, -.012], .122, .118, (.03, .09, .42)); c.drawArc(skia.Rect.MakeXYWH(float(hd[0]) - .02, float(hd[1]) - .03, .215, .075), 180, 170, False, pt((.05, .14, .55), 1, 1.3, stroke=.022)); [c.drawLine(float(hd[0]) + .085, float(hd[1]) + .012 + .028 * i, float(hd[0]) + .165 - .012 * i, float(hd[1]) + .016 + .028 * i, pt((.55, .62, .75), .9, 1.1, stroke=.007)) for i in range(4)]
+        fast = math.exp(-((t - K.HIT + .01) / .10) ** 2); n = 9 if fast > .15 else 1                       # the quick part of the swing is smeared like on film
+        if n > 1: [bat(c, pose(t + (i / (n - 1) - .5) * .030), 1 / (i + 1)) for i in range(n)]
+        else: bat(c, p)
+        limb(c, sh1, e1, .074, .058, JER); limb(c, e1, hb, .054, .044, (.38, .25, .18)); [limb(c, h_ + [-.012, -.012], h_ + [.014, .012], .055, .052, GLO) for h_ in (hf, hb)]
+    arc = [pose(v) for v in np.linspace(max(t - .17, K.HIT - .34), min(t, K.HIT + .46), 22)]; P_ = np.array([V(*O) + V(*(a["hand"] + .74 * np.array([math.cos(a["a"]), math.sin(a["a"])])) * [1, -1], 0)[[0, 2, 1]] for a in arc]); amp = float(math.exp(-max(abs(t - K.HIT) - .05, 0) * 9)); s.on(O, V(1, 0, 0), V(0, 0, 1), go, mir=True); amp > .05 and line3(s, P_, .030, (1, .78, .52), 1.1 * amp, .30 * amp, halo=.7, core=False); return s
 def _pl(P): p = skia.Path(); p.moveTo(*P[0]); [p.lineTo(*z) for z in P[1:]]; return p
 MAR, T20_, WC = W("N18", "March"), W("N18", "T20"), W("N18", "home")
 def score18(t, w=1100, h=520):
@@ -49,23 +76,24 @@ def _(S, t, q):
     if t < K.HIT + .9: batsman(s, t, K.CREASE * [1, 1, 0] + V(-.42, -.10, 0))
     if s.depth(b) > .25: R_ = K.rot((1, .4, .1), -t * 1300)[0][:3, :3]; ball(s, b, .075 if x < 0 else .075, R_, "white", rim=(.5, .65, 1), gain=1.15)
     tr = [K.crick(v) for v in np.linspace(max(t - .42, K.HIT - .6), t, 26)]; line3(s, np.array(tr), .016, (1, .80, .60), 1.5, .65, halo=.6, core=False) if t > K.HIT - .5 else None
-    if 0 < x < .5: O = K.CREASE; s.on(O, *s.face_cam(), lambda c: (c.drawCircle(0, 0, .12 + 2.2 * x, pt((1, .9, .75), (1 - x / .5) * .9, 3, stroke=.05 * (1 - x / .5) + .004)), c.drawCircle(0, 0, .5, pt(add=True, shader=rgrad((0, 0), .5, [(0, (1, .9, .7), math.exp(-x * 12), 6), (1, (1, .9, .7), 0, 1)])))), blur=0, mir=False)
+    if 0 < x < .5: O = K.CREASE; s.on(O, *s.face_cam(), lambda c: (c.drawCircle(0, 0, .12 + 2.2 * x, pt((1, .9, .75), (1 - x / .5) * .9, 3, stroke=.05 * (1 - x / .5) + .004)), c.drawCircle(0, 0, .9, pt(add=True, shader=rgrad((0, 0), .9, [(p_, (1, .88, .66), a_ * math.exp(-x * 13), 5) for p_, a_ in ((0, 1), (.06, .62), (.16, .24), (.34, .075), (.62, .016), (1, 0))])))), blur=0, mir=False)
     if x > .25:                                                                                      # ball tracking: height and distance, measured on the drawn flight
-        d = float(np.hypot(*(b - K.CREASE)[:2])); tagline(s, b, f"{d:.0f} M", "drawn flight", x - .25, -60 if d < 40 else -380, 150, 52, al="l", r=14, zone=(620, 1250))
-    big(s, "8 MARCH 2026", 430, 108, t - MAR + .05, "T20 World Cup final in Ahmedabad", out=9); src(s, "Reconstruction, not match footage", t, T0["S18"] + .3); A = s.render(); A = A * (1 + .9 * math.exp(-max(x, 0) * 10) * (x > 0)); return motes(s, A, 100, k=.3)
+        d = float(np.hypot(*(b - K.CREASE)[:2])); tagline(s, b, f"{d:.0f} M", "drawn flight", x - .25, -150, 70, 64, al="r", r=3, zone=(620, 1250))
+    big(s, "8 MARCH", 330, 112, t - MAR + .05, None, out=9, al="l", x=66); big(s, "2026", 432, 112, t - MAR - .07, None, out=9, al="l", x=66, col=HOT); hud(s, lambda c: text(c, "T20 World Cup final, Ahmedabad", 68, 498, 40, "I", 700, paint=pt(WHITE, float(ss(MAR + .25, MAR + .55, t)), 1.1))); src(s, "Reconstruction, not match footage", t, T0["S18"] + .3); A = s.render(); A = A * (1 + .9 * math.exp(-max(x, 0) * 10) * (x > 0)); return motes(s, A, 100, k=.3)
 @shot2("S18b", T0["S18b"], T1["S18b"], set="cricket", plates=3, acts=["S18b"], room=dict(haze=.45, fog=.002))
 def _(S, t, q):
     s = room(S, t, q, focus=2.3, fstop=.30, screens=dict(board=score18(t))); s.see(); stadium_lights(s, t, k=.9); s.him(); b = K.crick(t); x = t - K.CATCH
     if x < 0: ball(s, b, .036, np.eye(3), "white", rim=(.5, .65, 1)); tr = [K.crick(v) for v in np.linspace(max(t - .2, K.HIT), t, 20)]; line3(s, np.array(tr), .010, (1, .85, .7), 1.5, .6, halo=.6, core=False)
     elif x < .4: s.on(K.HANDS, *s.face_cam(), lambda c: c.drawCircle(0, 0, .05 + .9 * x, pt((1, .9, .8), (1 - x / .4) * .8, 2.5, stroke=.010)), blur=0, mir=False)
-    big(s, "NO HOST HAD DONE IT", 430, 76, t - W("N18", "host") + .05, "first team ever to win it at home", bed=.25); return motes(s, s.render(), 120, k=.3)
+    big(s, "NO HOST HAD DONE IT", 440, 84, t - W("N18", "host") + .05, "first team ever to win it at home", bed=.72, subs=42, subc=WHITE); return motes(s, s.render(), 120, k=.3)
 THR = W("N18", "three")
 @shot2("S18c", T0["S18c"], T1["S18c"], set="cricket", plates=3, acts=["S18c"], room=dict(haze=.45, fog=.002))
 def _(S, t, q):
     s = room(S, t, q, focus=2.1, fstop=.32, screens=dict(board=score18(t))); s.see(); stadium_lights(s, t, k=1.0, fl=1.5); s.him(); a = T0["S18c"]
     def go(c):
-        for i, y in enumerate((2007, 2024, 2026)): d = t - (a + .25 + .32 * i if i < 2 else THR - .05); e = sp(d, 3.0, .5) if d > 0 else 0; X = 200 + 340 * i; e > .01 and (c.save(), c.translate(X, 400), c.scale(e, e), star(c, 0, -40, 62, (1, .72, .28), 1.6 if i == 2 else 1.1), text(c, str(y), 0, 88, 78, "A", 900, 104, al="c", paint=pt(HOT if i == 2 else WHITE, 1, 1.25)), c.restore())
-        text(c, "THREE TITLES, A RECORD", 540, 566, 46, "A", 850, 108, track=.03, al="c", paint=pt(WHITE, float(ss(THR - .1, THR + .15, t)), 1.1))
+        bed(c, 200, 740, .70 * float(ss(a + .1, a + .4, t)))
+        for i, y in enumerate((2007, 2024, 2026)): d = t - (a + .25 + .32 * i if i < 2 else THR - .05); e = sp(d, 3.0, .5) if d > 0 else 0; X = 200 + 340 * i; e > .01 and (c.save(), c.translate(X, 400), c.scale(e, e), star(c, 0, -40, 62, (1, .72, .28), 1.6 if i == 2 else 1.1), (chip if i == 2 else text)(c, str(y), 0, 92, 78, *((1.0,) if i == 2 else ("A", 900, 104)), **({} if i == 2 else dict(al="c", paint=pt(WHITE, 1, 1.25)))), c.restore())
+        text(c, "THREE TITLES, A RECORD", 540, 590, 54, "A", 850, 106, track=.02, al="c", paint=pt(WHITE, float(ss(THR - .1, THR + .15, t)), 1.1))
     hud(s, go); t > THR - .1 and confetti2(s, t - THR + 2, 320, 8, ((-4, 4), (56, 66), (0, 6)), size=(.022, .04), cols=[SAFFRON, WHITE, GREEN], burst=(V(0, 61, 1), 6.0, 2.0), near=.35); return motes(s, s.render(), 120, k=.3)
 # ------------------------------------------------------------------ the rocket
 JUL, HYD, ORB, VER = W("N19", "July"), W("N19", "Hyderabad"), W("N19", "orbit"), W("N19", "very")
@@ -138,30 +166,41 @@ def _(S, t, q):
         f = (i / 12 + (1 if i % 2 else -1) * .055 * (t - SGN)) % 1
         if t > SGN + .6: g = on_globe(s, [L[int(f * 259)]], 1.010); light_at(s, g, .010, (.95, .97, 1), 5.5 * float(ss(SGN + .6, SGN + 1.0, t)))
     s.him()
-    for (lo, la, nm), t0, dx, dy in zip(CAP, (a - .05, SGN + .45), (120, -330), (150, -190)): tagline(s, A2.geo_at(lo, la, 1.01), nm, None, t - t0, dx, dy, 44, out=NIN - t0 - .1)
-    big(s, "16 DECEMBER 2026", 420, 96, t - DEC + .05, "India and the EU sign their trade deal", out=BILL - DEC - .25)
+    for (lo, la, nm), t0, dx, dy in zip(CAP, (a - .05, SGN + .45), (70, -330), (-165, -170)): tagline(s, A2.geo_at(lo, la, 1.01), nm, None, t - t0, dx, dy, 44, out=NIN - t0 - .1, zone=(604, 1330))
+    big(s, "16 DECEMBER 2026", 420, 96, t - DEC + .05, "India and the EU sign their trade deal", out=BILL - DEC - .25, bed=.62, subs=42, subc=WHITE)
     if t > BILL - .25:
-        m = 1.93 * float(expo(BILL - .25, BILL + .40, t)); k_ = float(ss(BILL - .25, BILL - .05, t)); hud(s, lambda c: (text(c, "2 BILLION PEOPLE", 540, 420, 96, "A", 900, 102, al="c", paint=pt(WHITE, k_, 1.15)), text(c, "one point is five million", 540, 478, 38, "I", 700, al="c", paint=pt((1, .74, .44), k_, 1.2))))
+        m = 1.93 * float(expo(BILL - .25, BILL + .40, t)); k_ = float(ss(BILL - .25, BILL - .05, t)); hud(s, lambda c: (bed(c, 215, 640, .62 * k_), text(c, "2 BILLION PEOPLE", 540, 420, 96, "A", 900, 102, al="c", paint=pt(WHITE, k_, 1.15)), text(c, "one point is five million people", 540, 492, 44, "I", 700, al="c", paint=pt((1, .80, .52), k_, 1.25))))
     src(s, "Sea route and lights schematic. The EU Parliament still has to agree", t, SGN + .3); return motes(s, s.render(), 160, k=.4)
 @L2.camera("S20b")
-def _(t): a, b = T0["S20b"], T1["S20b"]; u_ = (t - a) / (b - a); return V(.95 - .55 * u_, -3.15 + .25 * u_, 1.50 + .10 * u_), V(.0, .2, 1.62), 30, 3 - 3 * u_
+def _(t): a, b = T0["S20b"], T1["S20b"]; u_ = (t - a) / (b - a); return V(.95 - .70 * u_, -3.15 + .25 * u_, 1.56 + .08 * u_), V(.03, -.95, 1.66), 31, 3 - 3 * u_
 @shot2("S20b", T0["S20b"], T1["S20b"], set="globe", mv=globe_mv(lambda x: 54, 25), plates=2, room=dict(haze=.45))
 def _(S, t, q):
     """nineteen years of talks as pages that flip over, faster and faster"""
-    x = t - NIN + .12; n = 19; w, h = .80, .95; O = V(0, -.95, 1.60); r_, up = turn(0); D = max(BEG - NIN + .10, .5); s = room(S, t, q, focus=2.15, fstop=.55, screens=dict(city=city(t, .2, .7)), gains=dict(key=.7)); s.see(); s.on(O + V(0, .02, 0), r_, up, lambda c: ypage(c, w, h, 2026, .78, True), blur=0)
+    x = t - NIN + .12; n = 19; w, h = .80, .95; O = V(0, -.95, 1.60); r_, up = turn(0); D = max(BEG - NIN - .16, .5); s = room(S, t, q, focus=2.15, fstop=.55, screens=dict(city=city(t, .2, .7)), gains=dict(key=.7)); s.see(); s.on(O + V(0, .02, 0), r_, up, lambda c: ypage(c, w, h, 2026, .78, True), blur=0)
     for i in range(n - 1, -1, -1):
         y = x - D * (i / n) ** .86; f = float(np.clip(y / .17, 0, 1)); a = math.radians(176 * f ** 1.2); top = O + up * h / 2
         if f >= 1: continue
-        U = up * math.cos(a) + V(0, -1, 0) * -math.sin(a) * 1.0; C_ = top - U * h / 2 + V(0, -.0016 * (n - i), 0); s.on(C_, r_, U, (lambda c, i=i: ypage(c, w, h, 2007 + i, .78 - .35 * math.sin(a))) if a < math.pi / 2 else (lambda c: c.drawRect(skia.Rect.MakeXYWH(-w / 2, -h / 2, w, h), pt((.40, .41, .44), 1, .5))), bias=-.001 * (n - i) - .04 * (f > 0), blur=1.6 * math.sin(a) * q * (0 < f < 1), mir=False)
-    k_ = float(ss(.02, .2, x)); yr = int(np.sum([x > D * (i / n) ** .86 + .08 for i in range(n)])); hud(s, lambda c: (odo(c, 540, 430, 190, yr, 2, a=k_, k=1.15, col=HOT), text(c, "YEARS OF TALKS", 540, 500, 46, "A", 850, 108, track=.05, al="c", paint=pt(WHITE, k_, 1.1)))); return motes(s, s.render(), 140, k=.4)
+        U = up * math.cos(a) + V(0, -1, 0) * -math.sin(a) * 1.0; C_ = top - U * h / 2 + V(0, -.0016 * (n - i), 0); s.on(C_, r_, U, (lambda c, i=i: ypage(c, w, h, 2007 + i, .78 - .35 * math.sin(a), yr=i)) if a < math.pi / 2 else (lambda c: c.drawRect(skia.Rect.MakeXYWH(-w / 2, -h / 2, w, h), pt((.40, .41, .44), 1, .5))), bias=-.001 * (n - i) - .04 * (f > 0), blur=1.6 * math.sin(a) * q * (0 < f < 1), mir=False)
+    big(s, "19 YEARS", 440, 150, x - D - .02, "from the first talks to the signature", bed=.66, subs=42, subc=WHITE); return motes(s, s.render(), 140, k=.4)
 GOA, GRPW, PLN = W("N20b", "Goa"), W("N20b", "group"), W("N20b", "planning")
 CHAT2 = [(GRPW - .55, "sys", "Group created in 2011"), (GRPW - .22, "Rohan", "Goa this year. Final."), (GRPW + .08, "Aisha", "100% in"), (PLN - .22, "Dev", "dates??"), (PLN + .16, "Priya", "next month, pakka"), (GOA - .42, "sys", "15 years later"), (GOA - .12, "Rohan", "so… Goa?"), (GOA + .42, "sys", "Seen by everyone")]
 @shot2("S20c", T0["S20c"], T1["S20c"], set="globe", mv=globe_mv(lambda x: 54, 25), plates=3, acts=["S20c"], room=dict(haze=.45))
 def _(S, t, q):
-    s = room(S, t, q, focus=2.0, fstop=.45, screens=dict(city=city(t, .2, .7))); s.see(); s.him(); e = sp(t - CHAT2[0][0] + .25, 2.0, .62) if t > CHAT2[0][0] - .25 else 0; w, h = .98, 1.50
-    if e: panel(s, V(-.47 - .9 * (1 - e), -1.02, 1.36), .66, .66 * h / w, 15 - 40 * (1 - e), lambda c: (c.scale(.66 / w, .66 / w), goa_chat(c, w, h, t, 1.1)), edge=(.35, .9, .6), r=.035)
+    s = room(S, t, q, focus=2.0, fstop=.45, screens=dict(city=city(t, .2, .7))); s.see(); s.him(); e = sp(t - CHAT2[0][0] + .32, 2.0, .62) if t > CHAT2[0][0] - .32 else 0; w, h, B_ = .98, 1.52, .545
+    if e: panel(s, V(-.272 + .014 * float(s5(T0["S20c"], T1["S20c"], t)) - .8 * (1 - e), -1.27, 1.665 + .006 * math.sin(t * 2.1)), B_, B_ * h / w, 10 - 46 * (1 - e), lambda c: (c.scale(B_ / w, B_ / w), goa_chat(c, w, h, t, 1.1)), edge=(.35, .9, .6), r=.035)
     return motes(s, s.render(), 140, k=.4)
 def goa_chat(c, w, h, t, k):
-    g = dict(CHAT=CHAT2); src_ = _G.chat; old = _G.__dict__["CHAT"]; _G.__dict__["CHAT"] = CHAT2
-    try: src_(c, w, h, t, k)
-    finally: _G.__dict__["CHAT"] = old
+    """the group chat, .98 wide, large type; new messages push the old ones up under the head line"""
+    cols = dict(Aisha=(.45, .80, 1.0), Dev=(.55, .95, .60), Priya=(1.0, .75, .30)); HH = lambda who: .104 if who == "sys" else .150 if who == "Rohan" else .196; M = [(a, who, tx, HH(who)) for a, who, tx in CHAT2 if t >= a]; top = -h / 2 + .225; ends = top + sum(hh * min(1.0, float(s5(0, .22, t - a))) for a, _, _, hh in M); y = top - max(0, ends - (h / 2 - .030))
+    c.drawRect(skia.Rect.MakeXYWH(-w / 2, -h / 2, w, h), pt((.008, .012, .020), .96, k))
+    for a, who, tx, hh in M:
+        e = sp(t - a, 4.0, .6); e1 = min(e, 1)
+        if who == "sys": ww = text_w(tx, .048, "I", 650) + .08; c.drawRRect(rrect(-ww / 2, y + .010, ww, .076, .038), pt((.055, .072, .115), e1, k)); text(c, tx, 0, y + .065, .048, "I", 650, al="c", paint=pt((.80, .87, 1), e1, 1.1 * k)); y += hh; continue
+        me = who == "Rohan"; ww = max(text_w(tx, .068, "I", 600), text_w(who, .044, "I", 750) if not me else 0) + .085; b = hh - .026; x0 = w / 2 - .045 - ww if me else -w / 2 + .045; ax = x0 + (ww if me else 0); c.save(); c.translate(ax, y + b); c.scale(.6 + .4 * e, .6 + .4 * e); c.translate(-ax, -(y + b)); c.drawRRect(rrect(x0, y, ww, b, .034), pt((.42, .020, .030) if me else (.046, .062, .100), e1, k))
+        if not me: text(c, who, x0 + .040, y + .054, .044, "I", 750, paint=pt(cols[who], e1, 1.15 * k))
+        text(c, tx, x0 + .040, y + b - .038, .068, "I", 600, paint=pt(WHITE, e1, 1.1 * k)); c.restore(); y += hh
+    c.drawRect(skia.Rect.MakeXYWH(-w / 2, -h / 2, w, .188), pt((.020, .030, .050), 1, k)); c.drawCircle(-w / 2 + .100, -h / 2 + .094, .060, pt(SAFFRON, 1, .9 * k)); text(c, "G", -w / 2 + .100, -h / 2 + .122, .080, "A", 900, al="c", paint=pt((.05, .02, 0), 1)); text(c, "GOA TRIP", -w / 2 + .190, -h / 2 + .088, .070, "A", 850, 104, paint=pt(WHITE, 1, 1.1 * k)); text(c, "11 members, 0 trips", -w / 2 + .190, -h / 2 + .148, .047, "I", 600, paint=pt((.68, .78, .95), 1, 1.05 * k))
+def ypage(c, w, h, y, k=1.0, last=False, yr=None):
+    """one leaf of the calendar of the talks"""
+    c.drawRect(skia.Rect.MakeXYWH(-w / 2, -h / 2, w, h), pt(shader=grad((0, -h / 2), (0, h / 2), [(0, (.74, .75, .78), 1, k), (1, (.50, .52, .57), 1, k)]))); c.drawRect(skia.Rect.MakeXYWH(-w / 2, -h / 2, w, h * .19), pt(RED, 1, 1.15 * k)); text(c, "TALKS BEGIN" if y == 2007 else "SIGNED" if last else f"TALKS, YEAR {yr}", 0, -h * .375, h * .083, "A", 850, 104, .02, "c", pt(WHITE, 1, 1.15 * k)); text(c, str(y), 0, h * .14, h * .33, "A", 900, 100, -.03, "c", pt((.012, .014, .022), 1)); [c.drawCircle(a * w, -h * .47, w * .014, pt((.01, .01, .015))) for a in (-.3, 0, .3)]
+    if last: text(c, "16 December", 0, h * .265, h * .088, "I", 750, al="c", paint=pt((.05, .06, .09), 1))

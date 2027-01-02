@@ -43,7 +43,8 @@
    "mood": [
     "incredulous, energetic, hitting the word completely hard, telling a friend an unbelievable story",
     "bursting out, amazed, rising energy, big stress on lost its mind"
-   ]
+   ],
+   "pace": "fast"
   },
   {
    "id": "N04",
@@ -93,7 +94,8 @@
    "mood": [
     "slow, heavy, low, letting every word sink in",
     "very quiet, serious, weight on largest"
-   ]
+   ],
+   "pace": "slow"
   },
   {
    "id": "N08a",
@@ -203,7 +205,8 @@
    "mood": [
     "fast, excited, smiling, like a commentator",
     "joyful, quick, punchy, big energy"
-   ]
+   ],
+   "pace": "fast"
   },
   {
    "id": "N14a",
@@ -213,7 +216,8 @@
    "mood": [
     "cheeky, loving the word Bangaranga, almost singing it",
     "laughing voice, quick, savouring Bangaranga"
-   ]
+   ],
+   "pace": "fast"
   },
   {
    "id": "N14b",
@@ -233,7 +237,8 @@
    "mood": [
     "quick, incredulous, then a long pause and a completely flat no comment",
     "gossiping, amused, then suddenly stiff and deadpan"
-   ]
+   ],
+   "pace": "fast"
   },
   {
    "id": "N16",
@@ -243,7 +248,8 @@
    "mood": [
     "fast, impressed, a pause, then stunned disbelief on in one day",
     "energetic, shocked, stressing four billion, then quiet"
-   ]
+   ],
+   "pace": "fast"
   },
   {
    "id": "N17",
@@ -303,7 +309,8 @@
    "mood": [
     "soft, slow, intimate, almost a whisper",
     "gentle, sincere, everything calms down"
-   ]
+   ],
+   "pace": "slow"
   },
   {
    "id": "N22",
@@ -313,7 +320,8 @@
    "mood": [
     "quiet wonder, slow, soft",
     "gentle awe, a little breathless"
-   ]
+   ],
+   "pace": "slow"
   },
   {
    "id": "N23",
@@ -323,7 +331,8 @@
    "mood": [
     "hopeful, tender, sincere, slow",
     "soft, moved, careful with every word"
-   ]
+   ],
+   "pace": "slow"
   },
   {
    "id": "N24",
@@ -333,7 +342,8 @@
    "mood": [
     "quiet wonder, slow, poetic, fading into the distance",
     "soft, awed, intimate, lonely"
-   ]
+   ],
+   "pace": "slow"
   },
   {
    "id": "N25a",
@@ -353,7 +363,8 @@
    "mood": [
     "guilty, amused confession, smiling, slower",
     "whispering a secret, cheeky, a little guilty"
-   ]
+   ],
+   "pace": "slow"
   },
   {
    "id": "N26",
@@ -363,7 +374,8 @@
    "mood": [
     "reflective, moved, slow, warm, long pauses",
     "soft, sincere, hopeful, a small laugh of relief"
-   ]
+   ],
+   "pace": "slow"
   },
   {
    "id": "N27",
@@ -373,7 +385,8 @@
    "mood": [
     "warm, generous, a small smile, letting go",
     "gentle, amused, a soft sigh before you can"
-   ]
+   ],
+   "pace": "slow"
   },
   {
    "id": "N28",
@@ -383,7 +396,8 @@
    "mood": [
     "grand but intimate, smiling, bright",
     "confident, inviting, warm"
-   ]
+   ],
+   "pace": "slow"
   },
   {
    "id": "N29",
@@ -393,7 +407,8 @@
    "mood": [
     "mysterious, a knowing smirk, slow, low",
     "dry, curious, playful, a little dangerous"
-   ]
+   ],
+   "pace": "slow"
   }
  ]
 }
