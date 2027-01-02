@@ -135,4 +135,4 @@ def s25a(t, q):
     source(s, "General Conference on Weights and Measures, 15 October 2026", sm(.1, .4, x)); return stars(s, s.render(floor=None), .8)
 # ------------------------------------------------------------------ he still holds it
 @shot("S25b", T25b, T26)
-def s25b(t, q): loc, lk, le = AC.CAMS["S25"](t); s = C0.frozen(t, q, loc, lk, le, fstop=1.3); nx(s, "S25", t, T25b, 2.4); return s.render(floor=.35, glow=[(0, 0, (.04, .006, .004), 1.4)])
+def s25b(t, q): loc, lk, le = AC.CAMS["S25"](t); s = C0.frozen(t, q, loc, lk, le, fstop=1.3, hand=True); nx(s, "S25", t, T25b, s.depth((.46, -.12, 1.45))); return s.render(floor=.35, glow=[(0, 0, (.04, .006, .004), 1.4)])

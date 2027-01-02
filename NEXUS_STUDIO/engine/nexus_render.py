@@ -37,9 +37,7 @@ def lights(s, L, d, world=(.006, .007, .010)):
         if l.get("follow", True): channel(o, "location", np.array(l["loc"]) + base * [1, 1, 0])
         if "keys" in l: k = np.array(l["keys"], float); channel(o.data, "energy", np.interp(np.arange(n), k[:, 0], k[:, 1]))
         out.append(o)
-    if any(l.get("eyes") for l in L) or True:
-        hd = d["head"]
-        o = point((0, 0, 0), .35, (1, .05, .03), .03); channel(o, "location", hd + [0, -.26, .09]); o.data.use_shadow = False
+    o = point((0, -.155, .26), .35, (1, .05, .03), .03); o.name = "eye glow"; o.data.use_shadow = False; o.parent = bpy.data.objects["NEXUS_rig"]; o.parent_type = "BONE"; o.parent_bone = "head"          # the glow of his eyes turns with his head
     return out
 def props(P, d):
     """things he touches, rendered together with him so that contact, shadows and light are real. P: {name: {kind: box|ball|plane, size, center, col, emit, rough, holdout, image}}; their movement comes from the performance file"""

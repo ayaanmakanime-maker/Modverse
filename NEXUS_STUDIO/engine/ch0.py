@@ -29,9 +29,9 @@ def drain(A, x, cx, cy, q, keep=.30):
     """colour goes out of everything the ring has passed; only red stays"""
     if x <= 0: return A
     H, W_ = A.shape[:2]; r0 = (60 + 2300 * (1 - (1 - min(x / .75, 1)) ** 2.2)) * q; y, xx = np.mgrid[0:H, 0:W_].astype(np.float32); m = np.clip((r0 - np.hypot(xx - cx, y - cy)) / (70 * q) + .5, 0, 1)[..., None]; l = (A @ np.array([.2126, .7152, .0722], np.float32))[..., None]; red = np.clip((A[..., :1] - 1.8 * np.maximum(A[..., 1:2], A[..., 2:3])) / (A[..., :1] + .004), 0, 1); k = keep + (1 - keep) * red; return A * (1 - m) + (l * (1 - k) * np.array([.90, .97, 1.12], np.float32) + A * k) * m
-def frozen(t, q, loc, look_, lens, fstop=1.3, f=None, sec=SEC0, hour=0.0, minute=0.0, tc=None, month=11, conf=True, gain=.80, dc=0.0, clk=1.0, second=False, yr=1.0):
+def frozen(t, q, loc, look_, lens, fstop=1.3, f=None, sec=SEC0, hour=0.0, minute=0.0, tc=None, month=11, conf=True, gain=.80, dc=0.0, clk=1.0, second=False, yr=1.0, hand=False):
     s = stage(loc, look_, lens, 0, t, q, focus=f or float(np.linalg.norm(np.array(loc) - [.25, -.15, 1.55])), fstop=fstop, bg=(.0010, .0011, .0022)); sky(s, FREEZE if tc is None else tc, gain=gain, sat=.80); clock(s, (0, YC, ZC), RC, sec=sec, hour=hour, minute=minute, back_=.86, month=month, lit=.9 * clk, second=second, yr=yr)
-    if conf: confetti(s, FREEZE + 1 + dc, 300, 3, box=((-2.8, 2.8), (-2.6, 3.2), (0, 4.6)), split=[1.2, 2.4, 3.2], size=(.022, .036), avoid=[((.46, -.10, 1.68), .36), ((.40, -.12, 1.30), .22)])
+    if conf: confetti(s, FREEZE + 1 + dc, 300, 3, box=((-2.8, 2.8), (-2.6, 3.2), (0, 4.6)), split=[1.2, 2.4, 3.2], size=(.022, .036), avoid=[((.46, -.10, 1.68), .36), ((.40, -.12, 1.30), .22)] + ([(AC.on_bar(sec) - [0, .05, 0], .15)] if hand else []))          # hand: nothing flies in front of his fingers
     return s
 @shot("S01b", TG, T1)
 def s01b(t, q):

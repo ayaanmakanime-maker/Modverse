@@ -63,7 +63,7 @@ def s26(t, q):
 # ------------------------------------------------------------------ S27: the second goes back
 @shot("S27", T27, T28)
 def s27(t, q):
-    loc, lk, le = AC.CAMS["S27"](t); go = max(t - MID, 0); hit = math.exp(-go * 7) if t > MID else 0; s = C0.frozen(t, q, loc, lk, le, fstop=1.3, tc=FREEZE + go * 1.0, dc=go, clk=1 + 1.2 * hit, gain=.80 + .5 * sm(0, .2, go), yr=sm(LETGO - .15, LETGO + .10, t)); nx(s, "S27", t, T27, 2.9); A = s.render(floor=.35, glow=[(0, 0, (.04, .006, .004), 1.4)]); return A * (1 + .35 * hit)
+    loc, lk, le = AC.CAMS["S27"](t); go = max(t - MID, 0); hit = math.exp(-go * 7) if t > MID else 0; s = C0.frozen(t, q, loc, lk, le, fstop=1.3, tc=FREEZE + go * 1.0, dc=go, clk=1 + 1.2 * hit, gain=.80 + .5 * sm(0, .2, go), yr=sm(LETGO - .15, LETGO + .10, t), hand=True); nx(s, "S27", t, T27, s.depth((.46, -.12, 1.45))); A = s.render(floor=.35, glow=[(0, 0, (.04, .006, .004), 1.4)]); return A * (1 + .35 * hit)
 # ------------------------------------------------------------------ S28: midnight
 NUM27 = dict(O=np.array([-.98, 9.0, 6.45]), yaw=0.0, h=1.88)
 @shot("S28", T28, T29)
