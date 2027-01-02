@@ -21,3 +21,6 @@ narration/takes/log.txt
 *.blend1
 # files too big for the repository are delivered directly
 exports/*.zip
+audio/raw/
+audio/stems/
+audio/work/
