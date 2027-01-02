@@ -10,6 +10,7 @@ Production system for the channel NEXUS: one rigged 3D presenter, one voice, one
 | --- | --- |
 | `exports/NEXUS_2026_FINAL.mp4` | the film with captions, 1080 x 1920, 30 pictures per second |
 | `exports/NEXUS_2026_CLEAN.mp4` | the same film without burned-in captions |
+| `exports/NEXUS_2026_FINAL_light.mp4` | the film again with a lower data rate, small enough for this repository and for sending; upload the big one |
 | `exports/NEXUS_CAPTIONS.srt` | subtitle file |
 | `exports/NEXUS_THUMBNAIL.png` | cover; two more ideas are in `exports/posting/` |
 | `exports/NEXUS_TURNTABLE.mp4` | the character from all sides |
@@ -23,7 +24,7 @@ Production system for the channel NEXUS: one rigged 3D presenter, one voice, one
 | `exports/NEXUS_EPISODE_TEMPLATE.json` | form for a new episode |
 | `exports/posting/` | titles, descriptions, hashtags, pinned comment, covers |
 
-Files above 100 MB and the project archive are too large for this repository and were delivered directly.
+The two big films (194 MB each) and the project archive are too large for this repository and were delivered directly.
 
 ## Next episode
 

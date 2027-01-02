@@ -4,7 +4,7 @@ usage: python3 scripts/package.py"""
 import os, subprocess, zipfile, time
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), "..")); OUT = R + "/exports/NEXUS_PROJECT.zip"
 EXTRA = ["character/build/body_base.npz", "character/build/hoodie.npz", "character/build/trousers.npz", "character/models/skin.npz", "audio/work/master.wav"]
-SKIP = (".mp4", ".mkv", ".zip", ".blend1", ".pyc"); NO = ("episodes/ai-teaser/",)
+SKIP = (".mp4", ".mkv", ".zip", ".blend1", ".pyc"); NO = ("episodes/scene-gallery/",)
 def files():
     l = subprocess.run(["git", "ls-files", "-co", "--exclude-standard", "."], cwd=R, capture_output=True, text=True).stdout.split("\n"); return sorted({f for f in l + EXTRA if f and os.path.isfile(f"{R}/{f}") and not f.endswith(SKIP) and not f.startswith(NO)})
 if __name__ == "__main__":

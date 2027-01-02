@@ -24,6 +24,7 @@ exports/*.zip
 audio/raw/
 audio/stems/
 audio/work/
+episodes/scene-gallery/
 episodes/*/quick/
 episodes/*/shots_*/
 episodes/*/audio/

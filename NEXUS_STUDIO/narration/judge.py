@@ -1,7 +1,7 @@
 """Judges recordings: word errors (Whisper large-v3), naturalness (DistillMOS, a model of human ratings, 1..5), pitch, liveliness and speed.
 usage: judge.py cast | takes [line,line]   -> narration/casting.json or narration/takes.json   (also stores the time of every word)"""
 import sys, os, json, glob, re, warnings, numpy as np, soundfile as sf, parselmouth, scipy.signal, torch
-warnings.filterwarnings("ignore"); os.environ["HF_HUB_OFFLINE"] = "1"
+warnings.filterwarnings("ignore"); os.environ.setdefault("HF_HUB_OFFLINE", "1" if os.path.isdir(os.path.expanduser(os.environ.get("HF_HOME", "~/.cache/huggingface") + "/hub/models--Systran--faster-whisper-large-v3/snapshots")) else "0")
 from faster_whisper import WhisperModel
 import distillmos
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..")); mode = sys.argv[1]; only = sys.argv[2].split(",") if len(sys.argv) > 2 else None; VO = os.environ.get("VOICE", f"{ROOT}/narration"); OUT = f"{VO}/{'casting' if mode == 'cast' else 'takes'}.json"; D = json.load(open(OUT)) if os.path.exists(OUT) else {}
@@ -18,7 +18,7 @@ def ed(a, b):
         p = q
     return p[-1]
 if __name__ == "__main__":
-    m = WhisperModel("Systran/faster-whisper-large-v3", device="cpu", compute_type="int8", cpu_threads=4); mos = distillmos.ConvTransformerSQAModel(); mos.eval(); torch.set_num_threads(4)
+    m = WhisperModel("Systran/faster-whisper-large-v3", device="cpu", compute_type="int8", cpu_threads=min(os.cpu_count() or 4, 8)); mos = distillmos.ConvTransformerSQAModel(); mos.eval(); torch.set_num_threads(min(os.cpu_count() or 4, 8))
     for p in sorted(glob.glob(f"{VO}/{'auditions' if mode == 'cast' else 'takes'}/*.wav")):
         k = os.path.basename(p)[:-4]; c = k.split("_")[0]
         if k in D or (only and c not in only): continue

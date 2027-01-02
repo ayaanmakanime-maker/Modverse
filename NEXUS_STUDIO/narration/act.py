@@ -4,17 +4,20 @@ usage: act.py cast <worker> <workers> [takes]              -> narration/audition
        act.py act  <worker> <workers> [line,line] [takes]  -> narration/takes/<line>_<n>.wav   (other episodes: EPISODE=script file, VOICE=folder for the takes)
 Run it with a Python that has the package voxcpm (see docs/SETUP.md). Model files come from Hugging Face: openbmb/VoxCPM2."""
 import sys, os, json, time, warnings, logging
-warnings.filterwarnings("ignore"); logging.disable(logging.WARNING); os.environ.setdefault("HF_HUB_OFFLINE", "1"); os.environ["TQDM_DISABLE"] = "1"
+HERE = os.path.isdir(os.path.expanduser(os.environ.get("HF_HOME", "~/.cache/huggingface") + "/hub/models--openbmb--VoxCPM2/snapshots"))      # the first time the model (5 GB) is downloaded, afterwards nothing goes online
+warnings.filterwarnings("ignore"); logging.disable(logging.WARNING); os.environ.setdefault("HF_HUB_OFFLINE", "1" if HERE else "0"); os.environ["TQDM_DISABLE"] = "1"
 import torch, soundfile as sf, numpy as np
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..")); V = json.load(open(f"{ROOT}/narration/voice.json")); VO = os.environ.get("VOICE", f"{ROOT}/narration"); os.makedirs(VO + "/takes", exist_ok=True); mode, W, N = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
-torch.set_num_threads(int(os.environ.get("THREADS", max(1, 4 // N))))
+torch.set_num_threads(int(os.environ.get("THREADS", max(1, min(os.cpu_count() or 4, 8) // N))))
 from voxcpm import VoxCPM
 import voxcpm.model.voxcpm2 as M
-if "amx_bf16" not in open("/proc/cpuinfo").read() and "avx512_bf16" not in open("/proc/cpuinfo").read():   # 16-bit floats are emulated here: use 32-bit ones and a shorter memory
+CPU = open("/proc/cpuinfo").read() if os.path.exists("/proc/cpuinfo") else ""                        # not there on a Mac or on Windows
+DEV = os.environ.get("NEXUS_VOICE_DEVICE", "cpu")                                                # cuda or mps: graphics card
+if DEV == "cpu" and "amx_bf16" not in CPU and "avx512_bf16" not in CPU:   # 16-bit floats are emulated here: use 32-bit ones and a shorter memory
     M.pick_runtime_dtype = lambda d, c: "float32"; _i = M.VoxCPM2Model.__init__
     def init(self, config, *a, **k): config.max_length = 1500; _i(self, config, *a, **k)
     M.VoxCPM2Model.__init__ = init
-m = VoxCPM.from_pretrained("openbmb/VoxCPM2", load_denoiser=False, optimize=False, device="cpu", local_files_only=True); sr = m.tts_model.sample_rate
+m = VoxCPM.from_pretrained("openbmb/VoxCPM2", load_denoiser=False, optimize=False, device=DEV, local_files_only=HERE); sr = m.tts_model.sample_rate
 class Packed(torch.nn.Module):
     """the same linear layer, but its matrix is brought into MKL's fast layout once instead of on every call (about 3x faster on processors without bf16)"""
     def __init__(s, l): super().__init__(); s.weight, s.bias, s.p = l.weight, l.bias, {}
@@ -29,7 +32,7 @@ def pack(mod):
     for n, c in list(mod.named_children()):
         if isinstance(c, torch.nn.Linear): setattr(mod, n, Packed(c))
         else: pack(c)
-if next(m.tts_model.feat_decoder.parameters()).dtype == torch.float32:
+if DEV == "cpu" and next(m.tts_model.feat_decoder.parameters()).dtype == torch.float32 and torch.backends.mkl.is_available():      # only Intel and AMD processors have this library
     with torch.inference_mode(): pack(m.tts_model.feat_decoder.estimator)
 print("ready", sr, flush=True); jobs = []
 if mode == "cast":

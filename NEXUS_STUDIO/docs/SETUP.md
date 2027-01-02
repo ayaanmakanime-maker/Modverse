@@ -35,7 +35,16 @@ export NEXUS_JUDGE_PY=/path/to/.venv-judge/bin/python
 
 The voice model (about 5 GB) and Whisper (3 GB) download themselves the first time.
 
-A graphics card is optional. With one, set `device = "GPU"` in `engine/nexus_render.py`; the character then renders many times faster.
+A graphics card is optional. `export NEXUS_DEVICE=GPU` lets the character render on it (Metal, OptiX, CUDA, HIP or oneAPI, whichever is found); without one the processor computes, as it did for episode 001.
+
+### On a MacBook Air
+
+The studio was made on Linux and has not been run on a Mac yet. All tools above exist for Apple chips (checked on 2 January 2027), and the parts that only work on Intel or Linux switch themselves off. What is different:
+
+- First `brew install ffmpeg uv`. Leave out `--extra-index-url https://download.pytorch.org/whl/cpu`. OpenCV 5 needs macOS 15 or newer.
+- `export NEXUS_DEVICE=GPU` uses the graphics part of the chip.
+- The voice model needs a lot of memory: up to 11 GB were measured here on the processor. On a Mac with 16 GB close other programs first; `export NEXUS_VOICE_DEVICE=mps` moves it to the graphics part of the chip (the model offers this, it was not tested here). With 8 GB record the voice on another computer and copy the folder `episodes/<name>/voice`, or make a silent draft with `--no-voice`.
+- Work with `--quality draft` (small, every third picture, simple figure) until the episode is right, and run `--quality final` once at the end. Every step keeps its finished pictures: after a break, or after closing the lid, start the same command again and it goes on where it stopped.
 
 ## 2. Where things are
 
@@ -96,7 +105,14 @@ Try it with the small example:
 python generate_episode.py --topic "The Dark Side of Artificial Intelligence" --duration 32 --name ai-teaser --script episodes/examples/dark_side_of_ai_teaser.json
 ```
 
-Scene types: presenter, title, number, chart, globe, footage, document, feed, typing, years.
+Measured on the test computer (4 cores, no graphics card): the example is 33 seconds long and took 23 minutes as a draft, 18 of them for the voice, and 29 more minutes in full quality. A film of three minutes therefore needs about four hours once its script is written.
+
+Scene types: presenter, title, number, chart, globe, footage, document, feed, typing, years. To see every one of them in three minutes, make the silent gallery:
+
+```bash
+python generate_episode.py --topic "Scene gallery" --duration 56 --name scene-gallery --script episodes/examples/scene_gallery.json --no-voice
+```
+
 Actions for the presenter: talk, both, point, fold, pocket, chin, lean, shrug, walk, sit, turn, salute.
 Words between `*` in the script are the strong words: NEXUS gestures there, pictures react there, and the captions show them in red.
 

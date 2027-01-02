@@ -128,7 +128,7 @@
    "do": "talk | both | point | fold | pocket | chin | lean | shrug | walk | sit | turn | salute",
    "camera": "wide | mid | close | low",
    "face": "neutral amused suspicious surprised serious intense sad soft sarcastic concerned happy curious deadpan",
-   "panel": "optional clip or photo that hangs beside him (use with point)",
+   "panel": "optional clip or photo that hangs beside his head; with do: point he points at it",
    "head": "optional headline"
   },
   "title": {
@@ -144,9 +144,10 @@
    "clip": "optional dark background"
   },
   "chart": {
-   "bars": "list of [label, value, true for red]",
+   "bars": "list of [label, value, true for red]; every bar rises on one of the strong words",
    "unit": "",
-   "decimals": "0"
+   "decimals": "0",
+   "clip": "optional dark moving background"
   },
   "globe": {
    "points": "list of [name, longitude, latitude, small text]",
@@ -154,7 +155,7 @@
   },
   "footage": {
    "clips": "one or more clip names; the camera flies past them",
-   "tags": "small texts"
+   "tags": "a date or a place per clip, shown at the top left"
   },
   "document": {
    "paper": "name of the publication",
@@ -170,7 +171,8 @@
    "text": "types itself while he speaks"
   },
   "years": {
-   "events": "list of [year, short text]"
+   "events": "list of [year, short text]; the camera stops at each year on a strong word",
+   "clip": "optional dark moving background"
   },
   "all_scenes": {
    "source": "source line at the top (otherwise made from the first fact)",

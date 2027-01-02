@@ -1,7 +1,7 @@
 """Can every word be understood in the finished mix? A speech recogniser (Whisper large-v3, offline) writes down what it hears in the film, with music and effects, line by line, and the result is compared with the script.
 usage: $NEXUS_JUDGE_PY scripts/hear.py <film> [result.txt]      other episodes: EPISODE=script.json TIMING=timing.json
 "U.S." for "US" or "$4 billion" for "four billion dollars" count as differences; read the lines before you worry."""
-import os, sys, json, subprocess, tempfile, warnings; warnings.filterwarnings("ignore"); os.environ["HF_HUB_OFFLINE"] = "1"
+import os, sys, json, subprocess, tempfile, warnings; warnings.filterwarnings("ignore"); os.environ.setdefault("HF_HUB_OFFLINE", "1" if os.path.isdir(os.path.expanduser(os.environ.get("HF_HOME", "~/.cache/huggingface") + "/hub/models--Systran--faster-whisper-large-v3/snapshots")) else "0")
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), "..")); film = sys.argv[1]; out = open(sys.argv[2], "w", encoding="utf-8") if len(sys.argv) > 2 else None; sys.argv = ["judge.py", "takes"]; sys.path.insert(0, R + "/narration")
 import judge, soundfile as sf
 from faster_whisper import WhisperModel

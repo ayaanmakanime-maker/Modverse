@@ -5,8 +5,20 @@ import bpy, numpy as np, math
 from mathutils import Matrix, Vector
 from blib import channel, area, point, sun, world_env, link, mesh, Mat
 import skel as S
-def scene(spp=12, scale=1.0, blur=.5, bounces=3, threads=4, W=1080, H=1920):
-    bpy.ops.wm.open_mainfile(filepath=R + "/character/models/NEXUS_CHARACTER.blend"); s = bpy.context.scene; c = s.cycles; s.render.engine = "CYCLES"; c.device = "CPU"; c.samples = spp; c.use_adaptive_sampling = True; c.adaptive_threshold = .03; c.adaptive_min_samples = max(4, spp // 2); c.use_denoising = True; c.denoiser = "OPENIMAGEDENOISE"; c.denoising_input_passes = "RGB_ALBEDO_NORMAL"; c.denoising_prefilter = "FAST"; c.denoising_quality = "FAST" if hasattr(c, "denoising_quality") else c.denoising_quality
+def device():
+    """NEXUS_DEVICE=GPU uses a graphics card when there is one (Metal on a Mac, otherwise OptiX, CUDA, HIP or oneAPI); the normal case is the processor"""
+    if os.environ.get("NEXUS_DEVICE", "CPU").upper() != "GPU": return "CPU"
+    pr = bpy.context.preferences.addons["cycles"].preferences
+    for kind in ("METAL", "OPTIX", "CUDA", "HIP", "ONEAPI"):
+        try: pr.compute_device_type = kind
+        except TypeError: continue                                                                # not built for this computer
+        found = [d for d in pr.get_devices_for_type(kind) if d.type == kind]
+        if found:
+            for d in pr.devices: d.use = d.type == kind
+            print("graphics card:", kind, [d.name for d in found], flush=True); return "GPU"
+    print("no usable graphics card, the processor computes", flush=True); return "CPU"
+def scene(spp=12, scale=1.0, blur=.5, bounces=3, threads=os.cpu_count() or 4, W=1080, H=1920):
+    bpy.ops.wm.open_mainfile(filepath=R + "/character/models/NEXUS_CHARACTER.blend"); s = bpy.context.scene; c = s.cycles; s.render.engine = "CYCLES"; c.device = device(); c.samples = spp; c.use_adaptive_sampling = True; c.adaptive_threshold = .03; c.adaptive_min_samples = max(4, spp // 2); c.use_denoising = True; c.denoiser = "OPENIMAGEDENOISE"; c.denoising_input_passes = "RGB_ALBEDO_NORMAL"; c.denoising_prefilter = "FAST"; c.denoising_quality = "FAST" if hasattr(c, "denoising_quality") else c.denoising_quality
     c.max_bounces = bounces; c.diffuse_bounces = 1; c.glossy_bounces = 1; c.transmission_bounces = 0; c.transparent_max_bounces = 4; c.caustics_reflective = c.caustics_refractive = False; c.sample_clamp_indirect = 3; c.sample_clamp_direct = 12; c.use_light_tree = True; c.use_auto_tile = False
     s.render.film_transparent = True; s.render.resolution_x, s.render.resolution_y, s.render.resolution_percentage = int(round(W * scale)), int(round(H * scale)), 100; s.render.fps = 30; s.render.use_persistent_data = True; s.render.threads_mode = "FIXED"; s.render.threads = threads; s.render.use_motion_blur = blur > 0; s.render.motion_blur_shutter = blur; s.render.use_compositing = s.render.use_sequencer = False; i = s.render.image_settings; i.file_format = "OPEN_EXR"; i.color_mode = "RGBA"; i.color_depth = "16"; i.exr_codec = "DWAA"; return s
 def play(s, d, cache=None):

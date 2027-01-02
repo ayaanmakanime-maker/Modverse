@@ -10,6 +10,9 @@ Two kinds of checks were made: measurements on the finished files (`scripts/qc.p
 | NEXUS_2026_CLEAN.mp4 | 1080x1920, 30/1, h264 High, yuv420p | 176.667 s | 5300 of 5300 | 0 / 0 | -14.1 LUFS, peak -1.5 dBTP | none |
 | NEXUS_TURNTABLE.mp4 | 1080x1920, 30/1, h264 High, yuv420p | 13.5 s | 405 of 405 | 0 / 0 | -14.1 LUFS, peak -1.8 dBTP | none |
 | NEXUS_PERFORMANCE_TEST.mp4 | 1080x1920, 30/1, h264 High, yuv420p | 12.0 s | 360 of 360 | 0 / 0 | -14.0 LUFS, peak -2.0 dBTP | none |
+| ai-teaser_final.mp4 | 1080x1920, 30/1, h264 High, yuv420p | 33.367 s | 1001 of 1001 | 0 / 0 | -14.0 LUFS, peak -2.0 dBTP | none |
+
+`ai-teaser_final.mp4` is the test of the episode tool: a teaser for a next episode, made completely by `generate_episode.py`.
 
 Narration: 432 words. Events researched and confirmed: 33, with 100 source entries. Assets with a written licence: 70.
 
@@ -31,6 +34,7 @@ Narration: 432 words. Events researched and confirmed: 33, with 100 source entri
 | Claims | every event needs two independent confirmations | see `exports/NEXUS_SOURCES.csv`, with the uncertainty of each claim |
 | Footage | every real picture carries a source line; illustrations and reconstructions are labelled on screen | no generated picture is shown as evidence |
 | Flashing light | `scripts/flash.py`, rule of WCAG 2.3.1: at most 3 flashes per second on a quarter of the screen | at most 2.5 per second (at 87.23 s, concert), red at most 1.0 |
+| Reusable system | `generate_episode.py` run completely with the real voice, first as a draft, then in full quality (33 s teaser), and a silent gallery with all ten scene types | works without a manual step once the script exists; about 30 minutes of computing for 33 seconds in full quality, voice not included |
 | Missing character pictures | the final render stops with an error if one is missing | five missing pictures in the dive into the clock were found and repaired |
 
 ## Corrections after the reviews
@@ -52,6 +56,7 @@ Narration: 432 words. Events researched and confirmed: 33, with 100 source entri
 15. Episode system: a test episode showed the captions of episode 001, and single words stood alone on a card. Every episode now uses its own captions, split by whole phrases.
 16. Sound: the AAC encoder lifted one impact to -0.8 dBTP. The exporter now measures the encoded sound and lowers only such moments; the film peaks at -1.5 dBTP.
 17. Thumbnail: the wrist was bent so far that the cuff tore open, and the glow of the Earth fogged his hands in concept B. New grip, smaller glow.
+18. Episode system, second test: a silent gallery with every scene type once. Titles, rings, charts, the globe and the feed now keep clear of the captions; documents stay inside the picture; his pointing hand stays inside the picture; gestures that belong to the first word of a scene are no longer lost; small texts of earlier years are visible.
 
 ## Honest limits
 
