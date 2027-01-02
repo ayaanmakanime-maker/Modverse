@@ -32,7 +32,7 @@ def s12(t, q):
         x = t - W("N12", "access")
         for i in range(16):                                                                      # hearts and numbers fly out of the screen
             y = x - i * .07
-            if 0 < y < 1.5 and d < .7: sd = -1 if i % 2 else 1; p = C + np.array([sd * (.05 + .55 * y ** .8 * (.5 + r.random())), -.02 - .25 * y, .04 + .5 * y * (.3 + r.random())]); al = min(1, y * 6) * (1 - sm(.9, 1.5, y)); rr, uu = s.face_cam(); s.on(p, rr, uu, (lambda c, i=i, al=al: heart(c, 0, 0, .022 + .012 * (i % 3), HOT, 2.2, al)) if i % 3 else (lambda c, i=i, al=al: text(c, ("+%d" % (37 + i * 61)), 0, 0, .052, "I", 800, paint=pt(WHITE, al, 1.3))), bias=-.3, mir=False)
+            if 0 < y < 1.5 and d < .7: p = C + np.array([-(.05 + .62 * y ** .8 * (.25 + r.random())), -.02 - .25 * y, .03 + .62 * y * (.25 + r.random())]); al = min(1, y * 6) * (1 - sm(.9, 1.5, y)); rr, uu = s.face_cam(); s.on(p, rr, uu, (lambda c, i=i, al=al: heart(c, 0, 0, .022 + .012 * (i % 3), HOT, 2.2, al)) if i % 3 else (lambda c, i=i, al=al: text(c, ("+%d" % (37 + i * 61)), 0, 0, .052, "I", 800, paint=pt(WHITE, al, 1.3))), bias=-.3, mir=False)
     A = s.render(floor=.42 * (1 - d), glow=[(0, 0, (.020, .004, .005) if t < UN else (.006, .012, .024), 1.4)]); return dust(s, A, 200, t=t, k=.6 * (1 - d)) if d < .9 else A
 def V3(*a): return np.array(a, float)
 # ------------------------------------------------------------------ the planet is a football
@@ -75,13 +75,13 @@ def ringtext(s, txt, O, r, size, a0, col=WHITE, k=1.0, wght=900, wdth=112, gap=.
 BGR = W("N14", "Bangaranga"); AND = W("N14", "and"); STR = W("N14", "strangest"); EUR = W("N14", "Eurovision")
 @shot("S14", T14, AND - .12)
 def s14(t, q):
-    x = t - T14; b = t - BGR; z = x / (AND - T14); hit = math.exp(-max(b, 0) * 5) if b > 0 else 0; s = stage([.12 * math.sin(t * 2.0), -4.6 + .9 * u(BGR - .1, BGR + .5, t), 1.75], [0, 0, 1.90], 40, 2.0 * math.sin(t * 3) * (b > 0), t, q, focus=3.1, fstop=.35, bg=(.0010, .0008, .0020)); cl = "fest" if b < 0 else "stage"; backdrop(s, clip(cl, 1.0 + x), (0, 12, 3.3), 24, sat=1.0, gain=1.25 if b < 0 else 1.0 + .9 * hit, blur=2.0 if b < 0 else 5.6)
+    x = t - T14; b = t - BGR; z = x / (AND - T14); hit = math.exp(-max(b, 0) * 5) if b > 0 else 0; s = stage([.12 * math.sin(t * 2.0), -4.6 + .9 * u(BGR - .1, BGR + .5, t), 1.75], [0, 0, 1.90], 40, 2.0 * math.sin(t * 3) * (b > 0), t, q, focus=3.1, fstop=.35, bg=(.0010, .0008, .0020)); cl = "fest" if b < 0 else "stage"; backdrop(s, clip(cl, 1.0 + x), (0, 12, 2.6), 31, sat=.42 if b < 0 else 1.0, gain=1.15 if b < 0 else 1.0 + .9 * hit, tint=(1.62, .50, .58) if b < 0 else (1, 1, 1), blur=2.0 if b < 0 else 5.6)
     if b < .05:
         al = 1 - sm(-.08, .03, b); hud(s, lambda c: c.drawRect(skia.Rect.MakeXYWH(0, 200, 1080, 700), pt(shader=grad((0, 200), (0, 900), [(0, (.003, .002, .006), 0, 1), (.45, (.003, .002, .006), .72, 1), (1, (.003, .002, .006), 0, 1)])))); head(s, "BULGARIA", 500, 178, x + .05, a=al); pts = int(516 * float(u(EUR - .25, EUR + .45, t))); hud(s, lambda c: (text(c, f"{pts}", 540, 690, 190, "A", 900, 106, -.02, "c", pt(HOT, al * sm(EUR - .3, EUR - .15, t), 1.25)), text(c, "POINTS", 540, 748, 36, "I", 700, track=.18, al="c", paint=pt((.72, .80, .93), al * sm(EUR - .2, EUR, t)))))
     else:
         for i in range(7):
             dr = 1 if i % 2 else -1; e = sp(b - .035 * abs(i - 3), 3.0, .55); ringtext(s, "BANGARANGA", (0, .3, 1.95 + (i - 3) * .47 * e), 1.62 - .08 * (i % 2), .40, dr * (b * 1.15 + .9 * (1 - e)) + i * .55, HOT if i % 2 else WHITE, (1.9 if i % 2 else 1.15) * (1 + 1.1 * hit), tilt=0)
-    crowd(s, x + .4, (0, -2.1, .52), 3.1); source(s, "Eurovision, Vienna, 16 May 2026. Concert: stock footage (Mixkit)", 1); A = s.render(); return A * (1 + 1.5 * hit)
+    crowd(s, x + .4, (0, -2.1, .80), 3.1); source(s, "Eurovision, Vienna, 16 May 2026. Concert: stock footage (Mixkit)", 1); A = s.render(); return A * (1 + 1.5 * hit)
 RANK = [(4, "Bangaranga", 0), (3, "████████", .55), (2, "██████ ███", .55), (1, "██████ ███████", .55)]
 @shot("S14b", AND - .12, T15)
 def s14b(t, q):
@@ -119,9 +119,9 @@ def eye_icon(c, x, y, r, col, k=1.0, a=1.0): p = skia.Path(); p.moveTo(x - r, y)
 ONLY, HUM = W("N15", "only"), W("N15", "humans")
 @shot("S15", T15, T15b)
 def s15(t, q):
-    x = t - T15; d = T15b - T15; z = u(0, d, x); h_ = u(HUM - .45, HUM + .35, t); s = stage([-.42 + .36 * z, -2.35 - 1.75 * h_, 1.85 - .20 * h_], [0, 0, 1.92 - .22 * h_], 40, 1.5 - 1.5 * z, t, q, focus=2.4 + 1.7 * h_, fstop=.5, bg=(.0006, .0008, .0016)); sc = .20 * x + 1.05 * u(.55, 1.3, x) + .95 * u(ONLY + .25, ONLY + .95, t) + .8 * u(HUM, HUM + .8, t); glass(s, (0, 0, 1.74 - .04 * h_), 1.72, 2.86, 0, 0, lambda c, w, h: aifeed(c, w, h, t, sc, 1.25), .06, 1.0, 1.2, gloss=.6)
+    x = t - T15; d = T15b - T15; z = u(0, d, x); h_ = u(HUM - .45, HUM + .35, t); s = stage([-.26 + .22 * z, -2.52 - .62 * h_, 1.80 - .12 * h_], [.0, 0, 1.80 - .10 * h_], 40, 1.2 - 1.2 * z, t, q, focus=2.5 + .62 * h_, fstop=.5, bg=(.0006, .0008, .0016)); sc = .012 * x + .556 * u(1.10, 1.55, x) + .474 * u(2.15, 2.60, x) + .474 * u(3.0, 3.45, x) + .556 * u(HUM + .45, HUM + .95, t); glass(s, (0, 0, 1.99 - .13 * h_), 1.16, 1.34, 0, 0, lambda c, w, h: aifeed(c, w, h, t, sc, 1.25), .06, 1.0, 1.2, gloss=.6)          # one post after the other, each long enough to be read
     if h_ > .01:
-        crowd(s, t, (0, -1.35, .70 - .55 * (1 - h_)), 2.95); a = sm(HUM - .05, HUM + .25, t); hud(s, lambda c: (c.drawRRect(rrect(200, 300, 680, 112, 56), pt((.010, .013, .022), .985 * a)), c.drawRRect(rrect(200, 300, 680, 112, 56), pt(HOT, a, 2.0, stroke=3)), eye_icon(c, 284, 356, 38, HOT, 2.4, a), text(c, "HUMANS: VIEW ONLY", 350, 372, 44, "I", 700, track=.03, paint=pt(WHITE, a, 1.1))))
+        crowd(s, t, (0, -1.35, 1.12 - .60 * (1 - h_)), 2.95); a = sm(HUM - .05, HUM + .25, t); hud(s, lambda c: (c.drawRRect(rrect(200, 300, 680, 112, 56), pt((.010, .013, .022), .985 * a)), c.drawRRect(rrect(200, 300, 680, 112, 56), pt(HOT, a, 2.0, stroke=3)), eye_icon(c, 284, 356, 38, HOT, 2.4, a), text(c, "HUMANS: VIEW ONLY", 350, 372, 44, "I", 700, track=.03, paint=pt(WHITE, a, 1.1))))
     source(s, "AI-only network, opened January 2026. Posts shown are invented", sm(.1, .4, x), bed=.92); A = s.render(floor=.4, glow=[(0, -.5, (.008, .012, .022), 1.5)]); return dust(s, A, 160, t=t, k=.6)
 @shot("S15b", T15b, T16)
 def s15b(t, q): loc, lk, le = AC.CAMS["S15"](t); s = stage(loc, lk, le, 0, t, q, focus=2.3, fstop=.9, bg=(.0006, .0008, .0016)); glass(s, (.62, 1.3, 1.80), 1.72, 3.0, -16, 0, lambda c, w, h: aifeed(c, w, h, t, 4.1 + .25 * (t - T15b), .75), .06, 1, .8); glass(s, (-1.25, 2.3, 1.95), 1.5, 2.6, 20, 0, lambda c, w, h: aifeed(c, w, h, t, 7.1 + .3 * (t - T15b), .35), .06, 1, .5); nx(s, "S15", t, T15b, 2.3); A = s.render(floor=.4, glow=[(0, 0, (.018, .004, .006), 1.3)]); return dust(s, A, 120, t=t, k=.5)

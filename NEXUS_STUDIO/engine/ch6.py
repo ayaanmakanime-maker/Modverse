@@ -51,11 +51,11 @@ def s26(t, q):
         def over(c, w, h, i=i, on=on): text(c, MON[i], -w / 2 + .09, h / 2 - .12, .30, "A", 900, 108, -.01, paint=pt(WHITE, .25 + .75 * on, 1.0))
         shot_panel(s, O, PW, PH, month_im(i, max(t - lit_at(i), 0)), ya, ti, dim=.06 + .94 * on + fl, lit=.25 + .75 * on + fl, gain=1.05, a=al, over=over, sat=.95)
     if t > BRK - .05:
-        rr, uu = turn(NUM26["yaw"]); H = NUM26["h"]
+        H = .90; rr, uu = s.face_cam(); O26 = s.c.place((540 + 26 * (T27 - t)) * q, 330 * q, 7.2, 0); nn_ = np.cross(rr, uu); yw = math.radians(-7 + 5 * (T27 - t)); rr = rr * math.cos(yw) + nn_ * math.sin(yw)
         for m in range(n):
             pn = m % 12; k = m // 12; gx, gy = k % NX_, (k // NX_) % NY_; st = BRK + .02 * pn + .50 * J[m, 1]; e = float(s5(0, 1, np.clip((t - st) / (DONE - BRK - .55), 0, 1))); al = sm(st - .12, st - .02, t)
             if al <= 0: continue
-            O, ya, ti = where(pn, t); r1, u1 = turn(ya, ti); w1, h1 = PW / NX_, PH / NY_; p0 = O + r1 * ((gx + .5) * w1 - PW / 2) + u1 * (PH / 2 - (gy + .5) * h1); g = N[home[m]]; p1 = NUM26["O"] + rr * g[0] * H + uu * g[1] * H; lift = math.sin(math.pi * e); p = p0 * (1 - e) + p1 * e + np.array([(J[m, 2] - .5) * 1.6, (J[m, 3] - .5) * 1.4, .55 + .8 * J[m, 0]]) * lift * .8; d = s.depth(p)
+            O, ya, ti = where(pn, t); r1, u1 = turn(ya, ti); w1, h1 = PW / NX_, PH / NY_; p0 = O + r1 * ((gx + .5) * w1 - PW / 2) + u1 * (PH / 2 - (gy + .5) * h1); g = N[home[m]]; p1 = O26 + rr * g[0] * H + uu * g[1] * H; lift = math.sin(math.pi * e); p = p0 * (1 - e) + p1 * e + np.array([(J[m, 2] - .5) * 1.6, (J[m, 3] - .5) * 1.4, .55 + .8 * J[m, 0]]) * lift * .8; d = s.depth(p)
             if d < .3: continue
             w, h = w1 * (1 - e) + cw * H * .93 * e, h1 * (1 - e) + ch * H * .92 * e; R_ = r1 * (1 - e) + rr * e; U_ = u1 * (1 - e) + uu * e; sp_ = (J[m, 2] - .5) * 9 * lift; R_ = R_ / (np.linalg.norm(R_) + 1e-6); U_ = U_ - R_ * (U_ @ R_); nn = np.linalg.norm(U_); U_ = U_ / nn if nn > 1e-3 else np.array([0, 0, 1.0]); nr = np.cross(R_, U_); R_ = R_ * math.cos(sp_) + nr * math.sin(sp_); im = month_im(pn, max(t - lit_at(pn), 0)); iw, ih = im.width(), im.height(); sc = min(iw / PW, ih / PH); sx, sy = iw / 2 + ((gx) * w1 - PW / 2) * sc, ih / 2 + (gy * h1 - PH / 2) * sc; src = skia.Rect.MakeXYWH(sx, sy, w1 * sc, h1 * sc); gl = 1.05 + 1.0 * e
             s.on(p, R_, U_, lambda c, im=im, w=w, h=h, k=gl, src=src, al=al: tile(c, im, w, h, k, .30 * e, (.75, .82, 1.0), src), bias=-.01)

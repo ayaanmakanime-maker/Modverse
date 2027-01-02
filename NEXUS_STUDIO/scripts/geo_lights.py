@@ -1,0 +1,6 @@
+"""city lights for the relief maps: cuts the map areas out of NASA's Black Marble and warps them to the map tiles -> assets/geo/lights_<name>.npz"""
+import cv2, numpy as np, math, os
+G = os.path.abspath(os.path.join(os.path.dirname(__file__), "..")); B = cv2.imread(G + "/footage/raw/geo/black_marble.jpg")[..., ::-1]; H, W = B.shape[:2]
+for n in ("caribbean", "gulf", "hormuz"):
+    d = np.load(f"{G}/assets/geo/relief_{n}.npz"); h, w = d["h"].shape; N = 256 * 2 ** int(d["z"]); x = (np.arange(w) + int(d["x0"])) / N; y = (np.arange(h) + int(d["y0"])) / N; lon = x * 360 - 180; lat = np.degrees(np.arctan(np.sinh(np.pi * (1 - 2 * y)))); mx, my = np.meshgrid(((lon + 180) / 360 * W - .5).astype(np.float32), ((90 - lat) / 180 * H - .5).astype(np.float32))
+    x0, y0 = int(mx.min()) - 3, int(my.min()) - 3; c = B[y0:int(my.max()) + 4, x0:int(mx.max()) + 4].astype(np.float32); m = cv2.remap(c, mx - x0, my - y0, cv2.INTER_CUBIC); l = np.clip(m[..., 0] * .7 + m[..., 1] * .3, 0, 255).astype(np.uint8); np.savez_compressed(f"{G}/assets/geo/lights_{n}.npz", l=l); print(n, l.shape, np.percentile(l, [5, 50, 90, 99, 99.9])); cv2.imwrite(f"/tmp/claude-0/s/069590596890/scratchpad/li_{n}.jpg", cv2.resize(l, (700, int(700 * h / w))))

@@ -157,16 +157,20 @@ def s20b(t, q):
 # ------------------------------------------------------------------ Goa
 CHAT = [(0, "sys", "Group created 2011"), (.02, "Rohan", "Goa this year. Final."), (.04, "Aisha", "100% in"), (.07, "Dev", "dates??"), (.55, "Priya", "next month, pakka"), (1.05, "sys", "15 years later"), (1.45, "Rohan", "so… Goa?"), (1.95, "sys", "Seen by everyone")]
 def chat(c, w, h, t, k=1.0):
-    c.drawRect(skia.Rect.MakeXYWH(-w / 2, -h / 2, w, h), pt((.008, .012, .020), .96, k)); c.drawRect(skia.Rect.MakeXYWH(-w / 2, -h / 2, w, .165), pt((.020, .030, .050), 1, k)); c.drawCircle(-w / 2 + .09, -h / 2 + .083, .052, pt(SAFFRON, 1, .9 * k)); text(c, "G", -w / 2 + .09, -h / 2 + .108, .070, "A", 900, al="c", paint=pt((.05, .02, 0), 1)); text(c, "GOA TRIP", -w / 2 + .17, -h / 2 + .078, .058, "A", 800, 104, paint=pt(WHITE, 1, 1.05 * k)); text(c, "11 members, 0 trips", -w / 2 + .17, -h / 2 + .130, .038, "I", 500, paint=pt((.58, .68, .86), 1, k)); y = -h / 2 + .215; cols = dict(Rohan=(1.0, .45, .30), Aisha=(.45, .80, 1.0), Dev=(.55, .95, .60), Priya=(1.0, .75, .30))
-    for a, who, tx in CHAT:
-        e = sp(t - a, 4.0, .6)
-        if t < a: break
-        if who == "sys": ww = text_w(tx, .040, "I", 600) + .07; c.drawRRect(rrect(-ww / 2, y, ww, .066, .033), pt((.045, .060, .095), e if e < 1 else 1, k)); text(c, tx, 0, y + .047, .040, "I", 600, al="c", paint=pt((.72, .80, .95), min(e, 1), k)); y += .100; continue
-        me = who == "Rohan"; ww = max(text_w(tx, .052, "I", 500), text_w(who, .036, "I", 700) if not me else 0) + .075; hh = .092 if me else .128; x0 = w / 2 - .05 - ww if me else -w / 2 + .05; c.save(); c.translate(x0 + (ww if me else 0), y + hh); c.scale(.6 + .4 * e, .6 + .4 * e); c.translate(-(x0 + (ww if me else 0)), -(y + hh)); c.drawRRect(rrect(x0, y, ww, hh, .030), pt((.33, .016, .024) if me else (.040, .054, .086), min(e, 1), k)); 
-        if not me: text(c, who, x0 + .036, y + .045, .036, "I", 700, paint=pt(cols[who], min(e, 1), 1.1 * k))
-        text(c, tx, x0 + .036, y + hh - .030, .052, "I", 500, paint=pt(WHITE, min(e, 1), 1.05 * k)); c.restore(); y += hh + .030
+    """a group chat, .98 wide; new messages push the old ones up under the head line"""
+    cols = dict(Rohan=(1.0, .45, .30), Aisha=(.45, .80, 1.0), Dev=(.55, .95, .60), Priya=(1.0, .75, .30)); M = [(a, who, tx, .100 if who == "sys" else .122 if who == "Rohan" else .158) for a, who, tx in CHAT if t >= a]; ends = -h / 2 + .215 + sum(hh * min(1.0, float(s5(0, .22, t - a))) for a, _, _, hh in M); y = -h / 2 + .215 - max(0, ends - (h / 2 - .035))
+    c.drawRect(skia.Rect.MakeXYWH(-w / 2, -h / 2, w, h), pt((.008, .012, .020), .96, k))
+    for a, who, tx, hh in M:
+        e = sp(t - a, 4.0, .6); e1 = min(e, 1)
+        if who == "sys": ww = text_w(tx, .040, "I", 600) + .07; c.drawRRect(rrect(-ww / 2, y, ww, .066, .033), pt((.045, .060, .095), e1, k)); text(c, tx, 0, y + .047, .040, "I", 600, al="c", paint=pt((.72, .80, .95), e1, k)); y += hh; continue
+        me = who == "Rohan"; ww = max(text_w(tx, .052, "I", 500), text_w(who, .036, "I", 700) if not me else 0) + .075; b = hh - .030; x0 = w / 2 - .05 - ww if me else -w / 2 + .05; ax = x0 + (ww if me else 0); c.save(); c.translate(ax, y + b); c.scale(.6 + .4 * e, .6 + .4 * e); c.translate(-ax, -(y + b)); c.drawRRect(rrect(x0, y, ww, b, .030), pt((.33, .016, .024) if me else (.040, .054, .086), e1, k))
+        if not me: text(c, who, x0 + .036, y + .045, .036, "I", 700, paint=pt(cols[who], e1, 1.1 * k))
+        text(c, tx, x0 + .036, y + b - .030, .052, "I", 500, paint=pt(WHITE, e1, 1.05 * k)); c.restore(); y += hh
+    c.drawRect(skia.Rect.MakeXYWH(-w / 2, -h / 2, w, .165), pt((.020, .030, .050), 1, k)); c.drawCircle(-w / 2 + .09, -h / 2 + .083, .052, pt(SAFFRON, 1, .9 * k)); text(c, "G", -w / 2 + .09, -h / 2 + .108, .070, "A", 900, al="c", paint=pt((.05, .02, 0), 1)); text(c, "GOA TRIP", -w / 2 + .17, -h / 2 + .078, .058, "A", 800, 104, paint=pt(WHITE, 1, 1.05 * k)); text(c, "11 members, 0 trips", -w / 2 + .17, -h / 2 + .130, .038, "I", 500, paint=pt((.58, .68, .86), 1, k))
 @shot("S20c", T20b, T21)
 def s20c(t, q):
     loc, lk, le = AC.CAMS["S20"](t); g = W("N20", "group"); s = stage(loc, lk, le, 0, t, q, focus=2.8, fstop=.6, bg=(.0008, .0010, .0018)); e = sp(t - g + .55, 2.6, .62); shot_panel(s, (-1.7, 4.4, 2.1), 2.2, 2.9, clip("city_dusk", t - T20b), -14, 0, gain=.55, blur=6 * q)
-    if t > g - .55: glass(s, (.262, -.05, 1.62), .60, .80 * min(e, 1) + 1e-3, -8, 0, lambda c, w, h: (c.scale(w / .98, w / .98), chat(c, .98, .80 * .98 / .60, t - g + .25, 1.25)), .035, min(1.0, e), 1.2, bias=.2)
+    if t > g - .55:                                                                              # out of his hand, then right in front of the viewer
+        f = float(flow(t, [(g - .02, 0.0), (g + .42, 1.0)])) if t > g - .02 else 0.0; f = min(max(f, 0), 1); d1 = 1.42; A0 = np.array([.262, -.05, 1.62]); A1 = s.c.place(540 * q, 1108 * q, d1, 0); pm = s.px(d1) / q; w1, h1 = 930 / pm, 560 / pm; w_, h_ = .60 * (1 - f) + w1 * f, .80 * (1 - f) + h1 * f
+        glass(s, A0 * (1 - f) + A1 * f + np.array([0, 0, .10 * math.sin(math.pi * f)]), w_, h_ * min(e, 1) + 1e-3, -8 * (1 - f), 0, lambda c, w, h: (c.scale(w / .98, w / .98), chat(c, .98, h * .98 / w, t - g + .25, 1.25)), .035 * w_ / .60, min(1.0, e), 1.2, bias=.2 * (1 - f), blur=0)
     nx(s, "S20", t, T20b, 2.75); A = s.render(floor=.4, glow=[(0, 0, (.022, .012, .004), 1.5)]); return dust(s, A, 150, t=t, k=.6)

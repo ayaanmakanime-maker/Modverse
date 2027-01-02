@@ -44,7 +44,7 @@ def spin(t):
     x = max(t - TURN, 0); return 360 * (1 - math.exp(-(x / .95) ** 2.2)) if x > 0 else 0.0
 @shot("S03", T2, T3)
 def s03(t, q):
-    loc, lk, le = AC.CAMS["S03"](t); a = spin(t); m = int((12 - a / 30) - 1e-6) % 12 if a > 1 else 11; dive = u(T3 - .55, T3 + .10, t); free = t > LET + .02; s = frozen(t, q, loc, lk, le, sec=AC.bar(t) - a * 3.0 * (t > LET), hour=-a, minute=-a * 4, tc=max(FREEZE - a / 170, .0), month=m, dc=(T2 - FREEZE) * .03 - a / 330, fstop=1.3 * (1 - dive), clk=1 + .5 * dive, second=free); nx(s, "S03", t, T2, 3.1, a=1 - sm(.25, .6, dive)); A = s.render(floor=.35, glow=[(0, 0, (.04, .006, .004), 1.4)]); k = sm(TURN, TURN + .7, t); return drain(A, 9, 0, 0, q, .42 + .58 * k)
+    loc, lk, le = AC.CAMS["S03"](t); a = spin(t); m = int((12 - a / 30) - 1e-6) % 12 if a > 1 else 11; dive = u(T3 - .55, T3 + .10, t); free = t > LET + .02; s = frozen(t, q, loc, lk, le, sec=AC.bar(t) - a * 3.0 * (t > LET), hour=-a, minute=-a * 4, tc=max(FREEZE - a / 170, .0), month=m, dc=(T2 - FREEZE) * .03 - a / 330, fstop=1.3 * (1 - dive), clk=1 + .5 * dive, second=free); nx(s, "S03", t, T2, max(.10, s.depth((.46, -.12, 1.45))), a=1 - sm(.80, .95, dive)); A = s.render(floor=.35, glow=[(0, 0, (.04, .006, .004), 1.4)]); k = sm(TURN, TURN + .7, t); return drain(A, 9, 0, 0, q, .42 + .58 * k)
 def loop_in(A, x, q, d=.36):
     """the last look: inside the pupil waits the first picture of the film; at the end it fills the frame, so the film can start again without a cut"""
     if x < -d: return A

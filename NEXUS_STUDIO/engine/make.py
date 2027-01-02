@@ -53,6 +53,7 @@ if __name__ == "__main__":
         ims = [one(t, q) for t in T_]; grid(ims, int(os.environ.get("COLS", max(1, int(1900 / ims[0].shape[1])))), sys.argv[2])
     elif m == "cuts":
         q = float(sys.argv[3]) if len(sys.argv) > 3 else .2; ims = []
-        for a, b in zip(SH, SH[1:]): f = frames(b)[0]; ims += [one((f - 1) / FPS, q), one(f / FPS + 1e-5, q)]
+        i0, i1 = [int(v) for v in sys.argv[4].split(":")] if len(sys.argv) > 4 else (0, 999)                # only the cuts i0 .. i1, so that several processes can share the work
+        for a, b in list(zip(SH, SH[1:]))[i0:i1]: f = frames(b)[0]; ims += [one((f - 1) / FPS, q), one(f / FPS + 1e-5, q)]
         grid(ims, 10, sys.argv[2])
     elif m == "join": import join; join.main(SH, N, frames, OUT, *sys.argv[2:])
