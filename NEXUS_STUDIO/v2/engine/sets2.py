@@ -85,10 +85,28 @@ def servers(**k):
     for s in (-1, 1): box(f"tray{s}", (s * 1.35, 16, 3.05), (.5, 60, .08), M["steel"]); [pipe(f"cab{s}{i}", np.c_[np.full(60, s * 1.35 + (i - 3) * .07) + .02 * np.sin(np.arange(60) * .7 + i), np.linspace(-8, 46, 60), 3.12 + .02 * np.sin(np.arange(60) * .9 + 2 * i)], .022, M["red"] if i == 2 else M["dark"], 8) for i in range(7)]
     for i in range(16): y = -5 + i * 3.1; box(f"strip{i}", (0, y, 3.55), (1.1, .07, .04), glow("cool", (.66, .82, 1), 16), group="key", cast=False); box(f"beam{i}", (0, y + 1.5, 3.8), (6, .16, .22), M["steel"])
     box("lid", (0, 16, 4.0), (7, 64, .1), M["dark"]); quad("end", (0, 41, 2.0), (1, 0, 0), (0, 0, 1), 4.2, 4.2, glow("endl", (.32, .55, 1), 5), group="fx", cast=False); world((.004, .006, .012)); lamp("endl_", "area", (0, 20, 2.6), (0, 0, 1.0), 420, (.36, .58, 1.0), 2.4, 2.2, group="fx", beam=1.0); lamp("keyw", "area", (0, -1.2, 3.5), (0, .4, .6), 62, (.78, .88, 1), 1.1, .4, group="key", beam=.6); lamp("rimr", "area", (1.7, 2.2, 2.2), (0, 0, 1.3), 34, (1, .06, .05), .7, group="prac")
-def crowd(name, rows, rng, dens=.93, cols=None, size=(.36, .26, .74)):
-    """spectators: thousands of simple figures (body and head) in the colours of a crowd; rows: [(n,3) places, (n,) directions]"""
-    cols = cols or [((.50, .50, .54), .22), ((.60, .05, .05), .2), ((.05, .12, .42), .2), ((.55, .36, .05), .12), ((.05, .06, .08), .26)]; P = np.concatenate([r[0] for r in rows]); k = rng.random(len(P)) < dens; P = P[k] + rng.normal(0, .05, (k.sum(), 3)) * [1, 1, .6]; which = rng.choice(len(cols), len(P), p=np.array([c[1] for c in cols]) / sum(c[1] for c in cols)); hs = size[2] * rng.uniform(.84, 1.16, len(P))
-    for i, (c, _) in enumerate(cols): q = which == i; boxes(f"{name}{i}", P[q] + np.c_[0 * hs[q], 0 * hs[q], hs[q] / 2], np.c_[np.full(q.sum(), size[0]), np.full(q.sum(), size[1]), hs[q]], mat(f"cr{i}", flat=c, rough=(.8, .9))); boxes(f"{name}h{i}", P[q] + np.c_[0 * hs[q], 0 * hs[q], hs[q] + .12], (.17, .19, .22), mat("skin" + str(i % 3), flat=((.40, .24, .16), (.20, .11, .07), (.55, .36, .26))[i % 3], rough=(.7, .8)))
+def _person(up=0):
+    """one spectator as a simple mesh: a body with shoulders, a round head, arms hanging or thrown up; about one metre above the seat, looking towards -y"""
+    V_, F_ = [], []
+    def add(v, f): n = sum(len(a) for a in V_); V_.append(np.array(v, float)); F_.extend([tuple(n + k for k in q) for q in f])
+    n = 8; t = np.linspace(0, 2 * np.pi, n, endpoint=False); pr = [(.0, .17, .13), (.30, .165, .12), (.55, .225, .125), (.64, .17, .10), (.70, .07, .065)]; add(np.concatenate([np.c_[np.cos(t) * a, np.sin(t) * b, np.full(n, z)] for z, a, b in pr]), [(r * n + k, r * n + (k + 1) % n, (r + 1) * n + (k + 1) % n, (r + 1) * n + k) for r in range(len(pr) - 1) for k in range(n)])
+    for sd in (-1, 1):
+        P = [(sd * .215, 0, .58), (sd * .30, -.03, .32), (sd * .25, -.14, .12)] if not up or (up == 2 and sd < 0) else [(sd * .205, 0, .58), (sd * .30, -.04, .82), (sd * .24, -.06, 1.08)]; m = 5; u = np.linspace(0, 2 * np.pi, m, endpoint=False); R = []
+        for k, c in enumerate(P): d = np.subtract(P[min(k + 1, 2)], P[max(k - 1, 0)]); d = d / np.linalg.norm(d); a = np.cross(d, (0, 1, .2)); a /= np.linalg.norm(a); b = np.cross(d, a); r = (.062, .05, .038)[k]; R.append(np.array(c) + np.outer(np.cos(u), a) * r + np.outer(np.sin(u), b) * r)
+        add(np.concatenate(R), [(q * m + k, q * m + (k + 1) % m, (q + 1) * m + (k + 1) % m, (q + 1) * m + k) for q in range(2) for k in range(m)] + [tuple(2 * m + k for k in range(m))])
+    b = np.concatenate(V_), list(F_); V_.clear(); F_.clear(); la = np.linspace(-.5 * np.pi, .5 * np.pi, 6)[1:-1]; lo = np.linspace(0, 2 * np.pi, 8, endpoint=False); add(np.concatenate([[(0, 0, .705)], *[np.c_[np.cos(a) * np.cos(lo) * .095, np.cos(a) * np.sin(lo) * .108, np.full(8, .815 + .118 * np.sin(a))] for a in la], [(0, 0, .935)]]), [(0, 1 + (k + 1) % 8, 1 + k) for k in range(8)] + [(1 + 8 * r + k, 1 + 8 * r + (k + 1) % 8, 9 + 8 * r + (k + 1) % 8, 9 + 8 * r + k) for r in range(3) for k in range(8)] + [(25 + k, 25 + (k + 1) % 8, 33) for k in range(8)]); return b, (np.concatenate(V_), list(F_))
+def crowd(name, rows, rng, dens=.95, cols=None, size=None):
+    """spectators: thousands of simple figures with shoulders, heads and arms, looking at the field; some of them have thrown their arms up"""
+    cols = cols or [((.50, .50, .54), .22), ((.60, .05, .05), .2), ((.05, .12, .42), .2), ((.55, .36, .05), .12), ((.05, .06, .08), .26)]; P = np.concatenate([r[0] for r in rows]); A = np.concatenate([r[1] for r in rows]); k = rng.random(len(P)) < dens; P = P[k] + rng.normal(0, .05, (k.sum(), 3)) * [1, 1, .5]; A = A[k] - np.pi / 2 + rng.normal(0, .25, k.sum()); which = rng.choice(len(cols), len(P), p=np.array([c[1] for c in cols]) / sum(c[1] for c in cols)); pose = rng.choice(3, len(P), p=(.62, .20, .18)); hs = rng.uniform(.90, 1.16, len(P)); skin = rng.integers(0, 3, len(P)); T = [_person(u) for u in range(3)]; c_, s_ = np.cos(A), np.sin(A); R = np.zeros((len(P), 3, 3)); R[:, 0, 0], R[:, 0, 1], R[:, 1, 0], R[:, 1, 1], R[:, 2, 2] = c_, -s_, s_, c_, 1
+    def put(nm, idx, part, m):
+        V_, F_, o = [], [], 0
+        for u in range(3):
+            q = idx[pose[idx] == u]; v, f = T[u][part]
+            if not len(q): continue
+            w = np.einsum("nij,kj->nki", R[q] * hs[q][:, None, None], v) + P[q][:, None]; V_.append(w.reshape(-1, 3)); g = o + len(v) * np.arange(len(q)); F_ += [tuple(a + b for b in h) for a in g.tolist() for h in f]; o += len(v) * len(q)
+        if V_: tag(mesh(nm, np.concatenate(V_), F_, m, smooth=True))
+    for i, (c, _) in enumerate(cols): put(f"{name}{i}", np.where(which == i)[0], 0, mat(f"cr{i}", flat=c, rough=(.8, .9)))
+    for i, c in enumerate(((.40, .24, .16), (.20, .11, .07), (.55, .36, .26))): put(f"{name}h{i}", np.where(skin == i)[0], 1, mat(f"skin{i}", flat=c, rough=(.7, .8)))
 def bowl(M, a, b, tiers=((0, 15, 1.2, .40), (17, 15, 9.2, .56)), step=.85, board=None, cols=None, seed=2):
     """stands around an oval field: a, b half axes; tiers: (distance, rows, height, rise)"""
     rng = np.random.default_rng(seed); rows = []; t = np.linspace(0, 2 * np.pi, 181); e = lambda r: np.stack([(a + r) * np.cos(t), (b + r) * np.sin(t), 0 * t], 1)
@@ -136,11 +154,11 @@ def cricket(**k):
     t = np.linspace(0, 2 * np.pi, 200, endpoint=False); pipe("rope", np.stack([63.5 * np.cos(t), 57.5 * np.sin(t), 0 * t + .07], 1), .07, glow("rope", (1, .92, .85), .8), 8, group="key"); ring("c30", (0, 0, .006), 27.40, 27.52, .004, W_, 160, "z"); boxes("boards", [((66.0) * math.cos(u), (60.0) * math.sin(u), .5) for u in np.linspace(0, 2 * np.pi, 120, endpoint=False)], (.9, .9, .9), glow("adb2", (.03, .10, .55), 1.4), group="prac", cast=False)
     quad("big", (0, b + 24, 23), (1, 0, 0), (0, 0, 1), 22, 10.4, glow("bigs", (.10, .13, .22), 1.0), screen="board", group="fx", cast=False); box("bigf", (0, b + 24.4, 23), (23, .5, 11.4), M["black"]); world((.010, .014, .032)); floods(a, b, zt + 12, 420000, .02, 6, .25)
 @setfn
-def concert(**k):
+def concert(posts=True, **k):
     """the song contest: trusses, moving lights, a wall of light"""
     M = mats(); gl = mat("gloss", flat=(.010, .011, .015), rough=(.05, .09), spec=.6, coat=.5); quad("floor", (0, 4, 0), (1, 0, 0), (0, 1, 0), 40, 44, gl, floor=1.0); ring("rim0", (0, 2.6, .05), 4.3, 4.5, .10, M["steel"], 120, "z"); [ring(f"rl{i}", (0, 2.6, .012), r, r + .05, .012, glow("stagel", (1, .05, .06), 12), 140, "z", group="prac", cast=False) for i, r in enumerate((1.6, 2.5, 3.4, 4.55))]
     quad("wall", (0, 9.2, 4.4), (1, 0, 0), (0, 0, 1), 15.5, 8.72, glow("ledw", (.16, .07, .15), 1.1), screen="wall", group="fx", cast=False); box("wallf", (0, 9.4, 4.4), (15.9, .2, 9.1), M["black"])
-    for i in range(9): a = math.radians(-64 + i * 16); p = V(6.6 * math.sin(a), 2.6 + 6.0 * math.cos(a) * .9, 0); box(f"bar{i}", p + [0, 0, 2.7], (.16, .16, 5.4), M["black"]); box(f"barl{i}", p + [0, -.09, 2.7], (.07, .03, 5.2), glow("barl", (1, .05, .10), 11), group="prac", cast=False)
+    for i in range(9 if posts else 0): a = math.radians(-64 + i * 16); p = V(6.6 * math.sin(a), 2.6 + 6.0 * math.cos(a) * .9, 0); box(f"bar{i}", p + [0, 0, 2.7], (.16, .16, 5.4), M["black"]); box(f"barl{i}", p + [0, -.09, 2.7], (.07, .03, 5.2), glow("barl", (1, .05, .10), 11), group="prac", cast=False)
     for j, y in enumerate((.5, 4.0, 7.4)):
         for dz in (0, .5): [tube(f"tr{j}{dz}{s}", (-8.5, y + s, 8.2 + dz), (8.5, y + s, 8.2 + dz), .045, M["steel"], 8) for s in (-.25, .25)]
         for i in range(17): x = -8 + i; tube(f"td{j}{i}", (x, y - .25, 8.2), (x + .5, y + .25, 8.7), .022, M["steel"], 6)

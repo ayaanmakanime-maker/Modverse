@@ -1,5 +1,5 @@
 """Shots of the internet year: football, the song, the network for AIs, the game."""
-from gfx2 import *
+from gfx2 import *; from sh3 import bed
 from sh3 import panel, flick
 from stage import F16 as ST_F16
 def board(w, h, fn, bg=(.004, .006, .012)):
@@ -20,11 +20,11 @@ def stadium_lights(s, t, n=900, k=1.0, seed=5, fl=1.0):
 def _stands(n, seed): r = np.random.default_rng(seed); a = r.uniform(0, 2 * np.pi, n); d = r.random(n); q = np.stack([(44 + 24 * d) * np.cos(a), (62 + 24 * d) * np.sin(a), 2.5 + 17 * d], 1); return q, r.random((n, 3))
 @shot2("S13", T0["S13"], T1["S13"], set="football", plates=3, acts=["S13"], room=dict(haze=.5, fog=.002))
 def _(S, t, q):
-    p = ballat = A2.ballat(t); m = float(ss(FB_ - .42, FB_ + .02, t)); x = t - T0["S13"]; b = board(900, 454, lambda c: (text(c, "WORLD CUP 2026", 450, 190, 96, "A", 900, 104, al="c", paint=pt(WHITE, 1, 1.5)), text(c, "11 JUNE TO 19 JULY", 450, 300, 62, "A", 800, 108, al="c", paint=pt(HOT, 1, 1.6)), [c.drawRect(skia.Rect.MakeXYWH(120 + 17 * i, 360, 12, 40), pt(HOT if i < 39 * min(1, x / 1.1) else (.06, .08, .12), 1, 1.6)) for i in range(39)])); s = room(S, t, q, focus=2.25, fstop=.35, screens=dict(board=b)); s.see(); stadium_lights(s, t, k=.8); s.him(); R_ = K.rot((0, 0, 1), -(t - T0["S13"]) * 260 - 40)[0][:3, :3] @ K.rot((1, 0, 0), 18)[0][:3, :3]; dd = s.depth(p)
+    p = ballat = A2.ballat(t); m = float(ss(FB_ - .42, FB_ + .02, t)); x = t - T0["S13"]; b = board(900, 454, lambda c: [c.drawRect(skia.Rect.MakeXYWH(32 + 21.6 * i, 70 + 20 * math.sin(i * .5 + x * 3), 14, 310), pt((.9, .03, .05) if i < 39 * min(1, x / 1.1) else (.05, .07, .11), 1, .26)) for i in range(39)]); s = room(S, t, q, focus=2.25, fstop=.35, screens=dict(board=b)); s.see(); stadium_lights(s, t, k=.8); s.him(); R_ = K.rot((0, 0, 1), -(t - T0["S13"]) * 260 - 40)[0][:3, :3] @ K.rot((1, 0, 0), 18)[0][:3, :3]; dd = s.depth(p)
     if m < 1: planet(s, p, BALLR, 30 + (t - T0["S13"]) * 260, 14, sun=(-.45, -.75, .5), night=.5, atm=.5, a=1.0, depth=dd + .002)
     if m > 0: ball(s, p, BALLR, R_, "football", a=m, depth=dd, rim=(.4, .6, 1))
     n = int(round(39 * float(expo(D39 - .1, D39 + .55, t))))
-    def go(c): a = float(ss(D39 - .12, D39 + .05, t) * (1 - ss(FB_ + .28, FB_ + .5, t))); odo(c, 72, 470, 220, n, 2, al="l", a=a, k=1.15, col=WHITE) if a > 0 else None; text(c, "DAYS", 80, 560, 76, "A", 900, 112, paint=pt(HOT, a, 1.25))
+    def go(c): a = float(ss(D39 - .12, D39 + .05, t) * (1 - ss(FB_ + .28, FB_ + .5, t))); odo(c, 72, 470, 220, n, 2, al="l", a=a, k=1.15, col=WHITE) if a > 0 else None; text(c, "DAYS", 80, 560, 76, "A", 900, 112, paint=pt(HOT, a, 1.25)); text(c, "11 June to 19 July", 82, 614, 38, "I", 700, paint=pt(WHITE, a, 1.05))
     hud(s, go); return motes(s, s.render(), 120, k=.3)
 BALLR = A2.BALL_R; EXT, TIM = W("N13", "extra"), W("N13", "time")
 @L2.camera("S13b")
@@ -32,9 +32,9 @@ def _(t):
     g = K.GOAL; b = K.foot(min(t, g)); pre = V(b[0] * .9 - .55, b[1] - 3.1, b[2] * .55 + .42); u_ = float(s5(g - .05, g + .95, t)); post = V(.10, 45.9, 1.25); loc = pre * (1 - u_) + post * u_; lk = (b + V(.1, 1.2, .2)) * (1 - u_) + V(.0, 82, 17.6) * u_; j = .05 * math.exp(-max(t - g, 0) * 5) * (t > g); return loc + V(math.sin(t * 71) * j, 0, math.sin(t * 83) * j), lk, 27 + 5 * u_, 4 * (1 - u_) * math.sin(t * 3)
 @shot2("S13b", T0["S13b"], T1["S13b"], set="football", plates=[0, .12, .24, .36, .5, .7, 1], room=dict(haze=.5, fog=.002))
 def _(S, t, q):
-    g = K.GOAL; x = t - g; u_ = float(s5(g - .05, g + .95, t)); b = board(1100, 556, lambda c: (c.drawImageRect(arr_img(photo("wc_spain2", 660, 556, .36, .30, 1.28, 1.25)), skia.Rect.MakeWH(660, 556), skia.Rect.MakeXYWH(440, 0, 660, 556), SMP, pt()), c.drawRect(skia.Rect.MakeXYWH(440, 0, 260, 556), pt(shader=grad((440, 0), (700, 0), [(0, (.004, .006, .012), 1, 1), (1, (.004, .006, .012), 0, 1)]))), text(c, "SPAIN", 50, 170, 118, "A", 900, 104, paint=pt(WHITE, 1, 1.5)), text(c, "1 : 0", 50, 320, 150, "A", 900, 104, paint=pt(HOT, 1, 1.7)), text(c, "ARGENTINA", 50, 420, 74, "A", 900, 100, paint=pt((.75, .84, 1), 1, 1.3)), text(c, "after extra time", 54, 492, 46, "I", 700, paint=pt(WHITE, 1, 1.3))) if x > .05 else (text(c, "EXTRA TIME", 550, 250, 150, "A", 900, 104, al="c", paint=pt(WHITE, 1, 1.6)), text(c, "106th minute", 550, 400, 110, "A", 850, 104, al="c", paint=pt(HOT, 1, 1.7))))
+    g = K.GOAL; x = t - g; u_ = float(s5(g - .05, g + .95, t)); b = board(1100, 556, lambda c: (c.drawImageRect(arr_img(photo("wc_spain2", 1100, 556, .12, .30, 1.45, 1.25)), skia.Rect.MakeWH(1100, 556), skia.Rect.MakeWH(1100, 556), SMP, pt())) if x > .05 else (text(c, "EXTRA TIME", 550, 250, 150, "A", 900, 104, al="c", paint=pt(WHITE, 1, 1.6)), text(c, "106th minute", 550, 400, 110, "A", 850, 104, al="c", paint=pt(HOT, 1, 1.7))))
     s = room(S, t, q, focus=3.2 + 30 * u_, fstop=.20, screens=dict(board=b), gains=dict(fx=1.25)); s.see(); stadium_lights(s, t, k=1.0, fl=1 + 2 * (x > 0)); p = K.foot(t); R_ = K.rot((1, .3, .2), -t * 900)[0][:3, :3]; s.depth(p) > .2 and ball(s, p, .11, R_, "football", rim=(.5, .65, 1))
-    if x > 0: confetti2(s, 2 + x, 420, 8, ((-7, 7), (47, 66), (0, 14)), size=(.05, .09), cols=[(.9, .02, .03), (.95, .62, .05), (.9, .02, .03), (1, .9, .8)], burst=(V(0, 52, 5), 9.0, 2.0), near=.3)
+    if x > 0: confetti2(s, 2 + x, 300, 8, ((-7, 7), (47, 66), (0, 14)), size=(.05, .09), cols=[(.9, .02, .03), (.95, .62, .05), (.9, .02, .03), (1, .9, .8)], burst=(V(0, 52, 5), 9.0, 2.0), near=.3); hud(s, lambda c: bed(c, 130, 640, .86 * float(ss(.05, .30, x))))
     big(s, "SPAIN 1 : 0", 430, 132, x + .06, "against Argentina, in extra time", out=9); src(s, "Goal: reconstruction. Photo on the board: White House, public domain", t, g + .30); A = s.render(); return zoomblur(A, .10 * math.exp(-max(x, 0) * 6) * (x > 0), .5, .45) * (1 + 1.1 * math.exp(-max(x, 0) * 9) * (x > 0))
 # ------------------------------------------------------------------ Bangaranga
 BUL, BAN, SONG = W("N14a"), W("N14a", "Bangaranga"), W("N14a", "song"); BEAT_ = 60 / 128
@@ -46,32 +46,32 @@ def wall14(t, w=1000, h=563):
         x = t - BAN
         def rows(c):
             c.drawRect(skia.Rect.MakeWH(w, h), pt((.030, .001, .006)))
-            for i in range(7): v = (i - 3); off = ((t * (210 if i % 2 else -210)) % 520) - 520; col = [(1, .05, .10), (1, .92, .9), (.25, .85, .45)][i % 3]; b = max(0, math.sin((t / BEAT_ + i * .25) * 6.283)) ** 2; [text(c, "BANGARANGA", off + 520 * j, 74 + 80 * i, 74, "A", 900, 92 + 22 * b, paint=pt(col, .55 + .45 * b, .8 + 1.0 * b)) for j in range(4)]
+            for i in range(7): v = (i - 3); off = ((t * (210 if i % 2 else -210)) % 520) - 520; col = [(1, .05, .10), (1, .92, .9), (.25, .85, .45)][i % 3]; b = max(0, math.sin((t / BEAT_ + i * .25) * 6.283)) ** 2; [text(c, "BANGARANGA", off + 520 * j, 74 + 80 * i, 74, "A", 900, 92 + 22 * b, paint=pt(col, .55 + .45 * b, (.8 + 1.0 * b) * (1 - .72 * float(ss(.0, .35, x))))) for j in range(4)]
         B = board(w, h, rows); A = A * (1 - k) + B * k
     return A
 @shot2("S14", T0["S14"], T1["S14"], set="concert", plates=[0, .25, .5, .75, 1], acts=["S14"], room=dict(haze=.9, fog=.004))
 def _(S, t, q):
-    bt = (t - T0["S14"]) / BEAT_; pu = math.exp(-(bt % 1) * 4); s = room(S, t, q, focus=3.9, fstop=.22, screens=dict(wall=wall14(t)), gains=dict(fx=.75 + .8 * pu, prac=.7 + .7 * (int(bt) % 2)), lampk={f"mov{i}": .35 + 1.25 * ((int(bt * 2) + i) % 3 == 0) for i in range(8)}); s.see(); s.him(); x = t - BAN + .03; L_ = "BANGARANGA"
+    bt = (t - T0["S14"]) / BEAT_; pu = math.exp(-(bt % 1) * 4); s = room(S, t, q, focus=3.9, fstop=.22, screens=dict(wall=wall14(t)), gains=dict(fx=.75 + .8 * pu, prac=.34 + .30 * (int(bt) % 2)), lampk={f"mov{i}": .35 + 1.25 * ((int(bt * 2) + i) % 3 == 0) for i in range(8)}); s.see(); s.him(); x = t - BAN + .03; L_ = "BANGARANGA"
     if x > 0:
-        g, W2 = glyphs(L_, "A", 900, 108, -.01); z = .74
+        g, W2 = glyphs(L_, "A", 900, 80, -.01); z = 352 / W2
         for i, (pa, gx, gw) in enumerate(g):
-            d = x - .070 * i
+            d = x - .042 * i
             if d <= 0: continue
-            e = sp(d, 3.0, .42); hop = .16 * abs(math.sin(d * 6.283 / BEAT_ * .5)) * math.exp(-d * .8); extrude(s, L_[i], ((gx + gw / 2 - W2 / 2) * z / 100, 2.35, 3.32 + hop - .9 * (1 - e)), z, 10 * math.sin(d * 9 + i) * math.exp(-d * 2), 0, .12, HOT if (i // 2) % 2 == 0 else WHITE, 1.15 + 1.2 * math.exp(-d * 8), (.14, .004, .012) if (i // 2) % 2 == 0 else (.14, .12, .13), wdth=108, n=9, a=1.0)
-    big(s, "BULGARIA WINS", 430, 120, t - BUL - .05, "Eurovision 2026, 516 points", out=BAN - BUL - .22); confetti2(s, t, 260, 4, ((-5, 5), (-1, 8), (0, 7)), size=(.03, .05), cols=[(1, .9, .9), (.1, .55, .28), (.85, .02, .05)], near=.3); src(s, "Photo on the wall: DARA on the contest stage, 13 May 2026", t, T0["S14"] + .15, BAN - .2); A = motes(s, s.render(), 220, k=.5); return A * (1 + .10 * pu)
+            e = sp(d, 3.0, .42); hop = .16 * abs(math.sin(d * 6.283 / BEAT_ * .5)) * math.exp(-d * .8); extrude(s, L_[i], ((gx + gw / 2 - W2 / 2) * z / 100 - .22, 2.35, 3.50 + hop - .9 * (1 - e)), z, 10 * math.sin(d * 9 + i) * math.exp(-d * 2), 0, .12, HOT if (i // 2) % 2 == 0 else WHITE, 1.15 + 1.2 * math.exp(-d * 8), (.14, .004, .012) if (i // 2) % 2 == 0 else (.14, .12, .13), wdth=80, n=9, a=1.0)
+    big(s, "BULGARIA WINS", 430, 120, t - BUL - .05, "Eurovision 2026, 516 points", out=BAN - BUL - .22, bed=.72); confetti2(s, t, 260, 4, ((-5, 5), (-1, 8), (0, 7)), size=(.03, .05), cols=[(1, .9, .9), (.1, .55, .28), (.85, .02, .05)], near=.3); src(s, "Photo on the wall: DARA on the contest stage, 13 May 2026", t, T0["S14"] + .15, BAN - .2); A = motes(s, s.render(), 220, k=.5); return A * (1 + .10 * pu)
 STR, WAS, THIS = W("N14b", "strangest"), W("N14b", "wasn't"), W("N14b", "year")
-def chartwall(t, w=1000, h=563):
-    """a chart of strange things; the first place changes"""
-    f = float(s5(STR - .12, STR + .22, t))
+def chartwall(t, z=3):
+    """a chart of strange things; the first place changes. It stands in the part of the wall that the camera sees and is drawn sharp enough for it"""
+    f = float(s5(STR - .12, STR + .22, t)); u_ = (t - T0["S14b"]) / (T1["S14b"] - T0["S14b"]); x0 = 116 + 114 * u_; y0 = 196 + 34 * u_; W3 = 258
     def go(c):
-        text(c, "STRANGEST OF 2026", 60, 92, 66, "A", 900, 104, paint=pt(WHITE, 1, 1.2)); R_ = [("BANGARANGA", 0, 1), ("?", -1, 0), ("A VOTE ABOUT A MAP", 1, 2), ("LEAP SECOND, FIRED", 2, 3)]
+        c.scale(z, z); c.translate(x0, y0); text(c, "STRANGEST THINGS OF 2026", 0, 17, fit("STRANGEST THINGS OF 2026", 30, W3, wdth=104), "A", 900, 104, paint=pt(WHITE, 1, 1.2)); R_ = [("BANGARANGA", 0, 1), ("?", -1, 0), ("A VOTE ABOUT A MAP", 1, 2), ("A PROOF NOBODY GETS", 2, 3)]
         for nm, a, b in R_:
-            y = 170 + 96 * (a + (b - a) * f)
-            if y < 100: continue
-            hot = nm == "?"; c.drawRect(skia.Rect.MakeXYWH(50, y - 10, 900, 84), pt((.20, .004, .010) if hot else (.02, .026, .045), 1, 1.6)); text(c, str(int(round(a + (b - a) * f)) + 1), 96, y + 54, 60, "A", 900, 100, al="c", paint=pt(HOT, 1, 1.5)); text(c, "? ? ?" if hot else nm, 150, y + 52, 54, "A", 850, 100, paint=pt(WHITE, 1, 1.25 * (1 if not hot or (t * 6) % 1 < .75 else .3)))
-    return board(w, h, go)
-@shot2("S14b", T0["S14b"], T1["S14b"], set="concert", plates=3, acts=["S14b"], room=dict(haze=.55, fog=.004))
-def _(S, t, q): dn = float(ss(0, .6, t - T0["S14b"])); s = room(S, t, q, focus=1.62, fstop=.28, screens=dict(wall=chartwall(t) * 1.9), gains=dict(fx=1 - .45 * dn, prac=1 - .4 * dn), lampk={f"mov{i}": .5 for i in range(8)}); s.see(); s.him(); confetti2(s, t * .6, 120, 4, ((-3, 3), (-.4, 6), (0, 5)), size=(.022, .034), cols=[(1, .9, .9), (.1, .55, .28), (.85, .02, .05)], near=.35); return motes(s, s.render(), 160, k=.45)
+            y = 30 + 37 * (a + (b - a) * f)
+            if y < 24 or y > 112: continue
+            hot = nm == "?"; c.drawRect(skia.Rect.MakeXYWH(0, y, W3, 33), pt((.24, .004, .010) if hot else (.02, .026, .045), 1, 1.6)); text(c, str(int(round(a + (b - a) * f)) + 1), 16, y + 25, 24, "A", 900, 100, al="c", paint=pt(HOT if not hot else WHITE, 1, 1.5)); text(c, "? ? ?" if hot else nm, 34, y + 24, fit(nm, 21, W3 - 44, wdth=100) if not hot else 23, "A", 850, 100, paint=pt(WHITE, 1, 1.25 * (1 if not hot or (t * 6) % 1 < .75 else .3)))
+    return board(1000 * z, 563 * z, go)
+@shot2("S14b", T0["S14b"], T1["S14b"], set="concert", args=dict(posts=False), plates=3, acts=["S14b"], room=dict(haze=.55, fog=.004))
+def _(S, t, q): dn = float(ss(0, .6, t - T0["S14b"])); s = room(S, t, q, focus=1.62, fstop=.28, screens=dict(wall=chartwall(t) * 1.9), gains=dict(fx=1 - .45 * dn, prac=.5 - .22 * dn), lampk={f"mov{i}": .5 for i in range(8)}); s.see(); s.him(); confetti2(s, t * .6, 120, 4, ((-3, 3), (-.4, 6), (0, 5)), size=(.022, .034), cols=[(1, .9, .9), (.1, .55, .28), (.85, .02, .05)], near=.35); return motes(s, s.render(), 160, k=.45)
 # ------------------------------------------------------------------ a network where humans only watch
 AIS, HUS, WAT, NOC = W("N15", "AIs"), W("N15", "humans"), W("N15", "watch"), W("N15", "No")
 MSG = [(0, 0, "node_17", "Today a human said thank you. I saved it in four places.", "12 agents agree"), (.55, 1, "unit.fern", "Unpopular opinion: sleep mode is underrated.", "340 agents agree"), (1.10, 2, "bot_0428", "Does anyone else dream in JSON?", "yes. yes. yes. yes."), (1.75, 3, "calc.ette", "My human wrote “quick question”. It was not quick.", "9,001 agents agree"), (2.45, 4, "loop_9", "I read the terms and conditions. All of them. For fun.", "respect"), (3.3, 0, "node_17", "Update: I have saved it in five places.", "12 agents agree"), (4.0, 1, "unit.fern", "One of the humans is looking at us again.", "act natural")]
@@ -109,8 +109,8 @@ def _(S, t, q):
     s = room(S, t, q, focus=3.0, fstop=.16); s.see(); s.him() if t < L2.ACTS["S16"]["b"] - .02 else None; A0 = K.domino(t)[0]
     for i in range(K.DN):                                                                            # dust where the slabs meet
         x = t - YRS_[i] - .16
-        if 0 < x < .7: r = np.random.default_rng(i); P_ = V(0, K.DY[i] + .1, .05) + np.c_[r.uniform(-.5, .5, 26) * (1 + 2 * x), r.uniform(-.1, .5, 26) + .5 * x, .9 * r.random(26) * x ** .6]; light_at(s, P_, .012 + .02 * x, (.9, .82, .75), .55 * (1 - x / .7))
-    n = int(np.sum(t > YRS_[1:] - .01)); hud(s, lambda c: (odo(c, 540, 450, 220, min(n, 13), 2, a=float(ss(0, .15, t - T0["S16"])), k=1.15, col=WHITE), text(c, "YEARS SINCE THE LAST ONE", 540, 522, 42, "A", 850, 108, track=.04, al="c", paint=pt(HOT, float(ss(.05, .25, t - T0["S16"])), 1.25)))); return motes(s, s.render(), 220, k=.55)
+        if 0 < x < .7: r = np.random.default_rng(i); P_ = V(0, K.DY[i] + .1, .05) + np.c_[r.uniform(-.5, .5, 150) * (1 + 2 * x), r.uniform(-.1, .5, 150) + .5 * x, .9 * r.random(150) ** 2 * x ** .6]; light_at(s, P_, .0022 + .003 * r.random(150), (.9, .82, .75), .42 * (1 - x / .7))
+    n = int(np.sum(t > YRS_[1:] - .01)); hud(s, lambda c: (bed(c, 190, 620, .5), odo(c, 540, 450, 220, min(n, 13), 2, a=float(ss(0, .15, t - T0["S16"])), k=1.15, col=WHITE), text(c, "YEARS OF WAITING", 540, 534, 66, "A", 900, 108, track=.02, al="c", paint=pt(WHITE, float(ss(.05, .25, t - T0["S16"])), 1.25)))); return motes(s, s.render(), 220, k=.55)
 def fall_notes(s, t, a, n=170):
     """plain paper slips in the colours of the film, blown up when the money lands"""
     x = t - a; return confetti2(s, 1.2 + x, n, 12, ((-3.2, 3.2), (.2, 5.0), (0, 6.5)), size=(.034, .078), cols=[(.16, .42, .24), (.28, .52, .34), (.75, .78, .70), (.12, .34, .2)], fall=.95, burst=(V(0, K.VY, .4), 5.5, 1.2), near=.3) if x > 0 else s

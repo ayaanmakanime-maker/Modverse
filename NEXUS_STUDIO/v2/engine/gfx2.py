@@ -110,12 +110,15 @@ def big(s, txt, y, size, t, sub=None, col=WHITE, k=1.0, out=9e9, al="c", x=540, 
             if rule: c.drawRect(skia.Rect.MakeXYWH(x0 if al != "r" else x0 + w * (1 - e), yy, w * e * f, max(4, size * .035)), pt(HOT, a, 2.0))
             b = float(ss(.20, .55, t)); text(c, sub, x, yy + subs * (1.62 if rule else 1.15), subs, "I", 650, track=.012 + .05 * (1 - b), al=al, paint=pt(subc, a * b * f, subk))
     hud(s, go); return s
-def src(s, txt, t, t0=0.0, t1=9e9, y=176):
+def bed(c, y0, y1, a):
+    """a soft dark ground behind type, full width, no edge"""
+    c.drawRect(skia.Rect.MakeXYWH(0, y0, 1080, y1 - y0), pt(shader=grad((0, y0), (0, y1), [(0, (.002, .003, .008), 0, 1), (.32, (.002, .003, .008), a, 1), (.72, (.002, .003, .008), a, 1), (1, (.002, .003, .008), 0, 1)])))
+def src(s, txt, t, t0=0.0, t1=9e9, y=176, solid_=.74):
     """source or explanation, large enough for a phone, above the picture's important part and below the app's own buttons"""
     a = float(ss(t0, t0 + .30, t) * (1 - ss(t1 - .25, t1, t)))
     if a <= .01: return s
     def go(c):
-        sz = 27; L = [txt] if text_w(txt, sz, "I", 600) < 890 else wrap(txt, sz, 890, "I", 600); w = max(text_w(l, sz, "I", 600) for l in L); h = 20 + 36 * len(L); c.drawRRect(rrect(64, y, w + 52, h, 14), pt((.006, .008, .014), .74 * a)); c.drawRect(skia.Rect.MakeXYWH(64, y + 10, 5, h - 20), pt(HOT, a, 1.8)); [text(c, l, 88, y + 37 + 36 * i, sz, "I", 600, paint=pt((.90, .93, .99), a)) for i, l in enumerate(L)]
+        sz = 27; L = [txt] if text_w(txt, sz, "I", 600) < 890 else wrap(txt, sz, 890, "I", 600); w = max(text_w(l, sz, "I", 600) for l in L); h = 20 + 36 * len(L); c.drawRRect(rrect(64, y, w + 52, h, 14), pt((.006, .008, .014), solid_ * a)); c.drawRect(skia.Rect.MakeXYWH(64, y + 10, 5, h - 20), pt(HOT, a, 1.8)); [text(c, l, 88, y + 37 + 36 * i, sz, "I", 600, paint=pt((.90, .93, .99), a)) for i, l in enumerate(L)]
     return hud(s, go) or s
 def odo(c, x, y, size, val, places=6, al="c", col=WHITE, k=1.0, a=1.0, sep=",", wdth=104, pre="", post="", lead=False, roll=1.0):
     """a mechanical counter: every digit is a wheel in its own window; when the value stands still, the wheels stand exactly on it"""

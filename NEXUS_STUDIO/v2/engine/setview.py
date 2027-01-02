@@ -365,7 +365,9 @@ class Room(Stage):
         """puts the finished picture of NEXUS into the room, hidden where the set is in front of him"""
         A, i = s.actors[j]; im = A.picture(i)
         if im is None: return s
-        b = A.box[i]; im = im.copy(); im[..., :3] *= np.asarray(gain if tint is None else np.asarray(tint) * gain, np.float32); x0, y0, x1, y1 = [v * s.W / 1080 for v in b]; w, h = int(round(x1 - x0)), int(round(y1 - y0)); im = cv2.resize(im, (w, h), interpolation=cv2.INTER_CUBIC if w > im.shape[1] else cv2.INTER_AREA).clip(0); im[..., 3] = np.minimum(im[..., 3], 1); z = s.bodyz(A, i); X0, Y0 = int(round(x0)), int(round(y0)); zb, zs = z[Y0:Y0 + h, X0:X0 + w], s.Z[Y0:Y0 + h, X0:X0 + w]
+        b = A.box[i]; im = im.copy(); im[..., :3] *= np.asarray(gain if tint is None else np.asarray(tint) * gain, np.float32); x0, y0, x1, y1 = [v * s.W / 1080 for v in b]; w, h = int(round(x1 - x0)), int(round(y1 - y0))
+        if w < 2 or h < 2: return s                                                                     # he has left the picture
+        im = cv2.resize(im, (w, h), interpolation=cv2.INTER_CUBIC if w > im.shape[1] else cv2.INTER_AREA).clip(0); im[..., 3] = np.minimum(im[..., 3], 1); z = s.bodyz(A, i); X0, Y0 = int(round(x0)), int(round(y0)); zb, zs = z[Y0:Y0 + h, X0:X0 + w], s.Z[Y0:Y0 + h, X0:X0 + w]
         if zb.shape == im.shape[:2]:
             e = cv2.dilate(-zb, np.ones((3, 3), np.uint8)); e = np.where(-e < 1e8, -e, 1e9); front = ((zs < e - .012) & (e < 1e8)).astype(np.float32)
             if front.any(): im = im * (1 - cv2.GaussianBlur(front, (0, 0), .7))[..., None]

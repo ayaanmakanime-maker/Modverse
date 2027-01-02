@@ -59,7 +59,7 @@ def _(S, t, q):
         v = (x - .12 - .07 * ((j * 3) % 7)) / 2.25
         if 0 < v < 1.25: p = flight(j, min(v, 1))[0]; T_ = flight(j, np.linspace(max(v - .16, 0), min(v, 1), 22)); line3(s, T_, .0011, (1, .30, .22), 1.5, .55, halo=.4, core=False); light_at(s, p[None], .0026, (1, .92, .86), 7 * (1 if (t * 2.2 + j * .37) % 1 < .5 else .55)); light_at(s, p[None] - [0, 0, .0], .0016, HOT, 9 * ((t * 1.7 + j * .21) % 1 < .16))
     big(s, "3 JANUARY 2026", 430, 104, t - W("N05") - .02, "US forces raid Venezuela's capital", out=T1["S05"] - W("N05") - .42)
-    if t > CCST - .05: solid(s, "CARACAS", CA.at(-66.8985, 10.462, .050), .060, t - CCST + .05, 180, 0, .016, WHITE, .95, (.10, .12, .17), mir=False)
+    if t > CCST - .05: solid(s, "CARACAS", CA.at(-66.909, 10.462, .050), .056, t - CCST + .05, 180, 0, .016, WHITE, .95, (.10, .12, .17), mir=False)
     src(s, "Relief from satellite data. Flight paths are schematic", t, T0["S05"] + .5); return motes(s, s.render(), 120, k=.35)
 FLY = W("N05", "fly")
 @functools.lru_cache(1)
@@ -69,7 +69,7 @@ def war_walls(t, mid, w=560): h = int(w * 1.72 / 2.9); g = lambda n, o: sat(crop
 def _(S, t, q):
     e = float(s5(FLY - .05, FLY + 1.25, t)); v = float(ss(FLY + 1.0, FLY + 2.0, t)); m = chart(BOX_ATL, 620, 368, [(great(CCS, NYC), v, HOT)], [(*CCS, "CARACAS", 1.0), (*NYC, "NEW YORK", float(ss(FLY + 1.55, FLY + 1.9, t)))]); s = room(S, t, q, focus=3.6, fstop=.13, screens=war_walls(t, m * (2.4 + 2.4 * float(ss(FLY + .9, FLY + 1.2, t))))); s.see(); P, r = _lights(); light_at(s, P[::2], .0026, (1.0, .62, .30), .9 + 1.6 * r[::2, 1]); s.him(); R_ = _out(); trail(s, R_, .0075, e, max(0, e - .55) if e < 1 else .45 * min(1, (t - FLY - 1.25) * 2) + .45, 3.4)
     if e > 0: light_at(s, R_[int(e * 259)][None], .013, (1, .55, .45), 9 * (1 - float(ss(.97, 1, e)) * .6))
-    light_at(s, CA.at(-66.91, 10.445, .012)[None], .010, HOT, 6 * (.6 + .4 * math.sin(t * 7))); big(s, "NICOLÁS MADURO", 440, 92, t - FLY - .30, "in US custody, flown to New York", out=9); src(s, "Route schematic. Court case open", t, T0["S05b"] + .4); return motes(s, s.render(), 180, k=.45)
+    light_at(s, CA.at(-66.91, 10.445, .012)[None], .010, HOT, 6 * (.6 + .4 * math.sin(t * 7))); big(s, "NICOLÁS MADURO", 440, 92, t - FLY - .30, "in US custody, flown to New York", out=9); src(s, "Route schematic. He pleaded not guilty, trial set for June 2027", t, T0["S05b"] + .4, solid_=.965); return motes(s, s.render(), 180, k=.45)
 # ------------------------------------------------------------------ Hormuz
 STRK, NARR = W("N06a", "strike"), W("N06a", "Strait"); EMP = W("N06a", "empties"); GAP = (56.45, 26.56)
 LANE = [(54.7, 25.85), (55.35, 26.13), (55.85, 26.36), (56.25, 26.58), (56.52, 26.60), (56.74, 26.38), (56.86, 26.02), (57.10, 25.62), (57.55, 25.28), (57.95, 25.08)]
@@ -96,12 +96,12 @@ def _(S, t, q): d = 1 - .955 * float(ss(EMP - .65, EMP + .45, t)); s = room(S, t
 FIF = W("N06b", "fifth")
 @shot2("S06c", T0["S06c"], T1["S06c"], plates=3, acts=["S06c"], **HW_, room=dict(haze=.26))
 def _(S, t, q):
-    s = room(S, t, q, focus=1.0, fstop=.16); s.see(); fleet(s, t, .05, k=.8); s.him(); g = HZ.at(56.42, 26.52, .006); wd = W("N06b", "gap"); ringon(s, g, .030 + .02 * math.sin(t * 5), 3.0, float(ss(wd - .1, wd + .2, t)) * .8, .0032); f0 = T0["S06c"] + .55; r_, up = s.face_cam(); c0 = s.c.loc[0]; fw = s.c.R[0][2]; D = .60; X0 = s.c.place(540 * q, 1180 * q, D, 0); pxm = s.px(D) / q
+    s = room(S, t, q, focus=1.0, fstop=.16); s.see(); fleet(s, t, .05, k=.8); s.him(); g = HZ.at(56.42, 26.52, .006); wd = W("N06b", "gap"); ringon(s, g, .030 + .02 * math.sin(t * 5), 3.0, float(ss(wd - .1, wd + .2, t)) * .8, .0032); f0 = T0["S06c"] + .55; r_, up = s.face_cam(); c0 = s.c.loc[0]; fw = s.c.R[0][2]; D = .60; X0 = s.c.place(540 * q, 1130 * q, D, 0); pxm = s.px(D) / q
     for i in range(5):
         x = t - f0 - .07 * i
         if x <= 0: continue
         e = sp(x, 2.8, .6); h_ = float(ss(FIF - .10, FIF + .18, t)) * (i == 2); up1 = sp(t - FIF + .05, 2.4, .5) * (i == 2) if t > FIF - .05 else 0; P = X0 + r_ * ((i - 2) * 150 / pxm) + up * ((1 - e) * -420 / pxm + up1 * 46 / pxm); s.on(P, r_, up, lambda c, h_=h_, x=x: barrel(c, 0, 0, 58 / pxm, 152 / pxm, k=1.0 + .5 * h_, a=min(1, x * 8), hot=h_), blur=0, mir=False)
-    big(s, "1 IN 5", 1212, 140, t - FIF + .12, "barrels of the world's oil passed here", col=HOT, k=1.15, bed=.45); src(s, "Before the war. Source: US Energy Information Administration", t, FIF + .1, y=1322); return motes(s, s.render(), 120, k=.35)
+    hud(s, lambda c: bed(c, 1120, 1480, .80 * float(ss(FIF - .1, FIF + .2, t)))); big(s, "1 IN 5", 1292, 138, t - FIF + .12, "barrels of the world's oil passed here", col=HOT, k=1.2, subs=42); src(s, "Before the war. Source: US Energy Information Administration", t, FIF + .1, y=140); return motes(s, s.render(), 120, k=.35)
 LRG, HIST = W("N07", "largest"), W("N07", "history")
 @shot2("S07", T0["S07"], T1["S07"], plates=3, acts=["S07"], **HW_, room=dict(haze=.42))
 def _(S, t, q):
@@ -113,7 +113,7 @@ def _(S, t, q):
     n = 16.1 * float(expo(LRG - .05, LRG + .95, t))
     def go(c):
         k = float(ss(LRG - .1, LRG + .1, t))
-        if k > 0: c.drawRect(skia.Rect.MakeXYWH(0, 640, 760, 520), pt(a=k, shader=rgrad((300, 860), 470, [(0, (.002, .003, .006), .74, 1), (.55, (.002, .003, .006), .42, 1), (1, (.002, .003, .006), 0, 1)]))); text(c, f"{n:.1f}", 66, 872, 214, "A", 900, 104, paint=pt(HOT, k, 1.2)); text(c, "MILLION BARRELS", 72, 944, 56, "A", 900, 106, paint=pt(WHITE, k, 1.1)); text(c, "A DAY, GONE", 72, 1006, 56, "A", 900, 106, paint=pt(WHITE, k, 1.1)); text(c, "at the worst point", 74, 1054, 36, "I", 650, paint=pt((.80, .86, .96), float(ss(LRG + .25, LRG + .6, t))))
+        if k > 0: c.drawRect(skia.Rect.MakeXYWH(0, 300, 960, 1120), pt(a=k, shader=rgrad((300, 860), 560, [(0, (.002, .003, .006), .74, 1), (.55, (.002, .003, .006), .42, 1), (1, (.002, .003, .006), 0, 1)]))); text(c, f"{n:.1f}", 66, 872, 214, "A", 900, 104, paint=pt(HOT, k, 1.2)); text(c, "MILLION BARRELS", 72, 944, 56, "A", 900, 106, paint=pt(WHITE, k, 1.1)); text(c, "A DAY, GONE", 72, 1006, 56, "A", 900, 106, paint=pt(WHITE, k, 1.1)); text(c, "at the worst point", 74, 1054, 36, "I", 650, paint=pt((.80, .86, .96), float(ss(LRG + .25, LRG + .6, t))))
     hud(s, go); src(s, "International Energy Agency, World Energy Outlook 2026", t, LRG + .2, y=1096); return motes(s, s.render(), 180, k=.45)
 # ------------------------------------------------------------------ the map of the world
 def maptex(m, w=1500, h=844, hi=0.0, gr=0.0, t=0.0, k=1.0):
