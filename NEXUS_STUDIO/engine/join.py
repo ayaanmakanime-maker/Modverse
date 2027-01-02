@@ -13,13 +13,13 @@ def runs(line):
     return o
 @functools.lru_cache(40)
 def card(tx, W=1080, H=1920, dark=138):
-    """premultiplied picture of one caption card: soft dark bed, thin shadow, text; returns (top row, rgba float)"""
-    L = tx.split("/"); k = W / 1080; y0 = 1330; h = 250; s = skia.Surface(W, int(h * k)); c = s.getCanvas(); c.clear(0); c.scale(k, k); c.translate(0, -y0); ws = [sum(text_w(a, SIZE, "I", 700, 100, -.005) for a, _ in runs(l)) for l in L]; ys = [Y1 + LEAD * i for i in range(len(L))] if len(L) == 2 else [Y2]; m = max(ws)
-    bed = skia.Paint(AntiAlias=True, Color=skia.Color(4, 5, 9, dark), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 22)); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(540 - m / 2 - 22, ys[0] - 52, 540 + m / 2 + 22, ys[-1] + 20), 26, 26), bed)
-    for sh in (True, False):
+    """premultiplied picture of one caption card: very soft dark bed without visible edges, shadows that follow the letters, text; returns (top row, rgba float)"""
+    L = tx.split("/"); k = W / 1080; y0 = 1290; h = 330; s = skia.Surface(W, int(h * k)); c = s.getCanvas(); c.clear(0); c.scale(k, k); c.translate(0, -y0); ws = [sum(text_w(a, SIZE, "I", 700, 100, -.005) for a, _ in runs(l)) for l in L]; ys = [Y1 + LEAD * i for i in range(len(L))] if len(L) == 2 else [Y2]; m = max(ws)
+    bed = skia.Paint(AntiAlias=True, Color=skia.Color(4, 5, 9, int(dark * .78)), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 36)); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(540 - m / 2 - 8, ys[0] - 47, 540 + m / 2 + 8, ys[-1] + 15), 42, 42), bed)
+    for sh in ((14, 255), (5, 225), None):                                                                                   # wide shadow, close shadow, letters
         for l, w, y in zip(L, ws, ys):
             x = 540 - w / 2
-            for a, red in runs(l): p = skia.Paint(AntiAlias=True, Color=skia.Color(0, 0, 0, 200), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 5)) if sh else skia.Paint(AntiAlias=True, Color=RED8 if red else WHT8); text(c, a, x, y + (2 if sh else 0), SIZE, "I", 700, 100, -.005, paint=p); x += text_w(a, SIZE, "I", 700, 100, -.005)
+            for a, red in runs(l): p = skia.Paint(AntiAlias=True, Color=skia.Color(2, 3, 6, sh[1]), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, sh[0])) if sh else skia.Paint(AntiAlias=True, Color=RED8 if red else WHT8); text(c, a, x, y + (2 if sh else 0), SIZE, "I", 700, 100, -.005, paint=p); x += text_w(a, SIZE, "I", 700, 100, -.005)
     a = s.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType, alphaType=skia.kPremul_AlphaType) if "alphaType" in "" else np.array(s.makeImageSnapshot().convert(colorType=skia.kRGBA_8888_ColorType, alphaType=skia.kPremul_AlphaType)); return int(y0 * k), a.astype(np.float32)
 def behind(c, im):
     """how dark the soft bed has to be: more over a bright or restless part of the picture; follows slowly, so that nothing flickers"""

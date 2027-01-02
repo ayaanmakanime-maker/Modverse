@@ -30,6 +30,7 @@ def nx(s, name, t, start, depth, **k):
     if not os.path.isdir(d): return s
     have = _have(d)
     if not have: return s
+    if i not in have and 0 <= i < max(have) and os.environ.get("NXSTRICT"): raise RuntimeError(f"{name}: picture {i} of NEXUS is missing")     # the final film never leaves him out silently
     j = min(have, key=lambda x: abs(x - i)) if i not in have else i
     return nexus(s, d, j, depth, **k) if abs(j - i) <= int(os.environ.get("NXTOL", 1)) else s
 @functools.lru_cache(64)

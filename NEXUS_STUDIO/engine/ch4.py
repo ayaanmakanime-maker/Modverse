@@ -153,7 +153,7 @@ def s20b(t, q):
         if f >= 1 or y < -2.2 * DT and i < 18: continue
         U_ = R0(np.array([1.0, 0, 0]), a) @ np.array([0, 0, 1.0]); C = top - U_ * h / 2 - np.array([0, .003 * (19 - i), 0]); s.on(C, r_, U_, lambda c, i=i, a=a: ypage(c, w, h, 2007 + i, .78 * (1 - .55 * math.sin(math.radians(a)))) if a < 90 else c.drawRect(skia.Rect.MakeXYWH(-w / 2, -h / 2, w, h), pt((.34, .35, .39), 1, .6)), bias=-.004 * (19 - i) - .02 * (f > 0), mir=False, blur=1.5 * f * q)
     sg = u(BEG - .32, T20b - .08, t); P = sign(); m = max(int(sg * 149), 0)
-    if m > 2: pa = skia.Path(); pa.moveTo(*map(float, P[0])); [pa.lineTo(*map(float, p)) for p in P[1:m + 1]]; s.on(O + [0, -.01, -.33], r_, up, lambda c: (c.scale(.72, .72), c.drawPath(pa, pt(HOT, 1, 1.3, stroke=.022, cap=skia.Paint.kRound_Cap)), None), bias=-.15, mir=False)
+    if m > 2: pa = skia.Path(); pa.moveTo(*map(float, P[0])); [pa.lineTo(*map(float, p)) for p in P[1:m + 1]]; s.on(O + [0, -.01, -.405], r_, up, lambda c: (c.scale(.66, .66), c.drawPath(pa, pt(HOT, 1, 1.3, stroke=.022, cap=skia.Paint.kRound_Cap)), None), bias=-.15, mir=False)
     yr = 2007 + int(np.clip((x - .12) / DT + .5, 0, 19)); head(s, "19 YEARS", 395, 150, x + .05, col=HOT, k=1.15); source(s, "Talks opened in 2007. Signature: illustration", sm(.1, .4, x)); A = s.render(floor=.35, glow=[(0, 0, (.012, .010, .014), 1.5)]); return dust(s, A, 150, t=t, k=.6)
 # ------------------------------------------------------------------ Goa
 CHAT = [(0, "sys", "Group created 2011"), (.02, "Rohan", "Goa this year. Final."), (.04, "Aisha", "100% in"), (.07, "Dev", "dates??"), (.55, "Priya", "next month, pakka"), (1.05, "sys", "15 years later"), (1.45, "Rohan", "so… Goa?"), (1.95, "sys", "Seen by everyone")]
