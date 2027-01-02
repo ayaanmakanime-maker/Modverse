@@ -153,7 +153,7 @@ def sound(name):
     if name == "PT": subprocess.run([sys.executable, R_ + "/audio/mix.py", w], env=dict(os.environ, TIMING=out + "/timing.json", STEMS=out, NARRATION=out + "/narration.wav"), check=True)
     else:
         import pyloudnorm as pl; y = sum(sf.read(f"{out}/{k}.wav")[0] for k in B_); e = int(.6 * SR); y[-e:] *= (np.cos(np.linspace(0, np.pi, e))[:, None] + 1) / 2; M_ = pl.Meter(SR); g = 1.0
-        for _ in range(8): z = np.tanh(y * g * .9) / .9; l = M_.integrated_loudness(z); g *= 10 ** ((-16 - l) / 20)
+        for _ in range(8): z = np.tanh(y * g * .9) / .9; l = M_.integrated_loudness(z); g *= 10 ** ((-14 - l) / 20)
         z *= min(1, .82 / np.abs(BU.resample_poly(z, 4, 1, axis=0)).max()); sf.write(w, z, SR, subtype="PCM_24"); print("TT sound", round(M_.integrated_loudness(z), 1), "LUFS")
     return w
 FILE = dict(TT="NEXUS_TURNTABLE.mp4", PT="NEXUS_PERFORMANCE_TEST.mp4")

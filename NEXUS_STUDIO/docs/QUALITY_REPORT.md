@@ -8,8 +8,8 @@ Two kinds of checks were made: measurements on the finished files (`scripts/qc.p
 | --- | --- | --- | --- | --- | --- | --- |
 | NEXUS_2026_FINAL.mp4 | 1080x1920, 30/1, h264 High, yuv420p | 176.667 s | 5300 of 5300 | 0 / 0 | -14.1 LUFS, peak -1.5 dBTP | none |
 | NEXUS_2026_CLEAN.mp4 | 1080x1920, 30/1, h264 High, yuv420p | 176.667 s | 5300 of 5300 | 0 / 0 | -14.1 LUFS, peak -1.5 dBTP | none |
-| NEXUS_TURNTABLE.mp4 | not measured | | | | | |
-| NEXUS_PERFORMANCE_TEST.mp4 | not measured | | | | | |
+| NEXUS_TURNTABLE.mp4 | 1080x1920, 30/1, h264 High, yuv420p | 13.5 s | 405 of 405 | 0 / 0 | -14.1 LUFS, peak -1.8 dBTP | none |
+| NEXUS_PERFORMANCE_TEST.mp4 | 1080x1920, 30/1, h264 High, yuv420p | 12.0 s | 360 of 360 | 0 / 0 | -14.0 LUFS, peak -2.0 dBTP | none |
 
 Narration: 432 words. Events researched and confirmed: 33, with 100 source entries. Assets with a written licence: 70.
 
