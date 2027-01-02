@@ -70,6 +70,7 @@ bash engine/queue.sh S29 S11 S05 S12 S17 S10 S28 S09 S21 S20 S15 S02 S03 S01b S2
 .venv-nx/bin/python engine/make.py join exports/NEXUS_2026_FINAL.mp4 scripts/captions.json audio/work/master.wav 8.5 slow
 .venv-nx/bin/python engine/make.py join exports/NEXUS_2026_CLEAN.mp4 none audio/work/master.wav 8.5 slow
 .venv-nx/bin/python scripts/qc.py exports/NEXUS_2026_FINAL.mp4 exports/NEXUS_CAPTIONS.srt --seconds 165 180
+.venv-nx/bin/python scripts/flash.py exports/NEXUS_2026_FINAL.mp4              # flashing light: safe for photosensitive viewers?
 ```
 
 Every tool prints its own help at the top of its file. Each step keeps finished work, so it can be stopped and started again.

@@ -16,6 +16,11 @@ def row(name):
     return f"| {name}.mp4 | {g('picture')}, {g('rate')}, {g('codec')}, {g('pixel')} | {g('seconds', ' s')} | {g('pictures')} of {g('wanted')} | {g('black')} / {g('unchanged')} | {g('loudness_LUFS', ' LUFS')}, peak {g('true_peak_dB', ' dBTP')} | {', '.join(q.get('problems') or []) or 'none'} |"
 
 
+def flash():
+    p = f"{R}/docs/flash_NEXUS_2026_FINAL.json"; f = json.load(open(p)) if os.path.exists(p) else None
+    return "| Flashing light | `scripts/flash.py`, rule of WCAG 2.3.1: at most 3 flashes per second on a quarter of the screen | " + (f"at most {f['flashes_per_second']} per second (at {f['at']} s, concert), red at most {f['red_flashes_per_second']} |" if f else "not measured |")
+
+
 def main():
     T = json.load(open(f"{R}/scripts/timing.json")); words = 0
     try:
@@ -43,6 +48,7 @@ def main():
          "| Sound | loudness, true peak, mono sum, distance of voice to music | voice 9 to 20 dB above the bed |",
          "| Claims | every event needs two independent confirmations | see `exports/NEXUS_SOURCES.csv`, with the uncertainty of each claim |",
          "| Footage | every real picture carries a source line; illustrations and reconstructions are labelled on screen | no generated picture is shown as evidence |",
+         flash(),
          "| Missing character pictures | the final render stops with an error if one is missing | five missing pictures in the dive into the clock were found and repaired |", "",
          "## Corrections after the reviews", "",
          "1. Labels and pictures that ran into the caption area were moved or fade out in time (ten scenes).",

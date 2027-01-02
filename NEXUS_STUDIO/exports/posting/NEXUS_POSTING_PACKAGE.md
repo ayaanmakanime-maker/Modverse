@@ -46,7 +46,7 @@ Vote on the leap second, 15 October: https://www.bipm.org/en/cgpm-2026
 GOOD TO KNOW
 The UN vote on the map is not binding; 6 countries abstained. The proof of the Riemann hypothesis was checked by a computer and has not been reviewed by a journal yet. The cancer numbers are medians from a phase 3 trial with patients who had been treated before. GTA VI sales are the company's own figure and include pre-orders.
 
-Footage and pictures: NASA (public domain), Mixkit (Mixkit Free License), The White House (public domain). NASA does not endorse this film. Maps: Natural Earth; satellite pictures: NASA Blue Marble and Black Marble. Rocket models, maps and charts are our own drawings. Music and most sounds are original.
+Footage and pictures: NASA (public domain), Mixkit (Mixkit Free License), The White House (public domain). NASA does not endorse this film. Maps: Natural Earth; satellite pictures: NASA Blue Marble and Black Marble; terrain: SRTM and GMTED2010 (USGS), ETOPO1 (NOAA), ArcticDEM. Rocket models, maps and charts are our own drawings. Music and most sounds are original.
 
 NEXUS is a computer-generated character with a synthetic voice; no real person was copied. The film was made with the help of Claude, an AI by Anthropic. The AI that worked on the proof of the Riemann hypothesis is also a Claude model.
 
@@ -110,7 +110,7 @@ Instagram (sources, because links in captions do not work there):
 
 All sources with evidence, dates and uncertainty: `NEXUS_SOURCES.csv`. All pictures, clips, sounds and fonts with their licences: `NEXUS_ASSET_LICENCES.csv`.
 
-Footage and pictures: NASA (public domain), Mixkit (Mixkit Free License), The White House (public domain). NASA does not endorse this film. Maps: Natural Earth; satellite pictures: NASA Blue Marble and Black Marble. Rocket models, maps and charts are our own drawings. Music and most sounds are original.
+Footage and pictures: NASA (public domain), Mixkit (Mixkit Free License), The White House (public domain). NASA does not endorse this film. Maps: Natural Earth; satellite pictures: NASA Blue Marble and Black Marble; terrain: SRTM and GMTED2010 (USGS), ETOPO1 (NOAA), ArcticDEM. Rocket models, maps and charts are our own drawings. Music and most sounds are original.
 
 NEXUS is a computer-generated character with a synthetic voice; no real person was copied. The film was made with the help of Claude, an AI by Anthropic. The AI that worked on the proof of the Riemann hypothesis is also a Claude model.
 

@@ -6,12 +6,12 @@ Two kinds of checks were made: measurements on the finished files (`scripts/qc.p
 
 | File | Format | Length | Pictures | Black / unchanged | Sound | Problems |
 | --- | --- | --- | --- | --- | --- | --- |
-| NEXUS_2026_FINAL.mp4 | not measured | | | | | |
-| NEXUS_2026_CLEAN.mp4 | not measured | | | | | |
+| NEXUS_2026_FINAL.mp4 | 1080x1920, 30/1, h264 High, yuv420p | 176.667 s | 5300 of 5300 | 0 / 0 | -14.1 LUFS, peak not measured | none |
+| NEXUS_2026_CLEAN.mp4 | 1080x1920, 30/1, h264 High, yuv420p | 176.667 s | 5300 of 5300 | 0 / 0 | -14.1 LUFS, peak not measured | none |
 | NEXUS_TURNTABLE.mp4 | not measured | | | | | |
 | NEXUS_PERFORMANCE_TEST.mp4 | not measured | | | | | |
 
-Narration: 432 words. Events researched and confirmed: 33, with 100 source entries. Assets with a written licence: 67.
+Narration: 432 words. Events researched and confirmed: 33, with 100 source entries. Assets with a written licence: 70.
 
 ## What was looked at
 
@@ -30,6 +30,7 @@ Narration: 432 words. Events researched and confirmed: 33, with 100 source entri
 | Sound | loudness, true peak, mono sum, distance of voice to music | voice 9 to 20 dB above the bed |
 | Claims | every event needs two independent confirmations | see `exports/NEXUS_SOURCES.csv`, with the uncertainty of each claim |
 | Footage | every real picture carries a source line; illustrations and reconstructions are labelled on screen | no generated picture is shown as evidence |
+| Flashing light | `scripts/flash.py`, rule of WCAG 2.3.1: at most 3 flashes per second on a quarter of the screen | at most 2.5 per second (at 87.23 s, concert), red at most 1.0 |
 | Missing character pictures | the final render stops with an error if one is missing | five missing pictures in the dive into the clock were found and repaired |
 
 ## Corrections after the reviews
@@ -41,6 +42,15 @@ Narration: 432 words. Events researched and confirmed: 33, with 100 source entri
 5. The loading bar of the GTA scene keeps its distance from the edge of the phone.
 6. The signature in the trade scene no longer crosses the date.
 7. Wording corrected: India is the first host to win a T20 World Cup at home (it had already won the 50-over World Cup at home in 2011).
+8. Folded arms: the fingers of the lower hand stuck out behind the elbow. The pose was rebuilt and every scene with it was computed again.
+9. The red light of his eyes stayed in place when he turned away. It is now attached to the head.
+10. Clock scene near the end: the hands of the clock stay behind his hand, and no confetti crosses his fingers.
+11. Five pictures without the presenter in one fast move were found and computed again; a missing picture now stops the render.
+12. Captions: softer dark bed without visible edges, stronger shadow over bright pictures and over the red hoodie.
+13. Small red fragments around his hand while he grabs the second hand: every picture of this movement is now rendered directly, and the program that computes the pictures in between can no longer copy such fragments.
+14. Fireworks: two clips ended in straight edges in the sky of the first and the last scenes. All clips now fade out as ovals.
+15. Episode system: a test episode showed the captions of episode 001, and single words stood alone on a card. Every episode now uses its own captions, split by whole phrases.
+16. Sound: the AAC encoder lifted one impact to -0.8 dBTP. The exporter now measures the encoded sound and lowers only such moments; the film peaks at -1.5 dBTP.
 
 ## Honest limits
 
