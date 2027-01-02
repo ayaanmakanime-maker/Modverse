@@ -157,12 +157,12 @@ def bar_end(t):
     return SEC0 + (-SEC0) * (1.0 if t > T28 else float(back(LETGO + .10, LETGO + .42, t)))
 @act("S27", T27, T28, "clock", scale=.8, props=BAR)
 def _(p, L, cam):
-    a, y, s_, g = L(W("N27")), L(W("N27", "you")), L(W("N27", "second")), L(LETGO); _hold(p); grip(p, "R", SEC0, -1, g - .02, .14); p.look(0, "cam", .8, .1); p.face(0, "soft"); p.beat(a + .05, 1.0).beat(a + .30, .6); p.face(y, "amused", side="L"); p.look(s_ - .1, on_bar(SEC0), .7, .15); p.beat(s_, .6); p.key("fing.R", g - .05, [dict(open=1).get(x, 0) for x in S.REST], 6.0, .8); p.arm(g + .02, "R", "release", off=(.10, .10, .0), f=2.2); p.look(g + .18, V(0, .5, 2.4), .7, .2); p.face(g + .1, "happy", k=.6); p.blink(s_ + .2)
+    a, y, s_, g = L(W("N27")), L(W("N27", "you")), L(W("N27", "second")), L(LETGO); _hold(p); grip(p, "R", SEC0, -1, g - .02, .14); p.look(0, "cam", .8, .1); p.face(0, "soft"); p.beat(a + .05, 1.0).beat(a + .30, .6); p.face(y, "amused", side="L"); p.look(s_ - .1, on_bar(SEC0), .7, .15); p.beat(s_, .6); p.key("fing.R", g - .05, [dict(open=1).get(x, 0) for x in S.REST], 6.0, .8); p.arm(g + .02, "R", "release", off=(.10, .10, .0), f=2.2); p.look(g + .18, V(-.25, -.55, 2.20), .7, .2); p.face(g + .1, "happy", k=.6); p.blink(s_ + .2)
     return bar_prop(p, np.array([bar_end(t) for t in p.film]))
 @camera("S28")
 def _(t): z = zt(t, T28, T29); return V(.52 - .22 * z, -3.9 + .35 * z, .62 + .10 * z), V(0, 0, 1.42), 35
 @act("S28", T28, T29, "walk")
-def _(p, L, cam): a = L(W("N28")); y = L(W("N28", "twenty") if any(_w[0].lower().startswith("twenty") for _w in LN["N28"]["words"]) else W("N28", "2027")); p.yaw = 3; p.arm(0, "LR", "hang"); p.look(0, V(-1.5, 2.5, 5.0), .9, .25); p.set(0, head=(0, -6, 0)); p.face(0, "surprised", k=.45); p.look(a - .10, "cam", .9, .15); p.set(a - .05, head=(0, 2, 5)); p.face(a, "happy", k=.8); p.arm(a - .18, "LR", "wide", off=(-.02, 0, -.02), f=2.3); p.beat(y + .03, 1.0); p.arm(y + .85, "LR", "hang", f=1.8); p.blink(a - .15)
+def _(p, L, cam): a = L(W("N28")); y = L(W("N28", "twenty") if any(_w[0].lower().startswith("twenty") for _w in LN["N28"]["words"]) else W("N28", "2027")); p.yaw = 3; p.arm(0, "LR", "hang"); p.look(0, V(-1.35, -1.9, 2.55), .9, .25); p.set(0, head=(0, 0, 4)); p.face(0, "surprised", k=.45); p.look(a - .10, "cam", .9, .15); p.set(a - .05, head=(0, 2, 5)); p.face(a, "happy", k=.8); p.arm(a - .18, "LR", "wide", off=(-.02, 0, -.02), f=2.3); p.beat(y + .03, 1.0); p.arm(y + .85, "LR", "hang", f=1.8); p.blink(a - .15)
 @camera("S29")
 def _(t): z = zt(t, T29, END); e = u(END - .42, END + .02, t); return mix(V(.26 - .16 * z, -1.98 + .26 * z, 1.70), V(.066, -.30, 1.725), e ** 1.6), mix(V(.01, 0, 1.655), V(.066, 0, 1.725), e), 62
 @act("S29", T29, END, "close", scale=.9, spp=14)

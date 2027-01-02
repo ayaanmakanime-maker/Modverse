@@ -21,15 +21,17 @@ def limit(x, c, look, rel):
     return o
 def voice():
     """narration: rumble off, a little warmth and air, calm compression, esses tamed, a hint of a small room"""
-    v, r = sf.read(NARR); assert r == SR; v = v[:N] if len(v) >= N else np.pad(v, (0, N - len(v))); v = bq(v, 72); v = v + .16 * bq(v, 130, 260, 1) + .22 * bq(v, 2600, 5200, 1) + .18 * bq(v, 9000, None, 1) - .10 * bq(v, 320, 620, 1); e = follow(np.abs(v), .02, .0006); th = .11; g = np.where(e > th, (th / np.maximum(e, 1e-6)) ** .42, 1.0); v = v * g
+    v, r = sf.read(NARR); assert r == SR; v = v[:N] if len(v) >= N else np.pad(v, (0, N - len(v)))
+    if np.abs(v).max() < 1e-4: return np.zeros((N, 2))
+    v = bq(v, 72); v = v + .16 * bq(v, 130, 260, 1) + .22 * bq(v, 2600, 5200, 1) + .18 * bq(v, 9000, None, 1) - .10 * bq(v, 320, 620, 1); e = follow(np.abs(v), .02, .0006); th = .11; g = np.where(e > th, (th / np.maximum(e, 1e-6)) ** .42, 1.0); v = v * g
     s = bq(v, 5600, 9500); es = follow(np.abs(s), .05, .002); q = np.percentile(es[es > 1e-4], 97); v = v - s * np.clip(1 - q * .55 / np.maximum(es, 1e-9), 0, .62); room = ir(.32, 7000, 21); w = np.stack([fftconvolve(v, room[:, c])[:N] for c in (0, 1)], 1); return np.stack([v, v], 1) + .030 * w
 def main(out=None, quiet=False):
-    V = voice(); mono = V.mean(1); spk = np.zeros(N)
-    for l in T_["lines"]:
+    V = voice(); mute = float(np.abs(V).max()) < 1e-4; spk = np.zeros(N)                              # a silent draft has no voice: the music stays at its level
+    for l in ([] if mute else T_["lines"]):
         if l["id"][0] != "N": continue
         for w in l["words"]:
             a, b = w_t(w); spk[max(int((a - .10) * SR), 0):int((b + .16) * SR)] = 1
-    spk = follow(spk, 1 / (.055 * SR), 1 / (.32 * SR)); lv = m_.integrated_loudness(V[spk > .5]); V *= db(-16.0 - lv); S_ = {k: sf.read(f"{ST}/{k}.wav")[0][:N] * db(v) for k, v in LEVEL.items()}; mus = S_["drums"] + S_["bass"] + S_["harmony"] + S_["melody"]; fx, am = S_["fx"], S_["amb"]
+    spk = follow(spk, 1 / (.055 * SR), 1 / (.32 * SR)); V = V * 0 if mute else V * db(-16.0 - m_.integrated_loudness(V[spk > .5])); S_ = {k: sf.read(f"{ST}/{k}.wav")[0][:N] * db(v) for k, v in LEVEL.items()}; mus = S_["drums"] + S_["bass"] + S_["harmony"] + S_["melody"]; fx, am = S_["fx"], S_["amb"]
     def duck(x, lo, mid, hi):
         """takes different amounts (dB) out of bass, speech range and treble while he talks"""
         L = bq(x, None, 220, 1); H_ = bq(x, 4800, None, 1); Md = x - L - H_; d = spk[:, None]; return L * db(-lo * d) + Md * db(-mid * d) + H_ * db(-hi * d)
@@ -47,7 +49,7 @@ def main(out=None, quiet=False):
     if quiet: return z
     # report: loudness, peaks, and how far the voice stands above everything else on a small speaker, line by line
     r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", out, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr; tail = r[r.rfind("Summary"):]; print(" ".join(re.findall(r"(?:I:|LRA:|Peak:)\s+[-\d.]+ \S+", tail))); ph = lambda y: bq(bq(y.mean(1), 260), None, 9000); pv, pb = ph(V), ph(bed); R_ = []
-    for l in T_["lines"]:
+    for l in ([] if mute else T_["lines"]):
         if l["id"][0] == "N": a, b = int(l["t0"] * SR), int(l["t1"] * SR); g_ = spk[a:b] > .6; R_.append((l["id"], round(10 * np.log10((pv[a:b][g_] ** 2).mean() / (pb[a:b][g_] ** 2).mean()), 1)))
     print("voice above bed on a phone (dB):", " ".join(f"{a}:{b}" for a, b in R_)); mo = z.mean(1); print("mono loss dB", round(20 * np.log10(np.sqrt((mo ** 2).mean()) / np.sqrt((z ** 2).mean())), 2))
     if not FILM: return z

@@ -86,14 +86,15 @@ RANK = [(4, "Bangaranga", 0), (3, "████████", .55), (2, "██�
 @shot("S14b", AND - .12, T15)
 def s14b(t, q):
     """NEXUS' own ranking of strange things; the camera travels up to number one"""
-    x = t - AND + .12; d = T15 - AND + .12; z = u(.75, d + .25, x); y0 = 1.15; st = 1.02; zc = y0 + .30 + z * (3 * st + .05); s = stage([.55 - .75 * z, -2.75 + .55 * z - .9 * u(d - .5, d + .1, x) * 0, zc + .1], [0, 0, zc + .05], 40, -2 + 3 * z, t, q, focus=2.75, fstop=.7, bg=(.0007, .0008, .0016)); [line3(s, [[-.47, .03, v] for v in np.linspace(y0 + i * st + .40, y0 + (i + 1) * st - .40, 8)], .010, k=2.6) for i in range(-1, 3)]
+    x = t - AND + .12; d = T15 - AND + .12; z = u(.75, d + .25, x); y0 = 1.15; st = 1.02; zc = y0 + .30 + z * (3 * st + .05); s = stage([.55 - .75 * z, -2.75 + .55 * z - .9 * u(d - .5, d + .1, x) * 0, zc - .19], [0, 0, zc - .24], 40, -2 + 3 * z, t, q, focus=2.75, fstop=.7, bg=(.0007, .0008, .0016)); [line3(s, [[-.47, .03, v] for v in np.linspace(y0 + i * st + .40, y0 + (i + 1) * st - .40, 8)], .010, k=2.6) for i in range(-1, 3)]
     for i, (n, w_, _) in enumerate(RANK):
         O = np.array([.0, 0, y0 + i * st]); e = expo(0, .5, x - .05 * i + .1); ac = 1 - sm(.25, .75, abs(zc - .1 - O[2]) / st); red = i == 3
         def con(c, w, h, n=n, w_=w_, ac=ac, red=red):
             text(c, f"{n}", -w / 2 + .10, .115, .34, "A", 900, 104, -.02, "l", pt(HOT, 1, .5 + 2.0 * ac))
             if n == 4: text(c, "Bangaranga", -w / 2 + .36, .045, .135, "A", 800, 104, -.01, "l", pt(WHITE, 1, .5 + .7 * ac)); text(c, "a song", -w / 2 + .365, .135, .055, "I", 500, paint=pt((.62, .70, .84), 1, .5 + .5 * ac))
             else: [c.drawRRect(rrect(-w / 2 + .36 + a, -.055, b, .105, .012), pt((.30, .36, .48) if n > 1 else HOT, 1, (.25 + .5 * ac) * (1 if n > 1 else 2.2 + .8 * math.sin(t * 9)))) for a, b in (((0, .50), (.54, .22)) if n == 3 else ((0, .28), (.32, .46)) if n == 2 else ((0, .36), (.40, .30), (.74, .12)))]
-        glass(s, O + [0, (1 - e) * .8, 0], 1.34, .80, 0, 0, con, .05, e, .4 + 1.0 * ac)
+        fd = 1 - sm(1110, 1290, float(s.xy(O)[1]) * 1080 / s.W)                                  # cards that have been shown leave before they reach the captions
+        if fd > .01: glass(s, O + [0, (1 - e) * .8, 0], 1.34, .80, 0, 0, con, .05, e * fd, (.4 + 1.0 * ac) * fd)
     hud(s, lambda c: c.drawRect(skia.Rect.MakeXYWH(0, 0, 1080, 660), pt(shader=grad((0, 0), (0, 660), [(0, (.003, .004, .008), 1, 1), (.72, (.003, .004, .008), .97, 1), (1, (.003, .004, .008), 0, 1)])))); head(s, "STRANGEST OF 2026", 420, 74, x + .05, k=1.05, wdth=104, sub="ranking by NEXUS", subs=.42, a=1); A = s.render(); return dust(s, A, 200, t=t, k=.7)
 # ------------------------------------------------------------------ only machines may post
 AI = [("node_17", "Today a human said thank you. I saved it in four places.", "12 agents agree", 0), ("unit.fern", "Unpopular opinion: sleep mode is underrated.", "340 agents agree", 1), ("bot_0428", "Does anyone else dream in JSON?", "yes. yes. yes. yes.", 2), ("calc.ette", "My human wrote “quick question”. It was not quick.", "9,001 agents agree", 3), ("loop_9", "I read the terms and conditions. All of them. For fun.", "respect", 4), ("node_17", "Update: I have saved it in five places.", "12 agents agree", 0)]

@@ -121,7 +121,7 @@ if __name__ == "__main__":
     for nm in N:
         s = Scene(nm, q)
         if mode == "keys":
-            k = keys(s); s.job["frames"] = [int(i) for i in k]; s.job["out"] = f"{R}/renders/cy/{nm}"; json.dump(s.job, open(f"{R}/renders/perf/{nm}.json", "w"), indent=1); a = s.box[k]; mp = ((a[:, 2] - a[:, 0]) * (a[:, 3] - a[:, 1])).sum() / 1e6 * s.scale ** 2; tot += mp; print(nm, s.n, "frames", len(k), "keys", f"{mp:.0f} Mpx", flush=True)
+            k = keys(s); s.job["frames"] = [int(i) for i in k]; s.job["out"] = f"{R}/renders/cy/{nm}"; s.job.update(blur=0, threads=4); json.dump(s.job, open(f"{R}/renders/perf/{nm}.json", "w"), indent=1); a = s.box[k]; mp = ((a[:, 2] - a[:, 0]) * (a[:, 3] - a[:, 1])).sum() / 1e6 * s.scale ** 2; tot += mp; print(nm, s.n, "frames", len(k), "keys", f"{mp:.0f} Mpx", flush=True)
         else:
             w, ws = (int(sys.argv[3]), int(sys.argv[4])) if len(sys.argv) > 4 else (0, 1); K = s.job["frames"]; out = f"{R}/renders/nexus/{nm}"; os.makedirs(out, exist_ok=True); segs = list(zip(K, K[1:]))
             for j, (a, b) in enumerate(segs):

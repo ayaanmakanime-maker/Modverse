@@ -139,4 +139,5 @@ ev("t20hosts", "Supporting fact, sports", "Hosts and winners of every Men's T20 
    "No team had won the Men's T20 World Cup at home before India in 2026, and no team had won it three times (India: 2007, 2024, 2026).", "2021 was hosted by India on paper but played in the UAE and Oman; the film shows where it was played.",
    ("https://www.olympics.com/ioc/news/t20-world-cup-winners-list-champions", r"2007.{0,200}India"),
    ("https://en.wikipedia.org/wiki/Men%27s_T20_World_Cup", r"South Africa.{0,400}England"),
-   ("https://www.aljazeera.com/sports/2026/2/5/who-are-the-past-winners-and-whats-the-history-of-the-t20-world-cup", r"2007.{0,300}India"))
+   ("https://www.aljazeera.com/sports/2026/2/5/who-are-the-past-winners-and-whats-the-history-of-the-t20-world-cup", r"2007.{0,300}India"),
+   ("https://www.aljazeera.com/sports/2026/3/8/t20-world-cup-final-india-defeat-new-zealand-by-96-runs-for-third-title", r"first team to win the T20 World Cup at home"))

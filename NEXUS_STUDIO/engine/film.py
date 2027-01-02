@@ -41,7 +41,8 @@ def pin(s, p, head, sub=None, size=54, dx=60, dy=-70, t=9.0, a=1.0, col=WHITE, a
     if a * e <= .004: return s
     q = 1080 / s.W; x0, y0, z = s.xy(p)
     if z < .05: return s
-    x0, y0 = x0 * q, y0 * q; w = max(text_w(head, size, "A", 800, 106), text_w(sub, size * .46, "I", 500, track=.01) if sub else 0) + size * .42; x = x0 + dx - (w if al == "r" else 0); x = min(max(x, 68), 1012 - w); y = y0 + dy; h = size * (.80 + (.66 if sub else 0))
+    x0, y0 = x0 * q, y0 * q; w = max(text_w(head, size, "A", 800, 106), text_w(sub, size * .46, "I", 500, track=.01) if sub else 0) + size * .42; x = x0 + dx - (w if al == "r" else 0); x = min(max(x, 68), 1012 - w); y = y0 + dy; h = size * (.80 + (.66 if sub else 0)); a = a * (1 - float(ss(4, 40, min(y + h, 1540) - max(y, 1386))))          # a label that drifts into the place of the captions fades away
+    if a <= .004: return s
     def go(c):
         ex = x if x > x0 else x + w if x + w < x0 else min(max(x0, x), x + w); ey = y + h * .5 if ex in (x, x + w) else (y + h if y + h < y0 else y)
         if lead: c.drawLine(x0, y0, x0 + (ex - x0) * e, y0 + (ey - y0) * e, pt((.75, .84, 1), .75 * a, 1.0, stroke=2)); c.drawCircle(x0, y0, 5, pt((1, 1, 1), a, 1.4))

@@ -108,6 +108,58 @@ def part(name, w, ws, q=1.0):
     n = int(round(DUR[name] * FPS)); os.makedirs(R_ + "/renders/shots", exist_ok=True); a, b = n * w // ws, n * (w + 1) // ws; p = f"{R_}/renders/shots/{name}_{w}.mkv"; x = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{int(1080 * q)}x{int(1920 * q)}", "-r", "30", "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "9", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", p], stdin=subprocess.PIPE); c0 = time.time()
     for i in range(a, b): x.stdin.write(np.ascontiguousarray(finish(PIC[name](i / FPS, q), i)).tobytes())
     x.stdin.close(); assert x.wait() == 0; print(name, w, b - a, "pictures", f"{(time.time() - c0) / (b - a):.2f} s each", flush=True)
+# ------------------------------------------------------------------ sound and delivery file
+def landings():
+    """moments when a foot lands, read from the finished performance"""
+    D, X = sc("PT").bones; o = []
+    for k, sd in enumerate("LR"):
+        z = X["toe." + sd][:, 2]; lo = z.min() + .012; up = False
+        for i in range(1, len(z)):
+            if z[i] > lo + .03: up = True
+            if up and z[i] < lo + .006: o.append((i / FPS, k)); up = False
+    return sorted(o)
+def sound(name):
+    sys.path[:0] = [R_ + "/audio"]; import bus as BU, soundfile as sf, json; I_ = BU; SR = BU.SR; d = DUR[name]; BU.END = d; BU.TOT = int(round(d * SR)) + 2 * BU.PAD + SR * 4; n = int(round(d * SR)); out = f"{R_}/renders/showcase/{name}"; os.makedirs(out, exist_ok=True); B_ = {k: BU.Bus() for k in ("drums", "bass", "harmony", "melody", "fx", "amb")}; DR, BA, HA, ME, FX, AM = B_.values(); H = BU.H
+    AM.add(BU.fade(BU.tonebed(55, d, .25), .5, .8), 0, .13)
+    if name == "PT":
+        go, g0 = GO_, G0
+        for i, (t, k) in enumerate(landings()): FX.add(I_.step(1, k), t - .01, .40, p=.12 * (-1) ** k, hall=.35); FX.add(I_.cloth(.3), t - .30, .09)
+        FX.add(I_.cloth(.4), w1("technically") - .30, .16); FX.add(I_.cloth(.35), w1("inside") - .2, .14); FX.add(I_.cloth(.4), w2("internet") - .25, .22); FX.add(I_.thud(1, 64), w2("internet") + .12, .20)
+        bt = 60 / 84
+        for i in range(int(d / bt) + 1):                                                          # the clock of NEXUS; it stops when he lets the world go
+            t = i * bt
+            if t < go - .05 or t > w2("internet") + .5: DR.add(I_.tick(1, i % 2 == 1, 1), t, .10, p=.1 * (-1) ** i, hall=.25)
+        for t, c, r, l in ((.0, ("D3", "F3", "A3"), "D2", 2.9), (2.86, ("D3", "F3", "Bb3"), "Bb1", 2.9), (5.70, ("C3", "F3", "A3"), "F2", 1.65), (7.30, ("C3", "E3", "Bb3"), "C2", go - 7.30), (w2("internet") + .05, ("D3", "A3", "E4"), "D2", 1.3)): HA.add(BU.pad([H(x) for x in c], l + .25, 240, 1300, .5, .35, .35), t, .20, hall=.35); BA.add(BU.sub(H(r), l * .9, .8, .05, .2), t, .20)
+        for t, m in ((4.95, "D4"), (5.13, "A4"), (5.31, "F4"), (5.49, "E4"), (w2("internet") + .62, "D4"), (w2("internet") + .62, "D3")): ME.add(BU.piano(H(m), 2.2, .6), t, .24, hall=.4)
+        FX.add(I_.whoosh(.55, 300, 6000, .7, (-.2, .2)), g0 - .42, .22, hall=.2); FX.add(I_.glassy(1.4, 60), g0 - .02, .20, hall=.4); FX.add(I_.ping(1180, 1.4, 1), g0 + .06, .14, hall=.4); FX.add(I_.whoosh(.8, 160, 1500, .5, (-.6, .6)), G1, .12, hall=.2); FX.add(I_.whoosh(.8, 160, 1500, .5, (.6, -.6)), w2("learned") + .2, .11, hall=.2)
+        FX.add(I_.boom(1.6, 42), go, .34, hall=.25); FX.add(I_.glassy(1.0, 90, 1800, 9000, .10), go, .26, hall=.35); FX.add(I_.crackle(.9, 90), go + .04, .10, hall=.2)
+        x = np.zeros(n); L = []
+        for l, b in (("N11", B1), ("N12", B2)): y, r = sf.read(f"{R_}/narration/clean/{l}.wav"); j = F.LN[l]; a = j["t0"] - b; i = int(a * SR); y = y[:n - i]; x[i:i + len(y)] += y; L.append(dict(id=l, t0=a, t1=j["t1"] - b, words=[[w[0], w[1] - b, w[2] - b] for w in j["words"]]))
+        sf.write(out + "/narration.wav", x, SR, subtype="PCM_24"); json.dump(dict(end=d, lines=L), open(out + "/timing.json", "w"))
+    else:
+        bt = 60 / 96; go = S1[0]
+        for i in range(int(d / (bt / 2))):
+            t = i * bt / 2
+            if t < d - .9: DR.add(I_.hat(1, .04), t, .030 if i % 2 else .055, p=.25 * (-1) ** i); DR.add(I_.kick(1), t, .30) if i % 4 == 0 and t > 1.2 else None; DR.add(I_.clap(1), t, .12, hall=.15) if i % 8 == 4 and t > S1[1] - .1 else None
+        for i, (c, r) in enumerate(((("D3", "F3", "A3"), "D2"), (("D3", "F3", "Bb3"), "Bb1"), (("C3", "F3", "A3"), "F2"), (("C3", "E3", "G3"), "C2"), (("D3", "F3", "A3"), "D2"), (("D3", "A3", "E4"), "D2"))):
+            t = i * 4 * bt
+            if t < d - .5: l = min(4 * bt, d - t - .1); HA.add(BU.pad([H(x) for x in c], l + .2, 260, 1500, .5, .3, .5), t, .22, hall=.35); [BA.add(BU.bass(H(r), bt * .40, .6, 1100, 220), t + k * bt / 2, .15) for k in range(8) if t + k * bt / 2 < d - 1.0 and t > 1]
+        for i, m in enumerate(("D4", "F4", "A4", "G4") * 3): t = .25 + i * bt * 2; ME.add(BU.piano(H(m), 2.0, .6), t, .17, hall=.4) if t < d - 1.2 else None
+        for a, b in (S1, S2): FX.add(I_.riser(b - a, 180, 2.0), a, .16); FX.add(I_.whoosh(b - a + .2, 200, 7000, .8, (0, 0)), a - .1, .22, hall=.2); FX.add(I_.servo(b - a), a, .05); FX.add(I_.thud(1, 60), b, .34, hall=.15); FX.add(I_.glassy(.9, 60), b - .03, .20, hall=.35)
+        for a in np.arange(45, 361, 45): t = next(t for t in np.arange(0, 9, 1 / 120) if ang(t) >= a - 1e-6); FX.add(I_.tick(1, a % 90 != 0, 1), t, .15 if a % 90 == 0 else .07, hall=.25)
+        FX.add(I_.boom(1.4, 40), 13.0, .36, hall=.3); FX.add(I_.ping(1180, .5, 1), 13.0, .14, hall=.3)
+    for k, b in B_.items(): sf.write(f"{out}/{k}.wav", b.out()[BU.PAD:BU.PAD + n], SR, subtype="FLOAT")
+    w = f"{out}/master.wav"
+    if name == "PT": subprocess.run([sys.executable, R_ + "/audio/mix.py", w], env=dict(os.environ, TIMING=out + "/timing.json", STEMS=out, NARRATION=out + "/narration.wav"), check=True)
+    else:
+        import pyloudnorm as pl; y = sum(sf.read(f"{out}/{k}.wav")[0] for k in B_); e = int(.6 * SR); y[-e:] *= (np.cos(np.linspace(0, np.pi, e))[:, None] + 1) / 2; M_ = pl.Meter(SR); g = 1.0
+        for _ in range(8): z = np.tanh(y * g * .9) / .9; l = M_.integrated_loudness(z); g *= 10 ** ((-16 - l) / 20)
+        z *= min(1, .82 / np.abs(BU.resample_poly(z, 4, 1, axis=0)).max()); sf.write(w, z, SR, subtype="PCM_24"); print("TT sound", round(M_.integrated_loudness(z), 1), "LUFS")
+    return w
+FILE = dict(TT="NEXUS_TURNTABLE.mp4", PT="NEXUS_PERFORMANCE_TEST.mp4")
+def join(name):
+    p = [f"{R_}/renders/shots/{name}_{w}.mkv" for w in range(9) if os.path.exists(f"{R_}/renders/shots/{name}_{w}.mkv")]; l = f"{R_}/renders/shots/{name}.txt"; open(l, "w").write("".join(f"file '{x}'\n" for x in p)); o = f"{R_}/exports/{FILE[name]}"; w = sound(name)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", l, "-i", w, "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-maxrate", "18M", "-bufsize", "30M", "-profile:v", "high", "-pix_fmt", "yuv420p", "-r", "30", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-c:a", "aac", "-b:a", "256k", "-t", str(DUR[name]), "-movflags", "+faststart", o], check=True); print(o, os.path.getsize(o) // 1000000, "MB")
 if __name__ == "__main__":
     m, N = sys.argv[1], sys.argv[2].split(",")
     for nm in N:
@@ -115,3 +167,5 @@ if __name__ == "__main__":
         elif m == "export": AL.export(nm)
         elif m == "stills": q = float(sys.argv[3]); o = [finish(PIC[nm](float(t), q), 0) for t in sys.argv[4].split(",")]; cv2.imwrite(sys.argv[5], np.hstack(o)[..., ::-1], [1, 92])
         elif m == "part": part(nm, int(sys.argv[3]), int(sys.argv[4]))
+        elif m == "sound": sound(nm)
+        elif m == "join": join(nm)

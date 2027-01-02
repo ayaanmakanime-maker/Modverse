@@ -17,7 +17,7 @@ Steps (every step writes files into episodes/<name>/ and is skipped when its res
  10 check      technical check of the finished file
 
 --until STEP stops after a step; --no-voice uses estimated times and no narration (only for a silent draft)."""
-import argparse, csv, json, os, re, subprocess, sys, time, unicodedata, urllib.parse, urllib.request
+import argparse, csv, hashlib, json, os, re, subprocess, sys, time, unicodedata, urllib.parse, urllib.request
 R = os.path.dirname(os.path.abspath(__file__)); STEPS = "research script check voice timing acting pictures sound film".split()
 NX = f"{R}/.venv-nx/bin/python"; VOICE_PY = os.environ.get("NEXUS_VOICE_PY", f"{R}/../flex-raja/.venv-vox/bin/python"); JUDGE_PY = os.environ.get("NEXUS_JUDGE_PY", f"{R}/../flex-raja/.venv/bin/python"); UA = {"User-Agent": "nexus-episode-tool/1.0"}
 def slug(s): return re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()).strip("-")[:60]
@@ -87,6 +87,7 @@ def main():
         E["NXDIR"] = f"{R}/renders/nexus"
         if P: run([NX, "engine/episode.py", "export", names], E, log); run([NX, "engine/between.py", "keys", names], E, log); k = sum(len(json.load(open(f"{R}/renders/perf/{n}.json"))["frames"]) for n, _ in P); say(f"6 acting      {len(P)} scenes with NEXUS, {sec:.0f} s; Cycles computes {k} key pictures, about {k * 7 / 60:.0f} minutes ..."); run(["bash", "engine/queue.sh", *names.split(",")], E, log); run([NX, "engine/between.py", "fill", names], E, log, 3)
     if stop("acting"): return
+    sig = hashlib.sha1((open(E["EPISODE"]).read() + open(E["TIMING"]).read() + open(f"{R}/engine/episode.py").read()).encode()).hexdigest(); os.makedirs(E["SHOTS"], exist_ok=True); mk = E["SHOTS"] + "/made_from.txt"; (E.update(KEEP="1") if os.path.exists(mk) and open(mk).read() == sig else None); open(mk, "w").write(sig)     # nothing changed: finished pictures are kept
     q = "0.34" if a.quality == "draft" else "1.0"; V = dict(E, **(dict(STEP="3", CRF="20") if a.quality == "draft" else {})); say(f"7 pictures    {T['end'] * (10 if a.quality == 'draft' else 30):.0f} pictures, about {T['end'] * (10 * .5 if a.quality == 'draft' else 30 * 3) / 4 / 60:.0f} minutes ..."); run([NX, "engine/make.py", "shots", "all", q], V, log, 4)
     if stop("pictures"): return
     run([NX, "audio/auto.py", f"{D}/audio"], E, log); run([NX, "audio/mix.py", f"{D}/audio/master.wav"], dict(E, STEMS=f"{D}/audio", NARRATION=f"{D}/narration.wav"), log); say("8 sound       original score, effects and voice are mixed")

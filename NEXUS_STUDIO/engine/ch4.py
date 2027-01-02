@@ -26,7 +26,7 @@ def s17(t, q):
                 else: person(c, x, y, h, (.45, .55, .78), b * (1 - .35 * on_[i]))
         return go
     cut = s.depth((0, 0, .9)); far, near = [i for i in o if Z[i] > cut], [i for i in o if .2 < Z[i] <= cut]; s.add(cut + .9, crowd_(far), blur=1.2 * q); s.add(cut - .6, crowd_(near), blur=2.2 * q)
-    shot_panel(s, (-2.05, 3.6, 2.05), 1.7, 2.5, clip("ghat", t - T17), -20, 0, gain=1.0); shot_panel(s, (2.15, 4.2, 2.20), 1.7, 2.5, clip("diya", t - T17 + 1), 20, 0, gain=1.0); nx(s, "S17", t, T17, cut); head(s, "1 IN 6", 420, 200, t - ONE6 + .02, sub="people alive live in India", subs=.22, col=SAFFRON, k=1.15); source(s, "UN World Population Prospects: 1.48 of 8.3 billion (2026)", sm(ONE6, ONE6 + .3, t)); A = s.render(floor=.35, glow=[(0, -.2, (.030, .012, .002), 1.8)]); return dust(s, A, 220, t=t, col=(1.0, .78, .5))
+    shot_panel(s, (-2.05, 3.6, 2.05), 1.7, 2.5, clip("ghat", t - T17), -20, 0, gain=1.0); shot_panel(s, (2.15, 4.2, 2.20), 1.7, 2.5, clip("diya", t - T17 + 1), 20, 0, gain=1.0); nx(s, "S17", t, T17, cut); head(s, "1 IN 6", 384, 190, t - ONE6 + .02, sub="people alive live in India", subs=.22, col=SAFFRON, k=1.15); source(s, "UN World Population Prospects: 1.48 of 8.3 billion (2026)", sm(ONE6, ONE6 + .3, t)); A = s.render(floor=.35, glow=[(0, -.2, (.030, .012, .002), 1.8)]); return dust(s, A, 220, t=t, col=(1.0, .78, .5))
 # ------------------------------------------------------------------ the home World Cup
 @functools.lru_cache(2)
 def bowl_pts(n=9000, seed=4):
@@ -60,7 +60,7 @@ def s18b(t, q):
 HOSTS = [("2007", "South Africa"), ("2009", "England"), ("2010", "West Indies"), ("2012", "Sri Lanka"), ("2014", "Bangladesh"), ("2016", "India"), ("2021", "UAE + Oman"), ("2022", "Australia"), ("2024", "USA + West Indies"), ("2026", "India + Sri Lanka")]
 @shot("S18c", NOH - .08, T18b)
 def s18c(t, q):
-    x = t - NOH + .08; d = T18b - NOH + .08; z = u(0, d, x); s = stage([-.26 + .36 * z, -3.12 + .20 * z, 1.70], [0, 0, 1.66], 42, -1.5 + 2 * z, t, q, focus=3.0, fstop=.6, bg=(.0008, .0010, .0020)); bowl(s, t, O=(0, 6.5, 0), gain=.9, blur=7 * q, cheer=.5); w, h = 1.25, 1.20
+    x = t - NOH + .08; d = T18b - NOH + .08; z = u(0, d, x); s = stage([-.26 + .36 * z, -3.12 + .20 * z, 1.70], [0, 0, 1.66], 42, -1.5 + 2 * z, t, q, focus=3.0, fstop=.6, bg=(.0008, .0010, .0020)); bowl(s, t, O=(0, 6.5, 0), gain=.9, blur=7 * q, cheer=.5); w, h = 1.25, 1.13
     def con(c, w, h):
         rh = h / 10.5
         for i, (y, n) in enumerate(HOSTS):
@@ -68,7 +68,7 @@ def s18c(t, q):
             text(c, y, -w / 2 + .07, yy, .078, "A", 800, 104, paint=pt(col, e, k)); text(c, n, -w / 2 + .33, yy, .078, "A", 700 if not last else 900, 104, paint=pt(col, e, k))
             if st > 0: c.drawRect(skia.Rect.MakeXYWH(-w / 2 + .06, yy - .032, (w - .12) * float(st), .008), pt(HOT, 1, 2.2))
             if last and lit > 0: p = skia.Path(); p.moveTo(w / 2 - .150, yy - .030); p.lineTo(w / 2 - .120, yy); p.lineTo(w / 2 - .055, yy - .070); m = skia.PathMeasure(p, False); o = skia.Path(); m.getSegment(0, m.getLength() * lit, o, True); c.drawPath(o, pt(SAFFRON, 1, 2, stroke=.015, cap=skia.Paint.kRound_Cap))
-    glass(s, (0, 0, 1.64), w, h, 0, 0, con, .04, 1, 1.1); head(s, "HOSTS WHO WON", 345, 96, x + .1, wdth=104, sub="T20 World Cup, 2007 to 2026", subs=.36); confetti(s, x + 4.5, 130, 9, box=((-1.6, 1.6), (-1.2, 2.2), (0, 3.6)), split=[2.9]) if x > 1.3 else None; A = s.render(floor=.35, glow=[(0, 0, (.024, .010, .003), 1.6)]); return A
+    glass(s, (0, 0, 1.705), w, h, 0, 0, con, .04, 1, 1.1); head(s, "HOSTS WHO WON", 345, 96, x + .1, wdth=104, sub="T20 World Cup, 2007 to 2026", subs=.36); confetti(s, x + 4.5, 130, 9, box=((-1.6, 1.6), (-1.2, 2.2), (0, 3.6)), split=[2.9]) if x > 1.3 else None; A = s.render(floor=.35, glow=[(0, 0, (.024, .010, .003), 1.6)]); return A
 def hx_(c): return look.hexlin(c)
 def star(c, x, y, r, col, k, a=1.0): p = skia.Path(); [(p.moveTo if i == 0 else p.lineTo)(x + (r if i % 2 == 0 else r * .45) * math.sin(i * .62832), y - (r if i % 2 == 0 else r * .45) * math.cos(i * .62832)) for i in range(10)]; p.close(); c.drawPath(p, pt(col, a, k))
 @shot("S18d", T18b, T19)

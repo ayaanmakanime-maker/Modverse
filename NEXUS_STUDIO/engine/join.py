@@ -11,21 +11,24 @@ def runs(line):
         if p: o.append((p, red))
         red = not red
     return o
-@functools.lru_cache(4)
-def card(tx, W=1080, H=1920):
+@functools.lru_cache(40)
+def card(tx, W=1080, H=1920, dark=138):
     """premultiplied picture of one caption card: soft dark bed, thin shadow, text; returns (top row, rgba float)"""
     L = tx.split("/"); k = W / 1080; y0 = 1330; h = 250; s = skia.Surface(W, int(h * k)); c = s.getCanvas(); c.clear(0); c.scale(k, k); c.translate(0, -y0); ws = [sum(text_w(a, SIZE, "I", 700, 100, -.005) for a, _ in runs(l)) for l in L]; ys = [Y1 + LEAD * i for i in range(len(L))] if len(L) == 2 else [Y2]; m = max(ws)
-    bed = skia.Paint(AntiAlias=True, Color=skia.Color(4, 5, 9, 138), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 22)); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(540 - m / 2 - 22, ys[0] - 52, 540 + m / 2 + 22, ys[-1] + 20), 26, 26), bed)
+    bed = skia.Paint(AntiAlias=True, Color=skia.Color(4, 5, 9, dark), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 22)); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(540 - m / 2 - 22, ys[0] - 52, 540 + m / 2 + 22, ys[-1] + 20), 26, 26), bed)
     for sh in (True, False):
         for l, w, y in zip(L, ws, ys):
             x = 540 - w / 2
             for a, red in runs(l): p = skia.Paint(AntiAlias=True, Color=skia.Color(0, 0, 0, 200), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 5)) if sh else skia.Paint(AntiAlias=True, Color=RED8 if red else WHT8); text(c, a, x, y + (2 if sh else 0), SIZE, "I", 700, 100, -.005, paint=p); x += text_w(a, SIZE, "I", 700, 100, -.005)
     a = s.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType, alphaType=skia.kPremul_AlphaType) if "alphaType" in "" else np.array(s.makeImageSnapshot().convert(colorType=skia.kRGBA_8888_ColorType, alphaType=skia.kPremul_AlphaType)); return int(y0 * k), a.astype(np.float32)
+def behind(c, im):
+    """how dark the soft bed has to be: more over a bright or restless part of the picture; follows slowly, so that nothing flickers"""
+    k = im.shape[1] / 1080; w = 26 * max(len(l.replace("*", "")) for l in c["text"].split("/")) / 2 + 20; r = im[int(1385 * k):int(1535 * k):3, int((540 - min(w, 470)) * k):int((540 + min(w, 470)) * k):3].astype(np.float32); g = r @ np.float32([.30, .55, .15]); b = float(np.clip((np.percentile(g, 92) - 60) / 110, 0, 1)); c["_b"] = b if "_b" not in c else c["_b"] + .10 * (b - c["_b"]); return int(round((138 + 84 * c["_b"]) / 6)) * 6
 def lay(im, caps, t):
     """draws the caption of this moment: fades in within four frames, rises a few pixels once, then stands still"""
     for c in caps:
         if c["a"] - .001 <= t < c["b"]:
-            e = min(1, (t - c["a"]) / .12 + .25); e = e * e * (3 - 2 * e); f = min(1, (c["b"] - t) / .08) if c.get("gap", True) else 1.0; y, a = card(c["text"], im.shape[1], im.shape[0]); y += int(round((1 - e) * 10 * im.shape[1] / 1080)); v = e * max(f, 0); h = a.shape[0]; r = im[y:y + h].astype(np.float32); im = im.copy(); im[y:y + h] = np.clip(r * (1 - a[..., 3:] / 255 * v) + a[..., :3] * v + .5, 0, 255).astype(np.uint8); break
+            e = min(1, (t - c["a"]) / .12 + .25); e = e * e * (3 - 2 * e); f = min(1, (c["b"] - t) / .08) if c.get("gap", True) else 1.0; y, a = card(c["text"], im.shape[1], im.shape[0], behind(c, im)); y += int(round((1 - e) * 10 * im.shape[1] / 1080)); v = e * max(f, 0); h = a.shape[0]; r = im[y:y + h].astype(np.float32); im = im.copy(); im[y:y + h] = np.clip(r * (1 - a[..., 3:] / 255 * v) + a[..., :3] * v + .5, 0, 255).astype(np.uint8); break
     return im
 def load():
     c = json.load(open(R + "/scripts/captions.json"))

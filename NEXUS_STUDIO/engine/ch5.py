@@ -94,7 +94,7 @@ def s24c(t, q):
         p = E0 + (O - E0) * (i / 24); dz = s.depth(p)
         if .5 < dz < 26: s.on(p, *s.face_cam(), lambda c, i=i, dz=dz: (c.drawCircle(0, 0, .085, pt((.50, .64, .95) if i / 24 > f else HOT, .8 * min(1, dz / 2), .8 if i / 24 > f else 1.6, stroke=.007))), mir=False)
     R3 = AC.S.rot(np.array([0, 0, 1.0]), 16) @ AC.S.rot(np.array([1.0, 0, 0]), 14) @ AC.S.rot(np.array([0, 1.0, 0]), 10 + 2 * x)
-    if s.depth(O) < 34: voyager(s, O, R3, .42, gain=.50 + .35 * math.exp(-max(x - tb, 0) * 2.2) * (x > tb)); pin(s, O + [-.30, 0, -.20], "VOYAGER 1", None, 48, -30, 260, t=x - tb + .45, al="r")
+    if s.depth(O) < 34: voyager(s, O, R3, .42, gain=.50 + .35 * math.exp(-max(x - tb, 0) * 2.2) * (x > tb)); pin(s, O + [-.30, 0, -.20], "VOYAGER 1", None, 52, -60, -540, t=x - tb + .45, al="r")
     done = sm(tb - .05, tb + .2, x); txt = f"{int(hrs):02d}:{int(hrs * 60 % 60):02d}"; hud(s, lambda c: (text(c, txt, 540, 470, 210, "A", 900, 102, -.02, "c", pt(HOT if done > .5 else WHITE, sm(.05, .3, x), 1.15)), text(c, "HOURS AT THE SPEED OF LIGHT", 540, 536, 34, "I", 700, track=.12, al="c", paint=pt((.66, .76, .92), sm(.2, .5, x) * (1 - min(1, done * 2)), 1)), text(c, "ONE LIGHT-DAY: 25.9 BILLION KM", 540, 536, 36, "I", 700, track=.06, al="c", paint=pt(WHITE, max(0, done * 2 - 1), 1.05)))); source(s, "18 November 2026 (NASA/JPL). Spacecraft: own 3D model", sm(.1, .4, x)); A = s.render(); A = stars(s, A, 1.1); return dust(s, A, 420, t=0, box=(3.2, 7, 3.2), col=(.7, .8, 1), k=1.0, size=.0016)
 # ------------------------------------------------------------------ 23:59:60
 TIM, VOT, ABO, LSE, NOM = W("N25", "world's"), W("N25", "voted"), W("N25", "abolish"), W("N25", "second"), W("N25", "No")

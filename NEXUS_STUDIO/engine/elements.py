@@ -49,7 +49,7 @@ def backdrop(s, im, O, w, yaw=0.0, pitch=0.0, sat=.9, gain=1.0, tint=(1, 1, 1), 
             c.restore()
     return s.on(O, r, u, go, blur=blur, bias=bias, mir=mir)
 # ------------------------------------------------------------------ the year clock: twelve months instead of twelve hours
-def clock(s, O, rad=1.0, yaw=0.0, pitch=0.0, hour=0.0, minute=0.0, sec=0.0, a=1.0, lit=1.0, hand=1.0, second=True, back_=.62, blur=None, pulse=0.0, month=None, roll=0.0):
+def clock(s, O, rad=1.0, yaw=0.0, pitch=0.0, hour=0.0, minute=0.0, sec=0.0, a=1.0, lit=1.0, hand=1.0, second=True, back_=.62, blur=None, pulse=0.0, month=None, roll=0.0, yr=1.0):
     """hour, minute, sec: degrees clockwise from the top; month: lights up one month name; everything has real depth"""
     r, u = turn(yaw, pitch); n = np.cross(r, u); O = np.asarray(O, float); c_, s_ = math.cos(math.radians(roll)), math.sin(math.radians(roll)); r, u = r * c_ - u * s_, u * c_ + r * s_; n = -n if n @ (s.c.loc[0] - O) < 0 else n; Q = rad; on = lambda z, fn, **k: s.on(O + n * z * Q, r, u, fn, blur=blur, bias=-z * 2e-3, **k); px = lambda w: max(w * Q, 1.0 / s.px(s.depth(O)))
     def face(c):
@@ -65,7 +65,7 @@ def clock(s, O, rad=1.0, yaw=0.0, pitch=0.0, hour=0.0, minute=0.0, sec=0.0, a=1.
     def names(c):
         for i, m in enumerate(MONTHS):
             an = math.radians((i + 1) * 30); x, y = math.sin(an) * Q * .735, -math.cos(an) * Q * .735; on_ = month is not None and month % 12 == i; text(c, m, x, y + Q * .034, Q * .096, "A", 800 if on_ else 600, 112, .02, "c", pt(HOT if on_ else (.72, .80, .95), a, (2.6 if on_ else .62) * lit))
-        text(c, "2026", 0, Q * .36, Q * .12, "A", 500, 120, .10, "c", pt((.50, .58, .72), a * .9, .55 * lit))
+        text(c, "2026", 0, Q * .36, Q * .12, "A", 500, 120, .10, "c", pt((.50, .58, .72), a * .9 * yr, .55 * lit))
     def bar(an, l, w, tail, col, k, tip=.5):
         def go(c): c.save(); c.rotate(an); p = skia.Path(); p.moveTo(-Q * w / 2, Q * tail); p.lineTo(-Q * w / 2 * 1.0, -Q * l * .82); p.lineTo(-Q * w / 2 * tip, -Q * l); p.lineTo(Q * w / 2 * tip, -Q * l); p.lineTo(Q * w / 2, -Q * l * .82); p.lineTo(Q * w / 2, Q * tail); p.close(); c.drawPath(p, pt(a=a, shader=grad((-Q * w / 2, 0), (Q * w / 2, 0), [(0, col, 1, k * 1.25), (.46, col, 1, k * .8), (.50, col, 1, k * .30), (1, col, 1, k * .55)]))); c.restore()
         return go

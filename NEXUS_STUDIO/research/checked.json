@@ -800,8 +800,11 @@
   },
   "https://en.wikipedia.org/wiki/Men%27s_T20_World_Cup": {
    "url": "https://en.wikipedia.org/wiki/Men%27s_T20_World_Cup",
-   "http": 429,
-   "found": false
+   "http": 200,
+   "title": "Men's T20 World Cup - Wikipedia",
+   "published": "2006-12-04",
+   "found": true,
+   "evidence": "es: 2007 World Twenty20 , 2009 World Twenty20 , 2010 World Twenty20 , and 2012 World Twenty20 The first tournament was in 2007 in South Africa where India defeated Pakistan in the final . [ 7 ] In December 2007 it was decided to hold a qualifying tournament with a 20-over format to better prepare the teams. [ 8 ] The 2009 tournament in England was won by Pakistan who defeated Sri Lanka in the final . [ 9 ] The third "
   },
   "https://www.aljazeera.com/sports/2026/2/5/who-are-the-past-winners-and-whats-the-history-of-the-t20-world-cup": {
    "url": "https://www.aljazeera.com/sports/2026/2/5/who-are-the-past-winners-and-whats-the-history-of-the-t20-world-cup",
@@ -810,6 +813,14 @@
    "published": "2026-02-05",
    "found": true,
    "evidence": "st How did the T20 World Cup begin, and who were its biggest stars in the past two decades? Here’s a look back at the tournament: 2007: Sparks fly as India-Pakistan meet twice Host: South Africa Teams: 12 Final: India vs Pakistan Winner: India – by five runs Player of the tournament: Shahid Afridi It was a tournament of many firsts – 33 T20 international (T20I) player de"
+  },
+  "https://www.aljazeera.com/sports/2026/3/8/t20-world-cup-final-india-defeat-new-zealand-by-96-runs-for-third-title": {
+   "url": "https://www.aljazeera.com/sports/2026/3/8/t20-world-cup-final-india-defeat-new-zealand-by-96-runs-for-third-title",
+   "http": 200,
+   "title": "No pain, only glory as India thrash New Zealand for third T20 World Cup",
+   "published": "2026-03-08",
+   "found": true,
+   "evidence": ", in Ahmedabad, India [Rafiq Maqbool/AP] By Hafsa Adil Published On 8 Mar 2026 8 Mar 2026 India have made history by becoming the first team to win the T20 World Cup at home, defeating New Zealand by 96 runs in the final at the Narendra Modi Stadium in Ahmedabad. Suryakumar Yadav’s team buried the ghos"
   }
  }
 }

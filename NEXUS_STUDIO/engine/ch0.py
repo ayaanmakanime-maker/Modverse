@@ -29,8 +29,8 @@ def drain(A, x, cx, cy, q, keep=.30):
     """colour goes out of everything the ring has passed; only red stays"""
     if x <= 0: return A
     H, W_ = A.shape[:2]; r0 = (60 + 2300 * (1 - (1 - min(x / .75, 1)) ** 2.2)) * q; y, xx = np.mgrid[0:H, 0:W_].astype(np.float32); m = np.clip((r0 - np.hypot(xx - cx, y - cy)) / (70 * q) + .5, 0, 1)[..., None]; l = (A @ np.array([.2126, .7152, .0722], np.float32))[..., None]; red = np.clip((A[..., :1] - 1.8 * np.maximum(A[..., 1:2], A[..., 2:3])) / (A[..., :1] + .004), 0, 1); k = keep + (1 - keep) * red; return A * (1 - m) + (l * (1 - k) * np.array([.90, .97, 1.12], np.float32) + A * k) * m
-def frozen(t, q, loc, look_, lens, fstop=1.3, f=None, sec=SEC0, hour=0.0, minute=0.0, tc=None, month=11, conf=True, gain=.80, dc=0.0, clk=1.0, second=False):
-    s = stage(loc, look_, lens, 0, t, q, focus=f or float(np.linalg.norm(np.array(loc) - [.25, -.15, 1.55])), fstop=fstop, bg=(.0010, .0011, .0022)); sky(s, FREEZE if tc is None else tc, gain=gain, sat=.80); clock(s, (0, YC, ZC), RC, sec=sec, hour=hour, minute=minute, back_=.86, month=month, lit=.9 * clk, second=second)
+def frozen(t, q, loc, look_, lens, fstop=1.3, f=None, sec=SEC0, hour=0.0, minute=0.0, tc=None, month=11, conf=True, gain=.80, dc=0.0, clk=1.0, second=False, yr=1.0):
+    s = stage(loc, look_, lens, 0, t, q, focus=f or float(np.linalg.norm(np.array(loc) - [.25, -.15, 1.55])), fstop=fstop, bg=(.0010, .0011, .0022)); sky(s, FREEZE if tc is None else tc, gain=gain, sat=.80); clock(s, (0, YC, ZC), RC, sec=sec, hour=hour, minute=minute, back_=.86, month=month, lit=.9 * clk, second=second, yr=yr)
     if conf: confetti(s, FREEZE + 1 + dc, 300, 3, box=((-2.8, 2.8), (-2.6, 3.2), (0, 4.6)), split=[1.2, 2.4, 3.2], size=(.022, .036), avoid=[((.46, -.10, 1.68), .36), ((.40, -.12, 1.30), .22)])
     return s
 @shot("S01b", TG, T1)
@@ -44,7 +44,7 @@ def spin(t):
     x = max(t - TURN, 0); return 360 * (1 - math.exp(-(x / .95) ** 2.2)) if x > 0 else 0.0
 @shot("S03", T2, T3)
 def s03(t, q):
-    loc, lk, le = AC.CAMS["S03"](t); a = spin(t); m = int((12 - a / 30) - 1e-6) % 12 if a > 1 else 11; dive = u(T3 - .55, T3 + .10, t); free = t > LET + .02; s = frozen(t, q, loc, lk, le, sec=AC.bar(t) - a * 3.0 * (t > LET), hour=-a, minute=-a * 4, tc=max(FREEZE - a / 170, .0), month=m, dc=(T2 - FREEZE) * .03 - a / 330, fstop=1.3 * (1 - dive), clk=1 + .5 * dive, second=free); nx(s, "S03", t, T2, max(.10, s.depth((.46, -.12, 1.45))), a=1 - sm(.80, .95, dive)); A = s.render(floor=.35, glow=[(0, 0, (.04, .006, .004), 1.4)]); k = sm(TURN, TURN + .7, t); return drain(A, 9, 0, 0, q, .42 + .58 * k)
+    loc, lk, le = AC.CAMS["S03"](t); a = spin(t); m = int((12 - a / 30) - 1e-6) % 12 if a > 1 else 11; dive = u(T3 - .55, T3 + .10, t); free = t > LET + .02; s = frozen(t, q, loc, lk, le, sec=AC.bar(t) - a * 3.0 * (t > LET), hour=-a, minute=-a * 4, tc=max(FREEZE - a / 170, .0), month=m, dc=(T2 - FREEZE) * .03 - a / 330, fstop=1.3 * (1 - dive), clk=1 + .5 * dive, second=free, yr=1 - sm(T2 + .02, T2 + .30, t) + sm(T3 - .62, T3 - .40, t)); nx(s, "S03", t, T2, max(.10, s.depth((.46, -.12, 1.45))), a=1 - sm(.80, .95, dive)); A = s.render(floor=.35, glow=[(0, 0, (.04, .006, .004), 1.4)]); k = sm(TURN, TURN + .7, t); return drain(A, 9, 0, 0, q, .42 + .58 * k)
 def loop_in(A, x, q, d=.36):
     """the last look: inside the pupil waits the first picture of the film; at the end it fills the frame, so the film can start again without a cut"""
     if x < -d: return A
@@ -67,7 +67,7 @@ def memories(s, t, form, Z=6.4, O=(0, 0, 2.9), burst=0.0, cols=22, gain=1.9, dar
     return s
 @shot("S04", T3, T4)
 def s04(t, q):
-    x = (t - T3) / (T4 - T3); w = W("N03", "completely"); loc = path(t, [(T3, (0, -17.0, 2.4)), (T3 + 2.6, (.55, -10.2, 2.9)), (T4 + .1, (-.5, -8.2, 2.6))])[0]; s = stage(loc, (0, 0, 2.86), 34, 3 * math.sin(x * 3), t, q, focus=10.0, fstop=.8, bg=(.0007, .0009, .0018)); form = .02 + .98 * u(T3 - .2, W("N03", "December") + .25, t); memories(s, t, form, burst=.9 * u(w + .55, T4 + .35, t) ** 1.4, yaw=-5 + 9 * x)
+    x = (t - T3) / (T4 - T3); w = W("N03", "completely"); loc = path(t, [(T3, (0, -17.0, 2.4)), (T3 + 2.6, (.55, -10.2, 2.9)), (T4 + .1, (-.5, -8.2, 2.6))])[0]; s = stage(loc, (0, 0, 2.36 - .26 * x), 31.5, 3 * math.sin(x * 3), t, q, focus=10.0, fstop=.8, bg=(.0007, .0009, .0018)); form = .02 + .98 * u(T3 - .2, W("N03", "December") + .25, t); memories(s, t, form, burst=.9 * u(w + .55, T4 + .35, t) ** 1.4, yaw=-5 + 9 * x)
     Q = np.array([[math.sin(v * 1.3 + .4) * 1.9, -15 + v * 3.1, .55 + .30 * math.sin(v * 2.1)] for v in np.linspace(0, 6.5, 120)]); line3(s, Q[:max(4, int(120 * u(T3, T3 + 2.4, t)))], .016, k=2.6); A = s.render(floor=.42, glow=[(0, -2, (.022, .001, .002), 2.5)]); A = dust(s, A, 420, t=t); return A
 # ------------------------------------------------------------------ he walks through hanging footage; half of it goes dark
 AISLE = [(-1, n) for n in ("tanker", "fans", "fest", "a2_ignite", "party", "ghat")] + [(1, n) for n in ("a2_splash", "kick", "code", "stadium", "lab", "shibuya")]

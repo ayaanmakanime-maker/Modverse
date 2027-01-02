@@ -27,7 +27,7 @@ def s06(t, q):
         g = u(T5 + .66, T5 + 1.26, t); vv = np.linspace(0, 1, 24)[:, None]; U = np.c_[-.30 + .60 * ul * vv, 0 * vv + .345, 0 * vv + 2.70]; B = sj + (arc(sj, cc, 24, .26, 0, .10) - sj); h_ = np.sin(np.pi * vv) * .05 * math.sin(math.pi * g); line3(s, U * (1 - g) + B * g + np.c_[0 * vv, 0 * vv, h_], .016 * (1 - g) + .010 * g, k=3.2, a=1 - sm(T5 + 1.30, T5 + 1.55, t))
     r0 = u(T5 + 1.05, day + .05, t); line3(s, arc(sj, cc, 50, .26, 0, max(r0, .01)), .010, k=3.0) if r0 > .01 else None
     dot3(s, sj, .014, k=3, a=min(1, r0 * 6)); 
-    if hit > 0: [ring(s, cc + [0, 0, .004 * j], .10 + .62 * ((hit * .9 + j * .33) % 1), 2.6, (1 - ((hit * .9 + j * .33) % 1)) * .8, .007) for j in range(3)]; dot3(s, cc, .030, k=5.5); pin(s, cc, "CARACAS", "3 January 2026", 76, 70, 120, t=hit)
+    if hit > 0: [ring(s, cc + [0, 0, .004 * j], .10 + .62 * ((hit * .9 + j * .33) % 1), 2.6, (1 - ((hit * .9 + j * .33) % 1)) * .8, .007) for j in range(3)]; dot3(s, cc, .030, k=5.5); pin(s, cc, "CARACAS", "3 January 2026", 76, 70, 120, t=hit, a=1 - sm(fly + .15, fly + .45, t))
     if up_ > 0: e = u(fly, fly + 1.5, t); line3(s, arc(cc, no + [-.1, 1.0, .35], 70, .75, 0, e), .013, k=3.6); dot3(s, arc(cc, no + [-.1, 1.0, .35], 70, .75, 0, max(e, .02))[-1], .026, k=6); pin(s, arc(cc, no + [-.1, 1.0, .35], 9, .75)[4], "TO NEW YORK", "Nicolás Maduro in US custody", 60, 90, -60, t=t - fly - .45)
     A = s.render(); A = dust(s, A, 260, t=t, k=.8); return A
 # ------------------------------------------------------------------ Hormuz as a model on a table; the ships become fewer and fewer
@@ -99,4 +99,4 @@ def s08(t, q):
 def s08b(t, q):
     """457 years: the counter runs, he waits for it to finish"""
     loc, lk, le = AC.CAMS["S08"](t); s = stage(loc, lk, le, 0, t, q, focus=2.45, fstop=1.0, bg=(.0008, .0011, .0022)); world(s, (.05, 1.9, 1.75), 1.75, 1.0, 0.0, yaw=-8, hi=.55, green=.3); a, b = W("N08", "only") - .1, W("N08", "years", end=True) - .15; y = 1569 + 457 * float(u(a, b, t) ** .8); nx(s, "S08", t, T8b, 2.45); x = sm(T8b, T8b + .25, t)
-    hud(s, lambda c: (text(c, str(int(round(y))), 540, 400, 190, "A", 900, 108, -.02, "c", pt(HOT, x, 1.25)), c.drawRect(skia.Rect.MakeXYWH(210, 440, 660, 7), pt((.16, .20, .28), x)), c.drawRect(skia.Rect.MakeXYWH(210, 440, 660 * (y - 1569) / 457, 7), pt(HOT, x, 2.6)), text(c, "1569", 210, 492, 34, "I", 600, paint=pt((.66, .74, .88), x)), text(c, "2026", 870, 492, 34, "I", 600, al="r", paint=pt((.66, .74, .88), x)))); return s.render(floor=.3)
+    hud(s, lambda c: (text(c, str(int(round(y))), 540, 358, 180, "A", 900, 108, -.02, "c", pt(HOT, x, 1.25)), c.drawRect(skia.Rect.MakeXYWH(210, 392, 660, 7), pt((.16, .20, .28), x)), c.drawRect(skia.Rect.MakeXYWH(210, 392, 660 * (y - 1569) / 457, 7), pt(HOT, x, 2.6)), text(c, "1569", 210, 444, 34, "I", 600, paint=pt((.66, .74, .88), x)), text(c, "2026", 870, 444, 34, "I", 600, al="r", paint=pt((.66, .74, .88), x)))); return s.render(floor=.3)
