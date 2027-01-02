@@ -765,5 +765,51 @@
    "found": true,
    "evidence": "Editorials Business Enviroment Technology Youth Queer Beat Education Hyderabad Chronicle DC Decaf Featured Astroguide X Gaganyaan G1 Orbital Module Completes Environmental Tests Vibration tests validate spacecraft systems ahead of targeted launch in first quarte"
   }
+ },
+ "population": {
+  "https://www.worldometers.info/world-population/india-population/": {
+   "url": "https://www.worldometers.info/world-population/india-population/",
+   "http": 200,
+   "title": "India Population (2026) - Worldometer",
+   "published": "",
+   "found": true,
+   "evidence": "of the latest United Nations data 1 . India 2026 population is estimated at 1,476,625,576 people at mid-year. India population is equivalent to 17.8% of the total world population . India ranks number 1 in the list of countries and other entities by population . The population density in India is"
+  },
+  "https://www.worldometers.info/population/most-populous-countries/": {
+   "url": "https://www.worldometers.info/population/most-populous-countries/",
+   "http": 200,
+   "title": "Most Populous Countries in the World (2026) - Worldometer",
+   "published": "",
+   "found": true,
+   "evidence": "st: most populous countries in 1950 Future: most populous countries in 2050 # Country Population 2026 Yearly Change World Share 1 India 1,476,625,576 +0.87% 17.8% 2 China 1,412,914,089 −0.22% 17.0% 3 United States 349,035,494 +0.51% 4.2% 4 Indonesia 287,886,782 +0.76% 3.5% 5 Pakistan 259,299,792 +1.60% 3."
+  },
+  "https://statranker.org/population/population-by-country-2026-un-population-projection-and-full-ranking/": {
+   "url": "https://statranker.org/population/population-by-country-2026-un-population-projection-and-full-ranking/",
+   "http": 200,
+   "title": "Population by Country 2026: 237 UN Projections",
+   "published": "2026-11-07",
+   "found": true,
+   "evidence": "s by StatRanker Updated: December 25, 2026 17324 AA A A Part 01 · Population research 2026 projection · WPP 2024 + interim update India is the most populous country in 2026 The UN projects 8,300,678,396 people worldwide on 1 July 2026. India leads with 1,476,625,576 residents, followed by China (1,412,914,089) and the United States (349,035,494). The ranking includes all 237 UN count"
+  }
+ },
+ "t20hosts": {
+  "https://www.olympics.com/ioc/news/t20-world-cup-winners-list-champions": {
+   "url": "https://www.olympics.com/ioc/news/t20-world-cup-winners-list-champions",
+   "http": 0,
+   "found": false
+  },
+  "https://en.wikipedia.org/wiki/Men%27s_T20_World_Cup": {
+   "url": "https://en.wikipedia.org/wiki/Men%27s_T20_World_Cup",
+   "http": 429,
+   "found": false
+  },
+  "https://www.aljazeera.com/sports/2026/2/5/who-are-the-past-winners-and-whats-the-history-of-the-t20-world-cup": {
+   "url": "https://www.aljazeera.com/sports/2026/2/5/who-are-the-past-winners-and-whats-the-history-of-the-t20-world-cup",
+   "http": 200,
+   "title": "Who are the past winners, and what’s the history of the T20 World Cup?",
+   "published": "2026-02-05",
+   "found": true,
+   "evidence": "st How did the T20 World Cup begin, and who were its biggest stars in the past two decades? Here’s a look back at the tournament: 2007: Sparks fly as India-Pakistan meet twice Host: South Africa Teams: 12 Final: India vs Pakistan Winner: India – by five runs Player of the tournament: Shahid Afridi It was a tournament of many firsts – 33 T20 international (T20I) player de"
+  }
  }
 }

@@ -9,7 +9,8 @@ import film as F; from film import *; import look
 CH = os.environ.get("CHAPTERS", "ch0 ch1 ch2 ch3 ch4 ch5 ch6").split()
 for c_ in CH: importlib.import_module(c_)
 SH = sorted(F.SHOTS, key=lambda s: s[1]); N = int(round(END * FPS)); OUT = os.environ.get("SHOTS", R + "/renders/shots")
-def frames(s): return range(int(math.ceil(s[1] * FPS - 1e-6)), min(N, int(math.ceil(s[2] * FPS - 1e-6))))
+STEP = int(os.environ.get("STEP", 1))                                                            # animatic: only every n-th picture
+def frames(s): return range(-(-int(math.ceil(s[1] * FPS - 1e-6)) // STEP) * STEP, min(N, int(math.ceil(s[2] * FPS - 1e-6))), STEP)
 # shots with very fast graphics: several moments inside one frame are averaged (real motion blur); (from, to) in film seconds, samples
 def fast(t):
     for a, b, n in FAST:
@@ -25,7 +26,7 @@ def picture(s, n, q):
 def render(s, q):
     os.makedirs(OUT, exist_ok=True); W_, H_ = int(round(1080 * q)) // 2 * 2, int(round(1920 * q)) // 2 * 2; p = f"{OUT}/{s[0]}.mkv"; c0 = time.time(); fr = frames(s)
     if not len(fr): return
-    x = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W_}x{H_}", "-r", "30", "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", os.environ.get("CRF", "9"), "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", p + ".part.mkv"], stdin=subprocess.PIPE)
+    x = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W_}x{H_}", "-r", f"{30 / STEP:g}", "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", os.environ.get("CRF", "9"), "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", p + ".part.mkv"], stdin=subprocess.PIPE)
     for n in fr:
         im = finish(picture(s, n, q), n); im = im[:H_, :W_]
         if im.shape[:2] != (H_, W_): im = cv2.resize(im, (W_, H_))

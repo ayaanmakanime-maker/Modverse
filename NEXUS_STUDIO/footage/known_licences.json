@@ -1,0 +1,21 @@
+{
+ "wc_spain2": {"artist": "The White House (White House Media)", "lic": "Public domain (work of the US federal government)", "licurl": "", "credit": "Photo: White House Media (shown on screen)"},
+ "marathon_crowd": {"artist": "Acabashi", "lic": "CC BY-SA 4.0", "licurl": "https://creativecommons.org/licenses/by-sa/4.0/", "credit": "Photo: Acabashi, CC BY-SA 4.0"},
+ "nasa_PIA21747": {"artist": "NASA/JPL-Caltech/KSC"}, "nasa_PIA23645": {"artist": "NASA/JPL-Caltech"},
+ "_other": [
+  ["Archivo (variable font)", "font", "Omnibus-Type", "https://fonts.google.com/specimen/Archivo", "SIL Open Font License 1.1", "licence text in assets/fonts", "none", "headlines"],
+  ["Inter (variable font)", "font", "The Inter Project Authors (Rasmus Andersson)", "https://fonts.google.com/specimen/Inter", "SIL Open Font License 1.1", "licence text in assets/fonts", "none", "captions, labels"],
+  ["Natural Earth coast lines and borders", "map data", "Natural Earth", "https://www.naturalearthdata.com/", "Public domain", "not required", "projected, simplified", "maps and globes"],
+  ["AWS Terrain Tiles", "elevation data", "Mapzen/Tilezen; data: SRTM, GMTED2010, ETOPO1 and others", "https://registry.opendata.aws/terrain-tiles/", "Open data, see https://github.com/tilezen/joerd/blob/master/docs/attribution.md", "Terrain: ArcticDEM, ETOPO1 (NOAA), GMTED2010 and SRTM (USGS)", "turned into own 3D relief", "S06, S07"],
+  ["Blue Marble Next Generation", "Earth texture", "NASA Earth Observatory (Reto Stockli)", "https://visibleearth.nasa.gov/collection/1484/blue-marble", "NASA media, not protected by copyright in the United States", "NASA", "mapped on a 3D globe", "globes"],
+  ["Black Marble (Earth at night)", "Earth texture", "NASA Earth Observatory / NOAA", "https://earthobservatory.nasa.gov/features/NightLights", "NASA media, not protected by copyright in the United States", "NASA", "mapped on a 3D globe", "globes"],
+  ["CGI Moon Kit", "Moon colour and height map", "NASA Scientific Visualization Studio", "https://svs.gsfc.nasa.gov/4720", "NASA media, not protected by copyright in the United States", "NASA SVS", "mapped on a 3D Moon", "S09c"],
+  ["Mathlib (Lean 4 source code)", "source code shown on screen", "The Mathlib Community", "https://github.com/leanprover-community/mathlib4", "Apache License 2.0", "Code shown: Mathlib for Lean 4 (shown on screen)", "excerpts set as text", "S10b, S10c"],
+  ["NEXUS character, rig, clothing and animation", "3D character", "made for this channel", "character/build/character.py", "own work", "", "", "all presenter shots"],
+  ["Human Base Meshes (male body)", "3D base mesh", "Blender Studio", "https://www.blender.org/download/demo-files/#assets", "CC0 1.0", "not required", "proportions, hands and posture changed; clothes, face and rig are own work", "body under the clothes"],
+  ["Narration", "voice", "synthetic voice designed for this channel with VoxCPM2", "https://github.com/OpenBMB/VoxCPM", "Apache License 2.0 (model)", "no real person is imitated", "", "narration"],
+  ["Score and synthesised effects", "music, sound", "made for this channel", "audio/score.py, audio/instr.py, audio/sfx.py", "own work, no samples", "", "", "soundtrack"],
+  ["Blender / bpy 5.0.1 (Cycles)", "software", "Blender Foundation", "https://www.blender.org/", "GPL (program only; renders are free of it)", "", "", "character"],
+  ["Skia, OpenCV, NumPy, SciPy, Numba, FFmpeg/x264", "software", "their projects", "see docs/SETUP.md", "BSD / Apache 2.0 / GPL (programs only)", "", "", "graphics, sound, export"]
+ ]
+}

@@ -1,0 +1,57 @@
+"""Joins the finished shots, lays the captions over them and writes the delivery files (two-pass H.264, AAC, 48 kHz).
+called by make.py join; or: join.py test <t1,t2,..> <out.jpg>   caption look on finished shots"""
+import os, sys, json, subprocess, functools, time, numpy as np, skia
+from stage import text, text_w, face
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); SIZE, LEAD, Y1, Y2 = 60, 74, 1440, 1477                                # text size, line distance, first baseline of two lines, baseline of a single line
+RED8, WHT8 = skia.Color(255, 62, 70), skia.Color(250, 250, 252)
+def runs(line):
+    """'we're *still here*' -> [(text, red?)]"""
+    o = []; red = False
+    for p in line.split("*"):
+        if p: o.append((p, red))
+        red = not red
+    return o
+@functools.lru_cache(4)
+def card(tx, W=1080, H=1920):
+    """premultiplied picture of one caption card: soft dark bed, thin shadow, text; returns (top row, rgba float)"""
+    L = tx.split("/"); k = W / 1080; y0 = 1330; h = 250; s = skia.Surface(W, int(h * k)); c = s.getCanvas(); c.clear(0); c.scale(k, k); c.translate(0, -y0); ws = [sum(text_w(a, SIZE, "I", 700, 100, -.005) for a, _ in runs(l)) for l in L]; ys = [Y1 + LEAD * i for i in range(len(L))] if len(L) == 2 else [Y2]; m = max(ws)
+    bed = skia.Paint(AntiAlias=True, Color=skia.Color(4, 5, 9, 138), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 22)); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(540 - m / 2 - 22, ys[0] - 52, 540 + m / 2 + 22, ys[-1] + 20), 26, 26), bed)
+    for sh in (True, False):
+        for l, w, y in zip(L, ws, ys):
+            x = 540 - w / 2
+            for a, red in runs(l): p = skia.Paint(AntiAlias=True, Color=skia.Color(0, 0, 0, 200), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 5)) if sh else skia.Paint(AntiAlias=True, Color=RED8 if red else WHT8); text(c, a, x, y + (2 if sh else 0), SIZE, "I", 700, 100, -.005, paint=p); x += text_w(a, SIZE, "I", 700, 100, -.005)
+    a = s.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType, alphaType=skia.kPremul_AlphaType) if "alphaType" in "" else np.array(s.makeImageSnapshot().convert(colorType=skia.kRGBA_8888_ColorType, alphaType=skia.kPremul_AlphaType)); return int(y0 * k), a.astype(np.float32)
+def lay(im, caps, t):
+    """draws the caption of this moment: fades in within four frames, rises a few pixels once, then stands still"""
+    for c in caps:
+        if c["a"] - .001 <= t < c["b"]:
+            e = min(1, (t - c["a"]) / .12 + .25); e = e * e * (3 - 2 * e); f = min(1, (c["b"] - t) / .08) if c.get("gap", True) else 1.0; y, a = card(c["text"], im.shape[1], im.shape[0]); y += int(round((1 - e) * 10 * im.shape[1] / 1080)); v = e * max(f, 0); h = a.shape[0]; r = im[y:y + h].astype(np.float32); im = im.copy(); im[y:y + h] = np.clip(r * (1 - a[..., 3:] / 255 * v) + a[..., :3] * v + .5, 0, 255).astype(np.uint8); break
+    return im
+def load():
+    c = json.load(open(R + "/scripts/captions.json"))
+    for p, q in zip(c, c[1:]): p["gap"] = q["a"] - p["b"] > .01
+    return c
+def reader(path, W, H): return subprocess.Popen(["ffmpeg", "-v", "error", "-i", path, "-f", "rawvideo", "-pix_fmt", "rgb24", "-vf", "scale=in_color_matrix=bt709:in_range=tv:out_range=pc", "-"], stdout=subprocess.PIPE, bufsize=W * H * 3 * 4)
+def size(path): return tuple(int(v) for v in subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=width,height", "-of", "csv=p=0", path], text=True).strip().split(",")[:2])
+def stream(SH, N, frames, OUT, caps):
+    """yields every picture of the film in order; stops with an error if a frame is missing"""
+    n = 0
+    for s in SH:
+        fr = frames(s); p = f"{OUT}/{s[0]}.mkv"
+        if not len(fr): continue
+        W, H = size(p); x = reader(p, W, H)
+        for i in fr:
+            b = x.stdout.read(W * H * 3); assert len(b) == W * H * 3, f"{s[0]}: picture {i} is missing"; assert i == n, (s[0], i, n); im = np.frombuffer(b, np.uint8).reshape(H, W, 3); yield lay(im, caps, i / 30) if caps else im; n += 1
+        assert not x.stdout.read(1), f"{s[0]} has too many pictures"; x.wait()
+    assert n == N, (n, N)
+def main(SH, N, frames, OUT, out, caps="scripts/captions.json", audio="audio/work/master.wav", mbps="10", preset="slow", step="1"):
+    c = load() if caps not in ("none", "-") else None; W, H = size(f"{OUT}/{SH[0][0]}.mkv"); raw = ["-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", "30", "-i", "-"]; vf = ["-vf", "scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p"]; col = ["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv"]; log = f"/tmp/claude-0/s/069590596890/scratchpad/x264_{os.path.basename(out)}" if os.path.isdir("/tmp/claude-0/s/069590596890/scratchpad") else out + ".pass"; v = ["-c:v", "libx264", "-preset", preset, "-profile:v", "high", "-level", "4.2", "-b:v", f"{mbps}M", "-maxrate", f"{float(mbps) * 1.9:.2f}M", "-bufsize", f"{float(mbps) * 3:.2f}M", "-g", "60", "-bf", "3", "-x264-params", "aq-mode=3:aq-strength=0.9:deblock=-1,-1:psy-rd=1.0,0.12"]; c0 = time.time(); N_ = N
+    for ps in (1, 2):
+        end = ["-pass", "1", "-passlogfile", log, "-an", "-f", "null", "/dev/null"] if ps == 1 else ["-pass", "2", "-passlogfile", log, "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-ac", "2", "-movflags", "+faststart", "-t", f"{N_ / 30:.4f}", out]
+        x = subprocess.Popen(["ffmpeg", "-v", "error", "-y", *raw, *(["-i", audio] if ps == 2 else []), *(["-map", "0:v", "-map", "1:a"] if ps == 2 else []), *vf, *v, *col, *end], stdin=subprocess.PIPE)
+        for im in stream(SH, N, frames, OUT, c): x.stdin.write(np.ascontiguousarray(im).tobytes())
+        x.stdin.close(); assert x.wait() == 0; print(out, "pass", ps, f"{(time.time() - c0) / 60:.1f} min", flush=True)
+if __name__ == "__main__" and sys.argv[1] == "test":
+    import cv2; c = load(); o = []
+    for t in sys.argv[2].split(","): im = np.full((1920, 1080, 3), (70, 30, 34), np.uint8); im[::40] = 120; o.append(lay(im, c, float(t))[1250:1700])
+    cv2.imwrite(sys.argv[3], np.hstack(o)[..., ::-1])

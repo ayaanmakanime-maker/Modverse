@@ -19,7 +19,7 @@ def shout(s, t, q, d=3.3):
     """the crowd's THREE, TWO, ONE as solid letters in the air"""
     for i, (c, w) in enumerate(zip(COUNT, ("THREE!", "TWO!", "ONE!"))):
         x = t - c; nxt = COUNT[i + 1] if i < 2 else FREEZE
-        if 0 <= x < nxt - c: e = sp(x, 4.2, .42); extrude(s, w, s.c.place(540 * q, 1500 * q, d, 0), d / 3.3 * .30 * (.35 + .65 * e) * (1 + .22 * x), deep=.05 * d / 3.3, col=WHITE if i < 2 else HOT, k=1.25 if i < 2 else .95, side=(.16, .02, .03), wdth=112, a=float(1 - ss(nxt - c - .10, nxt - c, x)), bias=-.5, mir=False)
+        if 0 <= x < nxt - c: e = sp(x, 4.2, .42); extrude(s, w, s.c.place(540 * q, 1500 * q, d, 0), d / 3.3 * (.25, .31, .31)[i] * (.35 + .65 * e) * (1 + .22 * x), deep=.05 * d / 3.3, col=WHITE if i < 2 else HOT, k=1.25 if i < 2 else .95, side=(.16, .02, .03), wdth=112, a=float(1 - ss(nxt - c - .10, nxt - c, x)), bias=-.5, mir=False)
 def ripple(A, x, cx, cy, q):
     """time stops: a ring of bent light runs outwards from the hand and takes the colour with it"""
     if x < 0 or x > 1.1: return A
@@ -79,7 +79,7 @@ def s05(t, q):
     line3(s, np.array([[.35 * math.sin(v * .8), v, .012] for v in np.linspace(-2.6, 11, 60)]), .012, k=2.4); nx(s, "S05", t, T4, 3.6)
     if t > h - .02:
         x = t - h
-        for i, (w_, z, sz, c, k, sd) in enumerate((("2026", 2.70, .66, WHITE, 1.15, (.10, .12, .18)), ("WAS ACTUALLY", 2.47, .182, WHITE, 1.05, (.10, .12, .18)), ("INSANE", 2.08, .50, HOT, .95, (.16, .004, .008)))):
+        for i, (w_, z, sz, c, k, sd) in enumerate((("2026", 2.86, .60, WHITE, 1.15, (.10, .12, .18)), ("WAS ACTUALLY", 2.515, .165, WHITE, 1.05, (.10, .12, .18)), ("INSANE", 2.19, .445, HOT, .95, (.16, .004, .008)))):
             y = x - (.0, .24, .48)[i]
             if y > 0: e = sp(y, 3.4, .5); extrude(s, w_, (0, .55 - .0 * i - (1 - e) * 1.6, z), sz, yaw=(1 - e) * (24 if i % 2 else -24), deep=.07, col=c, k=k * (1 + 2.2 * math.exp(-y * 9)), side=sd, wdth=112, bias=-.2)
     return s.render(floor=.50, glow=[(0, .2, (.035, .0012, .002), 1.3)])

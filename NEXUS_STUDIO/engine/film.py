@@ -52,6 +52,7 @@ def pin(s, p, head, sub=None, size=54, dx=60, dy=-70, t=9.0, a=1.0, col=WHITE, a
 def head(s, txt, y, size, t=9.0, x=540, al="c", col=WHITE, k=1.0, a=1.0, wght=900, wdth=106, track=-.01, fam="A", gap=.02, sub=None, subs=.34):
     """big type in front of the picture; the letters arrive one after the other"""
     if t <= 0 or a <= .004: return s
+    room = 952 if al == "c" else 1020 - x if al == "l" else x - 60; w_ = text_w(txt, size, fam, wght, wdth, track); size = size * min(1, room / w_)                       # never wider than the calm part of the picture
     def go(c):
         text(c, txt, x, y, size, fam, wght, wdth, track, al, pt(col, a, k), lambda i, n: (0, (1 - float(spring(t - i * gap, 2.9, .62)) if t > i * gap else 1) * size * .55, 1, 0, float(ss(0, .10, t - i * gap))))
         if sub: text(c, sub, x, y + size * subs * 1.45, size * subs, "I", 600, track=.01, al=al, paint=pt((.68, .76, .90), a * float(ss(.15, .5, t))))

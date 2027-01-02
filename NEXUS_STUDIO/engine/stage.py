@@ -41,12 +41,14 @@ _ff = {"A": skia.Typeface.MakeFromFile(f"{R}/assets/fonts/archivo-Archivo.ttf"),
 @functools.lru_cache(200)
 def face(fam="A", wght=800, wdth=100):
     """Archivo (A) for display, Inter (I) for labels and captions; weight and width are free"""
-    V_ = skia.FontArguments.VariationPosition; C = V_.Coordinate; ax = lambda t: int.from_bytes(t.encode(), "big"); co = [C(ax("wght"), float(wght))] + ([C(ax("wdth"), float(wdth))] if fam == "A" else [])
-    a = skia.FontArguments(); a.setVariationDesignPosition(V_(skia.FontArguments.VariationPosition.Coordinates(co))); return _ff[fam].makeClone(a)
+    V_ = skia.FontArguments.VariationPosition; ax = lambda t: int.from_bytes(t.encode(), "big"); d = dict(wght=wght, wdth=wdth) if fam == "A" else dict(opsz=24, wght=wght)
+    cs = [V_.Coordinate(ax(k), float(v)) for k, v in d.items()]; co = V_.Coordinates(cs); vp = V_(co); a = skia.FontArguments(); a = a.setVariationDesignPosition(vp); r = _ff[fam].makeClone(a); _keep.append((cs, co, vp, a)); return r          # the objects must stay alive, otherwise the font falls back to its default weight
+_keep = []
 def font(size, fam="A", wght=800, wdth=100): f = skia.Font(face(fam, int(wght), round(float(wdth), 1)), float(size)); f.setSubpixel(True); f.setEdging(skia.Font.Edging.kAntiAlias); f.setLinearMetrics(True); f.setHinting(skia.FontHinting.kNone); return f
 @functools.lru_cache(4000)
 def glyphs(txt, fam, wght, wdth, track):
     """outline of a text at size 100 with its width; letters one by one so spacing can be set"""
+    if not txt: return [], 0.0
     f = font(100, fam, wght, wdth); x = 0.0; o = []; g = f.textToGlyphs(txt); w = f.getWidths(g); ps = f.getPaths(g)
     for a, b in zip(w, ps): o.append((b, x, a)); x += a + track * 100
     return o, x - track * 100

@@ -125,9 +125,9 @@ def label(s, O, head, sub=None, size=.07, yaw=0.0, pitch=0.0, al="l", a=1.0, t=9
     return s.on(O, r, u, go, blur=blur, bias=bias, mir=False)
 def ui_text(c, x, y, txt, size, col=WHITE, a=1.0, wght=600, al="l", track=0.0, k=1.0, fam="I", wdth=100): return text(c, txt, x, y, size, fam, wght, wdth, track, al, pt(col, a, k))
 def hud(s, fn, a=1.0): return s.add(.031, lambda c: (c.save(), c.scale(s.W / 1080, s.H / 1920), fn(c), c.restore()), 0.0, False)
-def source(s, txt, a=1.0, y=188):
+def source(s, txt, a=1.0, y=188, bed=0.0):
     """small source line at the top, in the calm zone of every platform"""
-    return hud(s, lambda c: (c.drawRect(skia.Rect.MakeXYWH(-20, 0, 1120, 330), pt(shader=grad((0, 0), (0, 330), [(0, (.002, .003, .006), .50 * a, 1), (.55, (.002, .003, .006), .38 * a, 1), (1, (.002, .003, .006), 0, 1)]))), c.drawRect(skia.Rect.MakeXYWH(64, y - 17, 4, 21), pt(HOT, a, 1.8)), text(c, txt, 80, y, 24, "I", 600, track=.01, paint=pt((.74, .81, .93), a * .95, 1.0)))) if a > .01 else s
+    return hud(s, lambda c: (c.drawRect(skia.Rect.MakeXYWH(-20, 0, 1120, 330), pt(shader=grad((0, 0), (0, 330), [(0, (.002, .003, .006), .50 * a, 1), (.55, (.002, .003, .006), .38 * a, 1), (1, (.002, .003, .006), 0, 1)]))), c.drawRRect(rrect(48, y - 34, 56 + text_w(txt, 24, "I", 600, 100, .01), 52, 12), pt((.004, .005, .010), bed * a)) if bed else None, c.drawRect(skia.Rect.MakeXYWH(64, y - 17, 4, 21), pt(HOT, a, 1.8)), text(c, txt, 80, y, 24, "I", 600, track=.01, paint=pt((.74, .81, .93), a * .95, 1.0)))) if a > .01 else s
 # ------------------------------------------------------------------ the year as a giant number made of memories
 @functools.lru_cache(8)
 def digit_cells(txt="20\n26", cols=34, wdth=96, wght=900, cell=1.5):

@@ -128,3 +128,15 @@ ev("antonelli", "Sports", "Kimi Antonelli becomes the youngest Formula One champ
    ("https://en.wikipedia.org/wiki/2026_Formula_One_World_Championship", r"Antonelli"), ("https://en.wikipedia.org/wiki/Kimi_Antonelli", r"youngest"))
 ev("gaganyaan", "Space exploration, India", "Gaganyaan G1 did not fly in 2026", "2026-12-27", "Not used", "India's first uncrewed Gaganyaan flight slipped to 2027. Checked so that the film does not claim it.", "New date not fixed.",
    ("https://www.theweek.in/news/sci-tech/2026/10/17/are-we-closer-to-uncrewed-gaganyaan-launch-mission-clears-key-test.amp.html", r"Gaganyaan"), ("https://www.deccanchronicle.com/amp/southern-states/andhra-pradesh/gaganyaan-g1-orbital-module-completes-environmental-tests-2018205", r"G1"))
+
+# ------------------------------------------------------------------ supporting facts shown on screen
+ev("population", "Supporting fact, India", "India is home to about one in six people alive", "2026", "Chapter 4",
+   "India has about 1.48 of the world's 8.3 billion people in 2026 (UN World Population Prospects projection), a share of about 18 percent.", "Projection, not a count; 'one in six' is rounded (1 in 5.6).",
+   ("https://www.worldometers.info/world-population/india-population/", r"17\.\d+ ?%.{0,80}(world|total)|equivalent to.{0,60}world"),
+   ("https://www.worldometers.info/population/most-populous-countries/", r"India.{0,120}1,4\d\d"),
+   ("https://statranker.org/population/population-by-country-2026-un-population-projection-and-full-ranking/", r"India.{0,120}1[.,]4"))
+ev("t20hosts", "Supporting fact, sports", "Hosts and winners of every Men's T20 World Cup, 2007 to 2026", "2026-03-08", "Chapter 4",
+   "No team had won the Men's T20 World Cup at home before India in 2026, and no team had won it three times (India: 2007, 2024, 2026).", "2021 was hosted by India on paper but played in the UAE and Oman; the film shows where it was played.",
+   ("https://www.olympics.com/ioc/news/t20-world-cup-winners-list-champions", r"2007.{0,200}India"),
+   ("https://en.wikipedia.org/wiki/Men%27s_T20_World_Cup", r"South Africa.{0,400}England"),
+   ("https://www.aljazeera.com/sports/2026/2/5/who-are-the-past-winners-and-whats-the-history-of-the-t20-world-cup", r"2007.{0,300}India"))
