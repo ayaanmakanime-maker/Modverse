@@ -26,6 +26,12 @@ def run(cmd, env=None, log=None, n=1):
     """runs a tool of the studio; n > 1: the same command n times with worker numbers"""
     e = dict(os.environ, **(env or {})); ps = [subprocess.Popen([*map(str, cmd), *([str(w), str(n)] if n > 1 else [])], cwd=R, env=e, stdout=open(log, "a") if log else None, stderr=subprocess.STDOUT if log else subprocess.DEVNULL) for w in range(n)]; bad = [p.wait() for p in ps]
     if any(bad): raise SystemExit(f"stopped: {' '.join(os.path.basename(str(c)) for c in cmd[:4])} failed" + (f", see {log}" if log else ""))
+def fresh(n):
+    """a changed performance must not be mixed with pictures of the old one"""
+    sig = hashlib.sha1(open(f"{R}/renders/perf/{n}.npz", "rb").read()).hexdigest(); m = f"{R}/renders/cy/{n}/made_from.txt"
+    if os.path.exists(m) and open(m).read() == sig: return
+    for d in (f"{R}/renders/cy/{n}", f"{R}/renders/nexus/{n}"): [os.remove(f"{d}/{x}") for x in (os.listdir(d) if os.path.isdir(d) else []) if x.endswith(".exr")]
+    os.makedirs(os.path.dirname(m), exist_ok=True); open(m, "w").write(sig)
 def newer(a, *b): return os.path.exists(a) and all(not os.path.exists(x) or os.path.getmtime(a) >= os.path.getmtime(x) for x in b)
 def get(url, n=2):
     for k in range(n):
@@ -85,7 +91,7 @@ def main():
     if a.quality == "draft": E["NXDIR"] = f"{D}/quick"; (run([NX, "engine/quicklayers.py", names], E, log) if P else None); say(f"6 acting      {len(P)} scenes with NEXUS, {sec:.0f} s, preview figure")
     else:
         E["NXDIR"] = f"{R}/renders/nexus"
-        if P: run([NX, "engine/episode.py", "export", names], E, log); run([NX, "engine/between.py", "keys", names], E, log); k = sum(len(json.load(open(f"{R}/renders/perf/{n}.json"))["frames"]) for n, _ in P); say(f"6 acting      {len(P)} scenes with NEXUS, {sec:.0f} s; Cycles computes {k} key pictures, about {k * 7 / 60:.0f} minutes ..."); run(["bash", "engine/queue.sh", *names.split(",")], E, log); run([NX, "engine/between.py", "fill", names], E, log, 3)
+        if P: run([NX, "engine/episode.py", "export", names], E, log); [fresh(n) for n, _ in P]; run([NX, "engine/between.py", "keys", names], E, log); k = sum(len(json.load(open(f"{R}/renders/perf/{n}.json"))["frames"]) for n, _ in P); say(f"6 acting      {len(P)} scenes with NEXUS, {sec:.0f} s; Cycles computes {k} key pictures, about {k * 7 / 60:.0f} minutes ..."); run(["bash", "engine/queue.sh", *names.split(",")], E, log); run([NX, "engine/between.py", "fill", names], E, log, 3)
     if stop("acting"): return
     sig = hashlib.sha1((open(E["EPISODE"]).read() + open(E["TIMING"]).read() + open(f"{R}/engine/episode.py").read()).encode()).hexdigest(); os.makedirs(E["SHOTS"], exist_ok=True); mk = E["SHOTS"] + "/made_from.txt"; (E.update(KEEP="1") if os.path.exists(mk) and open(mk).read() == sig else None); open(mk, "w").write(sig)     # nothing changed: finished pictures are kept
     q = "0.34" if a.quality == "draft" else "1.0"; V = dict(E, **(dict(STEP="3", CRF="20") if a.quality == "draft" else {})); say(f"7 pictures    {T['end'] * (10 if a.quality == 'draft' else 30):.0f} pictures, about {T['end'] * (10 * .5 if a.quality == 'draft' else 30 * 3) / 4 / 60:.0f} minutes ..."); run([NX, "engine/make.py", "shots", "all", q], V, log, 4)

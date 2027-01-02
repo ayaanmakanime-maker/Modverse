@@ -36,7 +36,7 @@ def nx(s, name, t, start, depth, **k):
 @functools.lru_cache(64)
 def _have(d): return frozenset(int(f[:-4]) for f in os.listdir(d) if f.endswith(".exr") and f[:-4].isdigit())
 # ------------------------------------------------------------------ labels that always stay inside the calm area of the picture (64 .. 1016 px)
-def pin(s, p, head, sub=None, size=54, dx=60, dy=-70, t=9.0, a=1.0, col=WHITE, al="l", lead=True, k=1.0, subc=(.68, .76, .90), red=True):
+def pin(s, p, head, sub=None, size=54, dx=60, dy=-70, t=9.0, a=1.0, col=WHITE, al="l", lead=True, k=1.0, subc=(.68, .76, .90), red=True, bed=0.0):
     """a label tied to a place in space by a thin line; its text is always sharp and never leaves the picture"""
     e = float(expo(0, .55, t))
     if a * e <= .004: return s
@@ -47,6 +47,7 @@ def pin(s, p, head, sub=None, size=54, dx=60, dy=-70, t=9.0, a=1.0, col=WHITE, a
     def go(c):
         ex = x if x > x0 else x + w if x + w < x0 else min(max(x0, x), x + w); ey = y + h * .5 if ex in (x, x + w) else (y + h if y + h < y0 else y)
         if lead: c.drawLine(x0, y0, x0 + (ex - x0) * e, y0 + (ey - y0) * e, pt((.75, .84, 1), .75 * a, 1.0, stroke=2)); c.drawCircle(x0, y0, 5, pt((1, 1, 1), a, 1.4))
+        if bed: c.drawRRect(rrect(x - size * .26, y - size * .24, w + size * .46, h + size * .46, 10), pt((.004, .006, .012), bed * a * e))      # dark plate for bright backgrounds
         if red: c.drawRect(skia.Rect.MakeXYWH(x, y, size * .13, h * e), pt(HOT, a, 2.4))
         text(c, head, x + size * .36, y + size * .72, size, "A", 800, 106, 0, "l", pt(col, a, 1.12 * k), lambda i, n: (0, (1 - float(expo(0, .5, t - i * .014))) * size * .5, 1, 0, float(ss(0, .18, t - i * .014))))
         if sub: text(c, sub, x + size * .36, y + size * 1.34, size * .46, "I", 500, track=.01, paint=pt(subc, a * float(ss(.12, .45, t)), 1.0))

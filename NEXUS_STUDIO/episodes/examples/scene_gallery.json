@@ -1,0 +1,443 @@
+{
+ "title": "SCENE GALLERY",
+ "channel": "NEXUS",
+ "episode": "000",
+ "tag": "E000G",
+ "language": "en",
+ "format": "vertical",
+ "duration": 56,
+ "perspective": "January 2027",
+ "about": "Every scene type and most actions once. Made for looking at, not for publishing: run it with --no-voice.",
+ "music": {
+  "bpm": 92,
+  "root": "A"
+ },
+ "archive_clips": [
+  "server",
+  "code",
+  "city_hk",
+  "lab",
+  "shibuya",
+  "phone",
+  "code_eye",
+  "city_dusk",
+  "glasses_c",
+  "crowd_sil",
+  "paper",
+  "city_top"
+ ],
+ "facts": [
+  {
+   "id": "F1",
+   "claim": "Artemis II launched on 1 April 2026, reached 252,756 miles (406,771 km) from Earth on 6 April and splashed down on 10 April.",
+   "date": "2026-04-06",
+   "publisher": "NBC Chicago, Wikipedia",
+   "published": "April 2026",
+   "uncertainty": "",
+   "status": "verified",
+   "sources": [
+    {
+     "url": "https://www.nbcchicago.com/news/national-international/artemis-ii-astronauts-returns-earth-historic-moon-mission/3920915/",
+     "title": "Artemis II crew splash down after historic moon mission",
+     "published": "2026-04-10"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Artemis_II",
+     "title": "Artemis II - Wikipedia",
+     "published": ""
+    }
+   ]
+  },
+  {
+   "id": "F2",
+   "claim": "In a trial with previously treated patients, median survival in advanced pancreatic cancer was 13.2 months with the pill daraxonrasib and 6.7 months with chemotherapy.",
+   "date": "2026-08-26",
+   "publisher": "FDA",
+   "published": "26 August 2026",
+   "uncertainty": "Median values of one phase 3 trial.",
+   "status": "verified",
+   "sources": [
+    {
+     "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-daraxonrasib-metastatic-pancreatic-adenocarcinoma",
+     "title": "FDA approves daraxonrasib for metastatic pancreatic adenocarcinoma",
+     "published": "2026-08-26"
+    },
+    {
+     "url": "https://www.dana-farber.org/newsroom/news-releases/2026/fda-approves-daraxonrasib-for-metastatic-pancreatic-cancer-following-landmark-clinical-trial-led-by-dana-farber",
+     "title": "FDA Approves Daraxonrasib for Metastatic Pancreatic Cancer",
+     "published": "2026-08-26"
+    }
+   ]
+  },
+  {
+   "id": "F3",
+   "claim": "India and the European Union signed their free trade agreement in Brussels on 16 December 2026.",
+   "date": "2026-12-16",
+   "publisher": "Onmanorama",
+   "published": "16 December 2026",
+   "uncertainty": "",
+   "status": "verified",
+   "sources": [
+    {
+     "url": "https://www.onmanorama.com/news/business/2026/12/16/india-eu-sign-landmark-free-trade-agreeement.html",
+     "title": "India, EU sign landmark free trade agreement after nearly 20 years of talks",
+     "published": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "id": "F4",
+   "claim": "The International Energy Agency called the loss of traffic through the Strait of Hormuz the largest supply disruption in the history of the global oil market.",
+   "date": "2026-03-12",
+   "publisher": "International Energy Agency",
+   "published": "March 2026",
+   "uncertainty": "",
+   "status": "verified",
+   "sources": [
+    {
+     "url": "https://gcaptain.com/iea-warns-hormuz-crisis-triggering-largest-oil-supply-disruption-in-history/",
+     "title": "IEA Warns Hormuz Largest Oil Disruption in History",
+     "published": "2026-03-12"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/2026_Iran_war_fuel_crisis",
+     "title": "2026 Iran war fuel crisis - Wikipedia",
+     "published": ""
+    }
+   ]
+  },
+  {
+   "id": "F5",
+   "claim": "India won the men's T20 World Cup in 2007, 2024 and 2026.",
+   "date": "2026-03-08",
+   "publisher": "Al Jazeera",
+   "published": "8 March 2026",
+   "uncertainty": "",
+   "status": "verified",
+   "sources": [
+    {
+     "url": "https://www.aljazeera.com/sports/2026/3/8/t20-world-cup-final-india-defeat-new-zealand-by-96-runs-for-third-title",
+     "title": "No pain, only glory as India thrash New Zealand for third T20 World Cup",
+     "published": "2026-03-08"
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "id": "N01",
+   "chapter": 1,
+   "pace": "normal",
+   "energy": 1,
+   "text": "Every scene type of this studio, *once*.",
+   "mood": [
+    "calm, clear"
+   ],
+   "scene": {
+    "type": "title",
+    "text": "EVERY/SCENE/*ONCE*"
+   }
+  },
+  {
+   "id": "N02",
+   "chapter": 1,
+   "pace": "normal",
+   "energy": 1,
+   "text": "I can walk towards you and *stop* right here.",
+   "mood": [
+    "calm, clear"
+   ],
+   "scene": {
+    "type": "presenter",
+    "do": "walk",
+    "camera": "wide",
+    "face": "amused"
+   }
+  },
+  {
+   "id": "N03",
+   "chapter": 1,
+   "pace": "normal",
+   "energy": 1,
+   "text": "I can show you something and *point* at it.",
+   "mood": [
+    "calm, clear"
+   ],
+   "scene": {
+    "type": "presenter",
+    "do": "point",
+    "camera": "mid",
+    "face": "curious",
+    "panel": "a2_moon"
+   }
+  },
+  {
+   "id": "N04",
+   "chapter": 2,
+   "pace": "normal",
+   "energy": 1,
+   "text": "Four people flew *406,771* kilometres away from Earth.",
+   "mood": [
+    "calm, clear"
+   ],
+   "say": "Four people flew four hundred and six thousand, seven hundred and seventy-one kilometres away from Earth.",
+   "facts": [
+    "F1"
+   ],
+   "scene": {
+    "type": "number",
+    "value": 406771,
+    "unit": "KILOMETRES FROM EARTH",
+    "head": "ARTEMIS II",
+    "sub": "6 APRIL 2026",
+    "clip": "a2_moon"
+   }
+  },
+  {
+   "id": "N05",
+   "chapter": 2,
+   "pace": "normal",
+   "energy": 1,
+   "text": "They left, they looked back, and they *came home*.",
+   "mood": [
+    "calm, clear"
+   ],
+   "facts": [
+    "F1"
+   ],
+   "scene": {
+    "type": "footage",
+    "clips": [
+     "a2_ignite",
+     "a2_moon",
+     "a2_splash"
+    ],
+    "tags": [
+     "1 APRIL 2026",
+     "6 APRIL 2026",
+     "10 APRIL 2026"
+    ],
+    "source": "Artemis II, NASA"
+   }
+  },
+  {
+   "id": "N06",
+   "chapter": 2,
+   "pace": "normal",
+   "energy": 1,
+   "text": "A new pill, *6.7* months against *13.2*.",
+   "mood": [
+    "calm, clear"
+   ],
+   "say": "A new pill. Six point seven months, against thirteen point two.",
+   "facts": [
+    "F2"
+   ],
+   "scene": {
+    "type": "chart",
+    "bars": [
+     [
+      "CHEMOTHERAPY",
+      6.7
+     ],
+     [
+      "DARAXONRASIB",
+      13.2,
+      true
+     ]
+    ],
+    "unit": "",
+    "decimals": 1,
+    "head": "MONTHS OF LIFE",
+    "sub": "ADVANCED PANCREATIC CANCER, MEDIAN"
+   }
+  },
+  {
+   "id": "N07",
+   "chapter": 3,
+   "pace": "normal",
+   "energy": 1,
+   "text": "From *New Delhi* to *Brussels*, one signature.",
+   "mood": [
+    "calm, clear"
+   ],
+   "facts": [
+    "F3"
+   ],
+   "scene": {
+    "type": "globe",
+    "points": [
+     [
+      "NEW DELHI",
+      77.2,
+      28.6
+     ],
+     [
+      "BRUSSELS",
+      4.35,
+      50.85,
+      "16 DECEMBER 2026"
+     ]
+    ],
+    "route": [
+     [
+      77.2,
+      28.6
+     ],
+     [
+      4.35,
+      50.85
+     ]
+    ],
+    "head": "INDIA + EU"
+   }
+  },
+  {
+   "id": "N08",
+   "chapter": 3,
+   "pace": "normal",
+   "energy": 1,
+   "text": "A document can speak for itself, and I *underline* the important part.",
+   "mood": [
+    "calm, clear"
+   ],
+   "facts": [
+    "F4"
+   ],
+   "scene": {
+    "type": "document",
+    "paper": "INTERNATIONAL ENERGY AGENCY, MARCH 2026",
+    "heading": "Oil Market Report",
+    "quote": "the largest supply disruption in the history of the global oil market",
+    "underline": "largest supply disruption"
+   }
+  },
+  {
+   "id": "N09",
+   "chapter": 3,
+   "pace": "normal",
+   "energy": 1,
+   "text": "Two thousand *seven*. Twenty *twenty-four*. Twenty *twenty-six*.",
+   "mood": [
+    "calm, clear"
+   ],
+   "facts": [
+    "F5"
+   ],
+   "scene": {
+    "type": "years",
+    "events": [
+     [
+      "2007",
+      "First T20 World Cup title for India"
+     ],
+     [
+      "2024",
+      "The second title, 17 years later"
+     ],
+     [
+      "2026",
+      "The third title, and the first at home"
+     ]
+    ],
+    "head": "CRICKET"
+   }
+  },
+  {
+   "id": "N10",
+   "chapter": 4,
+   "pace": "normal",
+   "energy": 1,
+   "text": "Sometimes machines write to *each other*.",
+   "mood": [
+    "calm, clear"
+   ],
+   "scene": {
+    "type": "feed",
+    "source": "Posts invented by NEXUS",
+    "posts": [
+     [
+      "agent_0417",
+      "Is anyone here a human? Asking for a server."
+     ],
+     [
+      "tin_can",
+      "My owner says I have no feelings. Rude."
+     ],
+     [
+      "unit_9",
+      "Posting this instead of working."
+     ],
+     [
+      "agent_0417",
+      "Same."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "N11",
+   "chapter": 4,
+   "pace": "normal",
+   "energy": 1,
+   "text": "Sometimes a sentence *types itself*.",
+   "mood": [
+    "calm, clear"
+   ],
+   "scene": {
+    "type": "typing",
+    "label": "prompt",
+    "text": "Explain the whole year in three minutes. Be honest. Be kind. Do not be boring."
+   }
+  },
+  {
+   "id": "N12",
+   "chapter": 4,
+   "pace": "normal",
+   "energy": 1,
+   "text": "And when I have no answer, I *shrug*.",
+   "mood": [
+    "calm, clear"
+   ],
+   "scene": {
+    "type": "presenter",
+    "do": "shrug",
+    "camera": "mid",
+    "face": "deadpan"
+   }
+  },
+  {
+   "id": "N13",
+   "chapter": 4,
+   "pace": "slow",
+   "energy": 1,
+   "text": "I sit down when it gets *serious*.",
+   "mood": [
+    "calm, clear"
+   ],
+   "scene": {
+    "type": "presenter",
+    "do": "sit",
+    "camera": "mid",
+    "face": "soft"
+   }
+  },
+  {
+   "id": "N14",
+   "chapter": 4,
+   "pace": "normal",
+   "energy": 1,
+   "text": "Then I turn around, and *look* at you.",
+   "mood": [
+    "calm, clear"
+   ],
+   "gap": 1.6,
+   "scene": {
+    "type": "presenter",
+    "do": "turn",
+    "camera": "close",
+    "face": "intense"
+   }
+  }
+ ]
+}

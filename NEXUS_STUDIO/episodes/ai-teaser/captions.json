@@ -1,115 +1,115 @@
 [
  {
-  "a": 0.43,
-  "b": 1.596,
+  "a": 0.4,
+  "b": 1.244,
   "text": "Quick question.",
   "line": "N01"
  },
  {
-  "a": 1.596,
-  "b": 4.409,
+  "a": 1.734,
+  "b": 3.584,
   "text": "*Who* is talking/to you right now?",
   "line": "N01"
  },
  {
-  "a": 4.409,
-  "b": 6.15,
+  "a": 4.065,
+  "b": 5.235,
   "text": "Somebody typed/a description",
   "line": "N02"
  },
  {
-  "a": 6.15,
-  "b": 7.159,
+  "a": 5.235,
+  "b": 6.075,
   "text": "of a *voice*.",
   "line": "N02"
  },
  {
-  "a": 7.159,
-  "b": 9.355,
+  "a": 6.075,
+  "b": 7.745,
   "text": "And then I/*started* talking.",
   "line": "N02"
  },
  {
-  "a": 9.715,
-  "b": 10.625,
+  "a": 8.513,
+  "b": 9.683,
   "text": "In 2026,",
   "line": "N03"
  },
  {
-  "a": 10.625,
-  "b": 13.012,
+  "a": 9.683,
+  "b": 11.883,
   "text": "an AI helped/to prove a problem",
   "line": "N03"
  },
  {
-  "a": 13.012,
-  "b": 16.34,
+  "a": 11.883,
+  "b": 15.153,
   "text": "that had beaten/humans for *167* years.",
   "line": "N03"
  },
  {
-  "a": 16.34,
-  "b": 17.395,
+  "a": 15.679,
+  "b": 16.479,
   "text": "The same year,",
   "line": "N04"
  },
  {
-  "a": 17.395,
-  "b": 18.637,
+  "a": 16.479,
+  "b": 17.499,
   "text": "somebody gave machines",
   "line": "N04"
  },
  {
-  "a": 18.637,
-  "b": 20.761,
+  "a": 17.499,
+  "b": 19.049,
   "text": "*their own*/social network.",
   "line": "N04"
  },
  {
-  "a": 20.761,
-  "b": 22.102,
+  "a": 19.63,
+  "b": 20.277,
   "text": "So the question",
   "line": "N05"
  },
  {
-  "a": 22.102,
-  "b": 25.685,
+  "a": 20.277,
+  "b": 22.697,
   "text": "is not whether the/machines are clever.",
   "line": "N05"
  },
  {
-  "a": 25.685,
-  "b": 27.368,
+  "a": 22.697,
+  "b": 24.017,
   "text": "The question is,",
   "line": "N05"
  },
  {
-  "a": 27.368,
-  "b": 29.645,
+  "a": 24.017,
+  "b": 25.447,
   "text": "*who* holds the leash?",
   "line": "N05"
  },
  {
-  "a": 30.005,
-  "b": 30.779,
+  "a": 26.162,
+  "b": 26.789,
   "text": "Next time.",
   "line": "N06"
  },
  {
-  "a": 30.779,
-  "b": 31.561,
+  "a": 26.789,
+  "b": 28.069,
   "text": "The dark side",
   "line": "N06"
  },
  {
-  "a": 31.561,
-  "b": 33.493,
+  "a": 28.069,
+  "b": 29.579,
   "text": "of artificial/intelligence.",
   "line": "N06"
  },
  {
-  "a": 33.493,
-  "b": 35.258,
+  "a": 30.191,
+  "b": 31.375,
   "text": "*Told* by one.",
   "line": "N07"
  }
