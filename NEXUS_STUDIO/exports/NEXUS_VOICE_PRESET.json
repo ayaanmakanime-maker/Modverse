@@ -1,0 +1,254 @@
+{
+ "name": "NEXUS, English, v1",
+ "character": "NEXUS, presenter of the channel NEXUS",
+ "kind": "synthetic voice, designed from a written description",
+ "real_person": false,
+ "cloned_from": null,
+ "model": {
+  "name": "VoxCPM2",
+  "source": "https://huggingface.co/openbmb/VoxCPM2",
+  "licence": "Apache 2.0",
+  "runs": "offline, on the processor"
+ },
+ "description": "A mysterious charismatic male narrator in his late twenties, warm low voice with soft grain, neutral Indian English accent, deadpan humour, unhurried, intimate, very human",
+ "reference_recording": {
+  "file": "narration/auditions/n5_0.wav",
+  "sha256": "164f801696dd5eb330c552c634cf77616900ee1bf9c90d46682e1fab8725b32c",
+  "text": "Sorry. Can we go back a second? Now, even as someone who technically lives inside a computer, I find that concerning. And somehow, that wasn't even the strangest thing this year.",
+  "note": "made by the model itself in the audition; it keeps the voice the same in every line",
+  "seed": 163,
+  "cfg": 2.0,
+  "steps": 10
+ },
+ "acting": {
+  "how": "every line has one or more written moods; they are put in round brackets before the text",
+  "cfg_per_take": [
+   2.0,
+   2.5,
+   1.8
+  ],
+  "inference_timesteps": 10,
+  "takes_per_line": 4,
+  "choice": "all words right (Whisper large-v3), then most natural (DistillMOS), then most lively, close to the wanted speed",
+  "moods": {
+   "N01": [
+    "politely interrupting, amused, close to the microphone, dry, a small pause after sorry",
+    "calm, faintly amused, as if he just stopped the whole world, unhurried"
+   ],
+   "N02": [
+    "understated, dry, a little smile",
+    "deadpan, casually admitting it"
+   ],
+   "N03": [
+    "building energy, incredulous, stressing completely lost its mind",
+    "telling a friend an unbelievable story, bright, rising"
+   ],
+   "N04": [
+    "knowing, teasing, leaning in",
+    "confident, playful, a raised eyebrow in the voice"
+   ],
+   "N05": [
+    "serious, clear, controlled, factual storyteller",
+    "focused, grave, steady pace"
+   ],
+   "N06": [
+    "serious, tense, clear, explaining something important",
+    "grave, measured, pointing at a map"
+   ],
+   "N07": [
+    "slow, heavy, letting it sink in",
+    "quiet, serious, weight on every word"
+   ],
+   "N08": [
+    "curious, lighter, dry humour on the last sentence",
+    "interested, witty, sarcastic punchline at the end"
+   ],
+   "N09": [
+    "full of wonder, then dry and funny on the last sentence",
+    "awed, warm, then deadpan humour"
+   ],
+   "N10": [
+    "fascinated, intelligent, slowing down, mysterious at the end",
+    "excited by the idea, then quiet and uneasy"
+   ],
+   "N11": [
+    "deadpan, self-aware, dry",
+    "quiet, honest, slightly worried, funny"
+   ],
+   "N12": [
+    "sincere at first, then a tired, sarcastic punchline",
+    "warm, a pause, then deadpan"
+   ],
+   "N13": [
+    "fast, excited, smiling",
+    "energetic, joyful, quick"
+   ],
+   "N14": [
+    "fast, amused, enjoying the word Bangaranga",
+    "quick, cheeky, laughing voice"
+   ],
+   "N15": [
+    "quick, incredulous, then flat on no comment",
+    "fast, amused, then completely deadpan"
+   ],
+   "N16": [
+    "fast, impressed, short pause before in one day",
+    "energetic, disbelieving"
+   ],
+   "N17": [
+    "warm, proud, smiling",
+    "calm, warm, affectionate"
+   ],
+   "N18": [
+    "proud, energetic, rhythmic",
+    "excited, building, punchy short sentences"
+   ],
+   "N19": [
+    "admiring, bright, proud",
+    "impressed, upbeat"
+   ],
+   "N20": [
+    "informative, then a cheeky joke at the end",
+    "clear, smiling, playful punchline"
+   ],
+   "N21": [
+    "soft, slow, reflective, intimate",
+    "gentle, quiet, sincere"
+   ],
+   "N22": [
+    "quiet wonder, slow",
+    "gentle awe, soft"
+   ],
+   "N23": [
+    "gentle, hopeful, sincere, slow",
+    "soft, moved, hopeful"
+   ],
+   "N24": [
+    "quiet wonder, slow, poetic",
+    "soft, awed, intimate"
+   ],
+   "N25": [
+    "calm, intrigued, then a small confession",
+    "quiet, clever, a smile on the last sentence"
+   ],
+   "N26": [
+    "reflective, moved, slow, warm",
+    "soft, sincere, hopeful, with pauses"
+   ],
+   "N27": [
+    "warm, generous, a small smile",
+    "gentle, amused, letting go"
+   ],
+   "N28": [
+    "warm, grand but intimate, smiling",
+    "bright, confident, inviting"
+   ],
+   "N29": [
+    "amused, mysterious, a knowing smile",
+    "dry, curious, playful"
+   ]
+  }
+ },
+ "speed_words_per_minute": {
+  "normal": [
+   145,
+   160
+  ],
+  "montage": [
+   165,
+   180
+  ],
+  "suspense": [
+   110,
+   135
+  ],
+  "emotional": [
+   105,
+   125
+  ]
+ },
+ "measured": {
+  "words": 432,
+  "seconds": 158.5,
+  "words_per_minute_while_speaking": 164
+ },
+ "cleaning": [
+  "high-pass 72 Hz",
+  "260 Hz -1.8 dB",
+  "3.3 kHz +2.2 dB",
+  "shelf 9.5 kHz +1.8 dB",
+  "de-esser 5.2 to 10.5 kHz",
+  "compressor 2.6:1, attack 6 ms, release 110 ms",
+  "same loudness for every line"
+ ],
+ "sample_rate": 48000,
+ "auditions": {
+  "text": "Sorry. Can we go back a second? Now, even as someone who technically lives inside a computer, I find that concerning. And somehow, that wasn't even the strangest thing this year.",
+  "candidates": {
+   "n1_0": {
+    "description": "An Indian man aged twenty-eight, fluent international English with a light, subtle Indian accent, naturally medium-low voice, warm, resonant, slightly textured, a witty and charismatic storyteller with dry humour, relaxed and confident, telling a friend an unbelievable story, natural human speech with breaths and pauses, not an announcer",
+    "measured": {
+     "wpm": 157,
+     "f0": 167.4,
+     "f0sd": 4.22,
+     "mos": 4.72,
+     "wer": 0.0,
+     "dur": 11.87
+    }
+   },
+   "n2_0": {
+    "description": "A charming young Indian storyteller in his late twenties, low warm baritone with a slight rasp, crisp clear English with a gentle Indian accent, amused, curious, playful, speaking close to the microphone, natural pauses, not a newsreader",
+    "measured": {
+     "wpm": 178,
+     "f0": 137.0,
+     "f0sd": 5.42,
+     "mos": 4.74,
+     "wer": 0.0,
+     "dur": 10.44
+    }
+   },
+   "n3_0": {
+    "description": "A clever Indian man around thirty, smooth medium-low voice, calm and controlled, slightly sarcastic, intelligent, mysterious, expressive pitch, soft Indian English accent, conversational, like a late-night podcast host",
+    "measured": {
+     "wpm": 192,
+     "f0": 174.0,
+     "f0sd": 2.52,
+     "mos": 4.41,
+     "wer": 0.032,
+     "dur": 9.69
+    }
+   },
+   "n4_0": {
+    "description": "A twenty-six year old educated man from Mumbai speaking English, warm textured medium-low voice, energetic and expressive, excellent diction, smiling while he talks, dry wit, natural conversation",
+    "measured": {
+     "wpm": 166,
+     "f0": 136.5,
+     "f0sd": 5.1,
+     "mos": 4.59,
+     "wer": 0.0,
+     "dur": 11.19
+    }
+   },
+   "n5_0": {
+    "description": "A mysterious charismatic male narrator in his late twenties, warm low voice with soft grain, neutral Indian English accent, deadpan humour, unhurried, intimate, very human",
+    "measured": {
+     "wpm": 147,
+     "f0": 106.7,
+     "f0sd": 3.45,
+     "mos": 4.72,
+     "wer": 0.0,
+     "dur": 12.64
+    }
+   }
+  },
+  "chosen": "n5_0",
+  "why": "warm, medium-low (median pitch 107 Hz), 147 words per minute, lively (3.5 semitones), no word errors, naturalness 4.72 of 5"
+ },
+ "crowd_voices": "invented in the same way, see narration/voice.json",
+ "use": [
+  "narration/act.py act 0 1 all 4",
+  "narration/judge.py takes",
+  "narration/choose.py",
+  "scripts/timing.py"
+ ]
+}

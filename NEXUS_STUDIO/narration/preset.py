@@ -1,0 +1,13 @@
+"""Writes exports/NEXUS_VOICE_PRESET.json: everything that is needed to make NEXUS speak again with the same voice.   usage: preset.py"""
+import json, os, hashlib
+R = os.path.abspath(os.path.join(os.path.dirname(__file__), "..")); V = json.load(open(R + "/narration/voice.json")); C = json.load(open(R + "/narration/casting.json")); S = json.load(open(R + "/scripts/nexus_2026.json")); K = json.load(open(R + "/narration/chosen.json"))
+ref = f"narration/auditions/{V['chosen']}.wav"; meta = json.load(open(f"{R}/{ref[:-4]}.json")); rows = {k: {m: v[m] for m in ("wpm", "f0", "f0sd", "mos", "wer", "dur")} for k, v in sorted(C.items())}; n = sum(len(v["words"]) for v in K.values()); d = sum(v["dur"] for v in K.values())
+P = dict(name="NEXUS, English, v1", character="NEXUS, presenter of the channel NEXUS", kind="synthetic voice, designed from a written description", real_person=False, cloned_from=None,
+         model=dict(name="VoxCPM2", source="https://huggingface.co/openbmb/VoxCPM2", licence="Apache 2.0", runs="offline, on the processor"),
+         description=V["cast"][V["chosen"].split("_")[0]], reference_recording=dict(file=ref, sha256=hashlib.sha256(open(f"{R}/{ref}", "rb").read()).hexdigest(), text=V["piece"], note="made by the model itself in the audition; it keeps the voice the same in every line", seed=meta["seed"], cfg=meta["cfg"], steps=meta["steps"]),
+         acting=dict(how="every line has one or more written moods; they are put in round brackets before the text", cfg_per_take=[2.0, 2.5, 1.8], inference_timesteps=10, takes_per_line=4, choice="all words right (Whisper large-v3), then most natural (DistillMOS), then most lively, close to the wanted speed", moods={l["id"]: l["mood"] for l in S["lines"] if "mood" in l}),
+         speed_words_per_minute=dict(normal=[145, 160], montage=[165, 180], suspense=[110, 135], emotional=[105, 125]), measured=dict(words=n, seconds=round(d, 1), words_per_minute_while_speaking=round(n / d * 60)),
+         cleaning=["high-pass 72 Hz", "260 Hz -1.8 dB", "3.3 kHz +2.2 dB", "shelf 9.5 kHz +1.8 dB", "de-esser 5.2 to 10.5 kHz", "compressor 2.6:1, attack 6 ms, release 110 ms", "same loudness for every line"], sample_rate=48000,
+         auditions=dict(text=V["piece"], candidates={k: dict(description=V["cast"][k.split("_")[0]], measured=r) for k, r in rows.items()}, chosen=V["chosen"], why=V["why"]), crowd_voices="invented in the same way, see narration/voice.json",
+         use=["narration/act.py act 0 1 all 4", "narration/judge.py takes", "narration/choose.py", "scripts/timing.py"])
+json.dump(P, open(R + "/exports/NEXUS_VOICE_PRESET.json", "w"), indent=1, ensure_ascii=False); print("written", n, "words", round(d, 1), "s", rows)
