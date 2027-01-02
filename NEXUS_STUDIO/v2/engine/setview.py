@@ -55,6 +55,14 @@ def geo(path): return Geo(path)
 @functools.lru_cache(6)
 def plate(path):
     f = OpenEXR.File(path); g = {p.name(): next(iter(p.channels.values())).pixels for p in f.parts}; return {k: (v[..., :3] if v.ndim == 3 else v).astype(np.float32) for k, v in g.items()}
+@functools.lru_cache(6)
+def near(path):
+    """solid() of a plate and, for every pixel, the smallest and largest distance and the worst solid() of the 4 x 4 pixels around it"""
+    D = plate(path)["Z"]; k = np.ones((4, 4), np.uint8); ok = solid(D); q = dict(anchor=(1, 1), borderType=cv2.BORDER_REPLICATE); return ok, cv2.erode(D, k, **q), cv2.dilate(D, k, **q), cv2.erode(ok, k, **q)
+@functools.lru_cache(3)
+def sheets(path, ga, gp):
+    """a plate as one block of ten channels: key, fx, everything else, wet"""
+    q = plate(path); ga, gp = np.array(ga, np.float32), np.array(gp, np.float32); o = np.empty((*q["Z"].shape, CH), np.float32); o[..., :3], o[..., 3:6], o[..., 9] = q["key"], q["fx"], q["wet"]; o[..., 6:9] = q["amb"] * ga + q["prac"] * gp; return o
 @nj
 def cub(t): t2, t3 = t * t, t * t * t; return -.5 * t + t2 - .5 * t3, 1 - 2.5 * t2 + 1.5 * t3, .5 * t + 2 * t2 - 1.5 * t3, -.5 * t2 + .5 * t3
 def solid(D):
@@ -62,61 +70,87 @@ def solid(D):
     q = 1 / np.maximum(D, 1e-3); l = np.zeros_like(q); l[:, 1:-1] = np.abs(q[:, 2:] + q[:, :-2] - 2 * q[:, 1:-1]); l[1:-1] = np.maximum(l[1:-1], np.abs(q[2:] + q[:-2] - 2 * q[1:-1])); e = (l > .018 * q + 1e-4).astype(np.uint8); return (cv2.dilate(e, np.ones((2, 2), np.uint8)) == 0).astype(np.float32)
 CH = 10                                                                                             # channels of a plate: three lights with three colours, and how wet the place is
 @nj
-def resolve(Z, T, ob, L, Rc, f, cx, cy, A, PL, PR, pf, pcx, pcy, pz, w0, img, ch, C2L, C2R, f2, S2, ok):
-    """for every pixel: place in space -> place in both plates -> light. A: (objects, plates, 3, 4) movement since the plate; img[p]: (h, w, ch); pz[p]: distances; ok[p]: see solid(); C2*: camera a moment later (for motion blur).
-    Only plate pixels of the same surface are used, so colours never leak over an edge; hole: 1 = seen by no plate, 2 = nothing there"""
-    H, W = Z.shape; out = np.zeros((H, W, CH), np.float32); hole = np.zeros((H, W), np.float32); mv = np.zeros((H, W, 2), np.float32); K = len(PL); acc = np.zeros(CH); tmp = np.zeros(CH); ca = np.zeros(4); cb = np.zeros(4)
+def way(Z, T, ob, L, Rc, f, cx, cy, C2L, C2R, f2, S2):
+    """how far every pixel moves until the next picture (for motion blur); C2*: camera a moment later, S2: movement of the parts"""
+    H, W = Z.shape; mv = np.zeros((H, W, 2), np.float32)
     for y in range(H):
         for x in range(W):
             z = Z[y, x]
-            if z > 1e8: hole[y, x] = 2; continue
-            o = ob[T[y, x]]; dx, dy = (x + .5 - cx) / f, (cy - y - .5) / f; px = L[0] + z * (dx * Rc[0, 0] + dy * Rc[1, 0] + Rc[2, 0]); py = L[1] + z * (dx * Rc[0, 1] + dy * Rc[1, 1] + Rc[2, 1]); pz_ = L[2] + z * (dx * Rc[0, 2] + dy * Rc[1, 2] + Rc[2, 2]); ws = 0.0; best = -1; bd = 1e9; bu = 0.0; bv = 0.0
+            if z > 1e8: continue
+            o = ob[T[y, x]]; dx, dy = (x + .5 - cx) / f, (cy - y - .5) / f; px = L[0] + z * (dx * Rc[0, 0] + dy * Rc[1, 0] + Rc[2, 0]); py = L[1] + z * (dx * Rc[0, 1] + dy * Rc[1, 1] + Rc[2, 1]); pz_ = L[2] + z * (dx * Rc[0, 2] + dy * Rc[1, 2] + Rc[2, 2])
             a, b, c = S2[o, 0, 0] * px + S2[o, 0, 1] * py + S2[o, 0, 2] * pz_ + S2[o, 0, 3] - C2L[0], S2[o, 1, 0] * px + S2[o, 1, 1] * py + S2[o, 1, 2] * pz_ + S2[o, 1, 3] - C2L[1], S2[o, 2, 0] * px + S2[o, 2, 1] * py + S2[o, 2, 2] * pz_ + S2[o, 2, 3] - C2L[2]; qz = a * C2R[2, 0] + b * C2R[2, 1] + c * C2R[2, 2]
             if qz > .05: mv[y, x, 0] = cx + f2 * (a * C2R[0, 0] + b * C2R[0, 1] + c * C2R[0, 2]) / qz - x - .5; mv[y, x, 1] = cy - f2 * (a * C2R[1, 0] + b * C2R[1, 1] + c * C2R[1, 2]) / qz - y - .5
-            for k in range(CH): acc[k] = 0.0
-            for p in range(K):
-                M = A[o, p]; a, b, c = M[0, 0] * px + M[0, 1] * py + M[0, 2] * pz_ + M[0, 3] - PL[p, 0], M[1, 0] * px + M[1, 1] * py + M[1, 2] * pz_ + M[1, 3] - PL[p, 1], M[2, 0] * px + M[2, 1] * py + M[2, 2] * pz_ + M[2, 3] - PL[p, 2]; qz = a * PR[p, 2, 0] + b * PR[p, 2, 1] + c * PR[p, 2, 2]
-                if qz < .04: continue
-                u = pcx[p] + pf[p] * (a * PR[p, 0, 0] + b * PR[p, 0, 1] + c * PR[p, 0, 2]) / qz - .5; v = pcy[p] - pf[p] * (a * PR[p, 1, 0] + b * PR[p, 1, 1] + c * PR[p, 1, 2]) / qz - .5; I, D, G = img[p], pz[p], ok[p]; h, w = D.shape
-                if u < -.4 or v < -.4 or u > w - .6 or v > h - .6: continue
-                iu, iv = int(np.floor(u)), int(np.floor(v)); fu, fv = u - iu, v - iv; tol = .010 * qz + .020; full = 1 <= iu < w - 2 and 1 <= iv < h - 2
-                if full:
-                    for j in range(-1, 3):
-                        for i in range(-1, 3):
-                            if G[iv + j, iu + i] < .5 or abs(D[iv + j, iu + i] - qz) > tol * 1.8: full = False; break
-                        if not full: break
-                for k in range(CH): tmp[k] = 0.0
-                if full:
-                    ca[0], ca[1], ca[2], ca[3] = cub(fu); cb[0], cb[1], cb[2], cb[3] = cub(fv)
-                    for j in range(4):
-                        for i in range(4):
-                            g = cb[j] * ca[i]
-                            for k in range(CH): tmp[k] += g * I[iv + j - 1, iu + i - 1, k]
-                    for k in range(CH): acc[k] += w0[p] * max(tmp[k], 0.0)
-                    ws += w0[p]; continue
-                for rad in (1, 3):                                                               # first the four nearest pixels, then a wider search on the same surface
-                    sw = 0.0; r0, r1 = (0, 2) if rad == 1 else (-2, 4)
-                    for j in range(r0, r1):
-                        yy = iv + j
-                        if yy < 0 or yy >= h: continue
-                        for i in range(r0, r1):
-                            xx = iu + i
-                            if xx < 0 or xx >= w or abs(D[yy, xx] - qz) > tol: continue
-                            g = (1 - abs(fv - j)) * (1 - abs(fu - i)) if rad == 1 else np.exp(-.55 * ((fu - i) ** 2 + (fv - j) ** 2))
-                            g *= 1.0 if G[yy, xx] > .5 else .012
-                            if g <= 0: continue
-                            sw += g
-                            for k in range(CH): tmp[k] += g * I[yy, xx, k]
-                    q = sw if rad == 1 else .05 * min(sw, 1.0)
-                    if sw > (.25 if rad == 1 else 1e-5):
-                        q *= w0[p]
-                        for k in range(CH): acc[k] += q * tmp[k] / sw
-                        ws += q; break
-                    for k in range(CH): tmp[k] = 0.0
-            if ws > 1e-7:
-                for k in range(CH): out[y, x, k] = acc[k] / ws
-            else: hole[y, x] = 1
-    return out, hole, mv
+    return mv
+@nj
+def from_plate(Z, T, ob, L, Rc, f, cx, cy, A, PL, PR, pf, pcx, pcy, w0, I, D, G, lo, hi, ok4, out, ws):
+    """for every pixel: place in space -> place in this plate -> its light, added to out with its weight in ws. A: (objects, 3, 4) movement since the plate; I: (h, w, CH); D: distances; G: see solid(); lo, hi, ok4: see near().
+    Only plate pixels of the same surface are used, so colours never leak over an edge"""
+    H, W = Z.shape; h, w = D.shape; tmp = np.zeros(CH, np.float32); wp = np.float32(w0)
+    for y in range(H):
+        for x in range(W):
+            z = Z[y, x]
+            if z > 1e8: continue
+            o = ob[T[y, x]]; dx, dy = (x + .5 - cx) / f, (cy - y - .5) / f; px = L[0] + z * (dx * Rc[0, 0] + dy * Rc[1, 0] + Rc[2, 0]); py = L[1] + z * (dx * Rc[0, 1] + dy * Rc[1, 1] + Rc[2, 1]); pz_ = L[2] + z * (dx * Rc[0, 2] + dy * Rc[1, 2] + Rc[2, 2])
+            a = A[o, 0, 0] * px + A[o, 0, 1] * py + A[o, 0, 2] * pz_ + A[o, 0, 3] - PL[0]; b = A[o, 1, 0] * px + A[o, 1, 1] * py + A[o, 1, 2] * pz_ + A[o, 1, 3] - PL[1]; c = A[o, 2, 0] * px + A[o, 2, 1] * py + A[o, 2, 2] * pz_ + A[o, 2, 3] - PL[2]; qz = a * PR[2, 0] + b * PR[2, 1] + c * PR[2, 2]
+            if qz < .04: continue
+            u = pcx + pf * (a * PR[0, 0] + b * PR[0, 1] + c * PR[0, 2]) / qz - .5; v = pcy - pf * (a * PR[1, 0] + b * PR[1, 1] + c * PR[1, 2]) / qz - .5
+            if u < -.4 or v < -.4 or u > w - .6 or v > h - .6: continue
+            iu, iv = int(np.floor(u)), int(np.floor(v)); fu, fv = u - iu, v - iv; tol = .010 * qz + .020
+            if 1 <= iu < w - 2 and 1 <= iv < h - 2 and ok4[iv, iu] > .5 and lo[iv, iu] >= qz - tol * 1.8 and hi[iv, iu] <= qz + tol * 1.8:
+                a0, a1, a2, a3 = cub(np.float32(fu)); b0, b1, b2, b3 = cub(np.float32(fv))
+                for k in range(CH):
+                    s0 = a0 * I[iv - 1, iu - 1, k] + a1 * I[iv - 1, iu, k] + a2 * I[iv - 1, iu + 1, k] + a3 * I[iv - 1, iu + 2, k]; s1 = a0 * I[iv, iu - 1, k] + a1 * I[iv, iu, k] + a2 * I[iv, iu + 1, k] + a3 * I[iv, iu + 2, k]
+                    s2 = a0 * I[iv + 1, iu - 1, k] + a1 * I[iv + 1, iu, k] + a2 * I[iv + 1, iu + 1, k] + a3 * I[iv + 1, iu + 2, k]; s3 = a0 * I[iv + 2, iu - 1, k] + a1 * I[iv + 2, iu, k] + a2 * I[iv + 2, iu + 1, k] + a3 * I[iv + 2, iu + 2, k]
+                    out[y, x, k] += wp * np.float32(max(b0 * s0 + b1 * s1 + b2 * s2 + b3 * s3, 0.0))
+                ws[y, x] += wp; continue
+            for k in range(CH): tmp[k] = 0
+            for rad in (1, 3):                                                                   # first the four nearest pixels, then a wider search on the same surface
+                sw = 0.0; r0, r1 = (0, 2) if rad == 1 else (-2, 4)
+                for j in range(r0, r1):
+                    yy = iv + j
+                    if yy < 0 or yy >= h: continue
+                    for i in range(r0, r1):
+                        xx = iu + i
+                        if xx < 0 or xx >= w or abs(D[yy, xx] - qz) > tol: continue
+                        g = (1 - abs(fv - j)) * (1 - abs(fu - i)) if rad == 1 else np.exp(-.55 * ((fu - i) ** 2 + (fv - j) ** 2))
+                        g *= 1.0 if G[yy, xx] > .5 else .012
+                        if g <= 0: continue
+                        sw += g
+                        for k in range(CH): tmp[k] += g * I[yy, xx, k]
+                q = sw if rad == 1 else .05 * min(sw, 1.0)
+                if sw > (.25 if rad == 1 else 1e-5):
+                    q *= w0
+                    for k in range(CH): out[y, x, k] += q * tmp[k] / sw
+                    ws[y, x] += q; break
+                for k in range(CH): tmp[k] = 0
+@nj
+def settle(Z, out, ws):
+    """weights to one; hole: 1 = seen by no plate, 2 = nothing there"""
+    H, W = Z.shape; hole = np.zeros((H, W), np.float32)
+    for y in range(H):
+        for x in range(W):
+            if Z[y, x] > 1e8: hole[y, x] = 2; continue
+            if ws[y, x] > 1e-7:
+                i = np.float32(1 / ws[y, x])
+                for k in range(CH): out[y, x, k] *= i
+            else:
+                hole[y, x] = 1
+                for k in range(CH): out[y, x, k] = 0
+    return hole
+def resolve(Z, T, ob, L, Rc, f, cx, cy, A, PL, PR, pf, pcx, pcy, pz, w0, img, C2L, C2R, f2, S2, nr):
+    """the set seen from here out of its plates; nr[p]: near() of plate p"""
+    out = np.zeros((*Z.shape, CH), np.float32); ws = np.zeros(Z.shape, np.float32)
+    for p in range(len(PL)): from_plate(Z, T, ob, L, Rc, f, cx, cy, np.ascontiguousarray(A[:, p]), PL[p], np.ascontiguousarray(PR[p]), float(pf[p]), float(pcx[p]), float(pcy[p]), float(w0[p]), img[p], pz[p], *nr[p], out, ws)
+    return out, settle(Z, out, ws), way(Z, T, ob, L, Rc, f, cx, cy, C2L, C2R, f2, S2)
+@nj
+def lit(O, gk, gf, sk, sf):
+    """the three lights together: key and fx with his shadows, the rest"""
+    H, W = sk.shape; o = np.empty((H, W, 3), np.float32)
+    for y in range(H):
+        for x in range(W):
+            a, b = sk[y, x], sf[y, x]
+            for k in range(3): o[y, x, k] = O[y, x, k] * gk[k] * a + O[y, x, 3 + k] * gf[k] * b + O[y, x, 6 + k]
+    return o
 @nj
 def smear(I, mv, n, lo):
     """motion blur: light collected along the way a pixel moves while the shutter is open"""
@@ -197,16 +231,21 @@ def haze(D, L, Rc, f, cx, cy, step, lamps, SR, Sf, Sn, SZ, NR, Nf, Nn, NZ, N, si
                         if e > .05:
                             uu, vv = int(Sn[k] / 2 + Sf[k] * (a * r[0, 0] + b * r[0, 1] + c * r[0, 2]) / e), int(Sn[k] / 2 - Sf[k] * (a * r[1, 0] + b * r[1, 1] + c * r[1, 2]) / e)
                             if uu < 0 or vv < 0 or uu >= Sn[k] or vv >= Sn[k]: continue
-                            if SZ[k][vv, uu] < e - .05: continue
+                            if SZ[k, vv, uu] < e - .05: continue
                     if Nn[k] > 0:
                         r = NR[k]; e = a * r[2, 0] + b * r[2, 1] + c * r[2, 2]
                         if e > .05:
                             uu, vv = int(Nn[k] / 2 + Nf[k] * (a * r[0, 0] + b * r[0, 1] + c * r[0, 2]) / e), int(Nn[k] / 2 - Nf[k] * (a * r[1, 0] + b * r[1, 1] + c * r[1, 2]) / e)
-                            if 0 <= uu < Nn[k] and 0 <= vv < Nn[k] and NZ[k][vv, uu] < e - .05: continue
+                            if 0 <= uu < Nn[k] and 0 <= vv < Nn[k] and NZ[k, vv, uu] < e - .05: continue
                     cp = -(a * rx + b * ry + c * rz) / (d * ln); c2 = cp * cp; ph = .55 + .45 * c2 + (.55 * c2 * c2 * c2 if cp < 0 else 0.0); s = dn * dz * at * g * ph / d2
                     o[y, x, 0] += s * q[6]; o[y, x, 1] += s * q[7]; o[y, x, 2] += s * q[8]
     return o
 # ---------------------------------------------------------------- lens blur of the set
+def block(L):
+    """pictures of different size in one block"""
+    n = max(q.shape[0] for q in L); o = np.zeros((len(L), n, max(q.shape[1] for q in L)), np.float32)
+    for k, q in enumerate(L): o[k, :q.shape[0], :q.shape[1]] = q
+    return o
 RAD = (0, 1.5, 3, 6, 11, 19, 32)
 def lens(I, C, near):
     """I (h,w,3), C radius in pixels per pixel, near: mask of what lies in front of the focus. Far parts never bleed out of sharp things, near parts lie softly over them"""
@@ -283,26 +322,28 @@ def gbl(a, sg): return cv2.GaussianBlur(a, (0, 0), sg) if a.ndim == 2 or a.shape
 ONE = np.ones(3, np.float32); g3 = lambda g: np.broadcast_to(np.asarray(g, np.float32), (3,))
 class Room(Stage):
     """s = Room('S02', k, t=t, focus=3.2, fstop=.6, gains=dict(fx=1.4), actors=[('S02', 12)], screens=dict(city=picture), haze=1.0)"""
-    def __init__(s, name, k, t=0.0, focus=None, fstop=0.0, q=1.0, gains=None, actors=(), screens=None, haze=1.0, sig=.045, fogc=(.010, .013, .022), fog=.012, shadow=(("key", None), ("fx", None)), blur=True, mirror=1.0, lampk=None, steps=30, ao=.8, sky=None, shine=.8):
-        st = s.st = setshot(name); k = s.k = int(min(max(k, 0), st.n - 1)); W, H = int(round(1080 * q)), int(round(1920 * q)); super().__init__(st.loc[k], st.look[k], float(st.lens[k]), float(st.roll[k]), W, H, t, focus, fstop); s.gains = {g: g3((gains or {}).get(g, 1.0)) for g in ("key", "amb", "prac", "fx")}; s.actors = [(actor(a), int(i)) for a, i in actors]; s.screens = screens or {}; s.hz, s.sig, s.fogk, s.fogcol, s.shk, s.mb, s.mir, s.lk, s.steps, s.aok = haze, sig, fog, np.asarray(fogc, np.float32), shadow, blur, mirror, lampk or {}, steps, ao; s.occ = []; s.base = None; s.sky, s.shine = sky, shine                       # sky(directions (n,3)) -> light where there is no set; shine: how strongly type and lines are mirrored in the wet floor
+    def __init__(s, name, k, t=0.0, focus=None, fstop=0.0, q=1.0, gains=None, actors=(), screens=None, haze=1.0, sig=.045, fogc=(.010, .013, .022), fog=.012, shadow=(("key", None), ("fx", None)), blur=True, mirror=1.0, lampk=None, steps=30, ao=.8, sky=None, shine=.8, dims=None):
+        st = s.st = setshot(name); k = s.k = int(min(max(k, 0), st.n - 1)); W, H = int(round(1080 * q)), int(round(1920 * q)); super().__init__(st.loc[k], st.look[k], float(st.lens[k]), float(st.roll[k]), W, H, t, focus, fstop); s.gains = {g: g3((gains or {}).get(g, 1.0)) for g in ("key", "amb", "prac", "fx")}; s.actors = [(actor(a), int(i)) for a, i in actors]; s.screens = screens or {}; s.hz, s.sig, s.fogk, s.fogcol, s.shk, s.mb, s.mir, s.lk, s.steps, s.aok = haze, sig, fog, np.asarray(fogc, np.float32), shadow, blur, mirror, lampk or {}, steps, ao; s.occ = []; s.base = None; s.dims = dims or {}; s.sky, s.shine = sky, shine                       # sky(directions (n,3)) -> light where there is no set; shine: how strongly type and lines are mirrored in the wet floor
     # ---- the set seen from here
     def see(s):
-        st, k, W, H = s.st, s.k, s.W, s.H; G = st.geo; v = st.verts(k); f = s.f; L, Rc = s.c.loc[0], s.c.R[0]; Z, T = zpass((v - L) @ Rc.T, G.f, f, W / 2, H / 2, W, H, .03); s.Z, s.T = Z, T; fr = st.frames; a = max([x for x in fr if x <= k], default=fr[0]); b = min([x for x in fr if x >= k], default=fr[-1]); use = [a] if a == b else [a, b]; wt = np.array([1.0] if a == b else [(b - k) / (b - a) + .02, (k - a) / (b - a) + .02]); im, pz, pf, pcx, pcy = [], [], [], [], []
+        st, k, W, H = s.st, s.k, s.W, s.H; G = st.geo; v = st.verts(k); f = s.f; L, Rc = s.c.loc[0], s.c.R[0]; Z, T = zpass((v - L) @ Rc.T, G.f, f, W / 2, H / 2, W, H, .03); s.Z, s.T = Z, T; fr = st.frames; a = max([x for x in fr if x <= k], default=fr[0]); b = min([x for x in fr if x >= k], default=fr[-1]); use = [a] if a == b else [a, b]; wt = np.array([1.0] if a == b else [(b - k) / (b - a) + .02, (k - a) / (b - a) + .02]); im, pz, pf, pcx, pcy, nr = [], [], [], [], [], []
         for p in use:
-            q = plate(f"{st.dir}/{p:05d}.exr"); h, w = q["Z"].shape; im.append(np.dstack([q["key"], q["fx"], q["amb"] * s.gains["amb"] + q["prac"] * s.gains["prac"], q["wet"]]).astype(np.float32)); pz.append(q["Z"]); pf.append(st.lens[p] / 36 * 1920 * st.sc); pcx.append(w / 2); pcy.append(h / 2)
+            fn = f"{st.dir}/{p:05d}.exr"; q = plate(fn); h, w = q["Z"].shape; im.append(sheets(fn, tuple(map(float, s.gains["amb"])), tuple(map(float, s.gains["prac"])))); pz.append(q["Z"]); nr.append(near(fn)); pf.append(st.lens[p] / 36 * 1920 * st.sc); pcx.append(w / 2); pcy.append(h / 2)
         n = len(G.names); E34 = np.eye(4)[:3]; A = np.tile(E34, (n, len(use), 1, 1)); S2 = np.tile(E34, (n, 1, 1)); k2 = min(k + 1, st.n - 1)
         for o in G.moving:
             m = st.mv.get(G.mv[o])
             if m is None: continue
             inv = np.linalg.inv(m[k]); S2[o] = (m[k2] @ inv)[:3]
             for j, p in enumerate(use): A[o, j] = (m[p] @ inv)[:3]
-        O, hole, mv = resolve(Z, T, G.ob, L, Rc, f, W / 2, H / 2, A, st.loc[use], st.R[use], np.array(pf), np.array(pcx), np.array(pcy), nb.typed.List(pz), wt, nb.typed.List(im), 10, st.loc[k2], st.R[k2], st.lens[k2] / 36 * H, S2, nb.typed.List([solid(q) for q in pz]))
+        O, hole, mv = resolve(Z, T, G.ob, L, Rc, f, W / 2, H / 2, A, st.loc[use], st.R[use], np.array(pf), np.array(pcx), np.array(pcy), pz, wt, im, st.loc[k2], st.R[k2], st.lens[k2] / 36 * H, S2, nr)
         bad = hole > .5
         if (hole == 1).any():
             m = (~bad).astype(np.float32); q = 8; lo = rsz(O * m[..., None], (W // q, H // q), cv2.INTER_AREA); lm = cv2.resize(m, (W // q, H // q), interpolation=cv2.INTER_AREA); num, den = lo * 0, lm * 0
             for sg, w_ in ((1.5, 1.0), (6, .05), (24, .002)): num += gbl(lo, sg) * w_; den += cv2.GaussianBlur(lm, (0, 0), sg) * w_
             fl = rsz(num / np.maximum(den, 1e-6)[..., None], (W, H), cv2.INTER_LINEAR); m1 = hole == 1; O[m1] = fl[m1]
-        sk, sf = s.shadows("key"), s.shadows("fx"); I = O[..., :3] * s.gains["key"] * sk[..., None] + O[..., 3:6] * s.gains["fx"] * sf[..., None] + O[..., 6:9]; s.wet = np.clip(O[..., 9], 0, 1); s.ob = np.where(T >= 0, G.ob[T], -1)
+        sk, sf = s.shadows("key"), s.shadows("fx"); I = lit(O, np.array(s.gains["key"], np.float32), np.array(s.gains["fx"], np.float32), sk, sf); s.wet = np.clip(O[..., 9], 0, 1); s.ob = np.where(T >= 0, G.ob[T], -1)
+        for nm, v_ in s.dims.items():                                                            # single parts of the set made darker, for example a lit sign behind big type
+            if v_ < 1 and nm in G.names: I[s.ob == G.names.index(nm)] *= v_
         for o, (nm, c0, ru, uu) in G.scr.items():
             if nm not in s.screens: continue
             m = s.ob == o
@@ -355,7 +396,7 @@ class Room(Stage):
                 P, Z = a.cam.project(v, i); z, _ = a.depth(i); b = a.box[i]; x, y = np.clip((P[:, 0]).astype(int), 0, a.cam.W - 1), np.clip(P[:, 1].astype(int), 0, a.cam.H - 1); vis = Z < z[y, x] + .03; x2, y2 = (P[:, 0] - b[0] * a.scale).astype(int), (P[:, 1] - b[1] * a.scale).astype(int); ok = vis & (x2 >= 0) & (y2 >= 0) & (x2 < im.shape[1]) & (y2 < im.shape[0]); c[ok] = im[y2[ok], x2[ok], :3]; lo = ~ok
                 if ok.any(): med = {g: c[ok & (a.Gv == g)].mean(0) * .6 if (ok & (a.Gv == g)).any() else np.float32(.004) for g in np.unique(a.Gv)}; [c.__setitem__(lo & (a.Gv == g), m) for g, m in med.items()]
             vm = v * [1, 1, -1]; cm = s.c.scaled(q); P, Z = cm.project(vm, 0); z, at, _ = BT.raster(P.astype(np.float32), Z.astype(np.float32), a.F, np.c_[c, v[:, 2]].astype(np.float32), w, h, a.G); hit = z < 1e8; I = np.dstack([at[..., :3] * hit[..., None], hit.astype(np.float32)]).astype(np.float32); hg = np.where(hit, at[..., 3], 0).astype(np.float32); b0, b1 = cv2.GaussianBlur(I, (0, 0), 1.3 * W / 1080, sigmaY=2.6 * W / 1080), cv2.GaussianBlur(I, (0, 0), 4.5 * W / 1080, sigmaY=13 * W / 1080); hb = cv2.GaussianBlur(hg, (0, 0), 6); k = np.clip(hb / 1.0, 0, 1)[..., None]; acc = np.maximum(acc, b0 * (1 - k) + b1 * k)
-        acc = cv2.resize(acc, (W, H)); y, x = np.mgrid[0:H, 0:W].astype(np.float32); d = s.c.ray(x + .5, y + .5, 0); cs = np.clip(-d[..., 2], 0, 1); F = .035 + .965 * (1 - cs) ** 5; k = (F * s.wet * s.mir * 1.5 * fl)[..., None].astype(np.float32); s.darken = None; return acc[..., :3] * k
+        acc = cv2.resize(acc, (W, H)); g8 = 8 if W % 8 == 0 and H % 8 == 0 else 1; y, x = np.mgrid[0:H // g8, 0:W // g8].astype(np.float32) * g8 + g8 / 2; d = s.c.ray(x, y, 0); cs = np.clip(-d[..., 2], 0, 1); F = cv2.resize((.035 + .965 * (1 - cs) ** 5).astype(np.float32), (W, H), interpolation=cv2.INTER_LINEAR); k = (F * s.wet * np.float32(s.mir * 1.5) * fl)[..., None]; s.darken = None; return acc[..., :3] * k        # how strongly the floor mirrors changes slowly over the picture: every eighth point is enough
     # ---- haze with beams
     def beams(s):
         if not s.hz: return 0
@@ -367,7 +408,7 @@ class Room(Stage):
             ax = np.array(l["look"]) - l["loc"]; ax /= np.linalg.norm(ax); gk = s.gains[l["group"]] * (s.lk.get(l["name"], l["beam"])) * l["e"] * .030 * np.array(l["col"]); half = np.radians(l["spot"] / 2); la.append([*l["loc"], *ax, *gk, np.cos(half) if l["kind"] == "spot" else .06, np.cos(half * (1 - l["blend"])) if l["kind"] == "spot" else .5, dict(area=0, spot=1, point=2)[l["kind"]]]); m = s.st.lampmap(l); SR.append(m.R); Sf.append(m.f); Sn.append(m.n); SZ.append(m.Z); d = (None, 1)
             if s.actors: a, i = s.actors[0]; v = a.world(i); c = (v.min(0) + v.max(0)) / 2; dd = np.linalg.norm(c - l["loc"]); sh = Shade(l["loc"], c, np.degrees(2 * np.arctan(1.15 / max(dd, 1.2))) + 2, 220).draw(v, a.F.astype(np.int32)); NR.append(sh.R); Nf.append(sh.f); Nn.append(sh.n); NZ.append(sh.Z)
             else: NR.append(np.eye(3)); Nf.append(1.0); Nn.append(0); NZ.append(np.zeros((1, 1), np.float32))
-        o = haze(D, s.c.loc[0], s.c.R[0], s.f, s.W / 2, s.H / 2, q, np.array(la), np.array(SR), np.array(Sf), np.array(Sn), nb.typed.List(SZ), np.array(NR), np.array(Nf), np.array(Nn), nb.typed.List(NZ), s.steps, s.sig, float(s.t), s.k % 16); o = cv2.GaussianBlur(o, (0, 0), 1.36); return cv2.resize(o, (s.W, s.H), interpolation=cv2.INTER_CUBIC).clip(0) * s.hz
+        o = haze(D, s.c.loc[0], s.c.R[0], s.f, s.W / 2, s.H / 2, q, np.array(la), np.array(SR), np.array(Sf), np.array(Sn), block(SZ), np.array(NR), np.array(Nf), np.array(Nn), block(NZ), s.steps, s.sig, float(s.t), s.k % 16); o = cv2.GaussianBlur(o, (0, 0), 1.36); return cv2.resize(o, (s.W, s.H), interpolation=cv2.INTER_CUBIC).clip(0) * s.hz
     def bodyz(s, a, i):
         key = (a.name, i)
         if getattr(s, "_bz", (None,))[0] != key: v = a.world(i); z, _ = zpass((v - s.c.loc[0]) @ s.c.R[0].T, a.F.astype(np.int32), s.f, s.W / 2, s.H / 2, s.W, s.H, .05); s._bz = (key, z)

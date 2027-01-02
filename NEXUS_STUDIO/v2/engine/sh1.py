@@ -72,7 +72,7 @@ def _(S, t, q): h = pulse(t); s = clock_room(S, t, q, focus=1.10, fstop=.55, gai
 def _(S, t, q): s = clock_room(S, t, q, focus=2.6, fstop=.5); s.see(); s.him(); pieces(s, t, 420, near=.26, avoid=[(V(.40, .72, 1.72), .24), (V(.42, .72, 1.28), .36)]); hang(s, t); readout(s, t); A = motes(s, s.render(), 300, t=GR + (t - GR) * .05, k=.75); return drain(A, 9, 0, 0, q, .44)
 @shot2("S03", T0["S03"], T1["S03"], set="clockhall", mv=CW.moves, plates=3, acts=["S03"], room=dict(haze=.26))
 def _(S, t, q):
-    b = float(ss(PUSH0, FLING + .15, t)); s = clock_room(S, t, q, focus=2.5, fstop=.42, gains=dict(prac=1 + 1.2 * b)); s.see(); s.him(); pieces(s, t, 420, near=.26, avoid=[(V(.45, .72, 1.72), .24), (V(.47, .72, 1.28), .36)]); x = t - FLING; readout(s, t); A = s.render()
+    b = float(ss(PUSH0, FLING + .15, t)); s = clock_room(S, t, q, focus=2.5, fstop=.42, gains=dict(prac=1 + 1.2 * b), dims=dict(month11=.08)); s.see(); s.him(); pieces(s, t, 420, near=.26, avoid=[(V(.45, .72, 1.72), .24), (V(.47, .72, 1.28), .36)]); x = t - FLING; readout(s, t); A = s.render()
     if 0 < x < .6: A = bust(s, A, CW.grip(FLING, .45)[0], x, n=170, sp=3.0, life=.55, col=(1, .60, .26), k=8)
     A = motes(s, A, 260, t=wt(t), k=.7); A = drain(A, 9, 0, 0, q, .44 + .56 * b); d = float(ss(T1["S03"] - .30, T1["S03"] + .02, t)) ** 1.6
     if d > 0: X, Y, _z = s.xy(CW.CC); A = zoomblur(A, .55 * d, X / s.W, Y / s.H, 11, 1 + 1.5 * d) * (1 + .8 * d)
