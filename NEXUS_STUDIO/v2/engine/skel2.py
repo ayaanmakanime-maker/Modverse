@@ -4,6 +4,10 @@ import sys, os; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(
 import numpy as np
 from skel import *
 import skel as _S
+# a true fingertip pinch for small things, and a light hold; measured on his own hand so that thumb and first finger stay 1 cm apart
+REST["tips"] = dict(index=(40, 42, 20), middle=(24, 28, 15), ring=(27, 31, 16), pinky=(28, 31, 16), thumb=(27, 18, 10), spread=.0)
+TIPS, TIPL = V(.0321, -.0973, -.1310), V(-.994, .014, .104)                                       # left hand at rest: from the wrist to the place between the fingertips; line from first finger to thumb
+TIPO = nrm(TIPS - TIPL * (TIPS @ TIPL)); POINT = V(.1625, -.1248, -.1035)                          # direction in which a held thing sticks out; tip of the pointing finger
 def limit(H, A, side, flex=72, dev=32):
     """keeps the angle between forearm axis A and hand H inside the human range (fingers direction only); returns a corrected rotation"""
     m = V(1, 1, 1) if side == "L" else V(-1, 1, 1); f = ap(H, HDIR * m); c = np.clip((f * A).sum(-1), -1, 1); an = np.degrees(np.arccos(c)); ex = np.maximum(an - flex, 0); ax = np.cross(f, A); l = np.linalg.norm(ax, axis=-1, keepdims=True); ax = np.where(l > 1e-6, ax / np.maximum(l, 1e-6), V(0, 0, 1)); return rot(ax, ex) @ H

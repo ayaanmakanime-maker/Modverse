@@ -24,7 +24,7 @@ def said(a, b):
     """the words that are spoken between a and b, in act time, and their loudness"""
     w = [(x, u - a, v - a) for l in LN.values() for x, u, v in l["words"] if v > a - .4 and u < b]; n = nfr(a, b); i = int(round(a * FPS)); return w, (np.pad(LOUD, (0, n + 400))[max(i, 0):][:n] if LOUD is not None else None)
 def build(name):
-    A = ACTS[name]; n = nfr(A["a"], A["b"]); p = Act(n / FPS, seed=A.get("seed", sum(map(ord, name)) % 97)); p.film = A["a"] + p.t; c = cams(A.get("cam", name), p.n, A["a"]); p.speak(*said(A["a"], A["b"])); x = A["make"](p, lambda t: t - A["a"], c) or {}; D, X = p.solve(c); return A, p, c, D, X, {k: np.asarray(v, np.float32) for k, v in x.items()}
+    A = ACTS[name]; n = nfr(A["a"], A["b"]); p = Act(n / FPS, seed=A.get("seed", sum(map(ord, name)) % 97)); p.film = A["a"] + p.t; c = cams(A.get("cam", name), p.n, A["a"]); p.speak(*said(A["a"], A["b"])); x = A["make"](p, lambda t: t - A["a"], c) or {}; D, X = p.solve(c); x = {**x, **p.held()}; return A, p, c, D, X, {k: np.asarray(v, np.float32) for k, v in x.items()}
 _q = []
 def quick():
     if not _q: from quick import Quick; _q.append(Quick())
@@ -32,15 +32,25 @@ def quick():
 def sheet(name, cols=10, every=None, size=(216, 384), count=20):
     """preview without Blender: -> v2/previews/act_<name>.jpg"""
     q = quick(); A, p, c, D, X, x = build(name); c2 = cams(A.get("cam", name), p.n, A["a"], *size); k = list(range(0, p.n, every or max(1, p.n // count))); o = []
-    for i in k: im = q.draw(q.skin(D, X, i, {a: v[i] for a, v in p.shapes.items()}), c2, i)[0].copy(); cv2.putText(im, f"{A['a'] + i / FPS:.2f}", (4, 14), 0, .42, (255, 220, 60), 1); o.append(im)
+    for i in k: im = q.draw(q.skin(D, X, i, {a: v[i] for a, v in p.shapes.items()}), c2, i, extra=solid(x, A, i))[0].copy(); cv2.putText(im, f"{A['a'] + i / FPS:.2f}", (4, 14), 0, .42, (255, 220, 60), 1); o.append(im)
     while len(o) % cols: o.append(o[0] * 0)
     os.makedirs(V2 + "/previews", exist_ok=True); f = f"{V2}/previews/act_{name}.jpg"; cv2.imwrite(f, np.concatenate([np.concatenate(o[i:i + cols], 1) for i in range(0, len(o), cols)], 0)[..., ::-1], [1, 86]); print(name, p.n, "pictures, standing foot slides at most", round(p.slide(), 1), "mm", f)
+def solid(x, A, i):
+    """his props as triangles for the quick preview"""
+    from between import boxmesh, ballmesh
+    V_, F_, C_, n = [], [], [], 0
+    for nm, q in (A.get("props") or {}).items():
+        if f"{nm}" and f"prop|{nm}|loc" not in x: continue
+        on = x[f"prop|{nm}|on"][i] if f"prop|{nm}|on" in x else 1.0
+        if on < .5: continue
+        v, f = ballmesh(q["size"][0] / 2) if q.get("kind") == "ball" else boxmesh(q["size"], q.get("center", (0, 0, 0))); V_.append(x[f"prop|{nm}|loc"][i] + v @ S.q2m(x[f"prop|{nm}|q"][i].astype(float)).T); F_.append(f + n); C_.append(np.tile(np.array([.2, .95, 1.0], np.float32), (len(v), 1))); n += len(v)
+    return (np.concatenate(V_).astype(np.float32), np.concatenate(F_), np.concatenate(C_)) if V_ else None
 def strip(names, count=10, size=(162, 288), out=None):
     """one row of small pictures per performance"""
     q = quick(); rows = []
     for name in names:
         A, p, c, D, X, x = build(name); c2 = cams(A.get("cam", name), p.n, A["a"], *size); o = []
-        for i in np.linspace(0, p.n - 1, count).astype(int): im = q.draw(q.skin(D, X, i, {a: v[i] for a, v in p.shapes.items()}), c2, i)[0].copy(); cv2.putText(im, f"{name} {A['a'] + i / FPS:.1f}", (3, 11), 0, .34, (255, 220, 60), 1); o.append(im)
+        for i in np.linspace(0, p.n - 1, count).astype(int): im = q.draw(q.skin(D, X, i, {a: v[i] for a, v in p.shapes.items()}), c2, i, extra=solid(x, A, i))[0].copy(); cv2.putText(im, f"{name} {A['a'] + i / FPS:.1f}", (3, 11), 0, .34, (255, 220, 60), 1); o.append(im)
         r = p.P["root"]; print(name, p.n, "slide", round(p.slide(), 1), "mm  walks", np.round(r[-1] - r[0], 2), flush=True); rows.append(np.concatenate(o, 1))
     cv2.imwrite(out or V2 + "/previews/strip.jpg", np.concatenate(rows, 0)[..., ::-1], [1, 86])
 def boxes(q, p, c, D, X, pad=42, step=20):

@@ -26,9 +26,15 @@ def warp(t, an):
     a = sorted(an); x, y = np.array([p[0] for p in a], float), np.array([p[1] for p in a], float)
     if len(a) == 1: return y[0] + (t - x[0])
     f = PchipInterpolator(x, y); d0, d1 = (y[1] - y[0]) / (x[1] - x[0]), (y[-1] - y[-2]) / (x[-1] - x[-2]); return np.where(t < x[0], y[0] + (t - x[0]) * d0, np.where(t > x[-1], y[-1] + (t - x[-1]) * d1, f(np.clip(t, x[0], x[-1]))))
+def hold_off(kind, side):
+    """place of a held thing seen from the wrist, hand at rest"""
+    o = S.TIPS if kind == "tips" else S.POINT if kind == "point" else S.HDIR * .098 - S.DORSAL * .050 if kind == "ball" else S.HDIR * .090 - S.DORSAL * .026; return o * (np.array([1, 1, 1.0]) if side == "L" else MX)
+def hold_rest(kind):
+    """axes of the thing (columns: sideways, between the fingers, outwards), left hand at rest"""
+    y, z = (S.TIPL, S.TIPO) if kind != "rod" else (-S.DORSAL, nrm(np.cross(-S.DORSAL, S.HDIR))); y = nrm(y); z = nrm(z - y * (z @ y)); return np.stack([np.cross(y, z), y, z], 1)
 class Act(Perf):
     def __init__(s, dur, seed=0, at=(0, 0, 0), yaw=0.0, stance=.125, life=1.0):
-        super().__init__(dur, seed, at, yaw, stance, life); s.caps = []; s.mixk = {"L": [(0, 0.0)], "R": [(0, 0.0)]}; s.words = []; s.loud = None; s.breaths = []; s.talk = (1.0, 1.0); s.auto = True; s.turnw = None; s.curl_ = {}; s.fg = {"L": [], "R": []}
+        super().__init__(dur, seed, at, yaw, stance, life); s.caps = []; s.mixk = {"L": [(0, 0.0)], "R": [(0, 0.0)]}; s.words = []; s.loud = None; s.breaths = []; s.talk = (1.0, 1.0); s.auto = True; s.turnw = None; s.curl_ = {}; s.wink = []; s.holds = []; s.fg = {"L": [], "R": []}
     def mocap(s, clip, an, t0=0.0, fade=.40, mirror=False, yaw=None, at=None, stay=False):
         """clip: recording; an: pairs (film time, clip time); t0: from when on (blends over `fade`); mirror: left and right swapped; stay: the place on the floor is kept (no travelling)"""
         s.caps.append(dict(clip=clip, an=an, t0=t0, fade=fade, mirror=mirror, yaw=yaw, at=at, stay=stay)); return s
@@ -41,6 +47,19 @@ class Act(Perf):
         Perf.lock(s, side, t0, t1, pos, hdir, palm, fing, ease)
         if fing: s.fg[side] += [(t0 - .05, 1.0), (t1, 0.0)]
         return s
+    def reach(s, side, t0, t1, target, h, q, kind="tips", ease=.14, fing=None):
+        """the fingertips (kind tips: thumb and first finger, point: first finger, ball, rod) are exactly at `target`; h: direction of the fingers, q: of the palm; all may be functions of t"""
+        f = lambda x: x if callable(x) else (lambda t, x=np.asarray(x, float): x); T, H_, Q_ = f(target), f(h), f(q)
+        def hq(t): a = nrm(H_(t)); b = nrm(Q_(t)); return a, nrm(b - a * (b @ a))
+        def pos(t): a, b = hq(t); return T(t) - S.hand_D(a[None], b[None], side)[0] @ hold_off(kind, side)
+        return s.lock(side, t0, t1, pos, lambda t: hq(t)[0], lambda t: hq(t)[1], fing=fing or {"tips": dict(tips=1), "point": dict(point=1), "ball": dict(claw=.95, fist=.05), "rod": dict(fist=.72, grip=.28)}[kind], ease=ease)
+    def hold(s, name, side, kind="tips", out=0.0, t0=-1.0, t1=1e9, turn=0.0):
+        """a thing (prop) that moves with the hand; out: how far it sticks out of the fingertips (rod: along the thumb)"""
+        s.holds.append((name, side, kind, out, t0, t1, turn)); return s
+    def held(s):
+        o = {}
+        for (nm, sd, kind, out, t0, t1, turn) in s.holds: m = np.array([1 if sd == "L" else -1, 1, 1.0]); c, M = hold_off(kind, sd), hold_rest(kind) * m[:, None]; c = c + M[:, 2] * out; M = M * np.array([1, 1, 1.0]) if sd == "L" else M @ np.diag([-1.0, 1, 1]); H = s.D["hand." + sd]; w = H @ (M @ S.rot(V(0, 1, 0), turn)); o[f"prop|{nm}|loc"] = s.X["hand." + sd] + S.ap(H, np.broadcast_to(c, (s.n, 3))); o[f"prop|{nm}|q"] = S.m2q(w); o[f"prop|{nm}|on"] = np.where((s.t >= t0) & (s.t < t1), 1.0, .001)
+        return o
     def free(s, t, sides="LR"): [s.mixk[q].append((t, 0.0)) for q in sides]; return s
     def speak(s, words, loud=None, head=1.0, hands=1.0):
         """words: (word, start, end) in the time of this performance; loud: loudness 0..1 per picture"""
@@ -95,11 +114,11 @@ class Act(Perf):
             m = s._mix(sd)[:, None]; h0 = P["hand." + sd]; h1 = W["hand." + sd] + dr(.0042, .42, 9 + g); h = h0 * (1 - m) + h1 * m; raised = np.clip((h[:, 2] - 1.02) / .12, 0, 1); pulse = (quick - slow) * raised * kg_ * L; h = h + pulse[:, None] * V(.012 * g, -.016, -.060)                          # the hand beats the stressed syllables
             P["hand." + sd] = np.where(m > .999, h, MC.clear(h)); hd = nrm(P["hdir." + sd] * (1 - m) + (W["hdir." + sd] + dr(.022, .45, 12 + g)) * m); P["hdir." + sd] = nrm(hd + pulse[:, None] * V(0, 0, -.35)); P["hpalm." + sd] = nrm(P["hpalm." + sd] * (1 - m) + W["hpalm." + sd] * m + 1e-6); P["elbow." + sd] = nrm(P["elbow." + sd] * (1 - m) + W["elbow." + sd] * m); P["clav." + sd] = P["clav." + sd] * (1 - m) + W["clav." + sd] * m + dr(.5, .2, 7 + g)[:, :2]
             # fingers: relaxed, opening with the movement of the hand, one after the other
-            v = np.gradient(gf(P["hand." + sd], 1.5, axis=0), axis=0) * FPS; sp = gf(np.linalg.norm(v, axis=1), 3); up = np.clip(P["hpalm." + sd][:, 2], 0, 1) * raised; op = np.clip(.16 * sp + .42 * up + .10 * raised, 0, .85) if s.auto else 0 * t; kf = np.clip(W["fing." + sd], 0, None); fk = {x: kf[:, i] for i, x in enumerate(FN)}; mm = m[:, 0]; own = 1 - np.maximum(mm, s._given(sd)); F = {x: fk[x] * (1 - own) for x in FN}; F["relaxed"] = F["relaxed"] + own * (1 - op) + .05; F["open"] = F["open"] + own * op; P["fing." + sd] = F
+            v = np.gradient(gf(P["hand." + sd], 1.5, axis=0), axis=0) * FPS; sp = gf(np.linalg.norm(v, axis=1), 3); up = np.clip(P["hpalm." + sd][:, 2], 0, 1) * raised; op = np.clip(.16 * sp + .42 * up + .10 * raised, 0, .85) if s.auto else 0 * t; kf = np.clip(W["fing." + sd], 0, None); fk = {x: kf[:, i] for i, x in enumerate(FN)}; mm = m[:, 0]; own = 1 - np.maximum(mm, s._given(sd)); F = {x: fk[x] * (1 - own) for x in FN}; F["relaxed"] = F["relaxed"] + own * (1 - op) + .002; F["open"] = F["open"] + own * op; P["fing." + sd] = F
             q = np.zeros((n, 5)); vn = gf((v * P["hpalm." + sd]).sum(1), 1.2)
             for j, dl in enumerate((1.0, 1.8, 2.7, 3.7, .4)): q[:, j] = np.interp(np.arange(n) - dl, np.arange(n), vn) * 13 + (1 - raised) * 4 * np.sin(2 * np.pi * (.11 * t + .17 * j + .31 * s.seed)) + drift(n, s.seed * 17 + j * 3 + g, 3.2 * L, .35)[:, 0] + j * 1.6 * (j < 4)
             if sd in s.curl_: k = sorted([(0, np.zeros(5), 5.0)] + s.curl_[sd], key=lambda z: z[0]); q = q + so2(np.array([z[0] for z in k], float), np.array([z[1] for z in k]), np.array([z[2] for z in k]), np.full(len(k), .8), np.zeros(len(k)), n, 8, 1 / FPS)
-            P["curl." + sd] = np.clip(q, -16, 34) * (1 - .75 * np.clip(F["fist"] + F["grip"] + F["point"] + F["pinch"], 0, 1))[:, None]; pal[sd] = raised
+            P["curl." + sd] = np.clip(q, -16, 34) * (1 - .75 * np.clip(F["fist"] + F["grip"] + F["point"] + F["pinch"] + F["tips"], 0, 1))[:, None]; pal[sd] = raised
         for k, v in s.extra.items(): P[k] = P[k] + v
         if s.turns: P["_down.L"] = P["_down.R"] = np.zeros(n); P = s._turn(P)
         # where he looks: the eyes jump first, the head follows, then a little of the chest; a target None leaves the head to the recording
@@ -146,7 +165,11 @@ class Act(Perf):
         for (a, sl) in bl:
             if any(x <= a <= y for x, y in s.noblink): continue
             x = (t - a) / sl; cb = np.maximum(cb, ss(-.085, -.005, x) * (1 - ss(.045, .190, x)))
-        for i in (0, 10): fc[:, i] = np.maximum(fc[:, i], cb); fc[:, i + 1:i + 6] *= (1 - cb)[:, None]; fc[:, i + 7] += .18 * cb
+        for i in (0, 10):
+            w = cb
+            for (a, sd) in s.wink:                                                                  # one eye only
+                if (sd == "L") == (i == 0): x = t - a; w = np.maximum(w, ss(-.10, .0, x) * (1 - ss(.20, .36, x)))
+            fc[:, i] = np.maximum(fc[:, i], w); fc[:, i + 1:i + 6] *= (1 - w)[:, None]; fc[:, i + 7] += .18 * w
         s.shapes = {}
         for j, sd in enumerate("LR"):
             for i, x in enumerate(LID): s.shapes[f"eye.{sd}|{x}"] = s.shapes[f"lids.{sd}|{x}"] = fc[:, j * 10 + i]
