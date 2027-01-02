@@ -1,5 +1,5 @@
 """The narration of episode 001 with acting notes -> scripts/nexus_2026.json and exports/NEXUS_SCRIPT.txt. Every claim is listed in research/events.py with its sources."""
-import json, os, re; R = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+import json, os; R = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 L = [
  # id, chapter, text shown, text spoken (None = the same), acting notes
  ("N01", 1, "Sorry. Can we go back a second?", None, ["politely interrupting, amused, close to the microphone, dry, a small pause after sorry", "calm, faintly amused, as if he just stopped the whole world, unhurried"]),
@@ -33,7 +33,7 @@ L = [
  ("N29", 7, "Let's see what humanity does this time.", None, ["amused, mysterious, a knowing smile", "dry, curious, playful"])]
 CH = {1: "THE INTERRUPTION", 2: "THE WORLD IN MOTION", 3: "THE FUTURE ARRIVED EARLY", 4: "THE INTERNET LOST ITS MIND", 5: "INDIA'S YEAR", 6: "THE STORIES WE ALMOST FORGOT", 7: "THE FINAL COUNTDOWN"}
 if __name__ == "__main__":
-    o = dict(title="2026 WAS ACTUALLY INSANE", channel="NEXUS", episode="001", language="en", perspective="2 January 2027", chapters=CH, lines=[dict(id=a, chapter=b, text=c, say=d or c, mood=e) for a, b, c, d, e in L]); json.dump(o, open(R + "/scripts/nexus_2026.json", "w"), ensure_ascii=False, indent=1); W = sum(len(re.sub(r"[^\w'’ -]", "", c).replace("-", " ").split()) for _, _, c, _, _ in L)
+    o = dict(title="2026 WAS ACTUALLY INSANE", channel="NEXUS", episode="001", language="en", perspective="2 January 2027", chapters=CH, lines=[dict(id=a, chapter=b, text=c, say=d or c, mood=e) for a, b, c, d, e in L]); json.dump(o, open(R + "/scripts/nexus_2026.json", "w"), ensure_ascii=False, indent=1); W = sum(len(c.split()) for _, _, c, _, _ in L)
     t = ["NEXUS · Episode 001", "2026 WAS ACTUALLY INSANE", "", f"{W} spoken words. The crowd counts \"Three! Two! One!\" before the first line.", ""]; k = 0
     for a, b, c, d, e in L:
         if b != k: t += ["", f"{b}. {CH[b]}", ""]; k = b

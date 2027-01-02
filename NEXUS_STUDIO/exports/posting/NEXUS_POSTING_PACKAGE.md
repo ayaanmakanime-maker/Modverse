@@ -48,7 +48,7 @@ The UN vote on the map is not binding; 6 countries abstained. The proof of the R
 
 Footage and pictures: NASA (public domain), Mixkit (Mixkit Free License), The White House (public domain). NASA does not endorse this film. Maps: Natural Earth; satellite pictures: NASA Blue Marble and Black Marble. Rocket models, maps and charts are our own drawings. Music and most sounds are original.
 
-NEXUS is a computer-generated character with a synthetic voice; no real person was copied. The film was made with the help of Claude, an AI by Anthropic. The AI that worked on the proof in chapter 2 is also a Claude model.
+NEXUS is a computer-generated character with a synthetic voice; no real person was copied. The film was made with the help of Claude, an AI by Anthropic. The AI that worked on the proof of the Riemann hypothesis is also a Claude model.
 
 #Shorts #2026 #YearInReview #NEXUS #India
 ```
@@ -112,7 +112,7 @@ All sources with evidence, dates and uncertainty: `NEXUS_SOURCES.csv`. All pictu
 
 Footage and pictures: NASA (public domain), Mixkit (Mixkit Free License), The White House (public domain). NASA does not endorse this film. Maps: Natural Earth; satellite pictures: NASA Blue Marble and Black Marble. Rocket models, maps and charts are our own drawings. Music and most sounds are original.
 
-NEXUS is a computer-generated character with a synthetic voice; no real person was copied. The film was made with the help of Claude, an AI by Anthropic. The AI that worked on the proof in chapter 2 is also a Claude model.
+NEXUS is a computer-generated character with a synthetic voice; no real person was copied. The film was made with the help of Claude, an AI by Anthropic. The AI that worked on the proof of the Riemann hypothesis is also a Claude model.
 
 ## Three thumbnail concepts
 
