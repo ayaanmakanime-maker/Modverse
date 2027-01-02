@@ -142,10 +142,20 @@ def digit_cells(txt="20\n26", cols=34, wdth=96, wght=900, cell=1.5):
     return np.array(o), cw / h, ch / h
 # ------------------------------------------------------------------ NEXUS (pictures rendered with Cycles, linear light, transparent)
 def exr(p): return look.read(p) if os.path.exists(p) else None
+@functools.lru_cache(12)
+def _perf(name): p = f"{R}/renders/perf/{name}.npz"; d = np.load(p) if os.path.exists(p) else None; return None if d is None else {k: d[k] for k in ("head", "cam_loc", "cam_R", "cam_lens")}
+def soften(x, folder, i, b):
+    """for pictures whose folder holds a file called soften: there the glow of his eyes did not turn with his head and was too strong where the hood came close to it. Limits pure red highlights on the cloth around his head."""
+    d = _perf(os.path.basename(folder.rstrip("/")))
+    if d is None or i >= len(d["head"]): return x
+    L, M, f = d["cam_loc"][i], d["cam_R"][i], 54.4 * d["cam_lens"][i]; v = d["head"][i] + [0, 0, .13] - L; z = v @ M[2]; q = x.shape[1] / max(b[2] - b[0], 1); cx, cy, m = (540 + f * (v @ M[0]) / z - b[0]) * q, (960 - f * (v @ M[1]) / z - b[1]) * q, f / z * q
+    yy, xx = np.ogrid[:x.shape[0], :x.shape[1]]; r, g = x[..., 0], x[..., 1]; near = np.clip((.34 - np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2) / m) / .10, 0, 1); w = near * np.clip((.024 - g / np.maximum(r, 1e-4)) / .010, 0, 1); c = (near > 0) & (x[..., 3] > .9) & (r > .04); k = float(np.clip(1.3 * np.median(r[c]), .26, .46)) if c.sum() > 50 else .46          # his brows and eyes hold more green than the spot and stay as they are
+    e = np.maximum(r - k, 0); x = x.copy(); x[..., 0] = r - w * (e - .30 * k * (1 - np.exp(-e / (.75 * k)))); return x
 def nexus(s, folder, i, depth, a=1.0, gain=1.0, tint=None, shadow=True, blur=None, box=None):
     """puts a rendered frame on the stage; folder holds <frame>.npy or .exr and box.npz with the crop of every frame"""
     p = f"{folder}/{i:05d}.exr"; x = exr(p)
     if x is None: return s
     b = np.load(f"{folder}/box.npz")["b"][i] if os.path.exists(f"{folder}/box.npz") else None; x = x * gain if gain != 1 else x; k = s.W / 1080
+    if b is not None and os.path.exists(f"{folder}/soften"): x = soften(x, folder, i, b)
     if tint is not None: x[..., :3] *= np.array(tint, np.float32)
     x0, y0, x1, y1 = (0, 0, 1080, 1920) if b is None else b; return s.layer(depth, arr_img(x), x0 * k, y0 * k, (x1 - x0) * k, (y1 - y0) * k, a=a, blur=blur)

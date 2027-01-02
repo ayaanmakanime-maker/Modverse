@@ -15,7 +15,7 @@ def runs(line):
 def card(tx, W=1080, H=1920, dark=138):
     """premultiplied picture of one caption card: very soft dark bed without visible edges, shadows that follow the letters, text; returns (top row, rgba float)"""
     L = tx.replace("'", "\u2019").split("/"); k = W / 1080; y0 = 1290; h = 330; s = skia.Surface(W, int(h * k)); c = s.getCanvas(); c.clear(0); c.scale(k, k); c.translate(0, -y0); ws = [sum(text_w(a, SIZE, "I", 700, 100, -.005) for a, _ in runs(l)) for l in L]; ys = [Y1 + LEAD * i for i in range(len(L))] if len(L) == 2 else [Y2]; m = max(ws)
-    bed = skia.Paint(AntiAlias=True, Color=skia.Color(4, 5, 9, int(dark * .78)), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 36)); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(540 - m / 2 - 8, ys[0] - 47, 540 + m / 2 + 8, ys[-1] + 15), 42, 42), bed)
+    bed = skia.Paint(AntiAlias=True, Color=skia.Color(4, 5, 9, int(dark * (.74 + .15 * (dark - 138) / 84))), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 36)); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(540 - m / 2 - 8, ys[0] - 47, 540 + m / 2 + 8, ys[-1] + 15), 42, 42), bed)
     for sh in ((14, 255), (5, 225), None):                                                                                   # wide shadow, close shadow, letters
         for l, w, y in zip(L, ws, ys):
             x = 540 - w / 2
