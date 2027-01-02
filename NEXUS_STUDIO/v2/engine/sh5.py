@@ -1,0 +1,157 @@
+"""Shots of the India chapter: the globe, cricket, the rocket, the trade deal, the group chat."""
+from gfx2 import *
+from sh3 import panel
+from sh4 import board, stadium_lights, photo, _raw
+GO_, GR_ = PL.GL_O, PL.GL_R
+def globe_mv(lon, tilt):
+    """the globe of the set with the length `lon` in the middle"""
+    def f(t): t = np.atleast_1d(t); return dict(globe=np.array([(K.rot((1, 0, 0), tilt, GO_) @ K.rot((0, 0, 1), -float(lon(x)), GO_))[0] for x in t]))
+    return f
+def front(s, p): """is this place on the side of the globe that the camera sees?""" ; n = nrm(np.asarray(p, float) - GO_); return float(n @ nrm(s.c.loc[0] - np.asarray(p, float)))
+# ------------------------------------------------------------------ one in six
+IND, ONE6, ALV = W("N17", "India"), W("N17", "One"), W("N17", "alive")
+@functools.lru_cache(1)
+def outline():
+    """the outline of India from the United Nations' point of view is disputed in the north: here only a soft light lies over the country, without a border line"""
+    return [(77.2, 28.6, 1.0), (72.8, 19.1, 1.0), (88.4, 22.6, .8), (80.3, 13.1, .8), (77.6, 12.97, .8), (78.5, 17.4, .8), (72.6, 23.0, .8), (73.9, 18.5, .6), (75.8, 26.9, .6), (80.9, 26.8, .6), (85.1, 25.6, .5), (79.1, 21.1, .5), (76.3, 9.9, .5), (91.7, 26.1, .4), (75.3, 31.6, .5), (83.3, 17.7, .4), (85.8, 20.3, .4), (77.4, 23.3, .5)]
+def sixpeople(c, t, x0, y0, sz):
+    """six people, one of them lit: the share is exact, the figures are signs"""
+    for i in range(6):
+        d = t - ONE6 + .12 - .05 * i; e = sp(d, 3.2, .55) if d > 0 else 0; hot = i == 2 and t > W("N17", "six") - .08; h = sz * e * (1.12 if hot else 1)
+        if e > .01: person(c, x0 + sz * .62 * i, y0, h, HOT if hot else (.62, .70, .86), 1.3 if hot else .85, 1.0)
+@shot2("S17", T0["S17"], T1["S17"], set="globe", mv=globe_mv(A2.india, 12), plates=3, acts=["S17"], room=dict(haze=.5))
+def _(S, t, q):
+    s = room(S, t, q, focus=3.3, fstop=.20, screens=dict(city=city(t, .35, .8))); s.see(); lon = float(A2.india(t)); x = t - IND
+    if x > -.05:
+        P_ = np.array([GO_ + PL.sph(a, b, GR_ * 1.006, spin=lon, tilt=12) for a, b, _k in outline()]); k = np.array([c for _, _, c in outline()]); light_at(s, P_, .020 + .016 * k, (1, .62, .28), (2.0 + 2.6 * k) * float(ss(0, .3, x))); g = GO_ + PL.sph(79, 22, GR_ * 1.01, spin=lon, tilt=12); nn = nrm(g - GO_); a_ = nrm(np.cross((0, 0, 1), nn)); b_ = np.cross(nn, a_)
+        for j in range(2): v = (x * .8 - j * .4); 0 < v < 1 and s.on(g, a_, b_, lambda c, v=v: c.drawCircle(0, 0, .05 + .42 * v, pt(HOT, (1 - v) * .9, 2.6, stroke=.006)), mir=False)
+    s.him(); big(s, "INDIA", 420, 190, x + .08, None, out=ONE6 - IND - .05); y = ONE6
+    hud(s, lambda c: (sixpeople(c, t, 318, 420, 150), text(c, "1 IN 6 HUMANS", 540, 520, 88, "A", 900, 104, al="c", paint=pt(WHITE, float(ss(W("N17", "six") - .1, W("N17", "six") + .1, t)), 1.1)), text(c, "lives here", 540, 574, 42, "I", 700, al="c", paint=pt(HOT, float(ss(W("N17", "six") + .1, W("N17", "six") + .35, t)), 1.3))) if t > y - .15 else None); src(s, "Share of world population: United Nations estimate", t, y + .2); return motes(s, s.render(), 180, k=.45)
+# ------------------------------------------------------------------ the ball
+@L2.camera("S18")
+def _(t):
+    h = K.HIT; b = K.crick(min(t, K.CATCH)); w = V(-.95, -12.6, .72), V(.25, 2.0, 1.02); u_ = float(s5(h + .02, h + .75, t)); ch = b + V(1.5 * (1 - .4 * u_), -5.2 + 1.0 * u_, .25 - 1.1 * u_); ch[2] = max(ch[2], .6); loc = w[0] * (1 - u_) + ch * u_; lk = w[1] * (1 - u_) + (b + V(-.2, 2.5, .2)) * u_; j = .045 * math.exp(-max(t - h, 0) * 6) * (t > h); return loc + V(math.sin(t * 77) * j, 0, math.sin(t * 91) * j), lk, 30 - 3 * u_, -3 + 9 * u_
+def batsman(s, t, O, h=1.82):
+    """a batsman of light, drawn as a sign (no real person): body, pads, bat that comes through at the moment of the hit"""
+    rr, up = s.face_cam(); v = float(s5(K.HIT - .26, K.HIT + .22, t)); a = math.radians(150 - 250 * v); L_ = lambda c, P, w_, col=(.02, .05, .16), k=1.0: [c.drawPath(_pl(P), pt((.35, .6, 1.0), .9, 1.5 * k, stroke=w_ + .022, cap=skia.Paint.kRound_Cap)), c.drawPath(_pl(P), pt(col, 1, 1.0 * k, stroke=w_, cap=skia.Paint.kRound_Cap))]
+    def go(c):
+        hip, neck = (0, -.90), (.10, -1.42); kn1, ft1, kn2, ft2 = (.16, -.50), (.28, -.03), (-.16, -.50), (-.30, -.03); hand = (.36 + .05 * v, -1.02 - .10 * v); tip = (hand[0] + .80 * math.cos(a), hand[1] + .80 * math.sin(a)); [L_(c, P_, w_, col) for P_, w_, col in (((hip, kn2, ft2), .15, (.02, .05, .16)), ((kn2, ft2), .17, (.75, .80, .9)), ((hip, kn1, ft1), .15, (.02, .05, .16)), ((kn1, ft1), .17, (.75, .80, .9)), ((hip, neck), .30, (.02, .08, .30)), ((neck, (.34, -1.24), hand), .085, (.02, .08, .30)), ((neck, (.10, -1.16), hand), .085, (.02, .08, .30)))]; c.drawCircle(.15, -1.63, .125, pt((.35, .6, 1), 1, 1.5)); c.drawCircle(.15, -1.63, .112, pt((.02, .05, .18), 1)); c.drawPath(_pl((((hand[0] + .25 * math.cos(a)), (hand[1] + .25 * math.sin(a))), tip)), pt((.80, .58, .34), 1, 1.1, stroke=.115, cap=skia.Paint.kRound_Cap)); c.drawPath(_pl((hand, ((hand[0] + .25 * math.cos(a)), (hand[1] + .25 * math.sin(a))))), pt((.05, .05, .06), 1, 1, stroke=.045))
+    return s.on(O, rr * nrm(V(1, 0, 0)) @ rr * V(1, 0, 0) if False else V(1, 0, 0), V(0, 0, 1), go, mir=True)
+def _pl(P): p = skia.Path(); p.moveTo(*P[0]); [p.lineTo(*z) for z in P[1:]]; return p
+MAR, T20_, WC = W("N18", "March"), W("N18", "T20"), W("N18", "home")
+def score18(t, w=1100, h=520):
+    def go(c):
+        c.drawRect(skia.Rect.MakeWH(w, h), pt((.004, .007, .016))); [c.drawRect(skia.Rect.MakeXYWH(0, z, w, 8), pt(col, 1, 1.4)) for z, col in ((0, SAFFRON), (h - 8, GREEN))]; text(c, "FINAL, 8 MARCH 2026", 60, 88, 52, "I", 700, track=.06, paint=pt((.66, .78, 1), 1, 1.2)); text(c, "INDIA", 60, 230, 128, "A", 900, 104, paint=pt(WHITE, 1, 1.5)); text(c, "255/5", w - 60, 230, 128, "A", 900, 100, al="r", paint=pt(AMBER, 1, 1.6)); text(c, "NEW ZEALAND", 60, 360, 84, "A", 850, 98, paint=pt((.70, .80, 1), 1, 1.1)); text(c, "159", w - 60, 360, 96, "A", 900, 100, al="r", paint=pt((.70, .80, 1), 1, 1.2)); text(c, "India won by 96 runs", 60, 462, 58, "I", 700, paint=pt(WHITE, 1, 1.3))
+    return board(w, h, go)
+@shot2("S18", T0["S18"], T1["S18"], set="cricket", plates=[0, .2, .36, .46, .58, .7, .85, 1], room=dict(haze=.5, fog=.002))
+def _(S, t, q):
+    s = room(S, t, q, focus=9 if t < K.HIT + .1 else 6, fstop=.15, screens=dict(board=score18(t))); s.see(); stadium_lights(s, t, k=.9, fl=1.5); b = K.crick(t); x = t - K.HIT
+    if t < K.HIT + .9: batsman(s, t, K.CREASE * [1, 1, 0] + V(-.42, -.10, 0))
+    if s.depth(b) > .25: R_ = K.rot((1, .4, .1), -t * 1300)[0][:3, :3]; ball(s, b, .075 if x < 0 else .075, R_, "white", rim=(.5, .65, 1), gain=1.15)
+    tr = [K.crick(v) for v in np.linspace(max(t - .42, K.HIT - .6), t, 26)]; line3(s, np.array(tr), .016, (1, .80, .60), 1.5, .65, halo=.6, core=False) if t > K.HIT - .5 else None
+    if 0 < x < .5: O = K.CREASE; s.on(O, *s.face_cam(), lambda c: (c.drawCircle(0, 0, .12 + 2.2 * x, pt((1, .9, .75), (1 - x / .5) * .9, 3, stroke=.05 * (1 - x / .5) + .004)), c.drawCircle(0, 0, .5, pt(add=True, shader=rgrad((0, 0), .5, [(0, (1, .9, .7), math.exp(-x * 12), 6), (1, (1, .9, .7), 0, 1)])))), blur=0, mir=False)
+    if x > .25:                                                                                      # ball tracking: height and distance, measured on the drawn flight
+        d = float(np.hypot(*(b - K.CREASE)[:2])); tagline(s, b, f"{d:.0f} M", "drawn flight", x - .25, -60 if d < 40 else -380, 150, 52, al="l", r=14, zone=(620, 1250))
+    big(s, "8 MARCH 2026", 430, 108, t - MAR + .05, "T20 World Cup final in Ahmedabad", out=9); src(s, "Reconstruction, not match footage", t, T0["S18"] + .3); A = s.render(); A = A * (1 + .9 * math.exp(-max(x, 0) * 10) * (x > 0)); return motes(s, A, 100, k=.3)
+@shot2("S18b", T0["S18b"], T1["S18b"], set="cricket", plates=3, acts=["S18b"], room=dict(haze=.45, fog=.002))
+def _(S, t, q):
+    s = room(S, t, q, focus=2.3, fstop=.30, screens=dict(board=score18(t))); s.see(); stadium_lights(s, t, k=.9); s.him(); b = K.crick(t); x = t - K.CATCH
+    if x < 0: ball(s, b, .036, np.eye(3), "white", rim=(.5, .65, 1)); tr = [K.crick(v) for v in np.linspace(max(t - .2, K.HIT), t, 20)]; line3(s, np.array(tr), .010, (1, .85, .7), 1.5, .6, halo=.6, core=False)
+    elif x < .4: s.on(K.HANDS, *s.face_cam(), lambda c: c.drawCircle(0, 0, .05 + .9 * x, pt((1, .9, .8), (1 - x / .4) * .8, 2.5, stroke=.010)), blur=0, mir=False)
+    big(s, "NO HOST HAD DONE IT", 430, 76, t - W("N18", "host") + .05, "first team ever to win it at home", bed=.25); return motes(s, s.render(), 120, k=.3)
+THR = W("N18", "three")
+@shot2("S18c", T0["S18c"], T1["S18c"], set="cricket", plates=3, acts=["S18c"], room=dict(haze=.45, fog=.002))
+def _(S, t, q):
+    s = room(S, t, q, focus=2.1, fstop=.32, screens=dict(board=score18(t))); s.see(); stadium_lights(s, t, k=1.0, fl=1.5); s.him(); a = T0["S18c"]
+    def go(c):
+        for i, y in enumerate((2007, 2024, 2026)): d = t - (a + .25 + .32 * i if i < 2 else THR - .05); e = sp(d, 3.0, .5) if d > 0 else 0; X = 200 + 340 * i; e > .01 and (c.save(), c.translate(X, 400), c.scale(e, e), star(c, 0, -40, 62, (1, .72, .28), 1.6 if i == 2 else 1.1), text(c, str(y), 0, 88, 78, "A", 900, 104, al="c", paint=pt(HOT if i == 2 else WHITE, 1, 1.25)), c.restore())
+        text(c, "THREE TITLES, A RECORD", 540, 566, 46, "A", 850, 108, track=.03, al="c", paint=pt(WHITE, float(ss(THR - .1, THR + .15, t)), 1.1))
+    hud(s, go); t > THR - .1 and confetti2(s, t - THR + 2, 320, 8, ((-4, 4), (56, 66), (0, 6)), size=(.022, .04), cols=[SAFFRON, WHITE, GREEN], burst=(V(0, 61, 1), 6.0, 2.0), near=.35); return motes(s, s.render(), 120, k=.3)
+# ------------------------------------------------------------------ the rocket
+JUL, HYD, ORB, VER = W("N19", "July"), W("N19", "Hyderabad"), W("N19", "orbit"), W("N19", "very")
+@shot2("S19", T0["S19"], T1["S19"], set="launch", mv=K.rocket, plates=[0, .3, .6, .8, 1], acts=["S19"], room=dict(haze=.6))
+def _(S, t, q):
+    x = t - K.IGN; f = float(ss(-.02, .10, x)) * (1 + .18 * math.sin(t * 47) * math.sin(t * 31)); s = room(S, t, q, focus=3.2, fstop=.18, gains=dict(fx=2.6 * f + .02), lampk=dict(fire=f)); s.see(); s.him(); O = K.RK + K.rocket(t)["rocket"][0][:3, 3]; rr, up = s.face_cam()
+    if x > 0:
+        for i in range(7): L_ = (.35 + 1.5 * min(x * 1.5, 1)) * (1 - .10 * i); w = .16 - .017 * i; s.on(O + V(0, 0, -.10), rr, V(0, 0, 1), lambda c, L_=L_, w=w, i=i: c.drawPath(_flame(w, L_, t * 31 + i), pt(add=True, shader=grad((0, 0), (0, L_), [(0, (1, .92, .75), .5, 5), (.25, (1, .62, .22), .42, 4), (1, (1, .18, .03), 0, 1)]))), mir=False)
+    A = s.render(); A = smoke(s, A, t, x) if x > 0 else A; 0 < x < 1.6 and None
+    if x > 0: A = bust(s, A, K.RK * [1, 1, 0] + V(0, -.1, .42), min(x, 1.1), n=150, sp=3.4, life=1.1, col=(1, .62, .26), k=6)
+    Z = Stage(s.c.loc[0], V(0, 1, 0), 25, 0, s.W, s.H, t); big(Z, "18 JULY 2026", 420, 108, t - JUL + .05, "Skyroot, a startup from Hyderabad", out=9, bed=.25); src(Z, "Own model of Vikram-1, simplified", t, T0["S19"] + .3); Z.layer(1e6, arr_img(A), 0, 0, A.shape[1], A.shape[0]); return motes(s, Z.render(), 160, k=.5)
+def _flame(w, L_, ph): p = skia.Path(); n = 14; P = [(w * (1 - i / n) ** .7 * (1 + .18 * math.sin(ph + i * 1.3)), L_ * i / n) for i in range(n + 1)]; p.moveTo(-P[0][0], 0); [p.lineTo(a, b) for a, b in P]; [p.lineTo(-a, b) for a, b in reversed(P)]; p.close(); return p
+def smoke(s, A, t, x, n=90):
+    """clouds roll out from the pad over the floor, lit by the flame"""
+    r = np.random.default_rng(6); a = r.uniform(0, 2 * np.pi, n); v = r.uniform(.5, 1.5, n); b = r.random(n) * min(x, 1.2) * .9; d = np.maximum(x - b, 0); R_ = .25 + 1.55 * v * (1 - np.exp(-d * 1.6)); P = np.stack([K.RK[0] + R_ * np.cos(a), K.RK[1] + R_ * np.sin(a) * .8, .10 + .30 * d * r.random(n) + .05], 1); sz = .10 + .42 * (1 - np.exp(-d * 2.2)) * (.6 + .6 * r.random(n)); q_, z = s.c.project(P, 0); M = np.zeros((s.H // 4 + 1, s.W // 4 + 1, 4), np.float32); o = np.argsort(-z)
+    L = np.zeros(M.shape[:2], np.float32); T_ = np.ones(M.shape[:2], np.float32); Zq = cv2.resize(s.Z.astype(np.float32), (M.shape[1], M.shape[0]), interpolation=cv2.INTER_NEAREST); C = np.zeros((*L.shape, 3), np.float32)
+    for i in o:
+        if d[i] <= 0 or z[i] < .5: continue
+        R2 = sz[i] * s.f / z[i] / 4; X, Y = q_[i] / 4; x0, x1, y0, y1 = int(max(X - R2, 0)), int(min(X + R2 + 1, L.shape[1])), int(max(Y - R2, 0)), int(min(Y + R2 + 1, L.shape[0]))
+        if x1 <= x0 or y1 <= y0: continue
+        yy, xx = np.mgrid[y0:y1, x0:x1]; g = np.clip(1 - ((xx - X) ** 2 + (yy - Y) ** 2) / (R2 * R2 + 1e-6), 0, 1) ** 1.5; n2 = .7 + .3 * np.sin(xx * .31 + i * 3) * np.sin(yy * .27 + i * 1.7); al = g * n2 * .34 * min(d[i] * 4, 1) * np.clip((Zq[y0:y1, x0:x1] - z[i]) / .35 + .6, 0, 1); near = math.exp(-R_[i] * 1.5); col = np.float32([.34, .36, .44]) * .16 + np.float32([1.5, .72, .26]) * near * 1.1 * math.exp(-max(x - .9, 0) * .6); up_ = np.clip((Y - yy) / (R2 + 1e-6) * .5 + .6, .2, 1)[..., None]; C[y0:y1, x0:x1] = C[y0:y1, x0:x1] * (1 - al[..., None]) + col * al[..., None] * up_; T_[y0:y1, x0:x1] *= 1 - al
+    C = cv2.resize(cv2.GaussianBlur(C, (0, 0), 1.6), (A.shape[1], A.shape[0]), interpolation=cv2.INTER_CUBIC); T_ = cv2.resize(cv2.GaussianBlur(T_, (0, 0), 1.6), (A.shape[1], A.shape[0]), interpolation=cv2.INTER_CUBIC)[..., None]; him = s.actmask() if hasattr(s, "actmask") else None; o_ = A * T_ + np.maximum(C, 0); return o_ if him is None else o_ * (1 - him) + A * him
+def orbit_earth(s, t, x):
+    """the real Earth from 450 kilometres: the curve, the thin air, clouds and the land below"""
+    return planet(s, V(0, 0, -6371 - 0) / 100, 63.71, 86 + 2 * x, -14, sun=(.55, -.35, .55), night=.8, atm=1.0)
+@shot2("S19b", T0["S19b"], T1["S19b"])
+def _(S, t, q):
+    x = t - T0["S19b"]; d = T1["S19b"] - T0["S19b"]; u_ = x / d; h = 6.4 - .5 * u_; loc = V(-2.3 + 1.5 * u_, -9.5 + .6 * u_, h + 1.3); s = stage(loc, V(.6 + .1 * u_, 14, h - 3.6), 24, 9 - 7 * u_, t, q, focus=9, fstop=0, bg=(.0002, .0003, .0007)); orbit_earth(s, t, x); O = V(.15 + .9 * u_, 0, h + .05); stagev(s, O, t, x); A = s.render(); A = A + _starfield(s, A) ; Z = Stage(loc, V(0, 1, 0), 25, 0, s.W, s.H, t); n = int(round(450 * float(expo(ORB - .25, ORB + .55, t))))
+    hud(Z, lambda c: (odo(c, 500, 440, 200, n, 3, a=float(ss(ORB - .25, ORB - .05, t)), k=1.15, col=WHITE), text(c, "KM", 760, 440, 90, "A", 900, 108, paint=pt(HOT, float(ss(ORB - .25, ORB - .05, t)), 1.25)), text(c, "orbit on the very first try", 540, 516, 42, "I", 700, al="c", paint=pt(WHITE, float(ss(VER - .1, VER + .15, t)))))); src(Z, "Illustration. Earth: NASA Blue Marble", t, T0["S19b"] + .2); Z.layer(1e6, arr_img(A), 0, 0, A.shape[1], A.shape[0]); return Z.render() * (1 + 2.0 * math.exp(-x * 11))
+def _starfield(s, A):
+    d, b = _G_stars(); q_, z = s.c.project(s.c.loc[0] + d * 50, 0); m = (z > 1) & (q_[:, 0] > 0) & (q_[:, 0] < s.W) & (q_[:, 1] > 0) & (q_[:, 1] < s.H); o = np.zeros_like(A); lum = cv2.GaussianBlur(A.max(-1), (0, 0), 3); _G._splat(o, q_[m, 0], q_[m, 1], (.55 + .8 * b[m]) * s.H / 1920, np.repeat(np.array([[.8, .88, 1.0]]), m.sum(), 0), b[m] * 1.2); return o * np.clip(1 - lum * 30, 0, 1)[..., None]
+import gfx2 as _G; _G_stars = _G._stars
+def stagev(s, O, t, x):
+    """the last stage with its satellite: a simple lit body of rings (illustration)"""
+    ax = nrm(V(.92, .30, .10)); sd = nrm(np.cross(ax, V(0, 0, 1))); up = np.cross(sd, ax); L_ = 1.75; r0 = .30
+    for i in range(44):
+        v = i / 43; p = O + ax * (v - .5) * L_; r = r0 * (1 if v < .72 else 1 - .55 * ((v - .72) / .28) ** 1.6); k = 1.0; dark = .09 < v < .13 or .55 < v < .58
+        def disc_(c, r=r, dark=dark, i=i): c.drawCircle(0, 0, r, pt(shader=grad((-r * .8, -r), (r * .6, r), [(0, (.85, .86, .9) if not dark else (.05, .05, .06), 1, 2.3), (.45, (.70, .72, .78) if not dark else (.03, .03, .04), 1, .75), (1, (.06, .10, .22), 1, .22)])))
+        s.on(p, sd, up, disc_, bias=-i * 1e-3, mir=False, blur=0)
+    n = O - ax * L_ * .5; [s.on(n - ax * .05 * i, sd, up, lambda c, i=i: c.drawCircle(0, 0, .10 + .035 * i, pt((.25, .25, .28), 1, .6)), bias=.01 + i * 1e-3, mir=False, blur=0) for i in range(5)]
+    for sgn in (-1, 1): s.on(O + ax * .25 + sd * sgn * .95, ax, sd * sgn, lambda c: [c.drawRect(skia.Rect.MakeXYWH(-.26, -.52 + .21 * j, .52, .19), pt(shader=grad((-.26, 0), (.26, 0), [(0, (.02, .05, .20), 1, 1.6), (.5, (.05, .12, .42), 1, 2.4), (1, (.02, .05, .20), 1, 1.0)]))) for j in range(5)], mir=False, blur=0)
+    return s
+# ------------------------------------------------------------------ India and Europe
+DEC, SGN, BILL, NIN, BEG = W("N20a", "December"), W("N20a", "signed"), W("N20a", "billion"), W("N20a", "nineteen"), W("N20a", "began")
+CAP = [(77.2, 28.6, "NEW DELHI"), (4.35, 50.85, "BRUSSELS")]
+SEA_ = [(72.8, 18.9), (66, 16.8), (58, 14.2), (51.5, 12.6), (45, 12.0), (43.3, 12.7), (41.5, 15.5), (38.3, 20.5), (35.2, 25.5), (33.0, 28.8), (32.5, 31.3), (29, 32.8), (23.5, 34.2), (17, 35.6), (11.3, 37.4), (5.5, 38.0), (-1, 36.3), (-5.6, 35.95), (-9.4, 36.9), (-9.9, 40), (-9.8, 43.6), (-6, 46.5), (-5.6, 48.7), (-2.5, 49.7), (1.3, 50.9), (3.2, 51.6)]
+@functools.lru_cache(1)
+def seaway(n=260): P = np.array(SEA_, float); d = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; return flow(np.linspace(0, d[-1], n), [(a, tuple(p)) for a, p in zip(d, P)])
+def on_globe(s, P, k=1.006): return np.array([A2.geo_at(a, b, k) for a, b in P])
+@functools.lru_cache(1)
+def crowd20():
+    """one point for every five million people in India (1.48 billion) and in the European Union (0.45 billion), scattered around the big towns; the number of points is exact"""
+    r = np.random.default_rng(5); IN = np.array([(a, b) for a, b, _ in outline()]); w = np.array([c for _, _, c in outline()]); w /= w.sum(); EU = np.array([(2.35, 48.85), (13.4, 52.5), (9.99, 53.55), (11.58, 48.13), (6.96, 50.94), (-3.7, 40.4), (2.17, 41.39), (12.5, 41.9), (9.19, 45.46), (14.27, 40.85), (21.0, 52.2), (19.94, 50.06), (26.1, 44.43), (19.04, 47.5), (16.37, 48.2), (14.42, 50.09), (18.07, 59.33), (12.57, 55.68), (24.94, 60.17), (23.73, 37.98), (23.32, 42.7), (-9.14, 38.72), (-6.26, 53.35), (4.9, 52.37), (4.35, 50.85), (24.1, 56.95)]); i = r.choice(len(IN), 296, p=w); j = r.integers(0, len(EU), 90); return np.vstack([IN[i] + r.normal(size=(296, 2)) * [1.25, 1.25], EU[j] + r.normal(size=(90, 2)) * [1.0, .7]]), r.random(386)
+@shot2("S20", T0["S20"], T1["S20"], set="globe", mv=globe_mv(lambda x: 54, 25), plates=3, acts=["S20"], room=dict(haze=.45))
+def _(S, t, q):
+    s = room(S, t, q, focus=2.9, fstop=.16, screens=dict(city=city(t, .2, .7))); s.see(); a = W("N20a", "India"); v = float(s5(SGN - .05, SGN + .62, t)); L = seaway(); P = on_globe(s, L); n = max(int(v * 259), 1); pr = float(ss(BILL - .55, BILL + .15, t))
+    C, r = crowd20(); CP = on_globe(s, C, 1.008); light_at(s, CP, .0085 + .006 * r, (1, .70, .36), (2.2 + 2.0 * r) * np.clip(pr * 2.2 - r, 0, 1))
+    if v > .01: line3(s, P[:n + 1], .0075, HOT, 3.2, d=None); light_at(s, P[n][None], .030, (1, .6, .5), 9 * (1 - float(ss(SGN + .6, SGN + 1.0, t)) * .6))
+    for i in range(12):                                                                              # ships in both directions as soon as the deal is signed
+        f = (i / 12 + (1 if i % 2 else -1) * .055 * (t - SGN)) % 1
+        if t > SGN + .6: g = on_globe(s, [L[int(f * 259)]], 1.010); light_at(s, g, .010, (.95, .97, 1), 5.5 * float(ss(SGN + .6, SGN + 1.0, t)))
+    s.him()
+    for (lo, la, nm), t0, dx, dy in zip(CAP, (a - .05, SGN + .45), (120, -330), (150, -190)): tagline(s, A2.geo_at(lo, la, 1.01), nm, None, t - t0, dx, dy, 44, out=NIN - t0 - .1)
+    big(s, "16 DECEMBER 2026", 420, 96, t - DEC + .05, "India and the EU sign their trade deal", out=BILL - DEC - .25)
+    if t > BILL - .25:
+        m = 1.93 * float(expo(BILL - .25, BILL + .40, t)); k_ = float(ss(BILL - .25, BILL - .05, t)); hud(s, lambda c: (text(c, "2 BILLION PEOPLE", 540, 420, 96, "A", 900, 102, al="c", paint=pt(WHITE, k_, 1.15)), text(c, "one point is five million", 540, 478, 38, "I", 700, al="c", paint=pt((1, .74, .44), k_, 1.2))))
+    src(s, "Sea route and lights schematic. The EU Parliament still has to agree", t, SGN + .3); return motes(s, s.render(), 160, k=.4)
+@L2.camera("S20b")
+def _(t): a, b = T0["S20b"], T1["S20b"]; u_ = (t - a) / (b - a); return V(.95 - .55 * u_, -3.15 + .25 * u_, 1.50 + .10 * u_), V(.0, .2, 1.62), 30, 3 - 3 * u_
+@shot2("S20b", T0["S20b"], T1["S20b"], set="globe", mv=globe_mv(lambda x: 54, 25), plates=2, room=dict(haze=.45))
+def _(S, t, q):
+    """nineteen years of talks as pages that flip over, faster and faster"""
+    x = t - NIN + .12; n = 19; w, h = .80, .95; O = V(0, -.95, 1.60); r_, up = turn(0); D = max(BEG - NIN + .10, .5); s = room(S, t, q, focus=2.15, fstop=.55, screens=dict(city=city(t, .2, .7)), gains=dict(key=.7)); s.see(); s.on(O + V(0, .02, 0), r_, up, lambda c: ypage(c, w, h, 2026, .78, True), blur=0)
+    for i in range(n - 1, -1, -1):
+        y = x - D * (i / n) ** .86; f = float(np.clip(y / .17, 0, 1)); a = math.radians(176 * f ** 1.2); top = O + up * h / 2
+        if f >= 1: continue
+        U = up * math.cos(a) + V(0, -1, 0) * -math.sin(a) * 1.0; C_ = top - U * h / 2 + V(0, -.0016 * (n - i), 0); s.on(C_, r_, U, (lambda c, i=i: ypage(c, w, h, 2007 + i, .78 - .35 * math.sin(a))) if a < math.pi / 2 else (lambda c: c.drawRect(skia.Rect.MakeXYWH(-w / 2, -h / 2, w, h), pt((.40, .41, .44), 1, .5))), bias=-.001 * (n - i) - .04 * (f > 0), blur=1.6 * math.sin(a) * q * (0 < f < 1), mir=False)
+    k_ = float(ss(.02, .2, x)); yr = int(np.sum([x > D * (i / n) ** .86 + .08 for i in range(n)])); hud(s, lambda c: (odo(c, 540, 430, 190, yr, 2, a=k_, k=1.15, col=HOT), text(c, "YEARS OF TALKS", 540, 500, 46, "A", 850, 108, track=.05, al="c", paint=pt(WHITE, k_, 1.1)))); return motes(s, s.render(), 140, k=.4)
+GOA, GRPW, PLN = W("N20b", "Goa"), W("N20b", "group"), W("N20b", "planning")
+CHAT2 = [(GRPW - .55, "sys", "Group created in 2011"), (GRPW - .22, "Rohan", "Goa this year. Final."), (GRPW + .08, "Aisha", "100% in"), (PLN - .22, "Dev", "dates??"), (PLN + .16, "Priya", "next month, pakka"), (GOA - .42, "sys", "15 years later"), (GOA - .12, "Rohan", "so… Goa?"), (GOA + .42, "sys", "Seen by everyone")]
+@shot2("S20c", T0["S20c"], T1["S20c"], set="globe", mv=globe_mv(lambda x: 54, 25), plates=3, acts=["S20c"], room=dict(haze=.45))
+def _(S, t, q):
+    s = room(S, t, q, focus=2.0, fstop=.45, screens=dict(city=city(t, .2, .7))); s.see(); s.him(); e = sp(t - CHAT2[0][0] + .25, 2.0, .62) if t > CHAT2[0][0] - .25 else 0; w, h = .98, 1.50
+    if e: panel(s, V(-.47 - .9 * (1 - e), -1.02, 1.36), .66, .66 * h / w, 15 - 40 * (1 - e), lambda c: (c.scale(.66 / w, .66 / w), goa_chat(c, w, h, t, 1.1)), edge=(.35, .9, .6), r=.035)
+    return motes(s, s.render(), 140, k=.4)
+def goa_chat(c, w, h, t, k):
+    g = dict(CHAT=CHAT2); src_ = _G.chat; old = _G.__dict__["CHAT"]; _G.__dict__["CHAT"] = CHAT2
+    try: src_(c, w, h, t, k)
+    finally: _G.__dict__["CHAT"] = old

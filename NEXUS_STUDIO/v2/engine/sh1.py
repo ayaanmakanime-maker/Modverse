@@ -22,6 +22,7 @@ def world_date(t):
 def readout(s, t, a=1.0, y=300):
     d = world_date(t); jit = math.exp(-min([abs(t - z) for z in CW.TRY] + [abs(t - GR)]) * 14) * (t > GR); day, tx = f"{d.day} {d:%B} {d.year}".upper(), f"{d:%H:%M:%S}"
     def go(c):
+        c.drawRect(skia.Rect.MakeXYWH(0, y - 210, 760, 330), pt(a=a, shader=rgrad((250, y - 45), 420, [(0, (.004, .004, .008), .62, 1), (.55, (.004, .004, .008), .36, 1), (1, (.004, .004, .008), 0, 1)])))
         c.save(); c.translate(jit * 7 * math.sin(t * 140), 0); text(c, day, 74, y - 92, 31, "I", 700, track=.10, paint=pt((.86, .90, .98), a)); xx = 70
         for i, ch in enumerate(tx):
             w_ = 32 if ch == ":" else 66; text(c, ch, xx + w_ / 2, y - (9 if ch == ":" else 0), 104, "A", 900, 92, al="c", paint=pt(HOT if i > 5 else WHITE, a, 1.25 if i > 5 else 1.0)); xx += w_
@@ -38,21 +39,34 @@ def pulse(t): return max((math.exp(-(t - c) * 6.5) if t >= c else 0) for c in CW
 @shot2("S01", T0["S01"], T1["S01"], set="clockhall", mv=CW.moves, plates=2, room=dict(haze=.22))
 def _(S, t, q):
     h = pulse(t); s = clock_room(S, t, q, focus=5.4, fstop=.30, gains=dict(key=1 + .25 * h, prac=1 + .9 * h)); s.see(); numbers(s, t); pieces(s, t, 360); readout(s, t); return motes(s, s.render(), 240, k=.5)
+def lightnum(c, ch, z, f, x, col=HOT, lay=0):
+    """a number made of light: glowing edge, glass inside with fine scan lines, several layers deep"""
+    p = skia.Path(); L_, w = glyphs(ch, "A", 900, 112, 0); m = skia.Matrix(); k = z / 100; m.setScale(k, k); m.postTranslate(-w * k / 2, z * .36)
+    for q in L_: pp = skia.Path(q[0]); mm = skia.Matrix(m); mm.preTranslate(q[1], 0); pp.transform(mm); p.addPath(pp)
+    hit = math.exp(-x * 8)
+    if lay: c.drawPath(p, pt(col, (.30 - .045 * lay) * f, 1.2, stroke=z * .008)); return
+    c.drawPath(p, pt(col, .34 * f, 1.5 + 2 * hit, blur=z * .035, add=True)); c.drawPath(p, pt(a=f, shader=grad((0, -z * .40), (0, z * .40), [(0, (1, .30, .26), .80, 1.3 + 2.5 * hit), (.55, (.95, .05, .07), .62, 1.0 + 2.5 * hit), (1, (.60, .01, .03), .40, .9 + 2 * hit)])))
+    c.save(); c.clipPath(p, skia.ClipOp.kIntersect, True); n = 26; [c.drawRect(skia.Rect.MakeXYWH(-z, -z * .4 + z * .8 * (i + (x * 1.5) % 1) / n, 2 * z, z * .010), pt((0, 0, 0), .34 * f)) for i in range(-1, n)]; c.restore()
+    c.drawPath(p, pt((1, .80, .76), .95 * f, 1.9 + 3 * hit, stroke=z * .007))
 def numbers(s, t):
     """three, two, one: light that fills the dial, behind the hands and in front of the wheels"""
-    r_, up = turn(0); O = CW.CC + V(0, -.06, .02)
-    for i, c0 in enumerate(CW.COUNT):
-        x = t - c0; e_ = (CW.COUNT + (GR + 9,))[i + 1] - c0
-        if not 0 <= x < e_: continue
-        e = sp(x + .012, 3.6, .50); f = float(1 - ss(e_ - .10, e_, x)) * (.34 + .66 * math.exp(-x * 2.4)); f = f if t < GR else .30; ch = str(3 - i); z = 3.05 * (.62 + .38 * e) * (1 + .05 * x)
-        for j, (sc, al, kk) in enumerate(((1.0, 1.0, 1.0),)):
-            s.on(O, r_, up, lambda c, z=z, f=f, x=x: (text(c, ch, 0, z * .36, z, "A", 900, 112, al="c", paint=pt((1, .16, .14), .50 * f, 1.6, blur=.11, add=True)), text(c, ch, 0, z * .36, z, "A", 900, 112, al="c", paint=pt((1, .93, .90) if i < 2 else (1, .10, .09), .92 * f, 1.25 + 2.2 * math.exp(-x * 9)))), blur=0)
+    r_, up = turn(0); O = CW.CC + V(0, -.05, .02)
+    for i, c0 in enumerate(CW.COUNT[:2]):
+        x = t - c0; e_ = CW.COUNT[i + 1] - c0
+        if not 0 <= x < e_ or t > T0["S01b"]: continue
+        e = sp(x + .012, 3.6, .50); f = float(1 - ss(e_ - .09, e_, x)) * (.60 + .40 * math.exp(-x * 2.2)); ch = str(3 - i); z = 3.05 * (.62 + .38 * e) * (1 + .05 * x)
+        for j in range(5, -1, -1): s.on(O + V(0, .055 * j, 0), r_, up, lambda c, z=z, f=f, x=x, j=j: lightnum(c, ch, z * (1 - .012 * j), f, x, lay=j), blur=0, bias=.0)
         g = min(x / .55, 1); s.on(O, r_, up, lambda c, g=g: c.drawCircle(0, 0, .5 + 1.65 * g ** .5, pt(HOT, .7 * (1 - g) ** 1.5, 3, stroke=.02 + .05 * (1 - g))), blur=0, mir=False)
+def last_one(s, t):
+    """the one stands far behind the dial, out of focus: the eye stays on the hand"""
+    x = t - CW.COUNT[2]
+    if x < 0: return s
+    r_, up = s.face_cam(); q = s.W / 1080; O = s.c.place(735 * q, 800 * q, 5.2, 0); z = 1.75 * (.7 + .3 * sp(x + .01, 3.6, .5)); f = .9 * (1 if t < GR else math.exp(-(t - GR) * 14)); return s.on(O, r_, up, lambda c: lightnum(c, "1", z, f, x), blur=15 * q, mir=False)
 # ------------------------------------------------------------------ the hand arrives, time stops
 def stopping(s, A, t, q, keep=.30):
     x = t - GR; P = s.xy(CW.grip(GR, .55)[0]); return ripple(drain(A, x, P[0], P[1], q, keep), x, P[0], P[1], q) * (1 + .55 * math.exp(-max(x, 0) * 10) * (x > 0))
 @shot2("S01b", T0["S01b"], T1["S01b"], set="clockhall", mv=CW.moves, plates=2, acts=["S01b"], room=dict(haze=.25))
-def _(S, t, q): h = pulse(t); s = clock_room(S, t, q, focus=1.10, fstop=.55, gains=dict(key=1 + .25 * h, prac=1 + .9 * h)); s.see(); numbers(s, t); s.him(); pieces(s, t, 360, near=.22); hang(s, t); readout(s, t); A = motes(s, s.render(), 200, t=min(t, GR), k=.6); return stopping(s, A, t, q)
+def _(S, t, q): h = pulse(t); s = clock_room(S, t, q, focus=1.10, fstop=.55, gains=dict(key=1 + .25 * h, prac=1 + .9 * h)); s.see(); last_one(s, t); s.him(); pieces(s, t, 360, near=.22); hang(s, t); readout(s, t); A = motes(s, s.render(), 200, t=min(t, GR), k=.6); return stopping(s, A, t, q)
 @shot2("S02", T0["S02"], T1["S02"], set="clockhall", mv=CW.moves, plates=2, acts=["S02"], room=dict(haze=.26))
 def _(S, t, q): s = clock_room(S, t, q, focus=2.6, fstop=.5); s.see(); s.him(); pieces(s, t, 420, near=.26, avoid=[(V(.40, .72, 1.72), .22)]); hang(s, t); readout(s, t); A = motes(s, s.render(), 300, t=GR + (t - GR) * .05, k=.75); return drain(A, 9, 0, 0, q, .44)
 @shot2("S03", T0["S03"], T1["S03"], set="clockhall", mv=CW.moves, plates=3, acts=["S03"], room=dict(haze=.26))
@@ -63,19 +77,29 @@ def _(S, t, q):
     if d > 0: X, Y, _z = s.xy(CW.CC); A = zoomblur(A, .55 * d, X / s.W, Y / s.H, 11, 1 + 1.5 * d) * (1 + .8 * d)
     return A
 # ------------------------------------------------------------------ the whole year, backwards
-TX = [("2026", 9.6, 6.25, 2.55, WHITE, W("N03", "year")), ("WAS ACTUALLY", 4.6, 4.26, .66, WHITE, W("N03", "completely")), ("INSANE", 1.5, 2.66, 1.02, HOT, W("N03", "lost"))]
+PASS = (W("N03", "year") + .13, W("N03", "completely") + .15, W("N03", "lost") + .06)             # the camera passes the three lines of the title at these words
+TX = [("2026", -1.0, 800, 640, WHITE), ("WAS ACTUALLY", -2.3, 740, 748, WHITE), ("INSANE", -3.7, 900, 948, HOT)]   # text, place in the corridor, width and baseline in the last picture
 def y04(t):
-    """the camera flies backwards: from December, past January; it passes every word when it is spoken"""
-    a, b = T0["S04"], T1["S04"]; K_ = [(a - .1, 62.0), (a + .02, 57.5), (TX[0][5] + .05, TX[0][1] - .4), (TX[1][5] + .02, TX[1][1] - .4), (TX[2][5], TX[2][1] - .4), (b - .35, -5.3), (b + .2, -5.9)]; return float(flow(t, K_)[0, 0])
+    """the camera flies backwards: twelve months in one second, then slowly out of the corridor, so the title builds itself"""
+    a, b = T0["S04"], T1["S04"]; x = (t - a) / (PASS[0] - a)
+    if x < 1: return 59.5 + (TX[0][1] + .5 - 59.5) * (1 - (1 - max(x, -.1)) ** 1.55) if x > 0 else 59.5 - x * 2
+    K_ = [(PASS[0], TX[0][1] + .5), (PASS[1], TX[1][1] + .45), (PASS[2], TX[2][1] + .4), (PASS[2] + .36, -6.9), (b + .1, -7.6)]; return float(flow(t, K_)[0, 0])
 @L2.camera("S04")
-def _(t): y = y04(t); u_ = (t - T0["S04"]) / (T1["S04"] - T0["S04"]); return V(.35 * math.sin(u_ * 4.5 + .4), y, 1.55 + .30 * math.sin(u_ * 3.0)), V(.10 * math.sin(u_ * 3), y + 8, 2.55 + .35 * u_), 23.0, 5 * math.sin(u_ * 5.2) * (1 - u_)
-@shot2("S04", T0["S04"], T1["S04"], set="corridor", plates=[0, .12, .25, .4, .56, .76, 1.0], room=dict(haze=.55, fog=.016))
+def _(t): y = y04(t); u_ = float(np.clip((t - T0["S04"]) / (PASS[0] - T0["S04"]), 0, 1)); w = (1 - u_); return V(.55 * math.sin(u_ * 5.5) * w, y, 1.55 + .25 * math.sin(u_ * 4.0) * w), V(.25 * math.sin(u_ * 4.2) * w, y + 8, 2.35), 23.0, 9 * math.sin(u_ * 6.0) * w
+@functools.lru_cache(1)
+def words04():
+    """size and height of every line, so that they stand in good order in the last picture"""
+    loc, lk, lens, _r = CAMS_["S04"](T1["S04"]); c = Cam(np.array([loc]), np.array([lk]), np.array([lens]), np.array([0.0]), 1080, 1920); o = []
+    for w, y, px, by, col in TX: p = c.place(540, by, 1.0, 0); r = p - loc; P = loc + r * (y - loc[1]) / r[1]; d = float(c.project(P[None], 0)[1][0] if False else np.dot(P - loc, nrm(lk - loc))); f = lens / 36 * 1920; o.append((w, V(0, y, P[2]), px * d / f / text_w(w, 1, "A", 900, 114), col))
+    return o
+CAMS_ = L2.CAMS
+@shot2("S04", T0["S04"], T1["S04"], set="corridor", plates=[0, .05, .10, .15, .20, .25, .30, .36, .50, 1.0], scale=.52, spp=14, room=dict(haze=.55, fog=.016))
 def _(S, t, q):
-    a = T0["S04"]; s = room(S, t, q, focus=7.5, fstop=.25, screens=months(40 - t * 1.2, h=420, glowk=1.15)); s.see()
-    for i, (w, y, z, sz, c, tw) in enumerate(TX):
-        x = t - tw
-        if x > 0: extrude(s, w, (0, y, z), sz, 0, 0, .24 if i != 1 else .10, c, (1.15 if i < 2 else 1.0) * (1 + 1.4 * math.exp(-x * 7)), (.13, .10, .12) if i < 2 else (.20, .004, .010), wdth=114, n=12)
-    sp_ = -(y04(t + .01) - y04(t - .01)) / .02; confetti2(s, 20 - wt(t) * .2 - t, 260, 5, ((-3.4, 3.4), (y04(t) - 1, y04(t) + 9), (0, 5)), dt=.02, near=.5); A = motes(s, s.render(), 240, k=.6); d = math.exp(-(t - a) * 9); return zoomblur(A, .50 * d + .0035 * max(sp_ - 6, 0), .5, .46, 9, 1 + .25 * d) * (1 + 1.1 * d)
+    a = T0["S04"]; s = room(S, t, q, focus=6.0, fstop=.20, screens=months(40 - t * 1.2, h=420, glowk=1.15)); s.see()
+    for i, (w, O, z, c) in enumerate(words04()):
+        x = t - PASS[i]
+        if y04(t) < O[1] - .25: extrude(s, w, O + V(0, 0, z * .36), z, 0, 0, .22 if i != 1 else .10, c, (1.15 if i < 2 else 1.0) * (1 + 1.2 * math.exp(-max(x, 0) * 7)), (.13, .10, .12) if i < 2 else (.20, .004, .010), wdth=114, n=12)
+    sp_ = -(y04(t + .01) - y04(t - .01)) / .02; confetti2(s, 20 - wt(t) * .2 - t, 260, 5, ((-3.4, 3.4), (y04(t) - 1, y04(t) + 9), (0, 5)), dt=.02, near=.5); A = motes(s, s.render(), 240, k=.6); d = math.exp(-(t - a) * 9); hit = sum(math.exp(-(t - p_) * 11) * (t > p_) for p_ in PASS); return zoomblur(A, .50 * d + .0032 * max(sp_ - 5, 0) + .03 * hit, .5, .46, 9, 1 + .25 * d) * (1 + 1.1 * d + .25 * hit)
 # ------------------------------------------------------------------ he comes out of the year
 @shot2("S04b", T0["S04b"], T1["S04b"], set="corridor", plates=3, acts=["S04b"], room=dict(haze=.5, fog=.014))
 def _(S, t, q):

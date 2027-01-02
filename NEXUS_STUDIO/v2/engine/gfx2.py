@@ -6,12 +6,12 @@ import places as PL, clockwork as CW, mech as K, acts2 as A2
 from mesh import marble, world, ball, draw as mdraw, put, tex, grid as mgrid, sphere, world_tex, equal_earth, mercator
 from cues import T0, T1, PUSH0, FLING, STEPB, LET, SNAP
 V = lambda *a: np.array(a, float); G = R + "/assets/geo/"; RAW = R + "/footage/raw/"; MON = PL.MON
-def borrow(file, *names):
+def borrow(file, *names, into=None):
     """takes single functions or tables out of a chapter of version 1"""
     src = open(f"{R}/engine/{file}.py", encoding="utf8").read(); want = set(names)
     for n in ast.parse(src).body:
         ids = {n.name} if isinstance(n, (ast.FunctionDef, ast.ClassDef)) else {e.id for t in n.targets for e in (t.elts if isinstance(t, ast.Tuple) else [t]) if isinstance(e, ast.Name)} if isinstance(n, ast.Assign) else set()
-        if ids & want: exec(compile(ast.Module([n], []), f"{file}.py", "exec"), globals()); want -= ids
+        if ids & want: exec(compile(ast.Module([n], []), f"{file}.py", "exec"), globals() if into is None else into); want -= ids
     assert not want, want
 borrow("ch0", "ripple", "drain"); borrow("ch2", "moon_map", "_stars", "zeta", "KEYW", "codepage"); borrow("ch3", "POSTS", "post", "heart", "feed", "AI", "wrap", "avatar", "aifeed", "eye_icon"); borrow("ch4", "SEA", "sea", "ypage", "sign", "CHAT", "chat", "person", "star")
 def has(n): return os.path.isdir(f"{R}/footage/work/{n}") and len(os.listdir(f"{R}/footage/work/{n}")) > 8

@@ -55,12 +55,12 @@ def _(t): u = t - T0["S04b"]; y = 27.0 - 1.06 * u; return V(-.42 + .22 * u / 2.5
 def _(p, T, c): p.at = V(.10, 27.0, 0); p.yaw = 15.8; p.mocap(WALK, [(0, 1.0), (1, 1.0 + .98)]); p.look(0, "cam", .8); p.face(0, "sarcastic", "L"); p.arm(T(W("N04", "you've")) - .10, "R", "point_cam", off=(.03, .10, -.14)); p.face(T(W("N04", "forgotten")), "suspicious", "L"); p.free(T(W("N04", "half")) + .05, "R"); p.shake(T(W("N04", "half")), .7)
 # ---------------------------------------------------------------- the war room
 @camera("S05b")
-def _(t): u = mv(t, "S05b"); return V(.92 - .55 * u, -2.35 + .15 * u, 1.72 + .34 * u), V(.02, .30, 1.06 + .10 * u), 33, -1.5 + 1.5 * u
+def _(t): u = mv(t, "S05b"); return V(1.42 - .42 * u, -2.35 + .18 * u, 1.50 + .16 * u), V(.34 - .06 * u, 1.45, 1.47 + .03 * u), 30.5, -2 + 2 * u
 @act("S05b", T0["S05b"], T1["S05b"], set="warroom", lights=RIM(1, .9, 1.0, .30, 1.0) + [BACK((0, 0, 2.9), (0, 1.1, 1.3), 120, (1, .84, .68), 1.7), BACK((0, -.1, 1.0), (0, 1.1, 1.5), 16, (.42, .62, 1), 1.6)])
 def _(p, T, c):
     d = PL.terrain("caracas").hgt / 2 + .07; p.at = V(0, d + .36, 0); p.yaw = 0; p.mocap(SWAY, [(0, 9.0), (4, 12.0)]); [p.lock(s, 0, 9, V(x * .40, d + .075, PL.TOP + .085), V(x * .30, -.93, -.18), V(0, -.10, -1), fing=dict(grip=.30, relaxed=.70)) for s, x in (("L", 1), ("R", -1))]; p.set(0, hips=(0, -.04, -.05), hips_r=(0, 12, 0), chest=(0, 24, 0)); r = T(W("N05", "fly")); p.look(0, lambda t: V(.0, .15, .96), .7); p.look(r - .10, lambda t: V(.06, .45, 1.05) + V(.0, .5, .55) * float(s5(r, r + 1.3, t)), .75); p.look(r + 1.15, "cam", .7); p.set(r + .9, hips=(0, -.02, -.03), hips_r=(0, 8, 0), chest=(4, 15, 2)); p.face(0, "serious"); p.face(r + 1.2, "concerned", "L")
 @camera("S06")
-def _(t): u = mv(t, "S06"); return V(.42 - .20 * u, -3.05 + .35 * u, 2.12 - .12 * u), V(-.19 + .06 * u, .0, 1.02), 32, 1 - u
+def _(t): u = mv(t, "S06"); return V(.46 - .22 * u, -3.10 + .36 * u, 2.10 - .10 * u), V(-.17 + .06 * u, .0, 1.24), 31, 1 - u
 @act("S06", T0["S06"], T1["S06"], set="warroom", lights=RIM(1, 1.1, 1.4, .35, .8) + [BACK((0, 0, 2.9), (-.3, -1.2, 1.3), 120, (1, .84, .68), 1.7)])
 def _(p, T, c):
     p.at = V(-.34, -1.34, 0); p.yaw = 176; p.mocap(GEST, [(0, 21.6), (3, 24.4)]); k = T(W("N06a", "strike")); M = PL.terrain("hormuz"); g = M.at(56.3, 27.3, .30); p.arm(0, "L", "hang"); p.arm(k - .25, "R", "point_side", off=(-.10, -.10, -.10)); p.set(k - .3, chest=(6, 9, 0), hips=(0, -.03, -.01)); p.look(0, lambda t: M.at(55.6, 26.9), .7); p.look(k - .3, lambda t: M.at(56.6, 27.2), .8); p.face(0, "serious")
