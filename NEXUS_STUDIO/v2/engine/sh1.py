@@ -23,7 +23,7 @@ def world_date(t):
 def readout(s, t, a=1.0, y=300):
     d = world_date(t); jit = math.exp(-min([abs(t - z) for z in CW.TRY] + [abs(t - GR)]) * 14) * (t > GR); day, tx = f"{d.day} {d:%B} {d.year}".upper(), f"{d:%H:%M:%S}"
     def go(c):
-        c.drawRect(skia.Rect.MakeXYWH(0, y - 210, 760, 330), pt(a=a, shader=rgrad((250, y - 45), 420, [(0, (.004, .004, .008), .62, 1), (.55, (.004, .004, .008), .36, 1), (1, (.004, .004, .008), 0, 1)])))
+        c.save(); c.translate(270, y - 52); c.scale(1, .36); c.drawCircle(0, 0, 560, pt(a=a, shader=rgrad((0, 0), 560, [(0, (.004, .004, .008), .58, 1), (.45, (.004, .004, .008), .42, 1), (.75, (.004, .004, .008), .13, 1), (1, (.004, .004, .008), 0, 1)]))); c.restore()      # a soft shade behind the time, without an edge
         c.save(); c.translate(jit * 7 * math.sin(t * 140), 0); text(c, day, 74, y - 92, 31, "I", 700, track=.10, paint=pt((.86, .90, .98), a)); xx = 70
         for i, ch in enumerate(tx):
             w_ = 32 if ch == ":" else 66; text(c, ch, xx + w_ / 2, y - (9 if ch == ":" else 0), 104, "A", 900, 92, al="c", paint=pt(HOT if i > 5 else WHITE, a, 1.25 if i > 5 else 1.0)); xx += w_
@@ -42,8 +42,8 @@ def _(S, t, q):
     h = pulse(t); s = clock_room(S, t, q, focus=5.4, fstop=.30, gains=dict(key=1 + .25 * h, prac=1 + .9 * h)); s.see(); numbers(s, t); pieces(s, t, 360); readout(s, t); return motes(s, s.render(), 240, k=.5)
 def lightnum(c, ch, z, f, x, col=HOT, lay=0):
     """a number made of light: glowing edge, glass inside with fine scan lines, several layers deep"""
-    p = skia.Path(); L_, w = glyphs(ch, "A", 900, 112, 0); m = skia.Matrix(); k = z / 100; m.setScale(k, k); m.postTranslate(-w * k / 2, z * .36)
-    for q in L_: pp = skia.Path(q[0]); mm = skia.Matrix(m); mm.preTranslate(q[1], 0); pp.transform(mm); p.addPath(pp)
+    p = skia.Path(); L_, w = glyphs(ch, "A", 900, 112, 0); k = z / 100
+    for q in L_: pp = skia.Path(q[0]); mm = skia.Matrix(); mm.setScale(k, k); mm.postTranslate(-w * k / 2, z * .36); mm.preTranslate(q[1], 0); pp.transform(mm); p.addPath(pp)
     hit = math.exp(-x * 8)
     if lay: c.drawPath(p, pt(col, (.30 - .045 * lay) * f, 1.2, stroke=z * .008)); return
     c.drawPath(p, pt(col, .34 * f, 1.5 + 2 * hit, blur=z * .035, add=True)); c.drawPath(p, pt(a=f, shader=grad((0, -z * .40), (0, z * .40), [(0, (1, .30, .26), .80, 1.3 + 2.5 * hit), (.55, (.95, .05, .07), .62, 1.0 + 2.5 * hit), (1, (.60, .01, .03), .40, .9 + 2 * hit)])))

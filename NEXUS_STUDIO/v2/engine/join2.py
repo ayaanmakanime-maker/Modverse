@@ -14,10 +14,11 @@ def shift(A, dx, dy, k):
     for m in (n, max(1, n // 2) | 1): B = cv2.blur(B, (m, 1) if not dy else (1, m), borderType=cv2.BORDER_REFLECT_101) if m > 1 else B
     return B
 def zoom(A, s0, s1, n=9):
-    """pushes into the picture between two sizes while the shutter is open"""
-    h, w = A.shape[:2]; o = np.zeros(A.shape, np.float32)
-    for s in np.linspace(s0, s1, n): M = np.float32([[s, 0, w / 2 * (1 - s)], [0, s, h * .46 * (1 - s)]]); o += cv2.warpAffine(A, M, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
-    return o / n
+    """pushes into the picture between two sizes while the shutter is open; drawn in a fine and a wide round, so that no single copies can be seen"""
+    h, w = A.shape[:2]; d = (s1 - s0) / n; m = int(np.clip(abs(d) * h * .55 / 3.5, 1, 7))
+    def go(P, r): o = np.zeros(P.shape, np.float32); [cv2.accumulate(cv2.warpAffine(P, np.float32([[s, 0, w / 2 * (1 - s)], [0, s, h * .46 * (1 - s)]]), (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101), o) for s in r]; return o / len(r)
+    A = A.astype(np.float32); A = go(A, [1 + d * ((i + .5) / m - .5) for i in range(m)]) if m > 1 else A
+    return go(A, [s0 + d * (i + .5) for i in range(n)])
 def bend(A, kind, u, side):
     """u 0..1: how close to the cut; side -1 before, +1 after"""
     A = A.astype(np.float32); e = u * u; kd = kind.split()

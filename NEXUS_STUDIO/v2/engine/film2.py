@@ -9,14 +9,14 @@ from setview import Room, order, setshot
 from film import *
 import look
 cv2.setNumThreads(1); SHOT = {}; F_ = lambda t: round(t * FPS) / FPS; OUT = os.environ.get("SHOTS", V2 + "/renders/shots"); P1 = ROOT
-def shot2(name, a, b, set=None, mv=None, plates=3, scale=.62, spp=20, args=None, geo=None, cam=None, room=None, acts=(), over=.04, n=None):
+def shot2(name, a, b, set=None, mv=None, plates=3, scale=.62, spp=12, args=None, geo=None, cam=None, room=None, acts=(), over=.04, n=None):
     """plates: number of camera places (spread over the shot) or a list of shares 0..1; acts: [(name of the act, start of the act in film seconds)]"""
     def go(f): SHOT[name] = dict(name=name, a=F_(a), b=F_(b), set=set, mv=mv, plates=plates, scale=scale, spp=spp, args=args or {}, geo=geo, cam=cam or name, room=room or {}, acts=acts, f=f, over=over); return f
     return go
 def count(S): return int(round((S["b"] - S["a"]) * FPS))
 def place_order(S):
     if not S["set"]: return None
-    n = count(S) + 1; c = L2.cams(S["cam"], n, S["a"]); u = np.linspace(0, 1, S["plates"]) if isinstance(S["plates"], int) else np.array(S["plates"]); fr = sorted({int(round(x * (n - 1))) for x in u}) if len(u) > 1 else [n // 2]; t = S["a"] + np.arange(n) / FPS; sc, sp_ = (float(x) for x in os.environ["PLQ"].split(",")) if "PLQ" in os.environ else (S["scale"], S["spp"]); return order(S["name"], S["set"], c, fr, S["mv"](t) if S["mv"] else None, S["args"], sc, int(sp_), S["geo"], S["over"])
+    n = count(S) + 1; c = L2.cams(S["cam"], n, S["a"]); u = np.linspace(0, 1, S["plates"]) if isinstance(S["plates"], int) else np.array(S["plates"]); fr = sorted({int(round(x * (n - 1))) for x in u}) if len(u) > 1 else [n // 2]; t = S["a"] + np.arange(n) / FPS; sc, sp_ = (float(x) for x in os.environ["PLQ"].split(",")) if "PLQ" in os.environ else (min(S["scale"], .54) if len(fr) >= 5 else S["scale"], S["spp"]); return order(S["name"], S["set"], c, fr, S["mv"](t) if S["mv"] else None, S["args"], sc, int(sp_), S["geo"], S["over"])
 def room(S, t, q=1.0, **k):
     """the filmed set at film time t with the actors of this shot"""
     i = int(round((t - S["a"]) * FPS)); A = [(a, int(round((t - L2.ACTS[a]["a"]) * FPS))) for a in S["acts"] if L2.ACTS[a]["a"] - .02 <= t <= L2.ACTS[a]["b"] + .02 and os.path.exists(f"{SV.BT.R}/renders/perf/{a}.json")]; o = dict(S["room"]); o.update(k); return Room(S["name"], i, t=t, q=q, actors=A, **o)

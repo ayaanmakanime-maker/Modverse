@@ -148,3 +148,8 @@ def to_P(o, at=(0, 0, 0), yaw=0.0, hold_yaw=None):
 if __name__ == "__main__":
     if sys.argv[1] == "list":
         for p in sorted(glob.glob(RAW + "/**/*.bvh", recursive=True)): print(os.path.basename(p)[:-4])
+    elif sys.argv[1] == "build":
+        T = open(H_ + "/acts2.py").read(); N = sorted({q for q in re.findall(r'"((?:Female1|Male1|Male2)_\w+)"', T)}); o = {}
+        for q in N:
+            for k, v in carry(q).items(): o[f"{q}|{k}"] = np.asarray(v, np.float32)
+        np.savez_compressed(R + "/v2/motion/clips.npz", **o); print(len(N), "clips:", " ".join(N), round(os.path.getsize(R + "/v2/motion/clips.npz") / 1e6, 1), "MB")

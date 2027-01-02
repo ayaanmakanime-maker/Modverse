@@ -2,8 +2,16 @@
 usage: mix2.py [out.wav]   needs v2/audio/stems/*.wav and v2/exports/NEXUS_NARRATION_V2.wav; prints loudness, peaks and how far the voice stands above the rest on a phone. run with .venv-nx"""
 import cue2; from cue2 import V2
 import os, sys, subprocess, re, numpy as np
-os.environ["STEMS"] = V2 + "/audio/stems"; os.environ["NARRATION"] = os.environ.get("NARRATION", V2 + "/exports/NEXUS_NARRATION_V2.wav")
-import mix; from words import W, E; from cues import T0; from clockwork import GRAB; from cues import SNAP
+from words import W, E; from cues import T0; from clockwork import GRAB; from cues import SNAP; import soundfile as sf
+def ride():
+    """the hand on the faders: the countdown starts a little lower, so that the rest of the film does not feel quiet after it; the last moment comes down to where the loop begins again"""
+    D = V2 + "/audio/work/ridden"; os.makedirs(D, exist_ok=True)
+    for n in ("drums", "bass", "harmony", "melody", "fx", "amb"):
+        y, q = sf.read(f"{V2}/audio/stems/{n}.wav", always_2d=True); t = np.arange(len(y)) / q; END = t[-1]
+        g = np.interp(t, [0, GRAB - .01, GRAB + .01, SNAP, SNAP + .8, END - .9, END], [-3.5, -3.5, 0, 0, -1.0, -1.0, -6.0]); sf.write(f"{D}/{n}.wav", (y * 10 ** (g / 20)[:, None]).astype(np.float32), q, subtype="FLOAT")
+    return D
+os.environ["STEMS"] = ride(); os.environ["NARRATION"] = os.environ.get("NARRATION", V2 + "/exports/NEXUS_NARRATION_V2.wav")
+import mix
 mix.LEVEL.update(dict(drums=-1.0, bass=-2.0, harmony=3.0, melody=1.5, fx=1.0, amb=-.5))
 def main(out=None):
     out = out or V2 + "/audio/master.wav"; z = mix.main(out); SR, m = mix.SR, mix.m_; END = len(z) / SR

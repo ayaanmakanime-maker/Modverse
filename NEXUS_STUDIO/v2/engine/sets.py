@@ -5,9 +5,9 @@ SETS = {}
 def setfn(f): SETS[f.__name__] = f; return f
 def mats():
     return dict(floor=mat("w:floor", "concrete_floor_02", 3.2, (.17, .18, .21), rough=(.22, .62), bump=.5, wet=.62), wall=mat("w:wall", "concrete_wall_008", 3.0, (.20, .21, .24), rough=(.55, .9), bump=.6, grime=.55), rib=mat("w:rib", "brushed_concrete_03", 2.4, (.16, .17, .20), rough=(.45, .85), bump=.5, grime=.5), steel=mat("w:steel", "metal_plate_02", 1.2, (.13, .14, .16), rough=(.25, .55), metal=1.0, bump=.25, grime=.3), dark=mat("dark", flat=(.012, .013, .016), rough=(.35, .5), spec=.5), brass=mat("w:brass", "metal_plate_02", .9, (.62, .36, .13), rough=(.16, .42), metal=1.0, bump=.12, grime=.35), iron=mat("w:iron", "rusty_metal_02", 1.4, (.22, .20, .20), rough=(.35, .75), metal=.85, bump=.35), white=mat("white", flat=(.72, .73, .76), rough=(.3, .5)), red=mat("redpaint", flat=(.62, .012, .016), rough=(.22, .32), coat=.6, emit=.35, ecol=(1, .02, .03)), black=mat("blacksteel", flat=(.02, .021, .025), rough=(.22, .3), metal=.9))
-def arch_path(w, h, n=40):
-    """pointed arch: from the floor at -w up to the tip and down at +w"""
-    s = h * .46; r = ((h - s) ** 2 + w * w) / (2 * w); t1 = math.asin(min(1, (h - s) / r)); a = np.linspace(0, t1, n); l = np.stack([-w + r - r * np.cos(a), 0 * a, s + r * np.sin(a)], 1); return np.concatenate([[(-w, 0, 0)], l, (l * [-1, 1, 1])[::-1][1:], [(w, 0, 0)]])
+def arch_path(w, h, n=44):
+    """round arch without a corner at the top: from the floor at -w up to the crown and down at +w"""
+    s = h * .46; a = np.linspace(0, math.pi / 2, n); l = np.stack([-w * np.cos(a), 0 * a, s + (h - s) * np.sin(a)], 1); return np.concatenate([[(-w, 0, 0)], l, (l * [-1, 1, 1])[::-1][1:], [(w, 0, 0)]])
 def drawers(M, x, y0, y1, z0, z1, side, rng, dw=.46, dh=.23):
     """a wall of small archive drawers; every one holds a day"""
     ny, nz = int((y1 - y0) / dw), int((z1 - z0) / dh); Y, Z = np.meshgrid(y0 + (np.arange(ny) + .5) * (y1 - y0) / ny, z0 + (np.arange(nz) + .5) * (z1 - z0) / nz); Y, Z = Y.ravel(), Z.ravel(); n = len(Y); out = np.abs(rng.normal(0, .012, n)) + (rng.random(n) < .035) * rng.uniform(.06, .22, n); X = np.full(n, x) - side * out / 2; C = np.c_[X, Y, Z]; S = np.c_[.05 + out, np.full(n, (y1 - y0) / ny - .03), np.full(n, (z1 - z0) / nz - .03)]

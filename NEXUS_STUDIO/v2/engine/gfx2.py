@@ -165,17 +165,19 @@ def tagline(s, p, head_, sub=None, t=9.0, dx=70, dy=-120, size=46, col=WHITE, su
     hud(s, go); return s
 # ------------------------------------------------------------------ whole-picture effects
 def zoomblur(A, k, cx=.5, cy=.46, n=9, scale=1.0):
-    """light pulled towards a point; k: share of the distance; scale: enlarges at the same time"""
+    """light pulled towards a point; k: share of the distance; scale: enlarges at the same time. Drawn in two rounds (a fine one, then a wide one), so that no single copies can be seen"""
     if abs(k) < .002 and abs(scale - 1) < .002: return A
-    H, W_ = A.shape[:2]; o = np.zeros_like(A, np.float32); X, Y = cx * W_, cy * H
-    for i in range(n): q = scale * (1 + k * (i / (n - 1) - .5)); M = np.float32([[q, 0, X * (1 - q)], [0, q, Y * (1 - q)]]); o += cv2.warpAffine(A, M, (W_, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-    return o / n
+    H, W_ = A.shape[:2]; X, Y = cx * W_, cy * H; far = abs(k) * max(X, W_ - X, Y, H - Y); n = int(np.clip(far / 26, 7, 13)); m = int(np.clip(far / n / 3.5, 1, 7))
+    def go(P, c, b, r): o = np.zeros_like(P, np.float32); [cv2.accumulate(cv2.warpAffine(P, np.float32([[q, 0, X * (1 - q)], [0, q, Y * (1 - q)]]), (W_, H), flags=cv2.INTER_LINEAR, borderMode=b), o) for q in r]; return o / len(r)
+    A = A.astype(np.float32); A = go(A, 0, cv2.BORDER_REFLECT, [1 + k / n * ((i + .5) / m - .5) for i in range(m)]) if m > 1 else A
+    return go(A, 0, cv2.BORDER_REFLECT, [scale * (1 + k * ((i + .5) / n - .5)) for i in range(n)])
 def whip(A, d, ang=0.0, shift=0.0, n=13):
-    """a fast swing of the camera: the picture is smeared along one direction; d, shift: share of the picture's width"""
+    """a fast swing of the camera: the picture is smeared along one direction; d, shift: share of the picture's width. Two rounds as above"""
     if abs(d) < .003 and abs(shift) < .002: return A
-    H, W_ = A.shape[:2]; o = np.zeros_like(A, np.float32); cx, cy = math.cos(math.radians(ang)) * W_, math.sin(math.radians(ang)) * W_
-    for i in range(n): q = shift + d * (i / (n - 1) - .5); o += cv2.warpAffine(A, np.float32([[1, 0, q * cx], [0, 1, q * cy]]), (W_, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-    return o / n
+    H, W_ = A.shape[:2]; cx, cy = math.cos(math.radians(ang)) * W_, math.sin(math.radians(ang)) * W_; far = abs(d) * W_; n = int(np.clip(far / 26, 7, 13)); m = int(np.clip(far / n / 3.5, 1, 7))
+    def go(P, r): o = np.zeros_like(P, np.float32); [cv2.accumulate(cv2.warpAffine(P, np.float32([[1, 0, q * cx], [0, 1, q * cy]]), (W_, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT), o) for q in r]; return o / len(r)
+    A = A.astype(np.float32); A = go(A, [d / n * ((i + .5) / m - .5) for i in range(m)]) if m > 1 else A
+    return go(A, [shift + d * ((i + .5) / n - .5) for i in range(n)])
 def split_rgb(A, k): """lens error at the edge: red and blue part a little""" ; H, W_ = A.shape[:2]; f = lambda c, q: cv2.warpAffine(c, np.float32([[q, 0, W_ / 2 * (1 - q)], [0, q, H / 2 * (1 - q)]]), (W_, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT); return np.dstack([f(A[..., 0], 1 + k), A[..., 1], f(A[..., 2], 1 - k)]) if k > 1e-4 else A
 def mix(A, B, k): return A * (1 - k) + B * k
 def motes(s, A, n=260, t=None, k=.6, col=(.75, .82, 1.0)): return dust(s, A, n, t=s.t if t is None else t, k=k, col=col)
