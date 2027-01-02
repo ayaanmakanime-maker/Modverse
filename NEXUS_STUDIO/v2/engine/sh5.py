@@ -180,7 +180,7 @@ def _(S, t, q):
     for i in range(n - 1, -1, -1):
         y = x - D * (i / n) ** .86; f = float(np.clip(y / .17, 0, 1)); a = math.radians(176 * f ** 1.2); top = O + up * h / 2
         if f >= 1: continue
-        U = up * math.cos(a) + V(0, -1, 0) * -math.sin(a) * 1.0; C_ = top - U * h / 2 + V(0, -.0016 * (n - i), 0); s.on(C_, r_, U, (lambda c, i=i: ypage(c, w, h, 2007 + i, .78 - .35 * math.sin(a), yr=i)) if a < math.pi / 2 else (lambda c: c.drawRect(skia.Rect.MakeXYWH(-w / 2, -h / 2, w, h), pt((.40, .41, .44), 1, .5))), bias=-.001 * (n - i) - .04 * (f > 0), blur=1.6 * math.sin(a) * q * (0 < f < 1), mir=False)
+        U = up * math.cos(a) + V(0, -1, 0) * -math.sin(a) * 1.0; C_ = top - U * h / 2 + V(0, -.0016 * (n - i), 0); s.on(C_, r_, U, (lambda c, i=i, a=a: ypage(c, w, h, 2007 + i, .78 - .35 * math.sin(a), yr=i)) if a < math.pi / 2 else (lambda c: c.drawRect(skia.Rect.MakeXYWH(-w / 2, -h / 2, w, h), pt((.40, .41, .44), 1, .5))), bias=-.001 * (n - i) - .04 * (f > 0), blur=1.6 * math.sin(a) * q * (0 < f < 1), mir=False)
     big(s, "19 YEARS", 440, 150, x - D - .02, "from the first talks to the signature", bed=.66, subs=42, subc=WHITE); return motes(s, s.render(), 140, k=.4)
 GOA, GRPW, PLN = W("N20b", "Goa"), W("N20b", "group"), W("N20b", "planning")
 CHAT2 = [(GRPW - .55, "sys", "Group created in 2011"), (GRPW - .22, "Rohan", "Goa this year. Final."), (GRPW + .08, "Aisha", "100% in"), (PLN - .22, "Dev", "dates??"), (PLN + .16, "Priya", "next month, pakka"), (GOA - .42, "sys", "15 years later"), (GOA - .12, "Rohan", "so… Goa?"), (GOA + .42, "sys", "Seen by everyone")]

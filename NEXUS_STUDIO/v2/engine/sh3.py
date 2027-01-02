@@ -132,7 +132,7 @@ def spot(name, t0, px, py, depth):
     c = L2.CAMS[name](t0); return Cam(c[0], c[1], c[2], c[3] if len(c) > 3 else 0, 1080, 1920, 1).place(px, py, depth, 0)
 def panel(s, O, w, h, yaw, pic_, k=1.0, a=1.0, pitch=0.0, r=.02, edge=(.5, .65, 1.0), bias=0.0, mir=True):
     """a sheet of glass with a moving picture (linear array or drawing) in the room, with a thin lit edge and a shadow-dark back"""
-    rr, up = turn(yaw, pitch); fn = pic_ if callable(pic_) else (lambda c, im=arr_img(pic_): c.drawImageRect(im, skia.Rect.MakeWH(im.width(), im.height()), skia.Rect.MakeXYWH(-w / 2, -h / 2, w, h), SMP, pt(a=a, filt=grade(1.0, k))))
+    rr, up = turn(yaw, pitch); fade = lambda c: (c.saveLayer(skia.Rect.MakeXYWH(-w / 2, -h / 2, w, h), pt(a=a)), pic_(c), c.restore()); fn = (pic_ if a > .999 else fade) if callable(pic_) else (lambda c, im=arr_img(pic_): c.drawImageRect(im, skia.Rect.MakeWH(im.width(), im.height()), skia.Rect.MakeXYWH(-w / 2, -h / 2, w, h), SMP, pt(a=a, filt=grade(1.0, k))))
     def go(c): R_ = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-w / 2, -h / 2, w, h), r, r); c.save(); c.clipRRect(R_, True); c.drawRect(skia.Rect.MakeXYWH(-w / 2, -h / 2, w, h), pt((.004, .006, .012), .90 * a)); fn(c); c.drawRect(skia.Rect.MakeXYWH(-w / 2, -h / 2, w, h), pt(add=True, shader=grad((-w / 2, -h / 2), (w * .1, h * .3), [(0, (.6, .75, 1), .085 * a, 1), (.5, (.6, .75, 1), .02 * a, 1), (1, (.6, .75, 1), 0, 1)]))); c.restore(); c.drawRRect(R_, pt(edge, .8 * a, 1.5, stroke=.004))
     return s.on(O, rr, up, go, bias=bias, mir=mir)
 @shot2("S11", T0["S11"], T1["S11"], set="servers", plates=3, acts=["S11"], room=dict(haze=.45))

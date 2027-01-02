@@ -1,7 +1,7 @@
-"""Key pictures and in-betweens of version 2 (same method as engine/between.py, but with the simulated hoodie and more real pictures).
+"""Key pictures and in-betweens of version 2: which pictures are rendered in full, and how the ones between them are made (inbetween.py).
 usage: between2.py keys <names> | fill <names> [worker workers]"""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import json, numpy as np, setview as SV, between as B
+import json, numpy as np, setview as SV, between as B, inbetween as IB
 B.Scene = SV.Actor; R = B.R
 def keys(s, px=30.0, pg=120.0, most=4):
     """key pictures: close together where his body or the fabric moves against itself, blinks or looks elsewhere. What the camera alone does (shift, turn, zoom of the whole figure) is followed exactly by the in-betweens and counts little"""
@@ -24,14 +24,15 @@ if __name__ == "__main__":
         if mode == "keys":
             k = keys(s, px=float(os.environ.get("PX", 52)), pg=float(os.environ.get("PG", 180)), most=int(os.environ.get("MOST", 4))); j = s.job; j.update(frames=[int(i) for i in k], out=f"{R}/renders/cy/{nm}", blur=0, threads=4); json.dump(j, open(f"{R}/renders/perf/{nm}.json", "w"), indent=1); a = s.box[k]; mp = ((a[:, 2] - a[:, 0]) * (a[:, 3] - a[:, 1])).sum() / 1e6 * s.scale ** 2; tot += mp; print(nm, s.n, "pictures", len(k), "keys", f"{mp:.0f} Mpx", flush=True); continue
         w, ws = (int(sys.argv[3]), int(sys.argv[4])) if len(sys.argv) > 4 else (0, 1); K = s.job["frames"]; out = f"{R}/renders/nexus/{nm}"; cy = f"{R}/renders/cy/{nm}"
-        for j, (a, b) in enumerate(zip(K, K[1:])):
-            pa, pb = f"{cy}/{a:05d}.exr", f"{cy}/{b:05d}.exr"
-            if j % ws != w or not (os.path.exists(pa) and os.path.exists(pb)): continue
-            todo = [i for i in range(a, b) if not os.path.exists(f"{out}/{i:05d}.exr")] + ([b] if b == K[-1] and not os.path.exists(f"{out}/{b:05d}.exr") else [])
+        S_ = list(zip(K, K[1:])); last = (None, None); bad = 0                # every worker takes one stretch of the shot, so that each key picture is prepared only once
+        for a, b in S_[w * len(S_) // ws:(w + 1) * len(S_) // ws]:
+            pa, pb = f"{cy}/{a:05d}.exr", f"{cy}/{b:05d}.exr"; todo = [i for i in range(a, b + (b == K[-1])) if not os.path.exists(f"{out}/{i:05d}.exr")]
             if not todo: continue
-            A, C = s.full(B.read(pa), a), s.full(B.read(pb), b)
+            if not (os.path.exists(pa) and os.path.exists(pb)): bad += len(todo); continue
+            A = last[1] if last[0] == a else s.full(B.read(pa), a); C = s.full(B.read(pb), b); last = (b, C); IB.tidy(s, a - 1, b + 1)
             for i in todo:
-                I = A if i == a else C if i == b else s.fill(i, a, b, A, C); I = B.mblur(s, I, i); x0, y0, x1, y1 = [int(round(v * s.scale)) for v in s.box[i]]
+                I = IB.key(s, i, A if i == a else C) if i in (a, b) else IB.fill(s, i, a, b, A, C); x0, y0, x1, y1 = [int(round(v * s.scale)) for v in s.box[i]]
                 if x1 > x0 and y1 > y0: B.write(f"{out}/{i:05d}.exr", I[y0:y1, x0:x1])
+        if bad: print(nm, "MISSING key pictures for", bad, "pictures", flush=True)
         print(nm, "filled", flush=True)
     if mode == "keys": print("total", f"{tot:.0f} Mpx")

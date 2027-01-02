@@ -114,7 +114,7 @@ def _(S, t, q):
     for i in range(16):
         an = 2 * math.pi * i / 16 + .25 * x; z0 = 2.13 + .05 * math.sin(t * 1.7 + i); p0 = V(.66 * math.cos(an), .60 * math.sin(an), z0); v = max(t - D0 - .088 * ((i * 5) % 16), 0); z = p0[2] - .5 * 5.2 * v * v
         if s.depth(p0) < .12: continue
-        if z > PL.TOP + .05: s.on(V(p0[0], p0[1], z), r_, up, lambda c, v=v: (c.rotate(v * 160 * (-1) ** i), barrel(c, 0, .055, .046, .118, (.10, .11, .14), 1.5, 1, .85 * min(1, v * 6))), mir=False)
+        if z > PL.TOP + .05: s.on(V(p0[0], p0[1], z), r_, up, lambda c, v=v, i=i: (c.rotate(v * 160 * (-1) ** i), barrel(c, 0, .055, .046, .118, (.10, .11, .14), 1.5, 1, .85 * min(1, v * 6))), mir=False)
         elif v < 1.6: y = v - math.sqrt(2 * (p0[2] - PL.TOP - .05) / 5.2); ringon(s, V(p0[0], p0[1], PL.TOP + .03), .03 + .30 * y, 2.2, max(0, 1 - y * 1.8) * .7, .004)
     n = 16.1 * float(expo(a + .95, a + 1.95, t)); k = float(ss(a + .92, a + 1.15, t)); M_ = 1 / 226.0
     def go(c):                                                                                      # the number stands in the room, a hand's width in front of the wall of light
