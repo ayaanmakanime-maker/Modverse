@@ -1,6 +1,6 @@
 """Renders the film shot by shot and joins it. Every shot is its own file, so a repaired shot is the only thing that has to be computed again.
 usage: make.py shots <names|all> [scale] [worker workers]   -> renders/shots/<name>.mkv (clean picture, no captions)
-       make.py patch <name> <from> <to> [scale]              computes only these film seconds of a finished scene again
+       make.py patch <name> <from> <to> [<from> <to> ...] [scale]   computes only these film seconds of a finished scene again
        make.py sheet <out.jpg> <scale> <t1,t2,...|every:N[:a:b]>    contact sheet with times
        make.py cuts <out.jpg> [scale]                        last and first frame of every cut
        make.py join <out.mp4> [captions.json] [audio.wav] [mbps]   final file (two-pass H.264)"""
@@ -35,14 +35,16 @@ def render(s, q, p=None, fr=None):
         if im.shape[:2] != (H_, W_): im = cv2.resize(im, (W_, H_))
         x.stdin.write(np.ascontiguousarray(im).tobytes())
     x.stdin.close(); assert x.wait() == 0; os.replace(p + ".part.mkv", p); print(s[0], len(fr), "frames", f"{(time.time() - c0) / len(fr):.2f} s each", time.strftime("%H:%M"), flush=True)
-def patch(s, q, a, b):
-    """computes only the film seconds a .. b of a finished scene again and puts them into its file"""
-    fr = list(frames(s)); new = [n for n in fr if a - 1e-6 <= n / FPS <= b + 1e-6]; i, k = fr.index(new[0]), fr.index(new[-1]) + 1; p, t = f"{OUT}/{s[0]}.mkv", f"{OUT}/{s[0]}.new.mkv"; render(s, q, t, new); f = []
-    if i > 0: f.append(f"[0:v]trim=end_frame={i},setpts=PTS-STARTPTS[a]")
-    f.append("[1:v]setpts=PTS-STARTPTS[b]")
-    if k < len(fr): f.append(f"[0:v]trim=start_frame={k},setpts=PTS-STARTPTS[c]")
-    l = ("[a]" if i > 0 else "") + "[b]" + ("[c]" if k < len(fr) else ""); f.append(f"{l}concat=n={l.count('[')}:v=1[o]"); subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", p, "-i", t, "-filter_complex", ";".join(f), "-map", "[o]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "8", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-r", "30", p + ".part.mkv"], check=True)
-    n = int(subprocess.check_output(["ffprobe", "-v", "error", "-count_frames", "-select_streams", "v", "-show_entries", "stream=nb_read_frames", "-of", "csv=p=0", p + ".part.mkv"]).decode().strip().strip(",")); assert n == len(fr), (n, len(fr)); os.replace(p + ".part.mkv", p); os.remove(t); print(s[0], "repaired", len(new), "of", n, "frames", flush=True)
+def patch(s, q, spans):
+    """computes only the film seconds (a, b), (c, d) ... of a finished scene again and puts them into its file, picture for picture"""
+    fr = list(frames(s)); new = [n for n in fr if any(a - 1e-6 <= n / FPS <= b + 1e-6 for a, b in spans)]; p, t = f"{OUT}/{s[0]}.mkv", f"{OUT}/{s[0]}.new.mkv"; render(s, q, t, new); W, H = int(round(1080 * q)) // 2 * 2, int(round(1920 * q)) // 2 * 2; z = W * H * 3 // 2
+    rd = lambda f: subprocess.Popen(["ffmpeg", "-v", "error", "-i", f, "-f", "rawvideo", "-pix_fmt", "yuv420p", "-fps_mode", "passthrough", "-"], stdout=subprocess.PIPE, bufsize=z * 2)
+    A, B = rd(p), rd(t); C = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "yuv420p", "-color_range", "tv", "-colorspace", "bt709", "-s", f"{W}x{H}", "-r", "30", "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "8", "-pix_fmt", "yuv420p", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", p + ".part.mkv"], stdin=subprocess.PIPE)
+    for n in fr:
+        b = A.stdout.read(z); assert len(b) == z, f"{s[0]}: picture {n} is missing"
+        if n in new: b = B.stdout.read(z); assert len(b) == z, f"{s[0]}: new picture {n} is missing"
+        C.stdin.write(b)
+    assert not A.stdout.read(1) and not B.stdout.read(1), f"{s[0]}: too many pictures"; C.stdin.close(); assert C.wait() == 0; os.replace(p + ".part.mkv", p); os.remove(t); print(s[0], "repaired", len(new), "of", len(fr), "frames", flush=True)
 def one(t, q):
     s = [s for s in SH if s[1] <= t < s[2]][-1]; im = finish(picture(s, int(round(t * FPS)), q), int(round(t * FPS))).copy(); cv2.putText(im, f"{s[0]} {t:.2f}", (5, im.shape[0] - 6), 0, .42, (90, 255, 120), 1); return im
 def grid(ims, k, out): ims = ims + [np.zeros_like(ims[0])] * (-len(ims) % k); cv2.imwrite(out, np.vstack([np.hstack(ims[i:i + k]) for i in range(0, len(ims), k)])[..., ::-1], [1, 88])
@@ -57,7 +59,7 @@ if __name__ == "__main__":
         for s in L:
             if os.environ.get("KEEP") and os.path.exists(f"{OUT}/{s[0]}.mkv"): continue
             render(s, q)
-    elif m == "patch": patch(next(s for s in SH if s[0] == sys.argv[2]), float(sys.argv[5]) if len(sys.argv) > 5 else 1.0, float(sys.argv[3]), float(sys.argv[4]))
+    elif m == "patch": v = [float(x) for x in sys.argv[3:]]; patch(next(s for s in SH if s[0] == sys.argv[2]), v.pop() if len(v) % 2 else 1.0, list(zip(v[::2], v[1::2])))
     elif m == "sheet":
         q = float(sys.argv[3]); a = sys.argv[4]
         if a.startswith("every:"): v = a.split(":"); T_ = np.arange(float(v[2]) if len(v) > 2 else 0, float(v[3]) if len(v) > 3 else END - .03, float(v[1]))

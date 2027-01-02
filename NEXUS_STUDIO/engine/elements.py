@@ -37,16 +37,18 @@ def shot_panel(s, O, w, h, im, yaw=0.0, pitch=0.0, tag=None, sat=.85, gain=1.0, 
         if tag: c.drawRect(skia.Rect.MakeXYWH(-w / 2, h / 2 - h * .30, w, h * .30), pt(shader=grad((0, h / 2 - h * .30), (0, h / 2), [(0, (0, 0, 0), 0, 1), (1, (0, 0, 0), .8, 1)]))); z = min(w * .060, h * .07); text(c, tag, -w / 2 + z * 1.1, h / 2 - z * 1.1, z, "I", 600, track=.04, paint=pt(WHITE, 1, .9 * dim))
         if over: over(c, w, h)
     return glass(s, O, w, h, yaw, pitch, con, r, a, lit * dim, blur=blur, bias=bias, gloss=gloss, edge=edge, mir=mir)
-def backdrop(s, im, O, w, yaw=0.0, pitch=0.0, sat=.9, gain=1.0, tint=(1, 1, 1), add=False, a=1.0, blur=None, h=None, fx=.5, fy=.5, bias=0.0, mir=False, soft=0.0):
-    """a picture hanging freely in space (no glass); add: only its light"""
-    r, u = turn(yaw, pitch); h = h or w * im.height() / im.width()
+def backdrop(s, im, O, w, yaw=0.0, pitch=0.0, sat=.9, gain=1.0, tint=(1, 1, 1), add=False, a=1.0, blur=None, h=None, fx=.5, fy=.5, bias=0.0, mir=False, soft=0.0, oval=False):
+    """a picture hanging freely in space (no glass); add: only its light; soft: share of the height and width that fades out, or (top, bottom, sides); oval: fades out in all directions, so that no straight edge can be seen"""
+    r, u = turn(yaw, pitch); h = h or w * im.height() / im.width(); st, sb, sd = soft if isinstance(soft, tuple) else (soft,) * 3; ease = [(k / 8, (1, 1, 1), (k / 8) ** 2 * (3 - 2 * k / 8), 1) for k in range(9)]
     def go(c):
         p = pt(filt=grade(sat, gain, tint), add=add, a=a)
-        if soft: c.saveLayer(skia.Rect.MakeXYWH(-w / 2, -h / 2, w, h), pt(add=add) if add else None); p = pt(filt=grade(sat, gain, tint), a=a)
-        cover(c, im, w, h, fx=fx, fy=fy, paint=p)
+        if soft or oval: c.saveLayer(skia.Rect.MakeXYWH(-w / 2, -h / 2, w, h), pt(add=add) if add else None); p = pt(filt=grade(sat, gain, tint), a=a)
+        cover(c, im, w, h, fx=fx, fy=fy, paint=p); R_ = skia.Rect.MakeXYWH(-w / 2 - .01, -h / 2 - .01, w + .02, h + .02)
         if soft:
-            for (p0, p1) in (((0, -h / 2), (0, -h / 2 + h * soft)), ((0, h / 2), (0, h / 2 - h * soft)), ((-w / 2, 0), (-w / 2 + w * soft, 0)), ((w / 2, 0), (w / 2 - w * soft, 0))): c.drawRect(skia.Rect.MakeXYWH(-w / 2 - .01, -h / 2 - .01, w + .02, h + .02), pt(mode=skia.BlendMode.kDstIn, shader=grad(p0, p1, [(0, (1, 1, 1), 0, 1), (1, (1, 1, 1), 1, 1)])))
-            c.restore()
+            for (p0, p1, k) in (((0, -h / 2), (0, -h / 2 + h * st), st), ((0, h / 2), (0, h / 2 - h * sb), sb), ((-w / 2, 0), (-w / 2 + w * sd, 0), sd), ((w / 2, 0), (w / 2 - w * sd, 0), sd)):
+                if k: c.drawRect(R_, pt(mode=skia.BlendMode.kDstIn, shader=grad(p0, p1, ease)))
+        if oval: m = skia.Matrix(); m.setScale(w / 2, h / 2); g = [(1 - x) ** 2 * (1 + 2 * x) for x in (0, .12, .25, .4, .55, .7, .85, 1)]; c.drawRect(R_, pt(mode=skia.BlendMode.kDstIn, shader=skia.GradientShader.MakeRadial((0, 0), 1.0, [skia.Color4f(1, 1, 1, v) for v in g], [.30 + .70 * x for x in (0, .12, .25, .4, .55, .7, .85, 1)], skia.TileMode.kClamp, 0, m)))
+        if soft or oval: c.restore()
     return s.on(O, r, u, go, blur=blur, bias=bias, mir=mir)
 # ------------------------------------------------------------------ the year clock: twelve months instead of twelve hours
 def clock(s, O, rad=1.0, yaw=0.0, pitch=0.0, hour=0.0, minute=0.0, sec=0.0, a=1.0, lit=1.0, hand=1.0, second=True, back_=.62, blur=None, pulse=0.0, month=None, roll=0.0, yr=1.0):

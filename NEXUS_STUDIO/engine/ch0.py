@@ -4,8 +4,8 @@ import acts as AC
 YC, ZC, RC = AC.YC, AC.ZC, AC.RC; T1, T2, T3, T4, T5, TG, PUSH, LET, HIT, SEC0 = AC.T1, AC.T2, AC.T3, AC.T4, AC.T5, AC.TG, AC.PUSH, AC.LET, AC.HIT, AC.SEC0; TURN = PUSH + .10   # the year clock stands behind him; all cues come from his acting
 def sky(s, tc, gain=1.0, frozen=None, dz=0.0, sat=.9, fire=1.0):
     """a real beach crowd, real fireworks at different distances (Mixkit)"""
-    backdrop(s, clip("fw_beach", 1.9 + tc), (0, 34, 4.1 + dz), 31, sat=sat, gain=1.15 * gain, mir=False, soft=.14)
-    for n, o, p, w, g in (("fw_gold", .8, (-5, 30, 15.5), 24, 1.5), ("fw_palm", 3.2, (7.5, 27, 13.0), 21, 1.25), ("fw_white", 2.0, (-7, 25, 8.6), 15, .85), ("fw_red", 1.0, (4.5, 31, 21), 24, 1.2)): backdrop(s, clip(n, max(o + tc, 0)), (p[0], p[1], p[2] + dz), w, add=True, sat=sat * .95, gain=g * gain * fire, soft=.22)
+    backdrop(s, clip("fw_beach", 1.9 + tc), (0, 34, 4.1 + dz), 31, sat=sat, gain=1.15 * gain, mir=False, soft=(.62, .14, .14))
+    for n, o, p, w, g in (("fw_gold", .8, (-5, 30, 15.8), 33, 1.75), ("fw_palm", 3.2, (7.5, 27, 13.4), 29, 1.45), ("fw_white", 2.0, (-7, 25, 9.2), 21, .95), ("fw_red", 1.0, (4.5, 31, 21), 34, 1.45)): backdrop(s, clip(n, max(o + tc, 0)), (p[0], p[1], p[2] + dz), w, add=True, sat=sat * .95, gain=g * gain * fire, oval=True)
     return s
 @functools.lru_cache(40)
 def _sil(i):

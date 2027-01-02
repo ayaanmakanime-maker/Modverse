@@ -53,6 +53,18 @@ def split2(ws, most=24):
     tx = " ".join(ws); plain = lambda w: w.replace("*", "")
     if len(plain(tx)) <= most or len(ws) < 2: return tx
     k = min(range(1, len(ws)), key=lambda k: max(len(plain(" ".join(ws[:k]))), len(plain(" ".join(ws[k:])))) + (3 if ws[k - 1].strip("*").lower() in ("a", "an", "the", "of", "to", "in") else 0)); return " ".join(ws[:k]) + "/" + " ".join(ws[k:])
+WEAK = set("a an the of to in on at by for from with and or but that which who is are was were be been its his her their our your my this these no not as if than then so very".split())
+def deal(tok, most=24):
+    """cuts one sentence into cards: every card holds at most two lines; whole phrases stay together, no word is left alone and no card ends with a small word"""
+    n = len(tok); plain = [x.replace("*", "") for x in tok]; fits = lambda a, b: max(len(x.replace("*", "")) for x in split2(tok[a:b], most).split("/")) <= most; best = {n: (0, None)}
+    for a in range(n - 1, -1, -1):
+        for b in range(a + 1, n + 1):
+            if b > a + 1 and not fits(a, b): break
+            c = 2.0 + best[b][0]; c += 0 if b == n else 6.0 if plain[b - 1].lower() in WEAK else -1.0 if plain[b - 1][-1] in ",;:" else 1.0; c += (4.0 if b - a == 1 and n > 1 else 0) + (1.2 if b - a == 2 and n > 2 else 0); c += 2.5 * any(x[-1] in ",;:" for x in plain[a:b - 1]); c += 3.0 * (b < n and tok[b - 1].endswith("*") and tok[b].startswith("*"))
+            if a not in best or c < best[a][0]: best[a] = (c, b)
+    o, a = [], 0
+    while a < n: o.append((a, best[a][1])); a = best[a][1]
+    return o
 def captions(D, most=24):
     S = json.load(open(D + "/script.json")); T = {l["id"]: l for l in json.load(open(D + "/timing.json"))["lines"]}; o = []
     for l in S["lines"]:
@@ -62,10 +74,9 @@ def captions(D, most=24):
             on = red or w.startswith("*"); red = (not red) if w.count("*") % 2 else red; b = w.replace("*", ""); m = re.match(r"^(.*?)([.,!?;:]*)$", b); tok.append(f"*{m[1]}*{m[2]}" if on else b)
         W = T[l["id"]]["words"]; i = 0
         while i < len(tok):
-            j = i + 1
-            while j < len(tok) and tok[j - 1][-1] not in ".!?" and max(len(x.replace("*", "")) for x in split2(tok[i:j + 1], most).split("/")) <= most and not (tok[j - 1][-1] in ",;:" and j - i >= 3): j += 1
-            if len(tok) - j == 1 and tok[j - 1][-1] not in ".!?," and j - i > 2: j -= 1                     # no single word is left alone
-            tx = split2(tok[i:j], most).replace("* *", " "); o.append(dict(a=round(W[i][1] - .05, 3), b=round(W[j - 1][2] + .22, 3), text=tx, line=l["id"])); i = j
+            k = next((k for k in range(i, len(tok)) if tok[k][-1] in ".!?"), len(tok) - 1) + 1
+            for a, b in deal(tok[i:k], most): o.append(dict(a=round(W[i + a][1] - .05, 3), b=round(W[i + b - 1][2] + .22, 3), text=split2(tok[i + a:i + b], most).replace("* *", " "), line=l["id"]))
+            i = k
     for p, q in zip(o, o[1:]):
         if q["a"] - p["b"] < .30: p["b"] = q["a"]
     json.dump(o, open(D + "/captions.json", "w"), indent=1, ensure_ascii=False); st = lambda t: (lambda ms: f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}")(int(round(t * 1000)))

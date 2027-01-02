@@ -13,14 +13,14 @@
  },
  {
   "a": 4.409,
-  "b": 6.531,
-  "text": "Somebody typed/a description of a",
+  "b": 6.15,
+  "text": "Somebody typed/a description",
   "line": "N02"
  },
  {
-  "a": 6.531,
+  "a": 6.15,
   "b": 7.159,
-  "text": "*voice*.",
+  "text": "of a *voice*.",
   "line": "N02"
  },
  {
@@ -31,14 +31,20 @@
  },
  {
   "a": 9.715,
-  "b": 13.378,
-  "text": "In 2026, an AI helped/to prove a problem that",
+  "b": 10.625,
+  "text": "In 2026,",
   "line": "N03"
  },
  {
-  "a": 13.378,
+  "a": 10.625,
+  "b": 13.012,
+  "text": "an AI helped/to prove a problem",
+  "line": "N03"
+ },
+ {
+  "a": 13.012,
   "b": 16.34,
-  "text": "had beaten humans/for *167* years.",
+  "text": "that had beaten/humans for *167* years.",
   "line": "N03"
  },
  {
@@ -49,26 +55,26 @@
  },
  {
   "a": 17.395,
-  "b": 19.216,
-  "text": "somebody gave/machines *their own*",
+  "b": 18.637,
+  "text": "somebody gave machines",
   "line": "N04"
  },
  {
-  "a": 19.216,
+  "a": 18.637,
   "b": 20.761,
-  "text": "social network.",
+  "text": "*their own*/social network.",
   "line": "N04"
  },
  {
   "a": 20.761,
-  "b": 24.783,
-  "text": "So the question is not/whether the machines are",
+  "b": 22.102,
+  "text": "So the question",
   "line": "N05"
  },
  {
-  "a": 24.783,
+  "a": 22.102,
   "b": 25.685,
-  "text": "clever.",
+  "text": "is not whether the/machines are clever.",
   "line": "N05"
  },
  {
@@ -91,14 +97,14 @@
  },
  {
   "a": 30.779,
-  "b": 31.747,
-  "text": "The dark side of",
+  "b": 31.561,
+  "text": "The dark side",
   "line": "N06"
  },
  {
-  "a": 31.747,
+  "a": 31.561,
   "b": 33.493,
-  "text": "artificial intelligence.",
+  "text": "of artificial/intelligence.",
   "line": "N06"
  },
  {

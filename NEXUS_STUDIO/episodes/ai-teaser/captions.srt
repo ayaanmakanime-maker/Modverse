@@ -8,13 +8,13 @@ Who is talking
 to you right now?
 
 3
-00:00:04,409 --> 00:00:06,531
+00:00:04,409 --> 00:00:06,150
 Somebody typed
-a description of a
+a description
 
 4
-00:00:06,531 --> 00:00:07,159
-voice.
+00:00:06,150 --> 00:00:07,159
+of a voice.
 
 5
 00:00:07,159 --> 00:00:09,355
@@ -22,58 +22,63 @@ And then I
 started talking.
 
 6
-00:00:09,715 --> 00:00:13,378
-In 2026, an AI helped
-to prove a problem that
+00:00:09,715 --> 00:00:10,625
+In 2026,
 
 7
-00:00:13,378 --> 00:00:16,340
-had beaten humans
-for 167 years.
+00:00:10,625 --> 00:00:13,012
+an AI helped
+to prove a problem
 
 8
+00:00:13,012 --> 00:00:16,340
+that had beaten
+humans for 167 years.
+
+9
 00:00:16,340 --> 00:00:17,395
 The same year,
 
-9
-00:00:17,395 --> 00:00:19,216
-somebody gave
-machines their own
-
 10
-00:00:19,216 --> 00:00:20,761
-social network.
+00:00:17,395 --> 00:00:18,637
+somebody gave machines
 
 11
-00:00:20,761 --> 00:00:24,783
-So the question is not
-whether the machines are
+00:00:18,637 --> 00:00:20,761
+their own
+social network.
 
 12
-00:00:24,783 --> 00:00:25,685
-clever.
+00:00:20,761 --> 00:00:22,102
+So the question
 
 13
+00:00:22,102 --> 00:00:25,685
+is not whether the
+machines are clever.
+
+14
 00:00:25,685 --> 00:00:27,368
 The question is,
 
-14
+15
 00:00:27,368 --> 00:00:29,645
 who holds the leash?
 
-15
+16
 00:00:30,005 --> 00:00:30,779
 Next time.
 
-16
-00:00:30,779 --> 00:00:31,747
-The dark side of
-
 17
-00:00:31,747 --> 00:00:33,493
-artificial intelligence.
+00:00:30,779 --> 00:00:31,561
+The dark side
 
 18
+00:00:31,561 --> 00:00:33,493
+of artificial
+intelligence.
+
+19
 00:00:33,493 --> 00:00:35,258
 Told by one.
 

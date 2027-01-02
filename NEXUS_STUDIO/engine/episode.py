@@ -92,10 +92,10 @@ def title(sp):
 def number(sp):
     sc = sp["sc"]; em = strong(sp) or [says(sp)[0]]; v0, v1 = float(sc.get("from", 0)), float(sc["value"]); dec = int(sc.get("decimals", 0)); hit = em[0] + .55
     def f(t, q):
-        s = stage(*drift(sp, t, (.3, -4.6, 1.5), (0, 0, 1.62), 40, (-.6, .6, .1)), 0, t, q, focus=4.6, fstop=.6, bg=(.0008, .0010, .0019)); e = u(em[0] - .35, hit, t); v = v0 + (v1 - v0) * e; n = 72
+        s = stage(*drift(sp, t, (.3, -4.6, 1.5), (0, 0, 1.62), 40, (-.6, .6, .1)), 0, t, q, focus=4.6, fstop=.6, bg=(.0008, .0010, .0019)); lead = .42 * sm(.6, 2.2, em[0] - sp["a"]) * np.clip((t - sp["a"] - .2) / max(em[0] - .35 - sp["a"] - .2, .1), 0, 1) ** .85; e = float(lead + (1 - lead) * u(em[0] - .35, hit, t)); v = v0 + (v1 - v0) * e; n = 72
         if sc.get("clip"): backdrop(s, picture(sc["clip"], t - sp["a"]), (0, 7, 2.0), 13, sat=.3, gain=.16, tint=(.8, .9, 1.1), blur=14 * q, soft=.25)
         for i in range(n): a = 2 * math.pi * i / n; on = i / n <= e; d = V(math.sin(a), 0, math.cos(a)); line3(s, [V(0, .4, 1.62) + d * 1.02, V(0, .4, 1.62) + d * (1.10 + .06 * (i % 6 == 0))], .009, HOT if on else (.35, .42, .55), 2.8 if on else .6, halo=1.0 if on else .2)
-        k = 1 + 1.4 * math.exp(-max(t - hit, 0) * 6) * (t > hit); txt = (sc.get("prefix", "") + f"{v:,.{dec}f}" + sc.get("suffix", "")); sz = min(230, 760 / max(text_w(txt, 1, "A", 900, 104, -.02), .1)); hud(s, lambda c: (text(c, txt, 540, 905 + sz * .1, sz, "A", 900, 104, -.02, "c", pt(HOT, 1, 1.1 * k)), text(c, sc.get("unit", ""), 540, 990 + sz * .1, 58, "A", 750, 100, 0, "c", pt(WHITE, sm(em[0] - .2, em[0], t))))); src(s, sp, t); title_hud(s, sp, t); A = s.render(floor=.4, glow=[(0, .2, (.05, .002, .003), 1.2)]); return dust(s, A, 240, t=t)
+        k = 1 + 1.4 * math.exp(-max(t - hit, 0) * 6) * (t > hit); txt = (sc.get("prefix", "") + f"{v:,.{dec}f}" + sc.get("suffix", "")); sz = min(230, 760 / max(text_w(txt, 1, "A", 900, 104, -.02), .1)); hud(s, lambda c: (text(c, txt, 540, 905 + sz * .1, sz, "A", 900, 104, -.02, "c", pt(HOT, 1, 1.1 * k)), text(c, sc.get("unit", ""), 540, 990 + sz * .1, 58, "A", 750, 100, 0, "c", pt(WHITE, sm(sp["a"] + .2, sp["a"] + .5, t))))); src(s, sp, t); title_hud(s, sp, t); A = s.render(floor=.4, glow=[(0, .2, (.05, .002, .003), 1.2)]); return dust(s, A, 240, t=t)
     return f
 def chart(sp):
     sc = sp["sc"]; B_ = sc["bars"]; m = max(float(b[1]) for b in B_); a, b_ = says(sp); em = strong(sp); n = len(B_); w = min(.46, 1.75 / n)
@@ -158,11 +158,17 @@ def feed(sp):
         src(s, sp, t); title_hud(s, sp, t); A = s.render(floor=.4, glow=[(0, 0, (.03, .002, .003), 1.2)]); return dust(s, A, 200, t=t)
     return f
 def typing(sp):
-    sc = sp["sc"]; a, b = says(sp)
+    sc = sp["sc"]; a, b = says(sp); SZ, LD, WD = .062, .088, 1.02; lines = wrap(sc["text"], SZ, WD - .17, "I", 500) or [""]
     def f(t, q):
-        s = stage(*drift(sp, t, (.35, -3.2, 1.6), (0, 0, 1.62), 44, (-.7, .6, .0)), 0, t, q, focus=3.0, fstop=.6, bg=(.0008, .0010, .0019)); k = int(len(sc["text"]) * zt(t, a - .1, b - .25)); rows(s, t, far=1.0)
-        def con(c, w, h): text(c, sc.get("label", "prompt"), -w / 2 + .07, -h / 2 + .10, .046, "I", 650, paint=pt(HOT, 1, 1.1)); L_ = wrap(sc["text"][:k], .074, w - .16, "I", 500) or [""]; [text(c, l, -w / 2 + .07, -h / 2 + .22 + .10 * j, .074, "I", 500, paint=pt(WHITE)) for j, l in enumerate(L_)]; (c.drawRect(skia.Rect.MakeXYWH(-w / 2 + .08 + text_w(L_[-1], .074, "I", 500), -h / 2 + .155 + .10 * (len(L_) - 1), .010, .08), pt(HOT, 1, 2.0)) if (t * 2.2) % 1 < .6 else None)
-        glass(s, V(0, -.1, 1.62), 1.36, 1.02, -6 + 10 * zt(t, sp["a"], sp["b"]), 0, con, .05, min(1, sp_in(t, sp["a"]) * 1.4), 1.2); src(s, sp, t); title_hud(s, sp, t); A = s.render(floor=.45, glow=[(0, 0, (.03, .002, .003), 1.2)]); return dust(s, A, 200, t=t)
+        s = stage(*drift(sp, t, (.35, -3.2, 1.6), (0, 0, 1.62), 44, (-.7, .6, .0)), 0, t, q, focus=3.0, fstop=.6, bg=(.0008, .0010, .0019)); k = int(len(sc["text"]) * zt(t, a - .1, b - .25)); rows(s, t, far=1.0); typed = []
+        for l in lines:                                                                              # the line breaks are fixed beforehand, so no word jumps while it is being typed
+            if k <= 0 and typed: break
+            typed.append(l[:max(k, 0)]); k -= len(l) + 1
+        def con(c, w, h):
+            text(c, sc.get("label", "prompt"), -w / 2 + .07, -h / 2 + .10, .040, "I", 650, paint=pt(HOT, 1, 1.1))
+            for j, l in enumerate(typed): text(c, l, -w / 2 + .07, -h / 2 + .21 + LD * j, SZ, "I", 500, paint=pt(WHITE))
+            if (t * 2.2) % 1 < .6: c.drawRect(skia.Rect.MakeXYWH(-w / 2 + .08 + text_w(typed[-1], SZ, "I", 500), -h / 2 + .155 + LD * (len(typed) - 1), .009, .068), pt(HOT, 1, 2.0))
+        glass(s, V(0, -.1, 1.66), WD, max(.62, .34 + LD * len(lines)), -6 + 10 * zt(t, sp["a"], sp["b"]), 0, con, .05, min(1, sp_in(t, sp["a"]) * 1.4), 1.2); src(s, sp, t); title_hud(s, sp, t); A = s.render(floor=.45, glow=[(0, 0, (.03, .002, .003), 1.2)]); return dust(s, A, 200, t=t)
     return f
 def years(sp):
     sc = sp["sc"]; E_ = sc["events"]; n = len(E_); d = sp["b"] - sp["a"]; em = strong(sp); at = [em[i] - .15 if i < len(em) else sp["a"] + .3 + d * .8 * i / n for i in range(n)]
