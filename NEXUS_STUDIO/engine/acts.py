@@ -2,22 +2,7 @@
 usage: acts.py list | preview <name|all> | export <name|all> [scale] [spp]
 preview: contact sheet (previews/work/act_<name>.jpg); export: renders/perf/<name>.npz + job file for nexus_render.py"""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from film import *; from perform import Perf; import skel as S
-from cam import Cam, nrm
-def V(*a): return np.array(a, float)
-ACTS = {}
-def act(name, a, b, rig="film", scale=.75, spp=12, **o):
-    def go(c): ACTS[name] = dict(name=name, a=a, b=b, rig=rig, scale=scale, spp=spp, make=c, **o); return c
-    return go
-CAMS = {}
-def camera(name):
-    def go(f): CAMS[name] = f; return f
-    return go
-def mix(a, b, e): return np.asarray(a, float) * (1 - e) + np.asarray(b, float) * e
-def zt(t, a, b): return float(np.clip((t - a) / (b - a), 0, 1))
-def hand_on(p, hdir, palm, along=.098, out=.030):
-    """wrist place so that the middle of the closed hand is at p"""
-    h, q = nrm(V(*hdir)), nrm(V(*palm)); q = nrm(q - h * (q @ h)); return np.asarray(p, float) - h * along - q * out
+from actlib import *
 # ------------------------------------------------------------------ the year clock and its second hand
 YC, ZC, RC = .25, 1.27, 1.25; BY = YC - .091 * RC; RHO = .50
 T1 = W("N01") - .20; T2 = W("N02") - .28; PUSH = W("N02", "slightly") + .05; LET = PUSH + .46; T3 = W("N03") - .30; T4 = W("N04") - .28; HIT = E("N04") + .06; T5 = W("N05") - .32; TG = FREEZE - .44
@@ -183,42 +168,4 @@ def _(t): z = zt(t, T29, END); e = u(END - .42, END + .02, t); return mix(V(.26 
 @act("S29", T29, END, "close", scale=.9, spp=14)
 def _(p, L, cam): a, h, d, t_ = L(W("N29")), L(W("N29", "humanity")), L(W("N29", "does")), L(W("N29", "time")); p.set(0, chest=(-5, 2, 0), head=(-4, 3, -4)); p.look(0, V(-.9, -1.2, 1.9), .5, .05); p.face(0, "soft"); p.look(a - .05, "cam", .92, .1); p.beat(a + .03, .7); p.set(h - .1, head=(-2, 5, 7)); p.face(h, "curious"); p.beat(h + .04, .9); p.arm(t_ + .10, "R", "salute", f=2.8); p.face(t_ - .15, "amused", side="L"); p.beat(t_, .7); p.face(t_ + .50, "suspicious", side="L"); p.arm(t_ + .72, "R", "release", off=(.12, 0, .05), f=3.0); p.blink(t_ + .30)
 # ------------------------------------------------------------------ building
-def cams(name, n, a, W_=1080, H=1920, off=0.0):
-    c = [CAMS[name](a + off + i / FPS) for i in range(n)]; return Cam(np.array([q[0] for q in c]), np.array([q[1] for q in c]), np.array([q[2] for q in c]), 0.0, W_, H)
-def build(name):
-    A = ACTS[name]; n = int(math.ceil((A["b"] - A["a"]) * FPS - 1e-6)) + 1; p = Perf(n / FPS, seed=sum(map(ord, name)) % 97 if name not in ("S02", "S03") else 11); p.film = A["a"] + p.t; c = cams(name, p.n, A["a"]); x = A["make"](p, lambda t: t - A["a"], c) or {}; D, X = p.solve(c); return A, p, c, D, X, {k: np.asarray(v, np.float32) for k, v in x.items()}
-def preview(name, q=None, every=None, cols=8, size=(216, 384)):
-    from quick import Quick; import PIL.Image as I; q = q or Quick(); A, p, c, D, X, x = build(name); c2 = cams(name, p.n, A["a"], *size); k = list(range(0, p.n, every or max(1, p.n // 15))); o = []
-    for i in k:
-        im = q.draw(q.skin(D, X, i, {a: v[i] for a, v in p.shapes.items()}), c2, i)[0].copy(); cv2.putText(im, f"{A['a'] + i / FPS:.2f}", (4, 14), 0, .42, (255, 220, 60), 1)
-        for nm, pr in (A.get("props") or {}).items():
-            L_, Q_ = x[f"prop|{nm}|loc"][i], S.q2m(x[f"prop|{nm}|q"][i]); w, t, h = pr["size"]; ce = pr.get("center", (0, 0, 0)); cs = [L_ + Q_ @ V(ce[0] + a * w / 2, ce[1] + b * t / 2, ce[2] + d * h / 2) for a in (-1, 1) for b in (-1, 1) for d in (-1, 1)]; P, Z = c2.project(np.array(cs), i)
-            if (Z > .05).all() and x.get(f"prop|{nm}|on", np.ones(p.n))[i] > .5: [cv2.line(im, tuple(int(v) for v in P[a]), tuple(int(v) for v in P[b]), (255, 60, 60), 1) for a in range(8) for b in range(a) if bin(a ^ b).count("1") == 1]
-        o.append(im)
-    while len(o) % cols: o.append(o[0] * 0)
-    os.makedirs(R + "/previews/work", exist_ok=True); I.fromarray(np.concatenate([np.concatenate(o[i:i + cols], 1) for i in range(0, len(o), cols)], 0)).save(f"{R}/previews/work/act_{name}.jpg", quality=88); return q
-def boxes(q, p, c, D, X, pad=26, step=20):
-    """the part of the picture that NEXUS fills, per frame (multiples of 20 px), so that only this part is computed"""
-    o = np.zeros((p.n, 4), int)
-    for i in range(p.n):
-        v = q.skin(D, X, i, {a: s_[i] for a, s_ in p.shapes.items()}); P, Z = c.project(v, i); m = Z > .05
-        if not m.any(): continue
-        a, b = P[m].min(0) - pad, P[m].max(0) + pad; a = np.clip(np.floor(a / step) * step, 0, [1080, 1920]); b = np.clip(np.ceil(b / step) * step, 0, [1080, 1920]); o[i] = [a[0], a[1], b[0], b[1]] if b[0] > a[0] and b[1] > a[1] else [0, 0, 0, 0]
-    return o
-def export(name, scale=None, spp=None, q=None):
-    from quick import Quick; q = q or Quick(); A, p, c, D, X, x = build(name); os.makedirs(R + "/renders/perf", exist_ok=True); os.makedirs(f"{NXDIR}/{name}", exist_ok=True); f = f"{R}/renders/perf/{name}.npz"; p.save(f, c, **x); b = boxes(q, p, c, D, X)
-    for nm, pr in (A.get("props") or {}).items():
-        if pr.get("holdout"): continue
-        w, t, h = pr["size"]; ce = pr.get("center", (0, 0, 0))
-        for i in range(p.n):
-            if x.get(f"prop|{nm}|on", np.ones(p.n))[i] < .5: continue
-            M = S.q2m(x[f"prop|{nm}|q"][i]); u_ = np.linspace(-1, 1, 21); pts = np.array([x[f"prop|{nm}|loc"][i] + M @ V(ce[0] + a_ * w / 2 * ss_, ce[1], ce[2] + d_ * h / 2 * tt_) for a_, d_, ss_, tt_ in [(1, 1, s1, s2) for s1 in u_ for s2 in (-1, 1)] + [(1, 1, s2, s1) for s1 in u_ for s2 in (-1, 1)]]); P, Z = c.project(pts, i); m = (Z > .05)
-            if not m.any(): continue
-            lo = np.clip(np.floor((P[m].min(0) - 24) / 20) * 20, 0, [1080, 1920]); hi = np.clip(np.ceil((P[m].max(0) + 24) / 20) * 20, 0, [1080, 1920]); b[i] = [min(b[i][0], lo[0]), min(b[i][1], lo[1]), max(b[i][2], hi[0]), max(b[i][3], hi[1])]
-    np.savez(f"{NXDIR}/{name}/box.npz", b=b); j = dict(perf=f, out=f"{NXDIR}/{name}", lights=A["rig"], scale=scale or A["scale"], spp=spp or A["spp"], boxes=f"{NXDIR}/{name}/box.npz", tag=name, props=A.get("props")); json.dump(j, open(f"{R}/renders/perf/{name}.json", "w"), indent=1); print(name, p.n, "frames", "area", round(float(((b[:, 2] - b[:, 0]) * (b[:, 3] - b[:, 1])).mean() / 1080 / 1920), 2), flush=True); return q
-if __name__ == "__main__":
-    m = sys.argv[1]; N = list(ACTS) if len(sys.argv) < 3 or sys.argv[2] == "all" else sys.argv[2].split(",")
-    if m == "list": t = 0; [print(k, round(v["a"], 2), round(v["b"], 2), round(v["b"] - v["a"], 2)) for k, v in ACTS.items()]; print("total", round(sum(v["b"] - v["a"] for v in ACTS.values()), 1), "s")
-    else:
-        q = None
-        for k in N: q = preview(k, q) if m == "preview" else export(k, float(sys.argv[3]) if len(sys.argv) > 3 else None, int(sys.argv[4]) if len(sys.argv) > 4 else None, q)
+if __name__ == "__main__": main(sys.argv)

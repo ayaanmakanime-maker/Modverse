@@ -1,0 +1,110 @@
+[
+ {
+  "a": 0.43,
+  "b": 1.596,
+  "text": "Quick question.",
+  "line": "N01"
+ },
+ {
+  "a": 1.596,
+  "b": 4.409,
+  "text": "*Who* is talking/to you right now?",
+  "line": "N01"
+ },
+ {
+  "a": 4.409,
+  "b": 6.531,
+  "text": "Somebody typed/a description of a",
+  "line": "N02"
+ },
+ {
+  "a": 6.531,
+  "b": 7.159,
+  "text": "*voice*.",
+  "line": "N02"
+ },
+ {
+  "a": 7.159,
+  "b": 9.355,
+  "text": "And then I/*started* talking.",
+  "line": "N02"
+ },
+ {
+  "a": 9.715,
+  "b": 13.378,
+  "text": "In 2026, an AI helped/to prove a problem that",
+  "line": "N03"
+ },
+ {
+  "a": 13.378,
+  "b": 16.34,
+  "text": "had beaten humans/for *167* years.",
+  "line": "N03"
+ },
+ {
+  "a": 16.34,
+  "b": 17.395,
+  "text": "The same year,",
+  "line": "N04"
+ },
+ {
+  "a": 17.395,
+  "b": 19.216,
+  "text": "somebody gave/machines *their own*",
+  "line": "N04"
+ },
+ {
+  "a": 19.216,
+  "b": 20.761,
+  "text": "social network.",
+  "line": "N04"
+ },
+ {
+  "a": 20.761,
+  "b": 24.783,
+  "text": "So the question is not/whether the machines are",
+  "line": "N05"
+ },
+ {
+  "a": 24.783,
+  "b": 25.685,
+  "text": "clever.",
+  "line": "N05"
+ },
+ {
+  "a": 25.685,
+  "b": 27.368,
+  "text": "The question is,",
+  "line": "N05"
+ },
+ {
+  "a": 27.368,
+  "b": 29.645,
+  "text": "*who* holds the leash?",
+  "line": "N05"
+ },
+ {
+  "a": 30.005,
+  "b": 30.779,
+  "text": "Next time.",
+  "line": "N06"
+ },
+ {
+  "a": 30.779,
+  "b": 31.747,
+  "text": "The dark side of",
+  "line": "N06"
+ },
+ {
+  "a": 31.747,
+  "b": 33.493,
+  "text": "artificial intelligence.",
+  "line": "N06"
+ },
+ {
+  "a": 33.493,
+  "b": 35.258,
+  "text": "*Told* by one.",
+  "line": "N07"
+ }
+]

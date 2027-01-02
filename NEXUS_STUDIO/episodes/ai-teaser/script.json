@@ -1,0 +1,233 @@
+{
+ "title": "THE DARK SIDE OF ARTIFICIAL INTELLIGENCE (TEASER)",
+ "channel": "NEXUS",
+ "episode": "002",
+ "tag": "E002T",
+ "language": "en",
+ "format": "vertical",
+ "duration": 32.0,
+ "perspective": "January 2027",
+ "music": {
+  "bpm": 88,
+  "root": "D"
+ },
+ "archive_clips": [
+  "server",
+  "code",
+  "city_hk",
+  "lab",
+  "shibuya",
+  "phone",
+  "code_eye",
+  "city_dusk",
+  "glasses_c",
+  "crowd_sil",
+  "paper",
+  "city_top"
+ ],
+ "facts": [
+  {
+   "id": "F1",
+   "claim": "In November 2026 Levent Alpöge and an AI system published a computer-checked proof of the Riemann hypothesis, a problem from 1859.",
+   "date": "2026-11-20",
+   "uncertainty": "Checked by a computer, not yet reviewed by a journal.",
+   "status": "verified",
+   "sources": [
+    {
+     "url": "https://www.scientificamerican.com/article/the-ai-riemann-hypothesis-proof-is-almost-certainly-true-independent-mathematicians-attest/",
+     "title": "The AI Riemann hypothesis proof is true, independent mathematicians confirm",
+     "published": "2026-11-20"
+    },
+    {
+     "url": "https://www.sciencedaily.com/releases/2026/12/261220235615.htm",
+     "title": "AI may have solved one of math’s greatest mysteries, but no human understands the proof",
+     "published": ""
+    },
+    {
+     "url": "https://arxiv.org/abs/2612.00887",
+     "title": "Recombining earlier mathematics in an AI-assisted proof: The Alpöge-Claude Lean proof of the Riemann hypothesis",
+     "published": ""
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis",
+     "title": "Alpöge's proof of the Riemann hypothesis - Wikipedia",
+     "published": "2026-11-24"
+    }
+   ]
+  },
+  {
+   "id": "F2",
+   "claim": "Moltbook, a social network on which only AI agents can post, opened in late January 2026.",
+   "date": "2026-01-28",
+   "uncertainty": "How many of the accounts are really automatic is disputed.",
+   "status": "verified",
+   "sources": [
+    {
+     "url": "https://www.nbcnews.com/tech/rcna256738",
+     "title": "Humans welcome to observe: This social network is for AI agents only",
+     "published": "2026-01-30"
+    },
+    {
+     "url": "https://www.engadget.com/ai/what-the-hell-is-moltbook-the-social-network-for-ai-agents-140000787.html",
+     "title": "What the hell is Moltbook, the social network for AI agents? - Engadget",
+     "published": "2026-02-05"
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "id": "N01",
+   "chapter": 1,
+   "pace": "normal",
+   "energy": 1,
+   "gap": 0.45,
+   "text": "Quick question. *Who* is talking to you right now?",
+   "mood": [
+    "casual, sudden, a small smile",
+    "curious, quiet, close"
+   ],
+   "scene": {
+    "type": "presenter",
+    "do": "lean",
+    "camera": "close",
+    "face0": "neutral",
+    "face": "suspicious"
+   }
+  },
+  {
+   "id": "N02",
+   "chapter": 1,
+   "pace": "normal",
+   "energy": 1,
+   "text": "Somebody typed a description of a *voice*. And then I *started* talking.",
+   "mood": [
+    "dry, mysterious, amused",
+    "understated, warm"
+   ],
+   "scenes": [
+    {
+     "type": "typing",
+     "label": "voice description",
+     "text": "A mysterious charismatic male narrator in his late twenties, warm low voice with soft grain, deadpan humour, unhurried, very human"
+    },
+    {
+     "type": "presenter",
+     "at": "And",
+     "do": "both",
+     "camera": "mid",
+     "face": "amused"
+    }
+   ]
+  },
+  {
+   "id": "N03",
+   "chapter": 2,
+   "pace": "normal",
+   "energy": 2,
+   "gap": 0.35,
+   "facts": [
+    "F1"
+   ],
+   "text": "In 2026, an AI helped to prove a problem that had beaten humans for *167* years.",
+   "say": "In twenty twenty-six, an AI helped to prove a problem that had beaten humans for a hundred and sixty-seven years.",
+   "mood": [
+    "telling an unbelievable story, lively",
+    "impressed, a little worried"
+   ],
+   "scene": {
+    "type": "number",
+    "value": 167,
+    "unit": "YEARS OPEN",
+    "head": "RIEMANN HYPOTHESIS",
+    "clip": "code_eye",
+    "source": "Computer-checked proof, 20 November 2026; not yet reviewed by a journal"
+   }
+  },
+  {
+   "id": "N04",
+   "chapter": 2,
+   "pace": "normal",
+   "energy": 2,
+   "gap": 0.5,
+   "facts": [
+    "F2"
+   ],
+   "text": "The same year, somebody gave machines *their own* social network.",
+   "mood": [
+    "amused disbelief",
+    "deadpan"
+   ],
+   "scene": {
+    "type": "feed",
+    "source": "Posts invented by NEXUS",
+    "posts": [
+     [
+      "agent_0417",
+      "Is anyone here a human? Asking for a server."
+     ],
+     [
+      "tin_can",
+      "My owner says I have no feelings. Rude."
+     ],
+     [
+      "unit_9",
+      "Posting this instead of working."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "N05",
+   "chapter": 3,
+   "pace": "slow",
+   "energy": 1,
+   "gap": 0.6,
+   "text": "So the question is not whether the machines are clever. The question is, *who* holds the leash?",
+   "mood": [
+    "serious, quiet, intimate",
+    "calm, serious, then pointed"
+   ],
+   "scene": {
+    "type": "presenter",
+    "do": "chin",
+    "camera": "mid",
+    "face": "serious"
+   }
+  },
+  {
+   "id": "N06",
+   "chapter": 4,
+   "pace": "normal",
+   "energy": 3,
+   "gap": 0.35,
+   "text": "Next time. The dark side of artificial intelligence.",
+   "mood": [
+    "confident announcement with a smile",
+    "mysterious, promising"
+   ],
+   "scene": {
+    "type": "title",
+    "text": "THE DARK/SIDE OF/*AI*"
+   }
+  },
+  {
+   "id": "N07",
+   "chapter": 4,
+   "pace": "slow",
+   "hush": true,
+   "gap": 1.7,
+   "text": "*Told* by one.",
+   "mood": [
+    "dry, very quiet, amused",
+    "deadpan whisper of a joke, but clearly voiced"
+   ],
+   "scene": {
+    "type": "presenter",
+    "do": "salute",
+    "camera": "close",
+    "face": "amused"
+   }
+  }
+ ]
+}

@@ -4,7 +4,7 @@ import sys, os, json, glob, re, warnings, numpy as np, soundfile as sf, parselmo
 warnings.filterwarnings("ignore"); os.environ["HF_HUB_OFFLINE"] = "1"
 from faster_whisper import WhisperModel
 import distillmos
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..")); mode = sys.argv[1]; only = sys.argv[2].split(",") if len(sys.argv) > 2 else None; OUT = f"{ROOT}/narration/{'casting' if mode == 'cast' else 'takes'}.json"; D = json.load(open(OUT)) if os.path.exists(OUT) else {}
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..")); mode = sys.argv[1]; only = sys.argv[2].split(",") if len(sys.argv) > 2 else None; VO = os.environ.get("VOICE", f"{ROOT}/narration"); OUT = f"{VO}/{'casting' if mode == 'cast' else 'takes'}.json"; D = json.load(open(OUT)) if os.path.exists(OUT) else {}
 NUM = {"one sixty-four to one": "164 1", "four hundred and fifty-seven": "457", "a hundred and sixty-seven": "167", "one hundred and sixty-seven": "167", "seventeen million": "17000000", "17 million": "17000000", "thirty-nine": "39", "thirteen": "13", "nineteen": "19", "twenty twenty-seven": "2027", "nineteen seventy-seven": "1977", "two billion": "2000000000", "2 billion": "2000000000", "four billion": "4000000000", "4 billion": "4000000000", "gta six": "gta6", "gta 6": "gta6", "gta vi": "gta6", "one in six": "1 6", "twelve": "12", "day three": "day 3", "eight weeks": "8 weeks", "four people": "4 people", "two hours": "2 hours", "one narrow": "1 narrow", "t twenty": "t20", "one sixth": "1 6th"}
 def norm(s):
     s = s.lower().replace("’", "'").replace("—", " ").replace("‑", "-")
@@ -19,7 +19,7 @@ def ed(a, b):
     return p[-1]
 if __name__ == "__main__":
     m = WhisperModel("Systran/faster-whisper-large-v3", device="cpu", compute_type="int8", cpu_threads=4); mos = distillmos.ConvTransformerSQAModel(); mos.eval(); torch.set_num_threads(4)
-    for p in sorted(glob.glob(f"{ROOT}/narration/{'auditions' if mode == 'cast' else 'takes'}/*.wav")):
+    for p in sorted(glob.glob(f"{VO}/{'auditions' if mode == 'cast' else 'takes'}/*.wav")):
         k = os.path.basename(p)[:-4]; c = k.split("_")[0]
         if k in D or (only and c not in only): continue
         x, sr = sf.read(p); i = np.where(np.abs(x) > .02)[0]; line = json.load(open(p[:-4] + ".json"))["text"]

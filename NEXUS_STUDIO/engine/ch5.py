@@ -36,7 +36,7 @@ def capsule(c, x, y, w, h, c1, c2, k, a=1.0, ang=0.0):
     c.drawRect(skia.Rect.MakeXYWH(-r, -h * .012, w, h * .024), pt((0, 0, 0), .35 * a)); c.restore()
 @shot("S23", T23, T24)
 def s23(t, q):
-    x = t - T23; d = T24 - T23; z = u(0, d, x); op = u(DBL - .15, DBL + .45, t); s = stage([-.10 + .16 * z, -3.1 + .22 * z, 1.58], [0, 0, 1.56], 42, 0, t, q, focus=3.0, fstop=.5, bg=(.0008, .0011, .0022)); backdrop(s, clip("scope", 1 + x * .6), (.2, 9, 1.9), 17, sat=.35, gain=.13 * (1 - .5 * op), tint=(.7, .88, 1.15), blur=15 * q); r_, up = turn(0)
+    x = t - T23; d = T24 - T23; z = u(0, d, x); op = u(DBL - .15, DBL + .45, t); s = stage([-.10 + .16 * z, -3.1 + .22 * z, 1.58], [0, 0, 1.56], 42, 0, t, q, focus=3.0, fstop=.5, bg=(.0008, .0011, .0022)); backdrop(s, clip("scope", 1 + x * .6), (.2, 9, 1.9), 19, sat=.35, gain=.13 * (1 - .5 * op), tint=(.7, .88, 1.15), blur=15 * q, soft=.22); r_, up = turn(0)
     if op < .99: ang = 24 + 16 * x; s.on([0, 0, 1.60], r_, up, lambda c: (c.scale(1 - .55 * op, 1 - .55 * op), capsule(c, 0, -.16 * op, .30, .80, (.88, .020, .032), (.80, .82, .88), 1.05, 1 - sm(.5, .95, op), ang)))
     n1, n2 = 6.7, 13.2; st = .0905; X0 = -6.5 * st
     def row(z0, n, c1, c2, t0, dt, name, val, hi):

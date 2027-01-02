@@ -1,9 +1,9 @@
 """Fast stand-in layers of NEXUS for the animatic (simple shading, no cloth fibres, seconds instead of hours).
 usage: quicklayers.py <names|all> [scale]  -> renders/quick/<name>/<frame>.exr ; then run make.py with NXDIR=renders/quick"""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import acts as A; from acts import *; from quick import Quick; from between import write, boxmesh, ballmesh
+from actlib import *; import importlib; importlib.import_module("episode" if os.environ.get("CHAPTERS") == "episode" else "acts"); from quick import Quick; from between import write, boxmesh, ballmesh
 def run(name, q, k=.3):
-    a, p, c, D, X, x = build(name); W_, H_ = int(1080 * k), int(1920 * k); c2 = cams(name, p.n, a["a"], W_, H_); out = f"{R}/renders/quick/{name}"; os.makedirs(out, exist_ok=True); b = boxes(q, p, c, D, X)
+    a, p, c, D, X, x = build(name); W_, H_ = int(1080 * k), int(1920 * k); c2 = cams(name, p.n, a["a"], W_, H_); out = f"{os.environ.get('NXDIR') or R + '/renders/quick'}/{name}"; os.makedirs(out, exist_ok=True); b = boxes(q, p, c, D, X)
     for i in range(p.n):
         ex = []
         for nm, pr in (a.get("props") or {}).items():

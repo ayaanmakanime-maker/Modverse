@@ -65,7 +65,7 @@ def s26(t, q):
 def s27(t, q):
     loc, lk, le = AC.CAMS["S27"](t); go = max(t - MID, 0); hit = math.exp(-go * 7) if t > MID else 0; s = C0.frozen(t, q, loc, lk, le, fstop=1.3, tc=FREEZE + go * 1.0, dc=go, clk=1 + 1.2 * hit, gain=.80 + .5 * sm(0, .2, go)); nx(s, "S27", t, T27, 2.9); A = s.render(floor=.35, glow=[(0, 0, (.04, .006, .004), 1.4)]); return A * (1 + .35 * hit)
 # ------------------------------------------------------------------ S28: midnight
-NUM27 = dict(O=np.array([-.98, 9.0, 6.45]), yaw=0.0, h=2.02)
+NUM27 = dict(O=np.array([-.98, 9.0, 6.45]), yaw=0.0, h=1.88)
 @shot("S28", T28, T29)
 def s28(t, q):
     loc, lk, le = AC.CAMS["S28"](t); x = t - T28; s = stage(loc, lk, le, 0, t, q, focus=4.0, fstop=.55, bg=(.0010, .0011, .0022)); C0.sky(s, FREEZE + (t - MID), gain=.40, dz=-1.5, sat=.8); a_, six, sev, cw, ch = tiles(); H = NUM27["h"]; O = NUM27["O"]; rr, uu = turn(0); rnd = np.random.default_rng(8); J = rnd.random((len(a_) + len(six), 5)); hit = math.exp(-max(t - SEVEN, 0) * 5) if t > SEVEN else 0

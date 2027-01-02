@@ -24,3 +24,11 @@ exports/*.zip
 audio/raw/
 audio/stems/
 audio/work/
+episodes/*/quick/
+episodes/*/shots_*/
+episodes/*/audio/
+episodes/*/voice/takes/
+episodes/*/voice/clean/
+episodes/*/narration.wav
+episodes/*/log.txt
+episodes/*/exports/*.mp4

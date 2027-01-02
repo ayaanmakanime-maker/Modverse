@@ -1,12 +1,12 @@
 """Casting and acting with VoxCPM2 (Apache 2.0). NEXUS' voice is invented from a written description; no real person is recorded or copied.
 usage: act.py cast <worker> <workers> [takes]              -> narration/auditions/<who>_<n>.wav
        act.py crowd 0 1                                   -> narration/crowd/<voice>.wav
-       act.py act  <worker> <workers> [line,line] [takes]  -> narration/takes/<line>_<n>.wav   (episode: EPISODE=file, default scripts/nexus_2026.json)
+       act.py act  <worker> <workers> [line,line] [takes]  -> narration/takes/<line>_<n>.wav   (other episodes: EPISODE=script file, VOICE=folder for the takes)
 Run it with a Python that has the package voxcpm (see docs/SETUP.md). Model files come from Hugging Face: openbmb/VoxCPM2."""
 import sys, os, json, time, warnings, logging
 warnings.filterwarnings("ignore"); logging.disable(logging.WARNING); os.environ.setdefault("HF_HUB_OFFLINE", "1"); os.environ["TQDM_DISABLE"] = "1"
 import torch, soundfile as sf, numpy as np
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..")); V = json.load(open(f"{ROOT}/narration/voice.json")); mode, W, N = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..")); V = json.load(open(f"{ROOT}/narration/voice.json")); VO = os.environ.get("VOICE", f"{ROOT}/narration"); os.makedirs(VO + "/takes", exist_ok=True); mode, W, N = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
 torch.set_num_threads(int(os.environ.get("THREADS", max(1, 4 // N))))
 from voxcpm import VoxCPM
 import voxcpm.model.voxcpm2 as M
@@ -42,9 +42,9 @@ else:
     S = json.load(open(os.environ.get("EPISODE", f"{ROOT}/scripts/nexus_2026.json"))); only = sys.argv[4].split(",") if len(sys.argv) > 4 and sys.argv[4] != "all" else None; T = int(sys.argv[5]) if len(sys.argv) > 5 else 4; K0 = int(os.environ.get("FIRST", 0))
     for k in range(K0, K0 + T):
         for l in S["lines"]:
-            if (only and l["id"] not in only) or "say" not in l: continue
-            say = l["say"] if isinstance(l["say"], list) else [l["say"]]; mood = l["mood"] if isinstance(l["mood"], list) else [l["mood"]]
-            jobs.append((l["id"], k, f"{ROOT}/narration/takes/{l['id']}_{k}.wav", mood[k % len(mood)], say[(k // len(mood)) % len(say)], f"{ROOT}/narration/auditions/{V['chosen']}.wav", [2.0, 2.5, 1.8][k % 3], 10))
+            if (only and l["id"] not in only) or l["id"][0] != "N": continue
+            say = l.get("say", l["text"].replace("*", "")); say = say if isinstance(say, list) else [say]; mood = l.get("mood", "calm, dry wit, a small smile"); mood = mood if isinstance(mood, list) else [mood]
+            jobs.append((l["id"], k, f"{VO}/takes/{l['id']}_{k}.wav", mood[k % len(mood)], say[(k // len(mood)) % len(say)], f"{ROOT}/narration/auditions/{V['chosen']}.wav", [2.0, 2.5, 1.8][k % 3], 10))
 for i, (w, k, p, how, text, ref, cfg, st) in enumerate(jobs):
     if i % N != W or os.path.exists(p): continue
     seed = 1000 * k + sum(map(ord, w)); torch.manual_seed(seed); np.random.seed(seed % 2**31); t = time.time()

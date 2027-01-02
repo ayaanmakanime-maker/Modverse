@@ -2,7 +2,7 @@
 Best take: every word right, then natural (DistillMOS), then lively (pitch movement) and close to the wanted speed. narration/picks.json can name a take by hand.
 Cleaning: silence cut, low rumble out, a little less mud, a little more presence, de-esser, gentle compressor, same loudness for every line."""
 import os, sys, json, subprocess, tempfile, numpy as np, soundfile as sf; from scipy import signal as sg
-R = os.path.abspath(os.path.join(os.path.dirname(__file__), "..")); N = R + "/narration"; SR = 48000
+R = os.path.abspath(os.path.join(os.path.dirname(__file__), "..")); N = os.environ.get("VOICE", R + "/narration"); SR = 48000
 WPM = dict(fast=172, normal=153, slow=118)                                                       # wanted words per minute per kind of line
 SLOW = {"N07", "N21", "N22", "N23", "N24", "N26", "N27", "N28", "N29"}; FAST = {"N13", "N14", "N15", "N16"}
 def bq(x, f, g, q, kind):
@@ -51,16 +51,16 @@ def align(text, W):
         for k in range(i, e): o[k] = [T[k], float(c[k - i]), float(c[k - i + 1])]
         i = e
     return o
-def score(i, q):
-    w = WPM["slow" if i in SLOW else "fast" if i in FAST else "normal"]; return -60 * q["wer"] + 2.2 * q["mos"] + .55 * min(q["f0sd"], 4.2) - .028 * abs(q["wpm"] - w)
+def score(i, q, pace=None):
+    w = WPM[pace or ("slow" if i in SLOW else "fast" if i in FAST else "normal")]; return -60 * q["wer"] + 2.2 * q["mos"] + .55 * min(q["f0sd"], 4.2) - .028 * abs(q["wpm"] - w)
 if __name__ == "__main__":
-    tempo = float(sys.argv[1]) if len(sys.argv) > 1 else 1.0; D = json.load(open(N + "/takes.json")); P = json.load(open(N + "/picks.json")) if os.path.exists(N + "/picks.json") else {}; S = json.load(open(R + "/scripts/nexus_2026.json")); o = {}; os.makedirs(N + "/clean", exist_ok=True)
+    tempo = float(sys.argv[1]) if len(sys.argv) > 1 else 1.0; D = json.load(open(N + "/takes.json")); P = json.load(open(N + "/picks.json")) if os.path.exists(N + "/picks.json") else {}; S = json.load(open(os.environ.get("EPISODE", R + "/scripts/nexus_2026.json"))); o = {}; os.makedirs(N + "/clean", exist_ok=True)
     for l in S["lines"]:
         i = l["id"]
-        if "say" not in l: continue
+        if i[0] != "N": continue
         T = {k: v for k, v in D.items() if k.split("_")[0] == i and "mos" in v}
         if not T: print(i, "no take"); continue
-        k = P.get(i) or max(T, key=lambda k: score(i, T[k])); q = T[k]; x, sr = sf.read(f"{N}/takes/{k}.wav"); assert sr == SR; tk = P.get("tempo", {}).get(i, tempo) if isinstance(P.get("tempo"), dict) else tempo
-        a = np.abs(x); e = sg.fftconvolve(a, np.ones(480) / 480, "same"); on = np.where(e > e.max() * .030)[0]; i0, i1 = max(0, on[0] - int(.030 * SR)), min(len(x), on[-1] + int(.10 * SR)); y = clean(x[i0:i1]); f = int(.012 * SR); y[:f] *= np.linspace(0, 1, f); g = int(.07 * SR); y[-g:] *= np.cos(np.linspace(0, np.pi / 2, g)); y = stretch(y, tk); sf.write(f"{N}/clean/{i}.wav", y, SR, subtype="PCM_24"); W = [[w, max(0, round((b - i0 / SR) / tk, 3)), round((c - i0 / SR) / tk, 3)] for w, b, c in align(l["text"], q["words"])]
+        k = P.get(i) or max(T, key=lambda k: score(i, T[k], l.get("pace"))); q = T[k]; x, sr = sf.read(f"{N}/takes/{k}.wav"); assert sr == SR; tk = P.get("tempo", {}).get(i, tempo) if isinstance(P.get("tempo"), dict) else tempo
+        a = np.abs(x); e = sg.fftconvolve(a, np.ones(480) / 480, "same"); on = np.where(e > e.max() * .030)[0]; i0, i1 = max(0, on[0] - int(.030 * SR)), min(len(x), on[-1] + int(.10 * SR)); y = clean(x[i0:i1]); f = int(.012 * SR); y[:f] *= np.linspace(0, 1, f); g = int(.07 * SR); y[-g:] *= np.cos(np.linspace(0, np.pi / 2, g)); y = stretch(y, tk); sf.write(f"{N}/clean/{i}.wav", y, SR, subtype="PCM_24"); W = [[w, max(0, round((b - i0 / SR) / tk, 3)), round((c - i0 / SR) / tk, 3)] for w, b, c in align(l["text"].replace("*", ""), q["words"])]
         o[i] = dict(path=f"clean/{i}.wav", take=k, tempo=tk, dur=round(len(y) / SR, 3), words=W, mos=q["mos"], wer=q["wer"], f0sd=q["f0sd"]); print(i, k, "mos", q["mos"], "wer", q["wer"], "sd", q["f0sd"], "wpm", q["wpm"], "dur", o[i]["dur"], "|", q["text"][:90])
     json.dump(o, open(N + "/chosen.json", "w"), indent=1, ensure_ascii=False); print("speech", round(sum(v["dur"] for v in o.values()), 2), "s")

@@ -35,13 +35,14 @@ def reader(path, W, H): return subprocess.Popen(["ffmpeg", "-v", "error", "-i", 
 def size(path): return tuple(int(v) for v in subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=width,height", "-of", "csv=p=0", path], text=True).strip().split(",")[:2])
 def stream(SH, N, frames, OUT, caps):
     """yields every picture of the film in order; stops with an error if a frame is missing"""
-    n = 0
+    n = 0; st = int(os.environ.get("STEP", 1))                                                     # the rough cut has every third picture: each one is shown three times
     for s in SH:
         fr = frames(s); p = f"{OUT}/{s[0]}.mkv"
         if not len(fr): continue
         W, H = size(p); x = reader(p, W, H)
         for i in fr:
-            b = x.stdout.read(W * H * 3); assert len(b) == W * H * 3, f"{s[0]}: picture {i} is missing"; assert i == n, (s[0], i, n); im = np.frombuffer(b, np.uint8).reshape(H, W, 3); yield lay(im, caps, i / 30) if caps else im; n += 1
+            b = x.stdout.read(W * H * 3); assert len(b) == W * H * 3, f"{s[0]}: picture {i} is missing"; assert i == n, (s[0], i, n); im = np.frombuffer(b, np.uint8).reshape(H, W, 3); im = lay(im, caps, i / 30) if caps else im
+            for _ in range(min(st, N - n)): yield im; n += 1
         assert not x.stdout.read(1), f"{s[0]} has too many pictures"; x.wait()
     assert n == N, (n, N)
 def main(SH, N, frames, OUT, out, caps="scripts/captions.json", audio="audio/work/master.wav", mbps="10", preset="slow", step="1"):

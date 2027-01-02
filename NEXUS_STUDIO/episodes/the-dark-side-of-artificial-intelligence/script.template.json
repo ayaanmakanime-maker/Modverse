@@ -1,0 +1,122 @@
+{
+ "title": "THE DARK SIDE OF ARTIFICIAL INTELLIGENCE",
+ "channel": "NEXUS",
+ "episode": "<number>",
+ "tag": "<E002>",
+ "language": "en",
+ "format": "vertical",
+ "duration": 175.0,
+ "perspective": "<date from which he looks back>",
+ "music": {
+  "bpm": 92,
+  "root": "D"
+ },
+ "archive_clips": [
+  "server",
+  "city_dusk",
+  "code",
+  "lab",
+  "crowd_sil",
+  "paper",
+  "city_hk",
+  "glasses_c",
+  "shibuya",
+  "phone",
+  "city_top",
+  "code_eye"
+ ],
+ "facts": [
+  {
+   "id": "F1",
+   "claim": "<what is exactly true>",
+   "date": "<day>",
+   "publisher": "<source>",
+   "published": "<day>",
+   "uncertainty": "<what is not sure>",
+   "status": "candidate",
+   "sources": [
+    {
+     "url": "<address>",
+     "title": "<title>",
+     "published": "<day>"
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "id": "N01",
+   "chapter": 1,
+   "pace": "normal",
+   "energy": 1,
+   "text": "<a question that stops people. Strong *word*.>",
+   "mood": [
+    "<how he says it>",
+    "<another way>"
+   ],
+   "scene": {
+    "type": "presenter",
+    "do": "lean",
+    "camera": "close",
+    "face": "suspicious"
+   }
+  },
+  {
+   "id": "N02",
+   "chapter": 1,
+   "pace": "fast",
+   "energy": 3,
+   "text": "<the central idea>",
+   "mood": [
+    "<how he says it>"
+   ],
+   "scene": {
+    "type": "title",
+    "text": "<THE/*TITLE*>"
+   }
+  },
+  {
+   "id": "N03",
+   "chapter": 2,
+   "pace": "normal",
+   "facts": [
+    "F1"
+   ],
+   "text": "<one factual sentence with a *number*>",
+   "mood": [
+    "<how he says it>"
+   ],
+   "scenes": [
+    {
+     "type": "number",
+     "value": 0,
+     "unit": "<UNIT>"
+    },
+    {
+     "type": "presenter",
+     "at": "<word>",
+     "do": "point",
+     "camera": "mid",
+     "panel": "server"
+    }
+   ]
+  },
+  {
+   "id": "N04",
+   "chapter": 3,
+   "pace": "slow",
+   "hush": true,
+   "gap": 1.5,
+   "text": "<the last line>",
+   "mood": [
+    "<how he says it>"
+   ],
+   "scene": {
+    "type": "presenter",
+    "do": "salute",
+    "camera": "close",
+    "face": "amused"
+   }
+  }
+ ]
+}

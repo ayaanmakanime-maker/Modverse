@@ -86,7 +86,7 @@ RANK = [(4, "Bangaranga", 0), (3, "████████", .55), (2, "██�
 @shot("S14b", AND - .12, T15)
 def s14b(t, q):
     """NEXUS' own ranking of strange things; the camera travels up to number one"""
-    x = t - AND + .12; d = T15 - AND + .12; z = u(.75, d + .25, x); y0 = 1.15; st = 1.02; zc = y0 + .30 + z * (3 * st + .05); s = stage([.55 - .75 * z, -2.75 + .55 * z - .9 * u(d - .5, d + .1, x) * 0, zc + .1], [0, 0, zc + .05], 40, -2 + 3 * z, t, q, focus=2.75, fstop=.7, bg=(.0007, .0008, .0016)); line3(s, [[-.74, .03, v] for v in np.linspace(.2, 6, 30)], .010, k=2.6)
+    x = t - AND + .12; d = T15 - AND + .12; z = u(.75, d + .25, x); y0 = 1.15; st = 1.02; zc = y0 + .30 + z * (3 * st + .05); s = stage([.55 - .75 * z, -2.75 + .55 * z - .9 * u(d - .5, d + .1, x) * 0, zc + .1], [0, 0, zc + .05], 40, -2 + 3 * z, t, q, focus=2.75, fstop=.7, bg=(.0007, .0008, .0016)); [line3(s, [[-.47, .03, v] for v in np.linspace(y0 + i * st + .40, y0 + (i + 1) * st - .40, 8)], .010, k=2.6) for i in range(-1, 3)]
     for i, (n, w_, _) in enumerate(RANK):
         O = np.array([.0, 0, y0 + i * st]); e = expo(0, .5, x - .05 * i + .1); ac = 1 - sm(.25, .75, abs(zc - .1 - O[2]) / st); red = i == 3
         def con(c, w, h, n=n, w_=w_, ac=ac, red=red):
