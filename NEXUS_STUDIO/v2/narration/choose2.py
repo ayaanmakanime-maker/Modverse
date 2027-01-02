@@ -3,9 +3,9 @@ usage: .venv-nx/bin/python v2/narration/choose2.py      reads v2/narration/takes
 The takes were chosen by: every word right, natural (DistillMOS), lively, close to the sound of the version 1 voice, and a mood that fits the picture."""
 import os, sys, json, numpy as np, soundfile as sf; from scipy import signal as sg
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(H + "/../.."); sys.path.insert(0, R + "/narration"); from choose import clean, stretch, align, SR
-PICK = dict(N01=1, N02=0, N03=1, N04=0, N05=0, N06a=0, N06b=0, N07=1, N08a=0, N08b=1, N08c=0, N09a=0, N09b=1, N10a=1, N10b=0, N11=1, N12a=1, N12b=1, N13=0, N14a=0, N14b=1, N15=0, N16=0, N17=1, N18=0, N19=1, N20a=1, N20b=0, N21=1, N22=0, N23=0, N24=0, N25a=1, N25b=0, N26=0, N27=1, N28=1, N29=0)
-TEMPO = dict(N01=1.06, N02=1.06, N03=1.05, N04=1.05, N05=1.06, N06a=1.03, N06b=1.04, N07=.96, N08a=1.07, N08b=1.04, N08c=1.12, N09a=1.15, N09b=1.06, N10a=1.06, N10b=1.08, N11=1.09, N12a=1.0, N12b=1.08, N13=1.08, N14a=1.08, N14b=1.02, N15=1.07, N16=1.09, N17=1.11, N18=1.06, N19=1.03, N20a=1.08, N20b=1.03, N21=1.03, N22=1.05, N23=1.06, N24=1.07, N25a=1.07, N25b=1.07, N26=1.03, N27=1.0, N28=1.0, N29=1.02)
-PAUSE = dict(N02=.58, N05=.60, N10b=.42, N11=.34, N13=.40, N16=.78, N17=.44, N18=.36, N25b=.42, N26=.74)       # the longest silence inside a line, in seconds
+PICK = dict(N01=1, N02=3, N03=1, N04=0, N05=0, N06a=0, N06b=0, N07=1, N08a=0, N08b=1, N08c=0, N09a=0, N09b=1, N10a=1, N10b=0, N11=1, N12a=2, N12b=1, N13=0, N14a=0, N14b=1, N15=0, N16=0, N17=1, N18=0, N19=1, N20a=1, N20b=0, N21=1, N22=0, N23=0, N24=0, N25a=1, N25b=0, N26=0, N27=3, N28=1, N29=0)
+TEMPO = dict(N01=1.06, N02=1.12, N03=1.05, N04=1.05, N05=1.06, N06a=1.03, N06b=1.04, N07=.96, N08a=1.07, N08b=1.04, N08c=1.12, N09a=1.15, N09b=1.06, N10a=1.06, N10b=1.08, N11=1.09, N12a=1.0, N12b=1.08, N13=1.08, N14a=1.08, N14b=1.02, N15=1.07, N16=1.09, N17=1.11, N18=1.06, N19=1.03, N20a=1.08, N20b=1.03, N21=1.03, N22=1.05, N23=1.06, N24=1.07, N25a=1.07, N25b=1.07, N26=1.03, N27=1.0, N28=1.0, N29=1.02)
+PAUSE = dict(N02=.46, N05=.60, N10b=.42, N11=.34, N13=.40, N16=.78, N17=.44, N18=.36, N25b=.42, N26=.74)       # the longest silence inside a line, in seconds
 def shorten(x, W, most):
     """cuts the quietest middle part out of every silence that is longer than `most`"""
     e = np.sqrt(sg.fftconvolve(x * x, np.ones(480) / 480, "same").clip(0)); lim = np.percentile(e, 95) * .035; W = [list(w) for w in W]; j = 0

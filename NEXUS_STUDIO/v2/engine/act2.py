@@ -34,12 +34,17 @@ def hold_rest(kind):
     y, z = (S.TIPL, S.TIPO) if kind != "rod" else (-S.DORSAL, nrm(np.cross(-S.DORSAL, S.HDIR))); y = nrm(y); z = nrm(z - y * (z @ y)); return np.stack([np.cross(y, z), y, z], 1)
 class Act(Perf):
     def __init__(s, dur, seed=0, at=(0, 0, 0), yaw=0.0, stance=.125, life=1.0):
-        super().__init__(dur, seed, at, yaw, stance, life); s.caps = []; s.mixk = {"L": [(0, 0.0)], "R": [(0, 0.0)]}; s.words = []; s.loud = None; s.breaths = []; s.talk = (1.0, 1.0); s.auto = True; s.turnw = None; s.curl_ = {}; s.wink = []; s.holds = []; s.fg = {"L": [], "R": []}
+        super().__init__(dur, seed, at, yaw, stance, life); s.caps = []; s.mixk = {"L": [(0, 0.0)], "R": [(0, 0.0)]}; s.words = []; s.loud = None; s.breaths = []; s.talk = (1.0, 1.0); s.auto = True; s.turnw = None; s.curl_ = {}; s.wink = []; s.holds = []; s.vmax = (4.0, 3.0); s.fg = {"L": [], "R": []}
     def mocap(s, clip, an, t0=0.0, fade=.40, mirror=False, yaw=None, at=None, stay=False):
         """clip: recording; an: pairs (film time, clip time); t0: from when on (blends over `fade`); mirror: left and right swapped; stay: the place on the floor is kept (no travelling)"""
         s.caps.append(dict(clip=clip, an=an, t0=t0, fade=fade, mirror=mirror, yaw=yaw, at=at, stay=stay)); return s
     def arm(s, t, sides, pose, *a, mix=1.0, **k):
-        Perf.arm(s, t, sides, pose, *a, **k)
+        """every move gets a duration that fits its distance (a long way needs more time), and two arms never move in the same instant"""
+        for j, q in enumerate(sides):
+            kw = dict(k); tq = t + (.055 * j if t > 0 else 0); h = s.k.get("hand." + q)
+            if h and t > 0 and not kw.get("f"):
+                last = max((x for x in h if x[0] <= t), key=lambda x: x[0], default=h[0])[1]; to = (np.array(PF.ARM[pose][0]) + np.asarray(kw.get("off", a[0] if a else (0, 0, 0)), float)) * (V(1, 1, 1) if q == "L" else V(-1, 1, 1)); d = float(np.linalg.norm(to - last)); f = float(np.clip(1.18 / max(d, .05), 1.45, 2.5)); kw["f"] = f; tq -= .16 * (1 / f - 1 / 2.5)
+            Perf.arm(s, tq, q, pose, *a, **kw)
         if hasattr(s, "mixk") and t > 0 or hasattr(s, "mixk") and pose != "down": [s.mixk[q].append((t, mix)) for q in sides]
         return s
     def fingers(s, t, sides, **mix): Perf.fingers(s, t, sides, **mix); [s.fg[q].append((t, 1.0)) for q in sides]; return s
@@ -101,7 +106,7 @@ class Act(Perf):
     # ---------------------------------------------------------------- everything together
     def solve(s, cam=None):
         if not s.caps: return s._old(cam)
-        n, t, L = s.n, s.t, s.life; W = {c: s.run(c) for c in s.k}; dr = lambda a, f, k: drift(n, s.seed * 31 + k, a * L, f); P = s._body(); slow, quick = s._speech(); r = np.random.default_rng(s.seed + 5); kh_, kg_ = s.talk
+        s._settle(); n, t, L = s.n, s.t, s.life; W = {c: s.run(c) for c in s.k}; dr = lambda a, f, k: drift(n, s.seed * 31 + k, a * L, f); P = s._body(); slow, quick = s._speech(); r = np.random.default_rng(s.seed + 5); kh_, kg_ = s.talk
         # keyed body movement on top of the recording
         P["hips"] = P["hips"] + W["hips"] - V(0, 0, -.012); P["hips_r"] = P["hips_r"] + W["hips_r"]; P["chest_r"] = P["chest_r"] + W["chest"] - V(0, 1.5, 0); add_head = W["head"]
         # breathing: a slow wave, and a deeper breath before every sentence
@@ -111,7 +116,7 @@ class Act(Perf):
         # arms: recorded, or keyed where a pose was asked for
         pal = {}
         for sd, g in (("L", 1), ("R", -1)):
-            m = s._mix(sd)[:, None]; h0 = P["hand." + sd]; h1 = W["hand." + sd] + dr(.0042, .42, 9 + g); h = h0 * (1 - m) + h1 * m; raised = np.clip((h[:, 2] - 1.02) / .12, 0, 1); pulse = (quick - slow) * raised * kg_ * L; h = h + pulse[:, None] * V(.012 * g, -.016, -.060)                          # the hand beats the stressed syllables
+            m = s._mix(sd)[:, None]; h0 = P["hand." + sd].copy(); lid = 1.43 + .9 * np.maximum(np.abs(h0[:, 0]) - .17, 0); h0[:, 2] = np.where(h0[:, 2] > lid - .10, lid - .10 + .12 * np.tanh((h0[:, 2] - lid + .10) / .12), h0[:, 2]); h0 = gf(h0, 1.25, axis=0, mode="nearest"); P["elbow." + sd] = nrm(gf(P["elbow." + sd], 3.0, axis=0, mode="nearest")); h1 = W["hand." + sd] + dr(.0042, .42, 9 + g); h = h0 * (1 - m) + h1 * m; raised = np.clip((h[:, 2] - 1.02) / .12, 0, 1); pulse = (quick - slow) * raised * kg_ * L; h = h + pulse[:, None] * V(.012 * g, -.016, -.060)                          # the hand beats the stressed syllables
             P["hand." + sd] = np.where(m > .999, h, MC.clear(h)); hd = nrm(P["hdir." + sd] * (1 - m) + (W["hdir." + sd] + dr(.022, .45, 12 + g)) * m); P["hdir." + sd] = nrm(hd + pulse[:, None] * V(0, 0, -.35)); P["hpalm." + sd] = nrm(P["hpalm." + sd] * (1 - m) + W["hpalm." + sd] * m + 1e-6); P["elbow." + sd] = nrm(P["elbow." + sd] * (1 - m) + W["elbow." + sd] * m); P["clav." + sd] = P["clav." + sd] * (1 - m) + W["clav." + sd] * m + dr(.5, .2, 7 + g)[:, :2]
             # fingers: relaxed, opening with the movement of the hand, one after the other
             v = np.gradient(gf(P["hand." + sd], 1.5, axis=0), axis=0) * FPS; sp = gf(np.linalg.norm(v, axis=1), 3); up = np.clip(P["hpalm." + sd][:, 2], 0, 1) * raised; op = np.clip(.16 * sp + .42 * up + .10 * raised, 0, .85) if s.auto else 0 * t; kf = np.clip(W["fing." + sd], 0, None); fk = {x: kf[:, i] for i, x in enumerate(FN)}; mm = m[:, 0]; own = 1 - np.maximum(mm, s._given(sd)); F = {x: fk[x] * (1 - own) for x in FN}; F["relaxed"] = F["relaxed"] + own * (1 - op) + .002; F["open"] = F["open"] + own * op; P["fing." + sd] = F
@@ -137,7 +142,7 @@ class Act(Perf):
             ks = [(0, np.zeros(3))]
             for (tb, k, y, rr) in sorted(s.beats): ks += [(tb - .11, V(0, -1.6 * k, 0)), (tb - .03, V(y, 6.0 * k, rr)), (tb + .09, np.zeros(3))]
             be = so2(np.array([max(q[0], 0) for q in ks], float), np.array([q[1] for q in ks]), np.full(len(ks), 5.0), np.full(len(ks), .62), np.zeros(len(ks)), n, 8, 1 / FPS); P["head_r"] = P["head_r"] + be; P["chest_r"] = P["chest_r"] + be * [.15, .30, .2]
-        s._locks(P); D, X = S.solve(P); cords(D, X, P, s.seed); D, X = S.solve(P); s.P = P; return s._eyes(D, X, W, tg, own, speaking)
+        s._locks(P); s.drop = S.hipdrop(P); P["hips"] = P["hips"] - s.drop[:, None] * V(0, 0, 1); D, X = S.solve(P); cords(D, X, P, s.seed); D, X = S.solve(P); s.P = P; return s._eyes(D, X, W, tg, own, speaking)
     def _given(s, sd):
         """share of the hand-written finger poses"""
         k = sorted(s.fg[sd])
@@ -145,12 +150,30 @@ class Act(Perf):
         x = np.zeros(s.n)
         for a, v in k: x = np.where(s.t >= a, v, x)
         return np.clip(so2(np.arange(s.n) / FPS, x[:, None], np.full(s.n, 4.0), np.full(s.n, 1.0), np.zeros(s.n), s.n, 8, 1 / FPS)[:, 0], 0, 1)
+    def _settle(s):
+        """the pose that follows a touch is taken up while the hand is still on the thing, so the arm goes there in one sweep instead of dropping first"""
+        for (sd, a, b, *_) in s.locks:
+            early = lambda t: max(b - .62, a + .02, .001) if b - .40 < t < b + .34 else t
+            for c in ("hand.", "hdir.", "hpalm.", "elbow.", "clav."): s.k[c + sd] = [(early(q[0]), *q[1:]) for q in s.k.get(c + sd, [])]
+            s.mixk[sd] = [(early(q[0]), q[1]) for q in s.mixk[sd]]
     def _locks(s, P):
-        t = s.t; locks = list(s.locks)
-        for (sd, a, b, po, di, pa, ea) in locks:
-            w = s5(a - ea, a, t) * (1 - s5(b, b + ea * 1.4, t)) if a > 0 else 1 - s5(b, b + ea * 1.4, t); o = P.get("world." + sd)
-            if o is None: P["world." + sd], P["hand_w." + sd], P["hdir_w." + sd], P["hpalm_w." + sd] = w, po, di, pa
-            else: m = (w > o)[:, None]; P["hand_w." + sd], P["hdir_w." + sd], P["hpalm_w." + sd] = np.where(m, po, P["hand_w." + sd]), np.where(m, di, P["hdir_w." + sd]), np.where(m, pa, P["hpalm_w." + sd]); P["world." + sd] = np.maximum(o, w)
+        """hands on things: the way there and the way back last as long as the distance needs, run in a small arc, and the elbow hangs as it does on a person"""
+        if not s.locks: return
+        t, n = s.t, s.n; D0, X0 = S.solve(P); C = D0["chest"]; acc = {}
+        for (sd, a, b, po, di, pa, ea) in s.locks:
+            g = 1 if sd == "L" else -1; f = X0["hand." + sd]; ia, ib = (int(np.clip(round(x * FPS), 0, n - 1)) for x in (a, b)); ta = float(np.clip(1.875 * np.linalg.norm(po[ia] - f[max(ia - 8, 0)]) / s.vmax[0], ea, .58)); tb = float(np.clip(1.875 * np.linalg.norm(po[ib] - f[min(ib + 11, n - 1)]) / s.vmax[1], ea * 1.4, .70))
+            u = s5(a - ta, a, t) if a > 0 else np.ones(n); v = 1 - s5(b, b + tb, t); w = u * v; arc = (np.sin(np.pi * u) * (u < 1) + np.sin(np.pi * v) * (v < 1)) * .055; po = po + arc[:, None] * S.ap(C, np.broadcast_to(V(.8 * g, -.6, 0), (n, 3))); acc.setdefault(sd, []).append((w, po, di, pa))
+        for sd, L in acc.items():
+            g = 1 if sd == "L" else -1; w = np.array([x[0] for x in L]) + 1e-9; q = (w / w.sum(0))[:, :, None]; P["world." + sd] = 1 - np.prod(1 - np.clip(w, 0, 1), 0); P["hand_w." + sd] = sum(q[i] * L[i][1] for i in range(len(L))); P["hdir_w." + sd] = nrm(sum(q[i] * L[i][2] for i in range(len(L)))); P["hpalm_w." + sd] = nrm(sum(q[i] * L[i][3] for i in range(len(L))))
+            ax = nrm(S.ap(np.swapaxes(C, 1, 2), P["hand_w." + sd] - X0["uparm." + sd])); x = np.abs(ax[:, :1]); po = np.c_[0 * ax[:, 0], -ax[:, 2], ax[:, 1]] + x * V(0, .30, -1) + (1 - x) * V(.62 * g, 0, 0); P["elbow_w." + sd] = S.ap(C, nrm(po))
+        # where the arm would have to be stretched stiff, the hips go with it: he leans in, as people do
+        lean = np.zeros((n, 3)); Ri = np.swapaxes(D0["root"], 1, 2); h0 = P["hips"].copy()
+        for _ in range(3):
+            X1 = S.solve(P)[1]; lean += sum(gf((P["hand_w." + sd] - X1["hand." + sd]) * (P["world." + sd] ** 2)[:, None], 3.0, axis=0, mode="nearest") for sd in acc); lean *= np.minimum(1, .11 / np.maximum(np.linalg.norm(lean, axis=1, keepdims=True), 1e-6)); P["hips"] = h0 + S.ap(Ri, lean * V(1, 1, .6))
+        s.goal = {sd: (P["world." + sd], P["hand_w." + sd]) for sd in acc}
+    def touch(s):
+        """how far a hand that holds or touches something is from its place, in millimetres (largest value while it is there)"""
+        return max([0.0] + [float((np.linalg.norm(s.X["hand." + sd] - g, axis=1) * (w > .995)).max() * 1000) for sd, (w, g) in getattr(s, "goal", {}).items()])
     def _eyes(s, D, X, W, tg, own, speaking):
         n, t, L = s.n, s.t, s.life; r = np.random.default_rng(s.seed + 5); hm = X["head"] + S.ap(D["head"], V(0, -.11, 1.722) - S.HEAD["head"]); fw = hm + S.ap(D["head"], np.broadcast_to(V(0, -3, 0), (n, 3))); tg = tg * (1 - own[:, None]) + fw * own[:, None]; d = S.ap(np.swapaxes(D["head"], 1, 2), nrm(tg - hm)); gz = np.c_[np.clip(.036 * d[:, 0], -.0205, .0205), np.clip(.024 * d[:, 2], -.0085, .0085)]; js = [0.0]
         while js[-1] < t[-1] + 1: js.append(js[-1] + r.uniform(.30, 1.25))

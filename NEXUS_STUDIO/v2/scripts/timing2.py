@@ -2,7 +2,7 @@
 GAP is the silence after a line: part of the acting, and the place for the sound before a big reveal."""
 import json, os, sys, numpy as np; H = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 START = 2.42
-GAP = dict(N01=.38, N02=.22, N03=.08, N04=.50, N05=.26, N06a=.12, N06b=.16, N07=.36, N08a=.10, N08b=.14, N08c=.42, N09a=.22, N09b=.38, N10a=.10, N10b=.32, N11=.52, N12a=.14, N12b=.36, N13=.20, N14a=.12, N14b=.26, N15=.50, N16=.36, N17=.25, N18=.26, N19=.26, N20a=.20, N20b=.58, N21=.42, N22=.50, N23=.50, N24=.62, N25a=.26, N25b=.52, N26=.52, N27=1.25, N28=.62, N29=1.30)
+GAP = dict(N01=.30, N02=.16, N03=.08, N04=.34, N05=.26, N06a=.12, N06b=.16, N07=.36, N08a=.10, N08b=.14, N08c=.42, N09a=.22, N09b=.38, N10a=.10, N10b=.32, N11=.52, N12a=.14, N12b=.36, N13=.20, N14a=.12, N14b=.26, N15=.50, N16=.36, N17=.25, N18=.26, N19=.26, N20a=.20, N20b=.58, N21=.42, N22=.50, N23=.50, N24=.62, N25a=.26, N25b=.52, N26=.52, N27=1.25, N28=.62, N29=1.30)
 DUR = dict(N01=2.0, N02=2.4, N03=2.5, N04=2.2, N05=5.6, N06a=5.0, N06b=3.2, N07=3.3, N08a=2.9, N08b=3.9, N08c=2.9, N09a=5.0, N09b=4.0, N10a=6.4, N10b=4.6, N11=5.0, N12a=3.0, N12b=3.0, N13=4.3, N14a=3.0, N14b=3.0, N15=6.0, N16=4.6, N17=3.2, N18=7.8, N19=4.2, N20a=6.4, N20b=3.3, N21=2.8, N22=2.8, N23=3.7, N24=6.0, N25a=5.8, N25b=3.0, N26=5.4, N27=2.7, N28=1.7, N29=2.5)
 def words_of(s): return [w for w in s.replace("...", " ").split() if any(c.isalnum() for c in w)]
 if __name__ == "__main__":

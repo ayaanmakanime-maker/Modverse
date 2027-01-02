@@ -116,12 +116,21 @@ def clip(name):
         z = np.load(R + "/v2/motion/clips.npz")
         for k in z.files: a, b = k.split("|"); CLIPS.setdefault(a, {})[b] = z[k].astype(float)
     if name not in CLIPS: CLIPS[name] = carry(name)
+    if "calm" not in CLIPS[name]: calm(CLIPS[name])
     return CLIPS[name]
+def calm(C):
+    """a wrist that flutters faster than about three times a second looks like trembling on him: the quick part of the turning is taken out where it is more than a few degrees, the gesture itself stays"""
+    for s in "LR":
+        H = S.hand_D(nrm(C["hdir." + s]), nrm(C["hpalm." + s]), s); n = len(H)
+        for k, lo, hi in ((3.6, 2.0, 7.0), (2.2, 2.0, 6.0)):
+            U, _, Vt = np.linalg.svd(gf(H.reshape(n, 9), k, axis=0, mode="nearest").reshape(n, 3, 3)); R = U @ Vt; r = np.degrees(np.arccos(np.clip((np.einsum("nij,nij->n", H, R) - 1) / 2, -1, 1))); w = np.clip((gf(r, 3.0, mode="nearest") * 1.5 - lo) / (hi - lo), 0, 1); H = S.slerp(H, R, gf(w, 2.0, mode="nearest"))
+        g = S.V(1, 1, 1) if s == "L" else S.V(-1, 1, 1); C["hdir." + s] = S.ap(H, S.HDIR * g); C["hpalm." + s] = S.ap(H, -S.DORSAL * g)
+    C["calm"] = np.ones(len(C["hip"]))
 def sample(name, t):
     """the movement at the clip times t (seconds), smooth between the recorded pictures"""
     C = clip(name); n = len(C["hip"]); x = np.clip(np.asarray(t, float) * float(C["fps"]), 0, n - 1.001); i = x.astype(int); u = x - i; o = {}
     for k, v in C.items():
-        if k == "fps": continue
+        if k in ("fps", "calm"): continue
         if v.ndim == 3: o[k] = S.slerp(v[i], v[i + 1], u)
         else:
             a, b, c, d = v[np.maximum(i - 1, 0)], v[i], v[i + 1], v[np.minimum(i + 2, n - 1)]; w = u.reshape((-1,) + (1,) * (v.ndim - 1)); o[k] = b + .5 * w * (c - a + w * (2 * a - 5 * b + 4 * c - d + w * (3 * (b - c) + d - a)))
