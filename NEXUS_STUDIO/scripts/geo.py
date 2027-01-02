@@ -32,6 +32,10 @@ if __name__ == "__main__":
     for n, u in (("blue_marble.jpg", "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography-bathymetry/december/world.topo.bathy.200412.3x5400x2700.jpg"), ("black_marble.jpg", "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/144000/144898/BlackMarble_2016_3km.jpg")):
         try: p = get(u, RAW + n); i = cv2.imread(p); print(n, i.shape)
         except Exception as e: print(n, "FAILED", e)
+    try:                                                                                          # the Moon in natural colour (NASA CGI Moon Kit), 16 bit -> 8 bit
+        if not os.path.exists(RAW + "moon_4k.jpg"): i = cv2.imread(get("https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_16bit_srgb_4k.tif", RAW + "moon_4k.tif"), cv2.IMREAD_UNCHANGED); cv2.imwrite(RAW + "moon_4k.jpg", np.clip(i[..., :3] / 257., 0, 255).round().astype(np.uint8), [1, 95]); os.remove(RAW + "moon_4k.tif")
+        print("moon_4k.jpg", cv2.imread(RAW + "moon_4k.jpg").shape)
+    except Exception as e: print("moon_4k.jpg FAILED", e)
     # silhouettes of Africa and Greenland (filled as one shape, no borders are ever drawn)
     d = json.load(open(get(NE + "ne_50m_admin_0_countries.geojson", RAW + "ne_50m_admin_0_countries.geojson"))); P, n, c = [], [], []
     for f in d["features"]:

@@ -17,9 +17,10 @@ Steps (every step writes files into episodes/<name>/ and is skipped when its res
  10 check      technical check of the finished file
 
 --until STEP stops after a step; --no-voice uses estimated times and no narration (only for a silent draft)."""
-import argparse, csv, hashlib, json, os, re, subprocess, sys, time, unicodedata, urllib.parse, urllib.request
+import argparse, csv, hashlib, json, os, re, shutil, subprocess, sys, time, unicodedata, urllib.parse, urllib.request
 R = os.path.dirname(os.path.abspath(__file__)); STEPS = "research script check voice timing acting pictures sound film".split()
-NX = f"{R}/.venv-nx/bin/python"; VOICE_PY = os.environ.get("NEXUS_VOICE_PY", f"{R}/../flex-raja/.venv-vox/bin/python"); JUDGE_PY = os.environ.get("NEXUS_JUDGE_PY", f"{R}/../flex-raja/.venv/bin/python"); UA = {"User-Agent": "nexus-episode-tool/1.0"}
+NX = f"{R}/.venv-nx/bin/python"; own = lambda here, there: here if os.path.exists(here) or not os.path.exists(there) else there      # the folder of the guide, or the one that an earlier project in this repository already has
+VOICE_PY = os.environ.get("NEXUS_VOICE_PY", own(f"{R}/.venv-vox/bin/python", f"{R}/../flex-raja/.venv-vox/bin/python")); JUDGE_PY = os.environ.get("NEXUS_JUDGE_PY", own(f"{R}/.venv-judge/bin/python", f"{R}/../flex-raja/.venv/bin/python")); UA = {"User-Agent": "nexus-episode-tool/1.0"}
 def slug(s): return re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()).strip("-")[:60]
 def say(*a): print(*a, flush=True)
 def run(cmd, env=None, log=None, n=1):
@@ -71,6 +72,8 @@ def main():
     if a.language != "en": raise SystemExit("Only --language en is built: voice, word times and captions have been tested in English only. The voice model speaks other languages; see docs/SETUP.md, 'Another language'.")
     nm = a.name or slug(a.topic); D = f"{R}/episodes/{nm}"; os.makedirs(D, exist_ok=True); c0 = time.time(); stop = lambda s: STEPS.index(a.until) <= STEPS.index(s); rel = lambda x: os.path.relpath(x, R); log = f"{D}/log.txt"; say(f"NEXUS episode '{a.topic}', {a.duration:.0f} s, {a.quality}: {rel(D)}"); research(D, a.topic)
     if stop("research") or not script(D, a) or stop("script"): return
+    miss = [x for x in [NX] + [f"{R}/.venv-bpy/bin/python"] * (a.quality == "final") if not os.path.exists(x)] + [x for x in ("ffmpeg", "ffprobe") if not shutil.which(x)]
+    if miss: raise SystemExit("3 check       these tools are not installed yet: " + ", ".join(rel(x) if "/" in x else x for x in miss) + "\n              How to install them: docs/SETUP.md, chapter 1")
     if subprocess.run([NX, "engine/episode_tools.py", "check", D], cwd=R).returncode: raise SystemExit("3 check       please repair the script first")
     say("3 check       the script is complete")
     if stop("check"): return

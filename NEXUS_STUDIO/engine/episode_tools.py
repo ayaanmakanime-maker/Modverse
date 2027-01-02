@@ -2,7 +2,7 @@
 check     is the script complete, long enough, and is every factual line backed by a verified fact with a source?
 timing    puts the chosen voice takes on the time axis (timing.json, narration.wav); --draft estimates the times without a voice
 captions  caption cards with at most two lines, words between * * in red (captions.json, captions.srt)"""
-import sys, os, json, re; R = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+import sys, os, json, re, glob; R = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 WPM = dict(fast=172, normal=153, slow=118); KINDS = "presenter title number chart globe footage document feed typing years".split(); ACTIONS = "talk both point fold pocket chin lean shrug walk sit turn salute".split(); CAMERAS = "wide mid close low".split()
 NEED = dict(title=["text"], number=["value"], chart=["bars"], document=["quote"], feed=["posts"], typing=["text"], years=["events"])
 def words(l): return [w for w in l["text"].replace("*", "").split() if any(c.isalnum() for c in w)]
@@ -33,6 +33,8 @@ def check(D):
             if s.get("camera", "mid") not in CAMERAS: bad.append(f"{i}: unknown camera {s['camera']}")
             for c in ([s["clip"]] if "clip" in s else []) + s.get("clips", []) + ([s["panel"]] if "panel" in s else []):
                 if not os.path.isdir(f"{R}/footage/work/{c}") and not any(os.path.exists(f"{R}/footage/{d}/{c}{e}") for d in ("work", "raw", "photos") for e in (".npy", ".mp4", ".jpg", ".png")): bad.append(f"{i}: footage '{c}' does not exist")
+    wall = S.get("archive_clips") or json.loads(re.search(r'EP\.get\("archive_clips"\) or (\[.*?\])', open(f"{R}/engine/episode.py").read()).group(1))      # the pictures of the archive behind NEXUS
+    if [c for c in wall if not os.path.exists(f"{R}/footage/work/{c}/0000.jpg")]: bad.append("the stock clips are not there yet. Run once: python3 footage/fetch.py && .venv-nx/bin/python footage/cut.py")
     if S.get("lines"):
         g, d = guess(S), float(S.get("duration", 175)); n = sum(len(words(l)) for l in S["lines"]); note.append(f"{n} words, about {g:.0f} s (wanted {d:.0f} s)")
         if abs(g - d) > max(4, .15 * d): note.append(f"the script is about {abs(g - d):.0f} s too {'long' if g > d else 'short'}")

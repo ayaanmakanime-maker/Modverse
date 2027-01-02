@@ -68,7 +68,7 @@ KEYW = {"theorem", "lemma", "by", "have", "fun", "simp", "rw", "exact", "def", "
 def codepage(j, w=1500, h=2000, n=50, FB=skia.Typeface.MakeFromFile("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf") if os.path.exists("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf") else None):
     """a page of authentic Lean 4 code from Mathlib (Apache 2.0)"""
     L = []
-    for f in sorted(glob.glob(RAW + "lean/*.lean")): L += [l.rstrip().replace("\t", "  ") for l in open(f, encoding="utf8").read().split("\n")[14:] if l.strip()]
+    for f in sorted(glob.glob(R + "/assets/lean/*.lean")): L += [l.rstrip().replace("\t", "  ") for l in open(f, encoding="utf8").read().split("\n")[14:] if l.strip()]
     L = L[(j * 173) % (len(L) - n):][:n]; A = np.zeros((h, w, 4), np.uint8); S_ = skia.Surface.MakeRasterDirect(skia.ImageInfo.Make(w, h, skia.ColorType.kRGBA_8888_ColorType, PRE, SRGB), A, w * 4); c = S_.getCanvas(); f = font(25, "I", 500); fb = skia.Font(FB, 23) if FB else f; has = functools.lru_cache(None)(lambda ch: f.unicharToGlyph(ord(ch)) != 0)
     def put_(wd, x, y, p):
         """letters that Inter does not have (ℝ, ⌊, ∑ ...) come from DejaVu, like in any code editor"""

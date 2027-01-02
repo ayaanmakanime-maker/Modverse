@@ -168,12 +168,12 @@ def document(sp):
 def feed(sp):
     sc = sp["sc"]; P_ = sc["posts"]; n = len(P_); d = sp["b"] - sp["a"]
     def f(t, q):
-        s = stage(*drift(sp, t, (.5, -3.5, 1.5), (0, 0, 1.62), 42, (-1.0, .5, .0)), 0, t, q, focus=3.4, fstop=.6, bg=(.0008, .0010, .0019)); rows(s, t, far=2.4); H_, G_ = .41, .455; came = [u(sp["a"] + d * i / n - .15, sp["a"] + d * i / n + .30, t) if i else 1.0 for i in range(n)]; m = sum(came); top = lift(s, (0, 0, 1.8), 850)[2] + G_ / 2 * min(m - 1, 2) + G_ * max(m - 3, 0); lim = lift(s, (0, 0, 1.8), 395)[2]
+        s = stage(*drift(sp, t, (.5, -3.5, 1.5), (0, 0, 1.62), 42, (-1.0, .5, .0)), 0, t, q, focus=3.4, fstop=.6, bg=(.0008, .0010, .0019)); rows(s, t, far=2.4); H_, G_ = .41, .455; came = [u(sp["a"] + d * i / n - .40, sp["a"] + d * i / n + .05, t) if i else 1.0 for i in range(n)]; m = sum(came); mid = lift(s, (0, 0, 1.8), 850)[2]; top = mid + G_ / 2 * min(m - 1, 2) + G_ * max(m - 3, 0); lim = lift(s, (0, 0, 1.8), 395)[2]
         for i, (who, tx) in enumerate(P_):
-            z = top - i * G_; e = sp_in(t, sp["a"] + (d * i / n - .15 if i else .02), 2.4, .65); k = int(len(tx) * u(sp["a"] + d * i / n + .05, sp["a"] + d * (i + .72) / n, t)); a = float(np.clip((lim - z) / .16, 0, 1)) * min(1, max(e, 0) * 1.5); full = wrap(tx, .060, 1.30 - .12, "I", 500); part = []
+            z = top - i * G_; e = sp_in(t, sp["a"] + (d * i / n - .15 if i else .02), 2.4, .65); k = int(len(tx) * u(sp["a"] + d * i / n + .05, sp["a"] + d * (i + .72) / n, t)); a = float(np.clip((lim - z) / .16, 0, 1)) * min(1, max(e, 0) * 1.5) * float(np.clip(1 - (mid - G_ - z) / (.22 * G_), 0, 1)); full = wrap(tx, .060, 1.30 - .12, "I", 500); part = []      # the others make room first, so a new post never crosses the captions
             for l in full: part.append(l[:max(k, 0)]); k -= len(l) + 1                              # the line breaks are fixed beforehand, so no word jumps while it is being typed
             def con(c, w, h, who=who, part=part): c.drawCircle(-w / 2 + .11, -h / 2 + .10, .050, pt(HOT, 1, .8)); text(c, who, -w / 2 + .19, -h / 2 + .118, .050, "I", 700, paint=pt(WHITE)); [text(c, l, -w / 2 + .06, -h / 2 + .235 + .082 * j, .060, "I", 500, paint=pt(WHITE)) for j, l in enumerate(part)]
-            if a > .01: glass(s, V(0, (1 - e) * .8, z - .25 * (1 - e)), 1.30, H_, 5 * math.sin(i), 0, con, .04, a, 1.0, fill=.90)
+            if a > .01: glass(s, V(0, (1 - e) * .8, z - .05 * (1 - e)), 1.30, H_, 5 * math.sin(i), 0, con, .04, a, 1.0, fill=.90)
         src(s, sp, t); title_hud(s, sp, t); A = s.render(floor=.4, glow=[(0, 0, (.03, .002, .003), 1.2)]); return dust(s, A, 200, t=t)
     return f
 def typing(sp):

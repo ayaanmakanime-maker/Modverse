@@ -35,6 +35,14 @@ export NEXUS_JUDGE_PY=/path/to/.venv-judge/bin/python
 
 The voice model (about 5 GB) and Whisper (3 GB) download themselves the first time.
 
+Stock clips, stock sounds and the NASA maps are not in the archive: their licences allow use in a film, but not passing on the files. Fetch them once before the first film, from the same free addresses (about 4 GB with the cut pictures; the tools leave pauses between the downloads, so it takes a while):
+
+```bash
+python3 footage/fetch.py && .venv-nx/bin/python footage/cut.py                        # clips and photos (Mixkit, NASA, Wikimedia Commons)
+.venv-nx/bin/python scripts/geo.py && .venv-nx/bin/python scripts/geo_lights.py       # maps, satellite pictures, the Moon
+python3 audio/fetch_sfx.py                                                            # sound effects
+```
+
 A graphics card is optional. `export NEXUS_DEVICE=GPU` lets the character render on it (Metal, OptiX, CUDA, HIP or oneAPI, whichever is found); without one the processor computes, as it did for episode 001.
 
 ### On a MacBook Air
@@ -65,8 +73,7 @@ The studio was made on Linux and has not been run on a Mac yet. All tools above 
 ## 3. Make episode 001 again
 
 ```bash
-python3 footage/fetch.py && .venv-nx/bin/python footage/cut.py          # licensed footage (Mixkit, NASA, Wikimedia Commons)
-python3 scripts/geo.py; python3 scripts/geo_lights.py; python3 audio/fetch_sfx.py    # maps, satellite pictures, free sound effects
+# first fetch footage, maps and sounds, see chapter 1
 python3 scripts/write_script.py                                          # script
 $NEXUS_VOICE_PY narration/act.py act 0 1 all 4                           # voice takes, then judge.py and choose.py
 .venv-nx/bin/python scripts/timing.py && python3 scripts/write_captions.py
@@ -74,6 +81,7 @@ $NEXUS_VOICE_PY narration/act.py act 0 1 all 4                           # voice
 .venv-nx/bin/python engine/between.py keys all                           # which pictures Cycles has to compute
 bash engine/queue.sh S29 S11 S05 S12 S17 S10 S28 S09 S21 S20 S15 S02 S03 S01b S27 S25 S26 S18 S07 S08
 .venv-nx/bin/python engine/between.py fill all                           # the pictures in between
+.venv-nx/bin/python engine/recap.py                                      # small moving pictures of the film itself for the twelve months of the ending
 .venv-nx/bin/python engine/make.py shots all 1.0 0 4                     # worker 0 of 4; start 0, 1, 2 and 3 at the same time
 .venv-nx/bin/python audio/score.py; .venv-nx/bin/python audio/sfx.py; .venv-nx/bin/python audio/mix.py audio/work/master.wav
 .venv-nx/bin/python engine/make.py join exports/NEXUS_2026_FINAL.mp4 scripts/captions.json audio/work/master.wav 8.5 slow

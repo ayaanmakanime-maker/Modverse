@@ -15,7 +15,7 @@ def clip(name, t, loop=True):
     n = _count(name)
     if n == 0:
         if os.environ.get("DEV"): name, n = "tanker", _count("tanker")          # only while building: a clip that is still being cut
-        else: raise FileNotFoundError("clip " + name)
+        else: raise FileNotFoundError(f"the clip {name} is not there yet. Run: python3 footage/fetch.py && .venv-nx/bin/python footage/cut.py")
     i = int(t * 30 + 1e-6); i = (i % (2 * n - 2) if loop else max(0, min(i, n - 1))) if n > 1 else 0; i = 2 * n - 2 - i if i >= n else i; return _frame(name, max(0, min(i, n - 1)))
 @functools.lru_cache(5000)
 def _thumb(name, i):
@@ -29,7 +29,9 @@ def still(name, mx=2200):
     return _still(name, mx)
 @functools.lru_cache(60)
 def _still(name, mx):
-    p = (sorted(glob.glob(f"{R}/footage/raw/{name}.*")) + sorted(glob.glob(f"{R}/footage/photos/{name}.*")))[0]; a = cv2.imread(p, cv2.IMREAD_COLOR)[..., ::-1]; k = min(1, mx / max(a.shape[:2])); a = cv2.resize(a, None, fx=k, fy=k, interpolation=cv2.INTER_AREA) if k < 1 else a; return u8_img(np.ascontiguousarray(a))
+    p = sorted(glob.glob(f"{R}/footage/raw/{name}.*")) + sorted(glob.glob(f"{R}/footage/photos/{name}.*"))
+    if not p: raise FileNotFoundError(f"the picture {name} is not there yet. Run: python3 footage/fetch.py {name}")
+    p = p[0]; a = cv2.imread(p, cv2.IMREAD_COLOR)[..., ::-1]; k = min(1, mx / max(a.shape[:2])); a = cv2.resize(a, None, fx=k, fy=k, interpolation=cv2.INTER_AREA) if k < 1 else a; return u8_img(np.ascontiguousarray(a))
 def shot_panel(s, O, w, h, im, yaw=0.0, pitch=0.0, tag=None, sat=.85, gain=1.0, tint=(1, 1, 1), zoom=1.0, fx=.5, fy=.5, a=1.0, lit=1.0, dim=1.0, r=.03, blur=None, bias=0.0, over=None, gloss=1.0, edge=(.55, .70, 1.0), mir=True):
     """a glass panel with footage or a photo; tag: small text in the corner"""
     def con(c, w, h):
