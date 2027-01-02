@@ -71,20 +71,19 @@ def paper(n, seed, tau, box, fall=.62, burst=None):
     e = np.stack([-diry, dirx, .25 * (q[:, 6] - .5)], 1); e = nrm(e); u0 = nrm(np.cross(e, [0, 0, 1.0])); U2 = u0 * np.cos(a)[:, None] + np.cross(e, u0) * np.sin(a)[:, None]; return P, e, U2, q
 def confetti2(s, tau, n=260, seed=3, box=((-3, 3), (-3.5, 4.5), (0, 5.2)), size=(.016, .026), k=1.0, key=(-.35, -.45, .82), dt=1 / 60, fall=.62, burst=None, a=1.0, cols=None, near=.30, avoid=()):
     """paper in the room, hidden by the set, blurred by the lens and by its own movement (dt: how long the shutter is open in paper time)"""
-    C_ = CF if cols is None else np.array(cols); cp = 1
-    if abs(dt) > 1e-4:                                                                                   # as many copies as the fastest pieces need for an even streak
-        (xa, za), (xb, zb) = (s.c.project(paper(n, seed, tau + d, box, fall, burst)[0], 0) for d in (-dt / 2, dt / 2)); m_ = np.hypot(*(xa - xb).T)[(za > near) & (zb > near)]; cp = int(np.clip(np.percentile(m_, 88) / 2.6 if len(m_) else 1, 3, 27)) | 1
+    C_ = CF if cols is None else np.array(cols); cp = 5 if abs(dt) > 1e-4 else 1                        # five moments while the shutter is open; between them every piece is drawn as often as its own way needs
     J = [paper(n, seed, tau + d, box, fall, burst) for d in (np.linspace(-dt / 2, dt / 2, cp) if cp > 1 else (0,))]; P0, e, U2, q = J[len(J) // 2]; kl = nrm(np.array(key, float)); N = np.cross(e, U2); l = np.abs(N @ kl); col = C_[(q[:, 7] * len(C_)).astype(int)] * (.10 + .95 * l[:, None]) * k; h = nrm(kl - nrm(P0 - s.c.loc[0])); col = col + (np.clip(np.abs((N * h).sum(-1)), 0, 1) ** 60)[:, None] * 5 * k; sz = (.7 + .6 * q[:, 5])[:, None]; Q = []
     for P, e_, U_, _ in J: E1, E2 = e_ * size[0] * sz, U_ * size[1] * sz; c4_ = np.stack([P - E1 - E2, P + E1 - E2, P + E1 + E2, P - E1 + E2], 1); x, z = s.c.project(c4_, 0); Q.append((x, z))
     x0, z0 = Q[len(Q) // 2]; d = z0.mean(1); cx, cy = x0[..., 0].mean(1), x0[..., 1].mean(1); ok = (z0.min(1) > near) & (cx > -60) & (cx < s.W + 60) & (cy > -60) & (cy < s.H + 60); al = np.full(n, a)
     if hasattr(s, "Z") and not isinstance(s.Z, type(None)): X, Y = np.clip(cx.astype(int), 0, s.W - 1), np.clip(cy.astype(int), 0, s.H - 1); ok &= s.Z[Y, X] > d - .03
     for c_, r_ in avoid: qx, qy, qz = s.xy(c_); g = np.hypot(cx - qx, cy - qy) / (s.px(qz) * r_); al = np.where(d < qz, al * np.clip((g - 1) / .5, 0, 1), al)
-    mvp = np.hypot(*(Q[-1][0].mean(1) - Q[0][0].mean(1)).T) if len(Q) > 1 else np.zeros(n); ext = np.maximum(s.f / np.maximum(d, .05) * size[1] * 1.4, .6); w = al / (1 + .55 * np.maximum(mvp / ext - .4, 0)); idx = np.where(ok & (w > .01))[0]; idx = idx[np.argsort(-d[idx])]
+    QX = np.stack([x for x, _ in Q]); way_ = np.hypot(*np.moveaxis(np.diff(QX, axis=0), -1, 0)).max(-1).sum(0) if len(Q) > 1 else np.zeros(n); mvp = np.hypot(*(Q[-1][0].mean(1) - Q[0][0].mean(1)).T) if len(Q) > 1 else np.zeros(n); ext = np.maximum(s.f / np.maximum(d, .05) * size[1] * 1.4, .6); w = al / (1 + .55 * np.maximum(mvp / ext - .4, 0)); idx = np.where(ok & (w > .01))[0]; idx = idx[np.argsort(-d[idx])]
     cb = np.array([0 if (c_ := s.coc(float(v))) < 1.3 else 1 + int(np.argmin([abs(math.log(b_ / c_)) for b_ in LENS_BINS[1:]])) for v in d[idx]]); cut = [k_ for k_ in range(1, len(idx)) if cb[k_] != cb[k_ - 1]]       # every piece gets the blur of its own distance
     for bn in (g_ for G_ in np.split(idx, cut) for g_ in np.array_split(G_, max(1, len(G_) // 40))) if len(idx) else ():
         def go(c, bn=bn):
             for i in bn:
-                for x, _ in Q: p_ = skia.Path(); p_.addPoly([skia.Point(float(u_), float(v_)) for u_, v_ in x[i]], True); c.drawPath(p_, pt(tuple(col[i]), float(1 - (1 - min(w[i], 1)) ** (1 / len(Q)) if len(Q) > 1 else w[i])))
+                m = int(np.clip(way_[i] / 1.6, 1, 90)); u = np.linspace(0, len(Q) - 1, m) if m > 1 else np.array([(len(Q) - 1) / 2]); j = np.minimum(u.astype(int), max(len(Q) - 2, 0)); g = (u - j)[:, None, None]; X_ = QX[j, i] * (1 - g) + QX[np.minimum(j + 1, len(Q) - 1), i] * g; pp = pt(tuple(col[i]), float(1 - (1 - min(w[i], .995)) ** (1 / m) if m > 1 else w[i]))
+                for x in X_: p_ = skia.Path(); p_.addPoly([skia.Point(float(u_), float(v_)) for u_, v_ in x], True); c.drawPath(p_, pp)
         s.add(float(np.median(d[bn])), go, None, False)
     return s
 # ------------------------------------------------------------------ type
@@ -186,6 +185,7 @@ def split_rgb(A, k): """lens error at the edge: red and blue part a little""" ; 
 def mix(A, B, k): return A * (1 - k) + B * k
 def motes(s, A, n=260, t=None, k=.6, col=(.75, .82, 1.0)): return dust(s, A, n, t=s.t if t is None else t, k=k, col=col)
 def bust(s, A, O, t, **k): """sparks at a place, t seconds after their start""" ; return sparks(s, A, O, t, **k)
+HALO = [(u, .30 * (1 - u) ** 3 / (1 + 62 * u * u)) for u in (0, .05, .10, .16, .24, .34, .46, .60, .76, .88, 1)]          # brightness around a light: runs out to nothing without an edge (kept in the colour, because faint shares of the opacity are rounded)
 def light_at(s, P, size, col, k, a=1.0, d=None, blur=None):
     """many glowing points that the set can hide: P (n,3)"""
     P = np.asarray(P, float); q, z = s.c.project(P, 0); m = (z > .08) & (q[:, 0] > -40) & (q[:, 0] < s.W + 40) & (q[:, 1] > -40) & (q[:, 1] < s.H + 40)
@@ -193,7 +193,7 @@ def light_at(s, P, size, col, k, a=1.0, d=None, blur=None):
     col = np.broadcast_to(np.asarray(col, float), (len(P), 3)); k = np.broadcast_to(np.asarray(k, float), (len(P),)); size = np.broadcast_to(np.asarray(size, float), (len(P),)); i_ = np.where(m & (k > .01))[0]
     if not len(i_): return s
     def go(c):
-        for i in i_: r = max(size[i] * s.f / z[i], .8); x, y = map(float, q[i]); c.drawCircle(x, y, r * 4.2, pt(add=True, shader=rgrad((x, y), r * 4.2, [(0, tuple(col[i]), .30 * a, float(k[i])), (.14, tuple(col[i]), .15 * a, float(k[i])), (.32, tuple(col[i]), .052 * a, float(k[i])), (.6, tuple(col[i]), .011 * a, float(k[i])), (1, tuple(col[i]), 0, float(k[i]))]))); c.drawCircle(x, y, r, pt(tuple(col[i]), a, float(k[i])))
+        for i in i_: r = max(size[i] * s.f / z[i], .8); x, y = map(float, q[i]); c.drawCircle(x, y, r * 6, pt(add=True, shader=rgrad((x, y), r * 6, [(u, tuple(col[i]), a, float(k[i]) * g) for u, g in HALO]))); c.drawCircle(x, y, r, pt(tuple(col[i]), a, float(k[i]), add=True))
     s.add(float(np.median(z[i_])) if d is None else d, go, blur, False); return s
 # ------------------------------------------------------------------ pictures of the twelve months
 def _rep(n, alt): return n if has(n) else alt

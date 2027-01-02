@@ -9,7 +9,7 @@ if __name__ == "__main__":
     draft = "--draft" in sys.argv; S = json.load(open(H + "/scripts/script.json")); C = {} if draft else json.load(open(H + "/narration/chosen.json")); t = START; out, audio = [], []
     for l in S["lines"]:
         i = l["id"]; c = C.get(i)
-        if c: import soundfile as sf; a, sr = sf.read(H + "/narration/" + c["path"]); d = len(a) / sr; W = [(w, t + b, t + e) for w, b, e in c["words"]]; audio.append((t, a, sr))
+        if c: import soundfile as sf; f = H + "/narration/" + c["path"]; a, sr = sf.read(f if os.path.exists(f) else f[:-4] + ".flac"); d = len(a) / sr; W = [(w, t + b, t + e) for w, b, e in c["words"]]; audio.append((t, a, sr))
         else: d = DUR[i]; ws = words_of(l["text"]); k = np.array([len(w) + 2.2 + (4 if w[-1] in ".,?!" else 0) for w in ws], float); e = np.cumsum(k) / k.sum() * (d - .12); b = np.r_[0, e[:-1]]; W = [(w, t + float(x) + .04, t + float(y)) for w, x, y in zip(ws, b, e)]
         out.append(dict(id=i, chapter=l["chapter"], text=l["text"], t0=round(t, 3), t1=round(t + d, 3), words=[(w, round(a, 3), round(b, 3)) for w, a, b in W])); t += d + GAP[i]
     T = dict(draft=draft, end=round(t, 3), lines=out); json.dump(T, open(H + "/scripts/timing.json", "w"), indent=1, ensure_ascii=False); print("end", round(t, 2), "draft" if draft else ""); print(" | ".join(f"{o['id']} {o['t0']}-{o['t1']}" for o in out))

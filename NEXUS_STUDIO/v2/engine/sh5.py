@@ -55,20 +55,28 @@ def _(S, t, q):
     if t < K.HIT + .9: batsman(s, t, K.CREASE * [1, 1, 0] + V(-.42, -.10, 0))
     if s.depth(b) > .25: R_ = K.rot((1, .4, .1), -t * 1300)[0][:3, :3]; ball(s, b, .075 if x < 0 else .075, R_, "white", rim=(.5, .65, 1), gain=1.15)
     tr = [K.crick(v) for v in np.linspace(max(t - .42, K.HIT - .6), t, 26)]; line3(s, np.array(tr), .016, (1, .80, .60), 1.5, .65, halo=.6, core=False) if t > K.HIT - .5 else None
-    if 0 < x < .5: O = K.CREASE; s.on(O, *s.face_cam(), lambda c: (c.drawCircle(0, 0, .12 + 2.2 * x, pt((1, .9, .75), (1 - x / .5) * .9, 3, stroke=.05 * (1 - x / .5) + .004)), c.drawCircle(0, 0, .9, pt(add=True, shader=rgrad((0, 0), .9, [(p_, (1, .88, .66), a_ * math.exp(-x * 13), 5) for p_, a_ in ((0, 1), (.06, .62), (.16, .24), (.34, .075), (.62, .016), (1, 0))])))), blur=0, mir=False)
+    if 0 < x < .5: O = K.CREASE; s.on(O, *s.face_cam(), lambda c: (c.drawCircle(0, 0, .12 + 2.2 * x, pt((1, .9, .75), (1 - x / .5) * .9, 3, stroke=.05 * (1 - x / .5) + .004)), c.drawCircle(0, 0, .9, pt(add=True, shader=rgrad((0, 0), .9, [(p_, (1, .88, .66), 1, 5 * a_ * math.exp(-x * 13)) for p_, a_ in ((0, 1), (.06, .62), (.16, .24), (.34, .075), (.62, .016), (1, 0))])))), blur=0, mir=False)
     if x > .25:                                                                                      # ball tracking: height and distance, measured on the drawn flight
         d = float(np.hypot(*(b - K.CREASE)[:2])); tagline(s, b, f"{d:.0f} M", "drawn flight", x - .25, -150, 70, 64, al="r", r=3, zone=(620, 1250), out=T1["S18"] - K.HIT - .25 - .62)
     big(s, "8 MARCH", 330, 112, t - MAR + .05, None, out=9, al="l", x=66); big(s, "2026", 432, 112, t - MAR - .07, None, out=9, al="l", x=66, col=HOT); hud(s, lambda c: text(c, "T20 World Cup final, Ahmedabad", 68, 498, 40, "I", 700, paint=pt(WHITE, float(ss(MAR + .25, MAR + .55, t)), 1.1))); src(s, "Reconstruction, not match footage", t, T0["S18"] + .3); A = s.render(); A = A * (1 + .9 * math.exp(-max(x, 0) * 10) * (x > 0)); return motes(s, A, 100, k=.3)
+LED18 = "INDIA     CHAMPIONS 2026     "
+def ledstrip(s, t):
+    """the strip of light in front of the stand: words run along it"""
+    w = text_w(LED18, .25, "A", 850, 108, .03); x0 = -((t * .8) % w)
+    def low(c):
+        for i in range(-8, 9): x = i * 1.1 + (t * .5) % 1.1; p = skia.Path(); p.addPoly([skia.Point(x, .40), skia.Point(x + .42, .40), skia.Point(x + .92, -.40), skia.Point(x + .50, -.40)], True); c.drawPath(p, pt((.10, .22, .80), .5, .22, add=True))
+    s.on(V(0, 60.0 - .22, .50), V(1, 0, 0), V(0, 0, 1), low, mir=False)
+    return s.on(V(0, 61.17 - .27, 1.5), V(1, 0, 0), V(0, 0, 1), lambda c: [(text(c, LED18, x0 + w * i, .088, .25, "A", 850, 108, track=.03, paint=pt((1, .93, .90), .95, 1.5))) for i in range(-3, 4)], mir=False)
 @shot2("S18b", T0["S18b"], T1["S18b"], set="cricket", plates=3, acts=["S18b"], room=dict(haze=.45, fog=.002))
 def _(S, t, q):
-    s = room(S, t, q, focus=2.3, fstop=.30, screens=dict(board=score18(t))); s.see(); stadium_lights(s, t, k=.9); s.him(); b = K.crick(t); x = t - K.CATCH
+    s = room(S, t, q, focus=2.3, fstop=.30, screens=dict(board=score18(t)), dims=dict(led0=.16, boards=.42)); s.see(); ledstrip(s, t); stadium_lights(s, t, k=.9); s.him(); b = K.crick(t); x = t - K.CATCH
     if x < 0: ball(s, b, .036, np.eye(3), "white", rim=(.5, .65, 1)); tr = [K.crick(v) for v in np.linspace(max(t - .2, K.HIT), t, 20)]; line3(s, np.array(tr), .010, (1, .85, .7), 1.5, .6, halo=.6, core=False)
     elif x < .4: s.on(K.HANDS, *s.face_cam(), lambda c: c.drawCircle(0, 0, .05 + .9 * x, pt((1, .9, .8), (1 - x / .4) * .8, 2.5, stroke=.010)), blur=0, mir=False)
     big(s, "NO HOST HAD DONE IT", 440, 84, t - W("N18", "host") + .05, "first team ever to win it at home", bed=.72, subs=42, subc=WHITE); return motes(s, s.render(), 120, k=.3)
 THR = W("N18", "three")
 @shot2("S18c", T0["S18c"], T1["S18c"], set="cricket", plates=3, acts=["S18c"], room=dict(haze=.45, fog=.002))
 def _(S, t, q):
-    s = room(S, t, q, focus=2.1, fstop=.32, screens=dict(board=score18(t))); s.see(); stadium_lights(s, t, k=1.0, fl=1.5); s.him(); a = T0["S18c"]
+    s = room(S, t, q, focus=2.1, fstop=.32, screens=dict(board=score18(t)), dims=dict(led0=.16, boards=.42)); s.see(); ledstrip(s, t); stadium_lights(s, t, k=1.0, fl=1.5); s.him(); a = T0["S18c"]
     def go(c):
         bed(c, 200, 740, .70 * float(ss(a + .1, a + .4, t)))
         for i, y in enumerate((2007, 2024, 2026)): d = t - (a + .25 + .32 * i if i < 2 else THR - .05); e = sp(d, 3.0, .5) if d > 0 else 0; X = 200 + 340 * i; e > .01 and (c.save(), c.translate(X, 400), c.scale(e, e), star(c, 0, -40, 62, (1, .72, .28), 1.6 if i == 2 else 1.1), (chip if i == 2 else text)(c, str(y), 0, 92, 78, *((1.0,) if i == 2 else ("A", 900, 104)), **({} if i == 2 else dict(al="c", paint=pt(WHITE, 1, 1.25)))), c.restore())
@@ -181,5 +189,5 @@ def goa_chat(c, w, h, t, k):
     c.drawRect(skia.Rect.MakeXYWH(-w / 2, -h / 2, w, .188), pt((.020, .030, .050), 1, k)); c.drawCircle(-w / 2 + .100, -h / 2 + .094, .060, pt(SAFFRON, 1, .9 * k)); text(c, "G", -w / 2 + .100, -h / 2 + .122, .080, "A", 900, al="c", paint=pt((.05, .02, 0), 1)); text(c, "GOA TRIP", -w / 2 + .190, -h / 2 + .088, .070, "A", 850, 104, paint=pt(WHITE, 1, 1.1 * k)); text(c, "11 members, 0 trips", -w / 2 + .190, -h / 2 + .148, .047, "I", 600, paint=pt((.68, .78, .95), 1, 1.05 * k))
 def ypage(c, w, h, y, k=1.0, last=False, yr=None):
     """one leaf of the calendar of the talks"""
-    c.drawRect(skia.Rect.MakeXYWH(-w / 2, -h / 2, w, h), pt(shader=grad((0, -h / 2), (0, h / 2), [(0, (.74, .75, .78), 1, k), (1, (.50, .52, .57), 1, k)]))); c.drawRect(skia.Rect.MakeXYWH(-w / 2, -h / 2, w, h * .19), pt(RED, 1, 1.15 * k)); text(c, "TALKS BEGIN" if y == 2007 else "SIGNED" if last else f"TALKS, YEAR {yr}", 0, -h * .375, h * .083, "A", 850, 104, .02, "c", pt(WHITE, 1, 1.15 * k)); text(c, str(y), 0, h * .14, h * .33, "A", 900, 100, -.03, "c", pt((.012, .014, .022), 1)); [c.drawCircle(a * w, -h * .47, w * .014, pt((.01, .01, .015))) for a in (-.3, 0, .3)]
+    c.drawRect(skia.Rect.MakeXYWH(-w / 2, -h / 2, w, h), pt(shader=grad((0, -h / 2), (0, h / 2), [(0, (.74, .75, .78), 1, k), (1, (.50, .52, .57), 1, k)]))); c.drawRect(skia.Rect.MakeXYWH(-w / 2, -h / 2, w, h * .19), pt(RED, 1, 1.15 * k)); text(c, "TALKS BEGIN" if y == 2007 else "SIGNED" if last else "TALKS PAUSED" if 2013 <= y <= 2021 else "TALKS RESUME" if y == 2022 else "TALKS GO ON", 0, -h * .375, h * .083, "A", 850, 104, .02, "c", pt(WHITE, 1, 1.15 * k)); text(c, str(y), 0, h * .125, h * .285, "A", 900, 100, -.02, "c", pt((.012, .014, .022), 1)); [c.drawCircle(a * w, -h * .47, w * .014, pt((.01, .01, .015))) for a in (-.3, 0, .3)]
     if last: text(c, "16 December", 0, h * .265, h * .088, "I", 750, al="c", paint=pt((.05, .06, .09), 1))

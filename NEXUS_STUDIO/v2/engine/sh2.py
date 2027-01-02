@@ -66,6 +66,7 @@ FLY = W("N05", "fly")
 def _out(): K_ = [(0, CA.at(-66.91, 10.445, .012)), (.16, CA.at(-66.89, 10.56, .07)), (.34, (.38, .60, 1.16)), (.52, (.86, 1.25, 1.66)), (.74, (.88, 2.9, 2.10)), (1, (.18, 4.80, 1.93))]; return flow(np.linspace(0, 1, 260), K_)
 WG = dict(city_dusk=3.2, tanker=.85, strait=.75, tripoli=.8)                                      # the brightness of each film on the side screens
 def war_walls(t, mid, w=560, l="city_dusk", r="strait"): h = int(w * 1.72 / 2.9); g = lambda n, o: sat(crop(lf(n, t + o, int(w * 1.15)), w, h), .7, WG.get(n, 1.5)); return dict(wall0=g(l, 1), wall1=mid, wall2=g(r, 2))
+def gulf_walls(t): return war_walls(t, sat(crop(lf(first("tripoli", "tanker"), t, 720), 620, 368, .5, .55), .75, .62), l="tanker")           # the same pictures on the walls in all shots at the Gulf table
 @shot2("S05b", T0["S05b"], T1["S05b"], plates=3, acts=["S05b"], **CW_, room=dict(haze=.32, gains=dict(key=(.72, .78, .95))))
 def _(S, t, q):
     e = float(s5(FLY - .05, FLY + 1.25, t)); v = float(ss(FLY + 1.0, FLY + 2.0, t)); m = chart(BOX_ATL, 620, 368, [(great(CCS, NYC), v, HOT)], [(*CCS, "CARACAS", 1.0), (*NYC, "NEW YORK", float(ss(FLY + 1.55, FLY + 1.9, t)))]); s = room(S, t, q, focus=3.6, fstop=.13, screens=war_walls(t, m * (2.4 + 2.4 * float(ss(FLY + .9, FLY + 1.2, t))))); s.see(); P, r = _lights(); light_at(s, P[::2], .0026, (1.0, .62, .30), .9 + 1.6 * r[::2, 1]); s.him(); R_ = _out(); trail(s, R_, .0075, e, max(0, e - .55) if e < 1 else .45 * min(1, (t - FLY - 1.25) * 2) + .45, 3.4)
@@ -93,11 +94,11 @@ def _(S, t, q):
 @L2.camera("S06b")
 def _(t): a, b = T0["S06b"], T1["S06b"]; u_ = (t - a) / (b - a); g = HZ.at(*GAP); return flow(t, [(a - .1, HZ.at(57.75, 25.06, .17)), (a + 1.1, HZ.at(57.12, 25.72, .22)), (b + .1, HZ.at(56.90, 25.86, .46))])[0], flow(t, [(a - .1, HZ.at(56.95, 25.95, .0)), (a + 1.1, HZ.at(56.62, 26.35, .0)), (b + .1, g + V(-.04, .02, -.02))])[0], 30, -5 + 6 * u_
 @shot2("S06b", T0["S06b"], T1["S06b"], plates=[0, .33, .66, 1], **HW_, room=dict(haze=.3))
-def _(S, t, q): d = 1 - .955 * float(ss(EMP - .65, EMP + .45, t)); s = room(S, t, q, focus=.72, fstop=.06); s.see(); fleet(s, t, d, k=1.1); tagline(s, HZ.at(*GAP, .01), "STRAIT OF HORMUZ", "ship positions are illustrative", t - NARR, -60, -330, 56, al="l"); g = HZ.at(*GAP, .008); w = max(t - EMP, 0); ringon(s, g, .035 + .13 * ((w * .8) % 1), 3.0, (1 - (w * .8) % 1) * (w > 0), .004); return motes(s, s.render(), 120, k=.35)
+def _(S, t, q): d = 1 - .955 * float(ss(EMP - .65, EMP + .45, t)); s = room(S, t, q, focus=.72, fstop=.06, screens=gulf_walls(t)); s.see(); fleet(s, t, d, k=1.1); tagline(s, HZ.at(*GAP, .01), "STRAIT OF HORMUZ", "ship positions are illustrative", t - NARR, -60, -330, 56, al="l"); g = HZ.at(*GAP, .008); w = max(t - EMP, 0); ringon(s, g, .035 + .13 * ((w * .8) % 1), 3.0, (1 - (w * .8) % 1) * (w > 0), .004); return motes(s, s.render(), 120, k=.35)
 FIF = W("N06b", "fifth")
 @shot2("S06c", T0["S06c"], T1["S06c"], plates=3, acts=["S06c"], **HW_, room=dict(haze=.26))
 def _(S, t, q):
-    s = room(S, t, q, focus=1.0, fstop=.16); s.see(); fleet(s, t, .05, k=.8); s.him(); g = HZ.at(56.42, 26.52, .006); wd = W("N06b", "gap"); ringon(s, g, .030 + .02 * math.sin(t * 5), 3.0, float(ss(wd - .1, wd + .2, t)) * .8, .0032); f0 = T0["S06c"] + .55; r_, up = s.face_cam(); c0 = s.c.loc[0]; fw = s.c.R[0][2]; D = .60; X0 = s.c.place(540 * q, 1130 * q, D, 0); pxm = s.px(D) / q
+    s = room(S, t, q, focus=1.0, fstop=.16, screens=gulf_walls(t)); s.see(); fleet(s, t, .05, k=.8); s.him(); g = HZ.at(56.42, 26.52, .006); wd = W("N06b", "gap"); ringon(s, g, .030 + .02 * math.sin(t * 5), 3.0, float(ss(wd - .1, wd + .2, t)) * .8, .0032); f0 = T0["S06c"] + .55; r_, up = s.face_cam(); c0 = s.c.loc[0]; fw = s.c.R[0][2]; D = .60; X0 = s.c.place(540 * q, 1130 * q, D, 0); pxm = s.px(D) / q
     for i in range(5):
         x = t - f0 - .07 * i
         if x <= 0: continue

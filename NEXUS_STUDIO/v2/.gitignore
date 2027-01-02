@@ -10,3 +10,4 @@ audio/stems/
 audio/work/
 *.log
 audio/master.wav
+exports/*.zip

@@ -10,6 +10,9 @@ The improved version of episode 001 "2026 WAS ACTUALLY INSANE". Version 1 (every
 | `engine/acts2.py` | the 37 performances of NEXUS with their cameras: what he does on which word |
 | `engine/act2.py`, `skel2.py`, `mocap.py` | acting system: recorded human movement, hands that reach their goal, planted feet, breathing, blinking, looks |
 | `engine/cloth2.py`, `cloth2_post.py` | simulation of hoodie, hood and cords |
+| `engine/render2.py` | renders the key pictures of him (Blender/Cycles); settings measured against version 1 |
+| `engine/inbetween.py`, `between2.py`, `finemesh.py` | the pictures between the key pictures, drawn from the true surface with movement blur |
+| `engine/batter.py` | the batsman in the cricket shot |
 | `engine/sets.py`, `sets2.py`, `kit.py`, `plates.py` | the 3D rooms and their render (Blender/Cycles) |
 | `engine/setview.py` | puts him into the rooms: true shadows, mirror image in the floor, haze with light beams, lens blur |
 | `engine/sh1.py` to `sh6.py` | the 52 shots |
