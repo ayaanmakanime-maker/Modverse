@@ -54,7 +54,7 @@ def flight(j, v):
     o = (j - 3) * .019; K_ = [(0, (-66.84 + o * 1.6, 10.80, .030)), (.38, (-66.86 + o * 1.4, 10.640, .050)), (.62, (-66.875 + o, 10.545, .040)), (1, (-66.910 + o * .55, 10.455 + .008 * (j % 2), .040))]; q = flow(np.atleast_1d(v), K_); return np.array([CA.at(a, b, c) for a, b, c in q])
 @shot2("S05", T0["S05"], T1["S05"], plates=[0, .22, .45, .7, 1], **CW_, room=dict(haze=.35, gains=dict(key=(.13, .18, .33), fx=.7, amb=1.5)))
 def _(S, t, q):
-    x = t - T0["S05"]; s = room(S, t, q, focus=.62, fstop=.050); s.see(); P, r = _lights(); light_at(s, P, .0011 + .0013 * r[:, 0] ** 2, (1.0, .60, .27), (1.6 + 3.4 * r[:, 1] ** 2) * (.85 + .15 * np.sin(t * (4 + 5 * r[:, 0]) + 40 * r[:, 1])))
+    x = t - T0["S05"]; s = room(S, t, q, focus=.62, fstop=.050, screens=desks(t)); s.see(); P, r = _lights(); light_at(s, P, .0011 + .0013 * r[:, 0] ** 2, (1.0, .60, .27), (1.6 + 3.4 * r[:, 1] ** 2) * (.85 + .15 * np.sin(t * (4 + 5 * r[:, 0]) + 40 * r[:, 1])))
     for j in range(7):
         v = (x - .12 - .07 * ((j * 3) % 7)) / 2.25
         if 0 < v < 1.25: p = flight(j, min(v, 1))[0]; T_ = flight(j, np.linspace(max(v - .16, 0), min(v, 1), 22)); line3(s, T_, .0011, (1, .30, .22), 1.5, .55, halo=.4, core=False); light_at(s, p[None], .0026, (1, .92, .86), 7 * (1 if (t * 2.2 + j * .37) % 1 < .5 else .55)); light_at(s, p[None] - [0, 0, .0], .0016, HOT, 9 * ((t * 1.7 + j * .21) % 1 < .16))
@@ -65,11 +65,29 @@ FLY = W("N05", "fly")
 @functools.lru_cache(1)
 def _out(): K_ = [(0, CA.at(-66.91, 10.445, .012)), (.16, CA.at(-66.89, 10.56, .07)), (.34, (.38, .60, 1.16)), (.52, (.86, 1.25, 1.66)), (.74, (.88, 2.9, 2.10)), (1, (.18, 4.80, 1.93))]; return flow(np.linspace(0, 1, 260), K_)
 WG = dict(city_dusk=3.2, tanker=.85, strait=.75, tripoli=.8)                                      # the brightness of each film on the side screens
-def war_walls(t, mid, w=560, l="city_dusk", r="strait"): h = int(w * 1.72 / 2.9); g = lambda n, o: sat(crop(lf(n, t + o, int(w * 1.15)), w, h), .7, WG.get(n, 1.5)); return dict(wall0=g(l, 1), wall1=mid, wall2=g(r, 2))
+def desk(j, t, w=464, h=168):
+    """a small display on a desk: moving curves, columns or a sweep, no words and no numbers"""
+    im = np.zeros((h, w, 4), np.float16); im[..., 3] = 1; im[..., 0], im[..., 1], im[..., 2] = .012, .026, .062; S_ = skia.Surface.MakeRasterDirect(skia.ImageInfo.Make(w, h, ST_F16, PRE, LIN), im, w * 8); c = S_.getCanvas(); B_, T_ = (.34, .58, 1.0), t + j * 7.3; rnd = np.random.default_rng(40 + j); ln = lambda x0, y0, x1, y1, col, a, k, sw: c.drawLine(x0, y0, x1, y1, pt(col, a, k, stroke=sw, cap=skia.Paint.kRound_Cap))
+    [ln(x, 8, x, h - 8, B_, .16, .8, 1.5) for x in range(24, w, 52)]; [ln(8, y, w - 8, y, B_, .16, .8, 1.5) for y in range(20, h, 32)]
+    def wave(x0, x1, y, am, f, col, sp_):
+        q = skia.Path(); X_ = np.linspace(x0, x1, 90); Y_ = y + am * (np.sin(X_ * f + T_ * sp_) * .6 + np.sin(X_ * f * 2.3 - T_ * sp_ * 1.4 + j) * .3 + np.sin(X_ * f * 5.1 + T_ * 3 * sp_) * .1); q.moveTo(float(X_[0]), float(Y_[0])); [q.lineTo(float(a_), float(b_)) for a_, b_ in zip(X_[1:], Y_[1:])]; c.drawPath(q, pt(col, .30, 1.6, stroke=10, blur=4, add=True)); c.drawPath(q, pt(col, 1, 1.9, stroke=3.6, cap=skia.Paint.kRound_Cap))
+    def rows(x0, x1, y0):
+        for i in range(6): L_ = (x1 - x0) * (.35 + .6 * rnd.random()) * min(1, max(0, (T_ * .8 + i * .17) % 1.6 * 2)); ln(x0, y0 + i * 21, x0 + max(L_, 4), y0 + i * 21, B_ if rnd.random() > .2 else HOT, .85, .9, 6)
+    if j % 3 == 0: wave(14, w * .66, h * .34, 30, .034, B_, 2.2); wave(14, w * .66, h * .70, 22, .055, HOT, 3.1); rows(w * .72, w - 16, 32)
+    elif j % 3 == 1:
+        for i in range(15): v_ = .25 + .65 * abs(math.sin(i * 1.7 + T_ * (.8 + .5 * rnd.random()))); c.drawRect(skia.Rect.MakeXYWH(20 + i * 19, h - 18 - v_ * (h - 44), 11, v_ * (h - 44)), pt(HOT if i == 9 else B_, .95, 1.1))
+        wave(w * .70, w - 14, h * .5, 34, .06, WHITE, 2.6)
+    else:
+        x, y, r = w * .24, h * .5, h * .42; [c.drawCircle(x, y, r * k_, pt(B_, .6, 1.0, stroke=2)) for k_ in (1, .66, .33)]; a_ = T_ * 2.1; [ln(x, y, x + r * math.cos(a_ - i * .05), y + r * math.sin(a_ - i * .05), B_, .9 * (1 - i / 12), 1.6, 3.4) for i in range(12)]
+        for i in range(5): b_ = rnd.random() * 6.28; d_ = r * (.25 + .65 * rnd.random()); c.drawCircle(x + d_ * math.cos(b_), y + d_ * math.sin(b_), 4.6, pt(HOT, .2 + .8 * math.exp(-((a_ - b_) % 6.283) * .7), 2.4))
+        rows(w * .52, w - 16, 32)
+    del c, S_; return im[..., :3].astype(np.float32)
+def desks(t): return {f"ds{j}": desk(j, t) for j in range(6)}
+def war_walls(t, mid, w=560, l="city_dusk", r="strait"): h = int(w * 1.72 / 2.9); g = lambda n, o: sat(crop(lf(n, t + o, int(w * 1.15)), w, h), .7, WG.get(n, 1.5)); return dict(wall0=g(l, 1), wall1=mid, wall2=g(r, 2), **desks(t))
 def gulf_walls(t): return war_walls(t, sat(crop(lf(first("tripoli", "tanker"), t, 720), 620, 368, .5, .55), .75, .62), l="tanker")           # the same pictures on the walls in all shots at the Gulf table
 @shot2("S05b", T0["S05b"], T1["S05b"], plates=3, acts=["S05b"], **CW_, room=dict(haze=.32, gains=dict(key=(.72, .78, .95))))
 def _(S, t, q):
-    e = float(s5(FLY - .05, FLY + 1.25, t)); v = float(ss(FLY + 1.0, FLY + 2.0, t)); m = chart(BOX_ATL, 620, 368, [(great(CCS, NYC), v, HOT)], [(*CCS, "CARACAS", 1.0), (*NYC, "NEW YORK", float(ss(FLY + 1.55, FLY + 1.9, t)))]); s = room(S, t, q, focus=3.6, fstop=.13, screens=war_walls(t, m * (2.4 + 2.4 * float(ss(FLY + .9, FLY + 1.2, t))))); s.see(); P, r = _lights(); light_at(s, P[::2], .0026, (1.0, .62, .30), .9 + 1.6 * r[::2, 1]); s.him(); R_ = _out(); trail(s, R_, .0075, e, max(0, e - .55) if e < 1 else .45 * min(1, (t - FLY - 1.25) * 2) + .45, 3.4)
+    e = float(s5(FLY - .05, FLY + 1.25, t)); v = float(ss(FLY + 1.0, FLY + 2.0, t)); m = chart(BOX_ATL, 620, 368, [(great(CCS, NYC), v, HOT)], [(*CCS, "CARACAS", 1.0), (*NYC, "NEW YORK", float(ss(FLY + 1.55, FLY + 1.9, t)))]); s = room(S, t, q, focus=3.6, fstop=.13, screens=war_walls(t, m * (2.4 + 2.4 * float(ss(FLY + .9, FLY + 1.2, t)))), dims=dict(lamplight=.13)); s.see(); P, r = _lights(); light_at(s, P[::2], .0026, (1.0, .62, .30), .9 + 1.6 * r[::2, 1]); s.him(); R_ = _out(); trail(s, R_, .0075, e, max(0, e - .55) if e < 1 else .45 * min(1, (t - FLY - 1.25) * 2) + .45, 3.4)
     if e > 0: light_at(s, R_[int(e * 259)][None], .013, (1, .55, .45), 9 * (1 - float(ss(.97, 1, e)) * .6))
     light_at(s, CA.at(-66.91, 10.445, .012)[None], .010, HOT, 6 * (.6 + .4 * math.sin(t * 7))); big(s, "NICOLÁS MADURO", 364, 92, t - FLY - .30, "in US custody, flown to New York", out=9); src(s, "Route schematic. He pleaded not guilty, trial set for June 2027", t, T0["S05b"] + .4, solid_=.965); return motes(s, s.render(), 180, k=.45)
 # ------------------------------------------------------------------ Hormuz
@@ -111,7 +129,7 @@ def _hd(name, i, w): a = cv2.imread(f"{R}/footage/work/{name}/{i:04d}.jpg"); ret
 def _(S, t, q):
     """real footage of the blockade fills the picture, then the camera pulls back out of it into the map room"""
     a = T0["S07"]; x = t - a; i = int(math.floor(x * 30 + 1e-6)) + 42; near = float(1 - ss(.45, 1.1, x)); w = 1160 if x < .75 else 760; foot_ = sat(_hd("blockade_v", min(i, 160), w), .96, 1.15 + .25 * (1 - near)); h = foot_.shape[0]; tw, th = int(round(h * 3.0 / 4.4)), h; x0 = max((w - tw) // 2, 0); tex = foot_[:, x0:x0 + tw]
-    s = room(S, t, q, focus=float(flow(t, [(a - .1, 3.9), (a + .6, 5.4), (a + 1.2, 4.6), (HIST - .1, 4.4), (HIST + .35, 1.95), (a + 3.4, 1.95)])[0, 0]), fstop=.10 + .16 * float(ss(.6, 1.4, x)), screens=dict(wall0=sat(crop(lf("tripoli", t, 660), 560, 332), .7, .7), wall1=tex, wall2=sat(crop(lf("strait", t, 660), 560, 332), .7, .55))); s.see(); s.him(); r_, up = s.face_cam(); D0 = a + 1.02
+    s = room(S, t, q, focus=float(flow(t, [(a - .1, 3.9), (a + .6, 5.4), (a + 1.2, 4.6), (HIST - .1, 4.4), (HIST + .35, 1.95), (a + 3.4, 1.95)])[0, 0]), fstop=.10 + .16 * float(ss(.6, 1.4, x)), screens=dict(wall0=sat(crop(lf("tripoli", t, 660), 560, 332), .7, .7), wall1=tex, wall2=sat(crop(lf("strait", t, 660), 560, 332), .7, .55), **desks(t))); s.see(); s.him(); r_, up = s.face_cam(); D0 = a + 1.02
     for i in range(16):
         an = 2 * math.pi * i / 16 + .25 * x; z0 = 2.13 + .05 * math.sin(t * 1.7 + i); p0 = V(.66 * math.cos(an), .60 * math.sin(an), z0); v = max(t - D0 - .088 * ((i * 5) % 16), 0); z = p0[2] - .5 * 5.2 * v * v
         if s.depth(p0) < .12: continue

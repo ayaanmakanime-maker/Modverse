@@ -43,6 +43,10 @@ class Geo:
         d = np.load(path, allow_pickle=False); s.v, s.f, s.ob, s.names, s.mv, s.screen, s.cast, s.floor = d["v"], d["f"].astype(np.int32), d["ob"], [str(x) for x in d["names"]], [str(x) for x in d["mv"]], [str(x) for x in d["screen"]], d["cast"], d["floor"].astype(np.float32); s.lamps = json.loads(str(d["lamps"])); vo = np.empty(len(s.v), np.int32); vo[s.f.ravel()] = np.repeat(s.ob, 3); s.vo = vo; s.moving = [i for i, m in enumerate(s.mv) if m]; s.scr = {}
         for i, n in enumerate(s.screen):
             if n: a = np.where(vo == i)[0]; q = s.v[a].astype(float); s.scr[i] = (n, q[0], q[1] - q[0], q[3] - q[0])
+        for i, n in enumerate(s.names):
+            if len(n) == 3 and n[:2] == "ds" and n[2].isdigit() and i not in s.scr:                       # the small displays on the desks of the map room
+                q = s.v[np.where(vo == i)[0]].astype(float)
+                if len(q) == 4: s.scr[i] = (n, q[0], q[1] - q[0], q[3] - q[0])
     def at(s, mv, k):
         """points of the set at picture k; mv: {name: (n,4,4)}"""
         if not s.moving or not mv: return s.v
@@ -265,6 +269,12 @@ def lens(I, C, near):
     if ne.any():
         cn = float(np.median(C[ne > 0])); cn = max(cn, 1.5); q = 1 if cn < 4 else 2 if cn < 12 else 4; J = np.dstack([I * ne[..., None], ne]); S = cv2.resize(J, (W // q, H // q), interpolation=cv2.INTER_AREA); B = cv2.resize(cv2.filter2D(S, -1, disc(round(cn / q, 1)), borderType=cv2.BORDER_REPLICATE), (W, H)); bg = o * (1 - ne[..., None]) + cv2.GaussianBlur(o * (1 - ne[..., None]), (0, 0), cn * 1.5) / np.maximum(cv2.GaussianBlur(1 - ne, (0, 0), cn * 1.5), 1e-2)[..., None] * ne[..., None]; o = bg * (1 - B[..., 3:]) + B[..., :3]
     return o
+def darker(I, m, v, q):
+    """a lit part of the set made darker, in place. The pixels around it hold a share of its light: that share is estimated and made darker as well, so no bright line stays at the edge"""
+    if not m.any(): return
+    ys, xs = np.where(m); r = max(2, int(round(3.5 * q))); b = 4 * r + 2; y0, y1, x0, x1 = max(ys.min() - b, 0), ys.max() + b + 1, max(xs.min() - b, 0), xs.max() + b + 1; A = I[y0:y1, x0:x1]; M = m[y0:y1, x0:x1]; D = cv2.dilate(M.astype(np.uint8), np.ones((2 * r + 1, 2 * r + 1), np.uint8)) > 0; n = (4 * r + 1, 4 * r + 1)
+    f, g = M.astype(np.float32), (~D).astype(np.float32); wf, wg = cv2.blur(f, n), cv2.blur(g, n); L = cv2.blur(A * f[..., None], n) / np.maximum(wf, 1e-4)[..., None]; O = np.where(wg[..., None] > 1e-3, cv2.blur(A * g[..., None], n) / np.maximum(wg, 1e-3)[..., None], A * v); e = D & ~M & (wf > 1e-4)
+    a = np.clip((A - O).sum(-1) / np.maximum((L - O).sum(-1), 1e-3), 0, 1)[..., None]; A[e] = np.where((L - O).sum(-1, keepdims=True) > .05, np.minimum(A, (1 - a) * O + a * L * v), A)[e]; A[M] *= v
 # ---------------------------------------------------------------- NEXUS as a body in the room
 import between as BT, quick as QK
 from quick import Quick
@@ -343,7 +353,7 @@ class Room(Stage):
             fl = rsz(num / np.maximum(den, 1e-6)[..., None], (W, H), cv2.INTER_LINEAR); m1 = hole == 1; O[m1] = fl[m1]
         sk, sf = s.shadows("key"), s.shadows("fx"); I = lit(O, np.array(s.gains["key"], np.float32), np.array(s.gains["fx"], np.float32), sk, sf); s.wet = np.clip(O[..., 9], 0, 1); s.ob = np.where(T >= 0, G.ob[T], -1)
         for nm, v_ in s.dims.items():                                                            # single parts of the set made darker, for example a lit sign behind big type
-            if v_ < 1 and nm in G.names: I[s.ob == G.names.index(nm)] *= v_
+            if v_ < 1 and nm in G.names: darker(I, s.ob == G.names.index(nm), v_, W / 1080)
         for o, (nm, c0, ru, uu) in G.scr.items():
             if nm not in s.screens: continue
             m = s.ob == o

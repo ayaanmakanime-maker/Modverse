@@ -1,5 +1,5 @@
 """Joins the finished shots of version 2: transitions, captions, two-pass H.264 and the sound. The pieces come from shots2.py shots (v2/renders/shots/<name>/<first picture>.mkv).
-usage: join2.py film <out.mp4> [mbps] [master.wav]  |  tr <shot> <out.jpg>  (the pictures around the cut into this shot)  |  check  (are all pieces there?)
+usage: join2.py film <out.mp4> [mbps] [master.wav]  |  review <out.mp4>  (quick copy to look at)  |  tr <shot> <out.jpg>  (the pictures around the cut into this shot)  |  check  (are all pieces there?)
 A transition only bends the last and the first pictures of two neighbours, so nothing is held or lost. kinds: whip (l r u d), push, pull, flash, dip, glitch"""
 import sys, os, json, math, time, subprocess, shutil, tempfile, numpy as np, cv2; H_ = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H_); sys.path.append(os.path.join(H_, "..", "..", "engine"))
 from words import END; from cues import T0, T1; V2 = os.path.abspath(H_ + "/.."); D = os.environ.get("SHOTS", V2 + "/renders/shots"); cv2.setNumThreads(2); FPS = 30
@@ -15,10 +15,10 @@ def shift(A, dx, dy, k):
     return B
 def zoom(A, s0, s1, n=9):
     """pushes into the picture between two sizes while the shutter is open; drawn in a fine and a wide round, so that no single copies can be seen"""
-    h, w = A.shape[:2]; n = m = int(np.clip(math.ceil(math.sqrt(abs(s1 - s0) * h * .55 / 1.8)), 2, 17)); d = (s1 - s0) / n
+    h, w = A.shape[:2]; n = m = int(np.clip(math.ceil(math.sqrt(abs(s1 - s0) * h * .55 / 1.8)), 2, 17)); d = math.log(s1 / s0) / n                 # equal ratios: the two rounds join without gaps
     def go(P, r): o = np.zeros(P.shape, np.float32); [cv2.accumulate(cv2.warpAffine(P, np.float32([[s, 0, w / 2 * (1 - s)], [0, s, h * .46 * (1 - s)]]), (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101), o) for s in r]; return o / len(r)
-    A = A.astype(np.float32); A = go(A, [1 + d * ((i + .5) / m - .5) for i in range(m)]) if m > 1 else A
-    return go(A, [s0 + d * (i + .5) for i in range(n)])
+    A = A.astype(np.float32); A = go(A, [math.exp(d * ((i + .5) / m - .5)) for i in range(m)]) if m > 1 else A
+    return go(A, [s0 * math.exp(d * (i + .5)) for i in range(n)])
 def bend(A, kind, u, side):
     """u 0..1: how close to the cut; side -1 before, +1 after"""
     A = A.astype(np.float32); e = u * u; kd = kind.split()
@@ -60,6 +60,11 @@ def film(out, mbps="11", wav=None, preset="slow", caps=True):
         for im in stream(caps): x.stdin.write(np.ascontiguousarray(im).tobytes())
         x.stdin.close(); assert x.wait() == 0; print("pass", ps, f"{(time.time() - c0) / 60:.1f} min", flush=True)
     J1.mux(out + ".part.mp4", wav, out); os.remove(out + ".part.mp4"); shutil.rmtree(tmp, ignore_errors=True); print(out, os.path.getsize(out) // 1000000, "MB")
+def review(out, wav=None, crf="16"):
+    """a quick copy of the whole film in one pass, to look at and to measure"""
+    import join as J1; wav = wav or V2 + "/audio/master.wav"; assert check(); W, H = size(pieces("S01")[0]); c0 = time.time(); x = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", "30", "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", str(crf), "-profile:v", "high", "-level", "4.2", "-g", "60", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-t", f"{NALL / 30:.4f}", out + ".part.mp4"], stdin=subprocess.PIPE)
+    for im in stream(True): x.stdin.write(np.ascontiguousarray(im).tobytes())
+    x.stdin.close(); assert x.wait() == 0; J1.mux(out + ".part.mp4", wav, out); os.remove(out + ".part.mp4"); print(out, os.path.getsize(out) // 1000000, "MB", f"{(time.time() - c0) / 60:.1f} min")
 def demo(kind, a, b, out):
     """how a transition looks between two still pictures (for checking)"""
     A, B = [cv2.imread(x)[..., ::-1] for x in (a, b)]; m = 5; o = [bend(A, kind, (i + .5) / m, -1) for i in range(m)] + [bend(B, kind, 1 - (i + .5) / 6, 1) for i in range(6)]; return np.hstack([np.clip(x, 0, 255).astype(np.uint8) for x in o])
@@ -67,6 +72,7 @@ if __name__ == "__main__":
     m = sys.argv[1]
     if m == "check": check()
     elif m == "film": film(*sys.argv[2:])
+    elif m == "review": review(*sys.argv[2:])
     elif m == "tr":
         n = sys.argv[2]; i0, o = F0[n], []; k = ORDER.index(n); pv = ORDER[k - 1]
         for i in range(i0 - 6, i0 + 7): s_ = pv if i < i0 else n; j = i - F0[s_]; A = piece(f"{D}/{s_}/{j // 30 * 30:05d}.mkv", *size(pieces(s_)[0]))[j % 30]; o.append(cv2.resize(joint(i, A), (216, 384), interpolation=cv2.INTER_AREA))
