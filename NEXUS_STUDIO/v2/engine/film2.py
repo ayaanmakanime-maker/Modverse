@@ -16,7 +16,7 @@ def shot2(name, a, b, set=None, mv=None, plates=3, scale=.62, spp=20, args=None,
 def count(S): return int(round((S["b"] - S["a"]) * FPS))
 def place_order(S):
     if not S["set"]: return None
-    n = count(S) + 1; c = L2.cams(S["cam"], n, S["a"]); u = np.linspace(0, 1, S["plates"]) if isinstance(S["plates"], int) else np.array(S["plates"]); fr = sorted({int(round(x * (n - 1))) for x in u}) if len(u) > 1 else [n // 2]; t = S["a"] + np.arange(n) / FPS; return order(S["name"], S["set"], c, fr, S["mv"](t) if S["mv"] else None, S["args"], S["scale"], S["spp"], S["geo"], S["over"])
+    n = count(S) + 1; c = L2.cams(S["cam"], n, S["a"]); u = np.linspace(0, 1, S["plates"]) if isinstance(S["plates"], int) else np.array(S["plates"]); fr = sorted({int(round(x * (n - 1))) for x in u}) if len(u) > 1 else [n // 2]; t = S["a"] + np.arange(n) / FPS; sc, sp_ = (float(x) for x in os.environ["PLQ"].split(",")) if "PLQ" in os.environ else (S["scale"], S["spp"]); return order(S["name"], S["set"], c, fr, S["mv"](t) if S["mv"] else None, S["args"], sc, int(sp_), S["geo"], S["over"])
 def room(S, t, q=1.0, **k):
     """the filmed set at film time t with the actors of this shot"""
     i = int(round((t - S["a"]) * FPS)); A = [(a, int(round((t - L2.ACTS[a]["a"]) * FPS))) for a in S["acts"] if os.path.exists(f"{SV.BT.R}/renders/perf/{a}.json")]; o = dict(S["room"]); o.update(k); return Room(S["name"], i, t=t, q=q, actors=A, **o)

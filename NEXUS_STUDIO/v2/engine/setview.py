@@ -251,7 +251,7 @@ def actor(name): return Actor(name)
 # ---------------------------------------------------------------- a set during one shot
 class SetShot:
     def __init__(s, name):
-        s.dir = f"{BT.R}/renders/sets/{name}"; s.job = json.load(open(s.dir + "/job.json")); c = np.load(s.job["cam"]); s.loc, s.look, s.lens, s.roll, s.R = c["loc"], c["look"], c["lens"], c["roll"], c["R"]; s.n = len(s.loc); s.mv = {k: v for k, v in np.load(s.job["mv"]).items()} if s.job.get("mv") else {}; s.geo = geo(s.job["geo"]); s.frames = sorted(int(f[:5]) for f in os.listdir(s.dir) if f.endswith(".exr") and f[:5].isdigit()); s.sc, s.over = s.job.get("scale", 1.0), s.job.get("over", .04); s.maps = {}; s.vk = {}
+        s.dir = f"{BT.R}/renders/{os.environ.get('SETDIR', 'sets')}/{name}"; s.job = json.load(open(s.dir + "/job.json")); c = np.load(s.job["cam"]); s.loc, s.look, s.lens, s.roll, s.R = c["loc"], c["look"], c["lens"], c["roll"], c["R"]; s.n = len(s.loc); s.mv = {k: v for k, v in np.load(s.job["mv"]).items()} if s.job.get("mv") else {}; s.geo = geo(s.job["geo"]); s.frames = sorted(int(f[:5]) for f in os.listdir(s.dir) if f.endswith(".exr") and f[:5].isdigit()); s.sc, s.over = s.job.get("scale", 1.0), s.job.get("over", .04); s.maps = {}; s.vk = {}
     def verts(s, k):
         if k not in s.vk: s.vk = {k: s.geo.at(s.mv, k)}
         return s.vk[k]
@@ -409,6 +409,6 @@ class Room(Stage):
 # ---------------------------------------------------------------- ordering plates
 def order(name, set_, cam, frames, mv=None, args=None, scale=.6, spp=24, geo_name=None, over=.04):
     """writes the job of a shot: cam: Cam with one place per picture; frames: pictures that the renderer computes"""
-    d = f"{BT.R}/renders/sets/{name}"; os.makedirs(d, exist_ok=True); np.savez(d + "/cam.npz", loc=cam.loc, look=cam.look, lens=cam.lens, roll=cam.roll, R=cam.R); j = dict(set=set_, args=args or {}, cam=d + "/cam.npz", frames=[int(f) for f in frames], out=d, scale=scale, spp=spp, threads=4, over=over, geo=f"{BT.R}/renders/geo/{geo_name or set_}.npz", tag=name)
+    d = f"{BT.R}/renders/{os.environ.get('SETDIR', 'sets')}/{name}"; os.makedirs(d, exist_ok=True); np.savez(d + "/cam.npz", loc=cam.loc, look=cam.look, lens=cam.lens, roll=cam.roll, R=cam.R); j = dict(set=set_, args=args or {}, cam=d + "/cam.npz", frames=[int(f) for f in frames], out=d, scale=scale, spp=spp, threads=4, over=over, geo=f"{BT.R}/renders/geo/{geo_name or set_}.npz", tag=name)
     if mv: np.savez(d + "/mv.npz", **mv); j["mv"] = d + "/mv.npz"
     json.dump(j, open(d + "/job.json", "w"), indent=1); return j
