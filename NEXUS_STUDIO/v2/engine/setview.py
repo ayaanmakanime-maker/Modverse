@@ -89,7 +89,7 @@ def way(Z, T, ob, L, Rc, f, cx, cy, C2L, C2R, f2, S2):
 def from_plate(Z, T, ob, L, Rc, f, cx, cy, A, PL, PR, pf, pcx, pcy, w0, I, D, G, lo, hi, ok4, out, ws):
     """for every pixel: place in space -> place in this plate -> its light, added to out with its weight in ws. A: (objects, 3, 4) movement since the plate; I: (h, w, CH); D: distances; G: see solid(); lo, hi, ok4: see near().
     Only plate pixels of the same surface are used, so colours never leak over an edge"""
-    H, W = Z.shape; h, w = D.shape; tmp = np.zeros(CH, np.float32); wp = np.float32(w0)
+    H, W = Z.shape; h, w = D.shape; tmp = np.zeros(CH, np.float32)
     for y in range(H):
         for x in range(W):
             z = Z[y, x]
@@ -99,6 +99,7 @@ def from_plate(Z, T, ob, L, Rc, f, cx, cy, A, PL, PR, pf, pcx, pcy, w0, I, D, G,
             if qz < .04: continue
             u = pcx + pf * (a * PR[0, 0] + b * PR[0, 1] + c * PR[0, 2]) / qz - .5; v = pcy - pf * (a * PR[1, 0] + b * PR[1, 1] + c * PR[1, 2]) / qz - .5
             if u < -.4 or v < -.4 or u > w - .6 or v > h - .6: continue
+            e_ = min(u + 1, v + 1, w - u, h - v) / (.14 * h); bw = 1.0 if e_ >= 1 else max(e_ * e_ * (3 - 2 * e_), .002); wp = np.float32(w0 * bw)                  # a plate fades out towards its border, so reflections that differ between two plates never end in a straight line
             iu, iv = int(np.floor(u)), int(np.floor(v)); fu, fv = u - iu, v - iv; tol = .010 * qz + .020
             if 1 <= iu < w - 2 and 1 <= iv < h - 2 and ok4[iv, iu] > .5 and lo[iv, iu] >= qz - tol * 1.8 and hi[iv, iu] <= qz + tol * 1.8:
                 a0, a1, a2, a3 = cub(np.float32(fu)); b0, b1, b2, b3 = cub(np.float32(fv))
@@ -123,7 +124,7 @@ def from_plate(Z, T, ob, L, Rc, f, cx, cy, A, PL, PR, pf, pcx, pcy, w0, I, D, G,
                         for k in range(CH): tmp[k] += g * I[yy, xx, k]
                 q = sw if rad == 1 else .05 * min(sw, 1.0)
                 if sw > (.25 if rad == 1 else 1e-5):
-                    q *= w0
+                    q *= w0 * bw
                     for k in range(CH): out[y, x, k] += q * tmp[k] / sw
                     ws[y, x] += q; break
                 for k in range(CH): tmp[k] = 0
