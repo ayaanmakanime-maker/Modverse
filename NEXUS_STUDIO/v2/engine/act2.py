@@ -28,13 +28,18 @@ def warp(t, an):
     f = PchipInterpolator(x, y); d0, d1 = (y[1] - y[0]) / (x[1] - x[0]), (y[-1] - y[-2]) / (x[-1] - x[-2]); return np.where(t < x[0], y[0] + (t - x[0]) * d0, np.where(t > x[-1], y[-1] + (t - x[-1]) * d1, f(np.clip(t, x[0], x[-1]))))
 class Act(Perf):
     def __init__(s, dur, seed=0, at=(0, 0, 0), yaw=0.0, stance=.125, life=1.0):
-        super().__init__(dur, seed, at, yaw, stance, life); s.caps = []; s.mixk = {"L": [(0, 0.0)], "R": [(0, 0.0)]}; s.words = []; s.loud = None; s.breaths = []; s.talk = (1.0, 1.0); s.auto = True; s.turnw = None; s.curl_ = {}; s.steer = .72
+        super().__init__(dur, seed, at, yaw, stance, life); s.caps = []; s.mixk = {"L": [(0, 0.0)], "R": [(0, 0.0)]}; s.words = []; s.loud = None; s.breaths = []; s.talk = (1.0, 1.0); s.auto = True; s.turnw = None; s.curl_ = {}; s.fg = {"L": [], "R": []}
     def mocap(s, clip, an, t0=0.0, fade=.40, mirror=False, yaw=None, at=None, stay=False):
         """clip: recording; an: pairs (film time, clip time); t0: from when on (blends over `fade`); mirror: left and right swapped; stay: the place on the floor is kept (no travelling)"""
         s.caps.append(dict(clip=clip, an=an, t0=t0, fade=fade, mirror=mirror, yaw=yaw, at=at, stay=stay)); return s
     def arm(s, t, sides, pose, *a, mix=1.0, **k):
         Perf.arm(s, t, sides, pose, *a, **k)
         if hasattr(s, "mixk") and t > 0 or hasattr(s, "mixk") and pose != "down": [s.mixk[q].append((t, mix)) for q in sides]
+        return s
+    def fingers(s, t, sides, **mix): Perf.fingers(s, t, sides, **mix); [s.fg[q].append((t, 1.0)) for q in sides]; return s
+    def lock(s, side, t0, t1, pos, hdir, palm, fing=None, ease=.14):
+        Perf.lock(s, side, t0, t1, pos, hdir, palm, fing, ease)
+        if fing: s.fg[side] += [(t0 - .05, 1.0), (t1, 0.0)]
         return s
     def free(s, t, sides="LR"): [s.mixk[q].append((t, 0.0)) for q in sides]; return s
     def speak(s, words, loud=None, head=1.0, hands=1.0):
@@ -90,7 +95,7 @@ class Act(Perf):
             m = s._mix(sd)[:, None]; h0 = P["hand." + sd]; h1 = W["hand." + sd] + dr(.0042, .42, 9 + g); h = h0 * (1 - m) + h1 * m; raised = np.clip((h[:, 2] - 1.02) / .12, 0, 1); pulse = (quick - slow) * raised * kg_ * L; h = h + pulse[:, None] * V(.012 * g, -.016, -.060)                          # the hand beats the stressed syllables
             P["hand." + sd] = np.where(m > .999, h, MC.clear(h)); hd = nrm(P["hdir." + sd] * (1 - m) + (W["hdir." + sd] + dr(.022, .45, 12 + g)) * m); P["hdir." + sd] = nrm(hd + pulse[:, None] * V(0, 0, -.35)); P["hpalm." + sd] = nrm(P["hpalm." + sd] * (1 - m) + W["hpalm." + sd] * m + 1e-6); P["elbow." + sd] = nrm(P["elbow." + sd] * (1 - m) + W["elbow." + sd] * m); P["clav." + sd] = P["clav." + sd] * (1 - m) + W["clav." + sd] * m + dr(.5, .2, 7 + g)[:, :2]
             # fingers: relaxed, opening with the movement of the hand, one after the other
-            v = np.gradient(gf(P["hand." + sd], 1.5, axis=0), axis=0) * FPS; sp = gf(np.linalg.norm(v, axis=1), 3); up = np.clip(P["hpalm." + sd][:, 2], 0, 1) * raised; op = np.clip(.16 * sp + .42 * up + .10 * raised, 0, .85) if s.auto else 0 * t; kf = np.clip(W["fing." + sd], 0, None); fk = {x: kf[:, i] for i, x in enumerate(FN)}; mm = m[:, 0]; given = len(s.k["fing." + sd]) > 1; own = 1 - mm if not given else 1 - np.maximum(mm, s._given(sd)); F = {x: fk[x] * (1 - own) for x in FN}; F["relaxed"] = F["relaxed"] + own * (1 - op) + .05; F["open"] = F["open"] + own * op; P["fing." + sd] = F
+            v = np.gradient(gf(P["hand." + sd], 1.5, axis=0), axis=0) * FPS; sp = gf(np.linalg.norm(v, axis=1), 3); up = np.clip(P["hpalm." + sd][:, 2], 0, 1) * raised; op = np.clip(.16 * sp + .42 * up + .10 * raised, 0, .85) if s.auto else 0 * t; kf = np.clip(W["fing." + sd], 0, None); fk = {x: kf[:, i] for i, x in enumerate(FN)}; mm = m[:, 0]; own = 1 - np.maximum(mm, s._given(sd)); F = {x: fk[x] * (1 - own) for x in FN}; F["relaxed"] = F["relaxed"] + own * (1 - op) + .05; F["open"] = F["open"] + own * op; P["fing." + sd] = F
             q = np.zeros((n, 5)); vn = gf((v * P["hpalm." + sd]).sum(1), 1.2)
             for j, dl in enumerate((1.0, 1.8, 2.7, 3.7, .4)): q[:, j] = np.interp(np.arange(n) - dl, np.arange(n), vn) * 13 + (1 - raised) * 4 * np.sin(2 * np.pi * (.11 * t + .17 * j + .31 * s.seed)) + drift(n, s.seed * 17 + j * 3 + g, 3.2 * L, .35)[:, 0] + j * 1.6 * (j < 4)
             if sd in s.curl_: k = sorted([(0, np.zeros(5), 5.0)] + s.curl_[sd], key=lambda z: z[0]); q = q + so2(np.array([z[0] for z in k], float), np.array([z[1] for z in k]), np.array([z[2] for z in k]), np.full(len(k), .8), np.zeros(len(k)), n, 8, 1 / FPS)
@@ -116,7 +121,11 @@ class Act(Perf):
         s._locks(P); D, X = S.solve(P); cords(D, X, P, s.seed); D, X = S.solve(P); s.P = P; return s._eyes(D, X, W, tg, own, speaking)
     def _given(s, sd):
         """share of the hand-written finger poses"""
-        k = sorted(q[0] for q in s.k["fing." + sd] if q[0] > 0); return s5(k[0] - .05, k[0] + .25, s.t) if k else np.zeros(s.n)
+        k = sorted(s.fg[sd])
+        if not k: return np.zeros(s.n)
+        x = np.zeros(s.n)
+        for a, v in k: x = np.where(s.t >= a, v, x)
+        return np.clip(so2(np.arange(s.n) / FPS, x[:, None], np.full(s.n, 4.0), np.full(s.n, 1.0), np.zeros(s.n), s.n, 8, 1 / FPS)[:, 0], 0, 1)
     def _locks(s, P):
         t = s.t; locks = list(s.locks)
         for (sd, a, b, po, di, pa, ea) in locks:
