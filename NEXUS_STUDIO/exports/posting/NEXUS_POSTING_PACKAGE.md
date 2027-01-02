@@ -79,7 +79,7 @@ Instagram: the line at the end of the caption. Leave out tags for stories that y
 
 YouTube:
 
-> Which one had you already forgotten? I'll start: on 4 September, 171 countries voted on how big Africa is on a map. One of them said no. (Every source is in the description.)
+> Which one had you already forgotten? I'll start: on 4 September, 171 countries took part in a vote about how big Africa is on a map. One of them said no. (Every source is in the description.)
 
 Instagram (sources, because links in captions do not work there):
 
