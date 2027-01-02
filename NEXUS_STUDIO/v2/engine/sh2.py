@@ -54,7 +54,7 @@ def flight(j, v):
     o = (j - 3) * .019; K_ = [(0, (-66.84 + o * 1.6, 10.80, .030)), (.38, (-66.86 + o * 1.4, 10.640, .050)), (.62, (-66.875 + o, 10.545, .040)), (1, (-66.910 + o * .55, 10.455 + .008 * (j % 2), .040))]; q = flow(np.atleast_1d(v), K_); return np.array([CA.at(a, b, c) for a, b, c in q])
 @shot2("S05", T0["S05"], T1["S05"], plates=[0, .22, .45, .7, 1], **CW_, room=dict(haze=.35, gains=dict(key=(.13, .18, .33), fx=.7, amb=1.5)))
 def _(S, t, q):
-    x = t - T0["S05"]; s = room(S, t, q, focus=.62, fstop=.050, screens=desks(t)); s.see(); P, r = _lights(); light_at(s, P, .0011 + .0013 * r[:, 0] ** 2, (1.0, .60, .27), (1.6 + 3.4 * r[:, 1] ** 2) * (.85 + .15 * np.sin(t * (4 + 5 * r[:, 0]) + 40 * r[:, 1])))
+    x = t - T0["S05"]; s = room(S, t, q, focus=.62, fstop=.050, screens=desks(t), sea=((.34, .95, 1.75), PL.TOP)); s.see(); P, r = _lights(); light_at(s, P, .0011 + .0013 * r[:, 0] ** 2, (1.0, .60, .27), (1.6 + 3.4 * r[:, 1] ** 2) * (.85 + .15 * np.sin(t * (4 + 5 * r[:, 0]) + 40 * r[:, 1])))
     for j in range(7):
         v = (x - .12 - .07 * ((j * 3) % 7)) / 2.25
         if 0 < v < 1.25: p = flight(j, min(v, 1))[0]; T_ = flight(j, np.linspace(max(v - .16, 0), min(v, 1), 22)); line3(s, T_, .0011, (1, .30, .22), 1.5, .55, halo=.4, core=False); light_at(s, p[None], .0026, (1, .92, .86), 7 * (1 if (t * 2.2 + j * .37) % 1 < .5 else .55)); light_at(s, p[None] - [0, 0, .0], .0016, HOT, 9 * ((t * 1.7 + j * .21) % 1 < .16))
@@ -149,7 +149,7 @@ def votes():
     """which seat glows how (the places in the hall are not the real ones)"""
     r = np.random.default_rng(11); o = r.permutation(193); k = np.zeros(193, int); k[o[:164]] = 1; k[o[164]] = 2; k[o[165:171]] = 3; return k
 @shot2("S08", T0["S08"], T1["S08"], set="unhall", plates=[0, .3, .6, 1], acts=["S08"], room=dict(haze=.5, gains=dict(fx=1.15)))
-def _(S, t, q): g = float(ss(MAPW - .25, MAPW + .25, t)); s = room(S, t, q, focus=9, fstop=.10, screens=dict(map=maptex(0, hi=.0 + .30 * g, t=t, k=.75 + .45 * g))); s.see(); s.him(); big(s, "4 SEPTEMBER 2026", 430, 92, t - W("N08a", "September") + .1, "the UN votes on how we draw the world", out=9, bed=.5); src(s, "Illustration of the hall, not the real room", t, T0["S08"] + .5); return motes(s, s.render(), 200, k=.4)
+def _(S, t, q): g = float(ss(MAPW - .25, MAPW + .25, t)); s = room(S, t, q, focus=9, fstop=.10, screens=dict(map=maptex(0, hi=.0 + .30 * g, t=t, k=.75 + .45 * g))); s.see(); s.him(); big(s, "4 SEPTEMBER 2026", 430, 92, t - W("N08a", "September") + .1, "the UN votes on how we draw the world", out=9, bed=.5); src(s, "Illustration of the hall, not the real room", t, T0["S08"] + .5, solid_=.975); return motes(s, s.render(), 200, k=.4)
 _RAY = np.random.default_rng(11).random(512).astype(np.float32)
 def projector(s, t, k=1.0, O=V(0, -12.3, 4.95)):
     """the light that throws the big map, seen from the stage: a small bright window far back and its beam in the haze above the heads"""

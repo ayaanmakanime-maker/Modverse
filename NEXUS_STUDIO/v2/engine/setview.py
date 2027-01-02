@@ -350,8 +350,8 @@ def gbl(a, sg): return cv2.GaussianBlur(a, (0, 0), sg) if a.ndim == 2 or a.shape
 ONE = np.ones(3, np.float32); g3 = lambda g: np.broadcast_to(np.asarray(g, np.float32), (3,))
 class Room(Stage):
     """s = Room('S02', k, t=t, focus=3.2, fstop=.6, gains=dict(fx=1.4), actors=[('S02', 12)], screens=dict(city=picture), haze=1.0)"""
-    def __init__(s, name, k, t=0.0, focus=None, fstop=0.0, q=1.0, gains=None, actors=(), screens=None, haze=1.0, sig=.045, fogc=(.010, .013, .022), fog=.012, shadow=(("key", None), ("fx", None)), blur=True, mirror=1.0, lampk=None, steps=30, ao=.8, sky=None, shine=.8, dims=None, hides=None):
-        st = s.st = setshot(name); k = s.k = int(min(max(k, 0), st.n - 1)); W, H = int(round(1080 * q)), int(round(1920 * q)); super().__init__(st.loc[k], st.look[k], float(st.lens[k]), float(st.roll[k]), W, H, t, focus, fstop); s.gains = {g: g3((gains or {}).get(g, 1.0)) for g in ("key", "amb", "prac", "fx")}; s.actors = [(actor(a), int(i)) for a, i in actors]; s.screens = screens or {}; s.hz, s.sig, s.fogk, s.fogcol, s.shk, s.mb, s.mir, s.lk, s.steps, s.aok = haze, sig, fog, np.asarray(fogc, np.float32), shadow, blur, mirror, lampk or {}, steps, ao; s.occ = []; s.base = None; s.dims = dims or {}; s.hides = hides or {}; s.sky, s.shine = sky, shine                       # sky(directions (n,3)) -> light where there is no set; shine: how strongly type and lines are mirrored in the wet floor
+    def __init__(s, name, k, t=0.0, focus=None, fstop=0.0, q=1.0, gains=None, actors=(), screens=None, haze=1.0, sig=.045, fogc=(.010, .013, .022), fog=.012, shadow=(("key", None), ("fx", None)), blur=True, mirror=1.0, lampk=None, steps=30, ao=.8, sky=None, shine=.8, dims=None, hides=None, sea=None):
+        st = s.st = setshot(name); k = s.k = int(min(max(k, 0), st.n - 1)); W, H = int(round(1080 * q)), int(round(1920 * q)); super().__init__(st.loc[k], st.look[k], float(st.lens[k]), float(st.roll[k]), W, H, t, focus, fstop); s.gains = {g: g3((gains or {}).get(g, 1.0)) for g in ("key", "amb", "prac", "fx")}; s.actors = [(actor(a), int(i)) for a, i in actors]; s.screens = screens or {}; s.hz, s.sig, s.fogk, s.fogcol, s.shk, s.mb, s.mir, s.lk, s.steps, s.aok = haze, sig, fog, np.asarray(fogc, np.float32), shadow, blur, mirror, lampk or {}, steps, ao; s.occ = []; s.base = None; s.dims = dims or {}; s.hides = hides or {}; s.sea = sea; s.sky, s.shine = sky, shine                       # sky(directions (n,3)) -> light where there is no set; shine: how strongly type and lines are mirrored in the wet floor
     # ---- the set seen from here
     def see(s):
         st, k, W, H = s.st, s.k, s.W, s.H; G = st.geo; v = st.verts(k); f = s.f; L, Rc = s.c.loc[0], s.c.R[0]; Z, T = zpass((v - L) @ Rc.T, G.f, f, W / 2, H / 2, W, H, .03); s.Z, s.T = Z, T; fr = st.frames; a = max([x for x in fr if x <= k], default=fr[0]); b = min([x for x in fr if x >= k], default=fr[-1]); use = [a] if a == b else [a, b]; wt = np.array([1.0] if a == b else [(b - k) / (b - a) + .02, (k - a) / (b - a) + .02]); im, pz, pf, pcx, pcy, nr = [], [], [], [], [], []
@@ -374,6 +374,9 @@ class Room(Stage):
             if v_ < 1 and nm in G.names: darker(I, s.ob == G.names.index(nm), v_, W / 1080)
         for nm, v_ in s.hides.items():
             if nm in G.names: vanish(I, s.ob == G.names.index(nm), v_, W / 1080)
+        if s.sea is not None and "relief" in G.names:                                            # the water of a relief map keeps the colour of water, also where it mirrors a red room; sea: colour and height of the water
+            c_, z0 = s.sea; ys, xs = np.where(s.ob == G.names.index("relief"))
+            if len(ys): zw = L[2] + Z[ys, xs] * (np.stack([(xs + .5 - W / 2) / f, (H / 2 - ys - .5) / f, np.ones(len(xs))], 1) @ Rc[:, 2]) - z0; w_ = (.85 * np.clip((.0026 - zw) / .0020, 0, 1))[:, None]; v_ = I[ys, xs]; I[ys, xs] = v_ * (1 - w_) + w_ * (v_ @ np.float32([.30, .50, .20]))[:, None] * np.float32(c_)
         for o, (nm, c0, ru, uu) in G.scr.items():
             if nm not in s.screens: continue
             m = s.ob == o
