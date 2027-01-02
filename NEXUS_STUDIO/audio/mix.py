@@ -42,7 +42,7 @@ def main(out=None, quiet=False):
     x = np.stack([bq(x[:, c], 24) - .30 * bq(x[:, c], None, 60, 1) + .22 * bq(x[:, c], 1500, None, 1) for c in (0, 1)], 1); k = .28 * np.exp(-np.arange(1) * 0); lo = bq(x, None, 120); x = x - lo + lo.mean(1, keepdims=True)      # the deep bass stays in the middle
     g = db(-14.0 - m_.integrated_loudness(x))
     for _ in range(6):
-        u = resample_poly(np.tanh(x * g * .8) / .8, 4, 1, axis=0); look = int(.0015 * SR * 4); q = limit(np.ascontiguousarray(u), db(-1.4), look, 1 / (.09 * SR * 4)); v = np.convolve(q, np.hanning(look) / np.hanning(look).sum(), "same"); z = resample_poly(u * np.minimum(v, q)[:, None], 1, 4, axis=0)[:N]; l = m_.integrated_loudness(z)
+        u = resample_poly(np.tanh(x * g * .8) / .8, 4, 1, axis=0); look = int(.0015 * SR * 4); q = limit(np.ascontiguousarray(u), db(-2.1), look, 1 / (.09 * SR * 4)); v = np.convolve(q, np.hanning(look) / np.hanning(look).sum(), "same"); z = resample_poly(u * np.minimum(v, q)[:, None], 1, 4, axis=0)[:N]; l = m_.integrated_loudness(z)
         if abs(l + 14) < .1: break
         g *= db(-14 - l)
     f = int(.03 * SR); z[-f:] *= np.linspace(1, .0, f)[:, None]; out = out or A_ + "/work/master.wav"; os.makedirs(os.path.dirname(out), exist_ok=True); sf.write(out, z.astype(np.float32), SR, subtype="PCM_24")

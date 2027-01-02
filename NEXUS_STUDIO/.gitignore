@@ -32,3 +32,6 @@ episodes/*/voice/clean/
 episodes/*/narration.wav
 episodes/*/log.txt
 episodes/*/exports/*.mp4
+exports/NEXUS_2026_FINAL.mp4
+exports/NEXUS_2026_CLEAN.mp4
+exports/*.part.mp4

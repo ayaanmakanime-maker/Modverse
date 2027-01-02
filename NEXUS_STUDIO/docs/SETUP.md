@@ -67,12 +67,14 @@ bash engine/queue.sh S29 S11 S05 S12 S17 S10 S28 S09 S21 S20 S15 S02 S03 S01b S2
 .venv-nx/bin/python engine/between.py fill all                           # the pictures in between
 .venv-nx/bin/python engine/make.py shots all 1.0 0 4                     # worker 0 of 4; start 0, 1, 2 and 3 at the same time
 .venv-nx/bin/python audio/score.py; .venv-nx/bin/python audio/sfx.py; .venv-nx/bin/python audio/mix.py audio/work/master.wav
-.venv-nx/bin/python engine/make.py join exports/NEXUS_2026_FINAL.mp4 scripts/captions.json audio/work/master.wav 12 slow
-.venv-nx/bin/python engine/make.py join exports/NEXUS_2026_CLEAN.mp4 none audio/work/master.wav 12 slow
+.venv-nx/bin/python engine/make.py join exports/NEXUS_2026_FINAL.mp4 scripts/captions.json audio/work/master.wav 8.5 slow
+.venv-nx/bin/python engine/make.py join exports/NEXUS_2026_CLEAN.mp4 none audio/work/master.wav 8.5 slow
 .venv-nx/bin/python scripts/qc.py exports/NEXUS_2026_FINAL.mp4 exports/NEXUS_CAPTIONS.srt --seconds 165 180
 ```
 
 Every tool prints its own help at the top of its file. Each step keeps finished work, so it can be stopped and started again.
+
+To correct a short part of a finished scene without computing all of it again: `engine/make.py patch S12 73.8 73.9 75.1 75.3` (scene, then pairs of start and end in film seconds).
 
 Times on the test computer: character pictures about 4 hours, all shots about 2 hours, voice about 1 hour, sound 2 minutes.
 

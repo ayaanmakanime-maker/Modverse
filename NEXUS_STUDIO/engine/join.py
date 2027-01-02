@@ -1,5 +1,6 @@
 """Joins the finished shots, lays the captions over them and writes the delivery files (two-pass H.264, AAC, 48 kHz).
-called by make.py join; or: join.py test <t1,t2,..> <out.jpg>   caption look on finished shots"""
+called by make.py join; or: join.py test <t1,t2,..> <out.jpg>   caption look on finished shots
+                            join.py sound <video.mp4> <mix.wav>  gives a finished video a new sound, the picture is copied untouched"""
 import os, sys, json, shutil, subprocess, functools, tempfile, time, numpy as np, skia
 from stage import text, text_w, face
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); SIZE, LEAD, Y1, Y2 = 60, 74, 1440, 1477                                # text size, line distance, first baseline of two lines, baseline of a single line
@@ -49,14 +50,28 @@ def stream(SH, N, frames, OUT, caps):
             for _ in range(min(st, N - n)): yield im; n += 1
         assert not x.stdout.read(1), f"{s[0]} has too many pictures"; x.wait()
     assert n == N, (n, N)
+def encode(wav, d, top=-1.1):
+    """AAC lifts single peaks by up to 1.5 dB. This encodes, measures the encoded sound, lowers only the moments that are too loud, and repeats; returns the folder with out.m4a"""
+    import soundfile as sf; from scipy.signal import resample_poly
+    t = tempfile.mkdtemp(prefix="nexus_aac_"); x, sr = sf.read(wav, always_2d=True); x = x[:int(round(d * sr))]; h = sr // 100; cut = np.zeros(len(x) // h + 1); W = np.hanning(15); W /= W.sum()
+    for k in range(8):
+        sf.write(t + "/in.wav", x * 10 ** (-np.interp(np.arange(len(x)), np.arange(len(cut)) * h + h / 2, cut) / 20)[:, None], sr, subtype="PCM_24"); subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", t + "/in.wav", "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-ac", "2", t + "/out.m4a"], check=True)
+        y = np.frombuffer(subprocess.check_output(["ffmpeg", "-v", "error", "-i", t + "/out.m4a", "-f", "f32le", "-ac", "2", "-ar", str(sr), "-"]), np.float32).reshape(-1, 2); u = np.abs(resample_poly(y, 4, 1, axis=0)).max(1); n = len(u) // (4 * h); over = 20 * np.log10(u[:n * 4 * h].reshape(n, 4 * h).max(1) + 1e-9) - top
+        if over.max() <= 0: break
+        need = np.where(over > 0, over + .15, 0); need = np.array([need[max(i - 7, 0):i + 8].max() for i in range(n)]); need = np.convolve(need, W, "same"); cut[:n] += need[:len(cut)]
+    print(f"sound: true peak {over.max() + top:.2f} dBTP after AAC, {k} corrections, at most {cut.max():.1f} dB", flush=True); return t
+def mux(video, wav, out):
+    """finished picture + sound -> delivery file with fast start"""
+    d = float(subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=duration", "-of", "csv=p=0", video], text=True).strip().split(",")[0]); t = encode(wav, d); subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", video, "-i", t + "/out.m4a", "-map", "0:v", "-map", "1:a", "-c", "copy", "-t", f"{d:.4f}", "-movflags", "+faststart", out], check=True); shutil.rmtree(t, ignore_errors=True)
 def main(SH, N, frames, OUT, out, caps="scripts/captions.json", audio="audio/work/master.wav", mbps="10", preset="slow", step="1"):
     c = load(caps) if caps not in ("none", "-") else None; W, H = size(f"{OUT}/{SH[0][0]}.mkv"); raw = ["-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", "30", "-i", "-"]; vf = ["-vf", "scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p"]; col = ["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv"]; log = os.path.join(tempfile.mkdtemp(prefix="nexus_x264_"), "pass"); v = ["-c:v", "libx264", "-preset", preset, "-profile:v", "high", "-level", "4.2", "-b:v", f"{mbps}M", "-maxrate", f"{float(mbps) * 1.9:.2f}M", "-bufsize", f"{float(mbps) * 3:.2f}M", "-g", "60", "-bf", "3", "-x264-params", "aq-mode=3:aq-strength=0.9:deblock=-1,-1:psy-rd=1.0,0.12"]; c0 = time.time(); N_ = N
     for ps in (1, 2):
-        end = ["-pass", "1", "-passlogfile", log, "-an", "-f", "null", "/dev/null"] if ps == 1 else ["-pass", "2", "-passlogfile", log, "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-ac", "2", "-movflags", "+faststart", "-t", f"{N_ / 30:.4f}", out]
-        x = subprocess.Popen(["ffmpeg", "-v", "error", "-y", *raw, *(["-i", audio] if ps == 2 else []), *(["-map", "0:v", "-map", "1:a"] if ps == 2 else []), *vf, *v, *col, *end], stdin=subprocess.PIPE)
+        end = ["-pass", str(ps), "-passlogfile", log, "-an", *(["-f", "null", "/dev/null"] if ps == 1 else ["-t", f"{N_ / 30:.4f}", out + ".part.mp4"])]
+        x = subprocess.Popen(["ffmpeg", "-v", "error", "-y", *raw, *vf, *v, *col, *end], stdin=subprocess.PIPE)
         for im in stream(SH, N, frames, OUT, c): x.stdin.write(np.ascontiguousarray(im).tobytes())
         x.stdin.close(); assert x.wait() == 0; print(out, "pass", ps, f"{(time.time() - c0) / 60:.1f} min", flush=True)
-    shutil.rmtree(os.path.dirname(log), ignore_errors=True)
+    mux(out + ".part.mp4", audio, out); os.remove(out + ".part.mp4"); shutil.rmtree(os.path.dirname(log), ignore_errors=True)
+if __name__ == "__main__" and sys.argv[1] == "sound": mux(sys.argv[2], sys.argv[3], sys.argv[2] + ".part.mp4"); os.replace(sys.argv[2] + ".part.mp4", sys.argv[2])
 if __name__ == "__main__" and sys.argv[1] == "test":
     import cv2; c = load(); o = []
     for t in sys.argv[2].split(","): im = np.full((1920, 1080, 3), (70, 30, 34), np.uint8); im[::40] = 120; o.append(lay(im, c, float(t))[1250:1700])
