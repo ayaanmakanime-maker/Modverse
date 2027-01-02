@@ -57,6 +57,14 @@ def ballmesh(r, n=24):
     for i in range(n - 1):
         for j in range(m - 1): a = i * m + j; F += [(a, a + 1, a + m), (a + 1, a + m + 1, a + m)]
     return V, np.array(F)
+def patchup(o, hid, g, r=26):
+    """places that a thing in his hand covers in both key pictures take the colour of the nearest visible place of the same part of the body"""
+    if not hid.any(): return o
+    for k in np.unique(g[hid]):
+        m = hid & (g == k); ys, xs = np.where(m); y0, y1, x0, x1 = max(ys.min() - r, 0), ys.max() + r, max(xs.min() - r, 0), xs.max() + r; w = (slice(y0, y1), slice(x0, x1)); ok = (g[w] == k) & ~hid[w]
+        if not ok.any(): continue
+        d, lab = cv2.distanceTransformWithLabels((~ok).astype(np.uint8), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL); gy, gx = np.where(ok); iy, ix = np.zeros(lab.max() + 1, int), np.zeros(lab.max() + 1, int); iy[lab[gy, gx]] = gy; ix[lab[gy, gx]] = gx; q = m[w] & (d < r); c = o[w]; c[q] = c[iy[lab[q]], ix[lab[q]]]
+    return o
 class Scene:
     def __init__(s, name, q=None):
         s.q = q or Quick(); s.name = name; s.job = json.load(open(f"{R}/renders/perf/{name}.json")); d = s.d = np.load(s.job["perf"]); s.n = len(d["root"]); s.scale = s.job["scale"]; W, H = int(round(1080 * s.scale)), int(round(1920 * s.scale)); M = d["cam_R"]; c = s.cam = Cam(d["cam_loc"], d["cam_loc"] + M[:, 2], d["cam_lens"], 0.0, W, H); c.R = M; s.box = np.load(s.job["boxes"])["b"]; s.cache = {}
@@ -79,11 +87,16 @@ class Scene:
             D, X = s.bones; v = [s.q.skin(D, X, i, {a: w[i] for a, w in s.sh.items()})]
             for nm, p in s.props: on = s.d[f"prop|{nm}|on"][i] if f"prop|{nm}|on" in s.d.files else 1.0; v.append(s.d[f"prop|{nm}|loc"][i] + (p * on) @ S.q2m(s.d[f"prop|{nm}|q"][i].astype(float)).T)
             v = np.concatenate(v); P, Z = s.cam.project(v, i); s.cache[i] = (P.astype(np.float32), Z.astype(np.float32))
-            if len(s.cache) > 8: s.cache.pop(next(iter(s.cache)))
+            if len(s.cache) > 14: s.cache.pop(next(iter(s.cache)))
         return s.cache[i]
     def depth(s, i):
         k = ("z", i)
         if k not in s.cache: P, Z = s.verts(i); z, _, g = raster(P, Z, s.F, np.zeros((len(P), 0), np.float32), s.cam.W, s.cam.H, s.G); s.cache[k] = (z, g)
+        return s.cache[k]
+    def inner(s, i):
+        """how far a place lies inside the outline of key picture i, in pixels"""
+        k = ("i", i)
+        if k not in s.cache: s.cache[k] = cv2.distanceTransform((s.depth(i)[0] < 1e8).astype(np.uint8), cv2.DIST_L2, 5)
         return s.cache[k]
     def full(s, a, i):
         x0, y0 = [int(round(v * s.scale)) for v in s.box[i][:2]]; o = np.zeros((s.cam.H, s.cam.W, 4), np.float32); h, w = a.shape[:2]; h, w = min(h, s.cam.H - y0), min(w, s.cam.W - x0); o[y0:y0 + h, x0:x0 + w] = a[:h, :w]; return o
@@ -91,11 +104,12 @@ class Scene:
         """picture i from the full key pictures A (frame a) and B (frame b)"""
         P, Z = s.verts(i); Pa, Za = s.verts(a); Pb, Zb = s.verts(b); z, at, g = raster(P, Z, s.F, np.c_[Pa, Za, Pb, Zb].astype(np.float32), s.cam.W, s.cam.H, s.G); hit = z < 1e8
         if not hit.any(): return A * 0
-        y, x = np.mgrid[0:s.cam.H, 0:s.cam.W].astype(np.float32); x += .5; y += .5; va, vb = np.dstack([at[..., 0] - x, at[..., 1] - y]), np.dstack([at[..., 3] - x, at[..., 4] - y]); _, lab = cv2.distanceTransformWithLabels((~hit).astype(np.uint8), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL); idx = np.zeros(lab.max() + 1, np.int64); ys, xs = np.where(hit); idx[lab[ys, xs]] = ys * s.cam.W + xs; near = idx[lab]
+        y, x = np.mgrid[0:s.cam.H, 0:s.cam.W].astype(np.float32); x += .5; y += .5; va, vb = np.dstack([at[..., 0] - x, at[..., 1] - y]), np.dstack([at[..., 3] - x, at[..., 4] - y]); far, lab = cv2.distanceTransformWithLabels((~hit).astype(np.uint8), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL); idx = np.zeros(lab.max() + 1, np.int64); ys, xs = np.where(hit); idx[lab[ys, xs]] = ys * s.cam.W + xs; near = idx[lab]
         va, vb = va.reshape(-1, 2)[near], vb.reshape(-1, 2)[near]; za, zb = at[..., 2], at[..., 5]
         def get(I, v, zz, k, w0):
-            mx, my = x + v[..., 0] - .5, y + v[..., 1] - .5; p = cv2.remap(I, mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT); zk, gk = s.depth(k); vis = seen(g, zz, mx, my, gk, zk); ins = (mx > 1) & (my > 1) & (mx < s.cam.W - 2) & (my < s.cam.H - 2); return p, (vis * np.where(ins, 1.0, .02) + .002) * w0
-        pa, wa = get(A, va, za, a, (b - i) / (b - a)); pb, wb = get(B, vb, zb, b, (i - a) / (b - a)); o = (pa * wa[..., None] + pb * wb[..., None]) / (wa + wb)[..., None]; o[..., 3] = np.clip(o[..., 3], 0, 1); o[..., :3] = np.maximum(o[..., :3], 0); return o
+            mx, my = x + v[..., 0] - .5, y + v[..., 1] - .5; p = cv2.remap(I, mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT); zk, gk = s.depth(k); vis = seen(g, zz, mx, my, gk, zk); ins = (mx > 1) & (my > 1) & (mx < s.cam.W - 2) & (my < s.cam.H - 2)
+            deep = cv2.remap(s.inner(k), mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT) > 1.5; bad = ~hit & (far > 1.2) & deep; return p, (np.where(bad, 0, vis) * np.where(ins, 1.0, .02) + .002) * w0, bad, hit & (vis < .5) & (g < 200) & (gk[np.clip(np.floor(my + .5), 0, s.cam.H - 1).astype(int), np.clip(np.floor(mx + .5), 0, s.cam.W - 1).astype(int)] >= 200)      # bad: outside the body, but the key picture shows a surface there; last: covered by a thing in his hand
+        pa, wa, ba, ha = get(A, va, za, a, (b - i) / (b - a)); pb, wb, bb, hb = get(B, vb, zb, b, (i - a) / (b - a)); o = (pa * wa[..., None] + pb * wb[..., None]) / (wa + wb)[..., None]; o[..., 3] = np.clip(o[..., 3], 0, 1); o[..., :3] = np.maximum(o[..., :3], 0); o[ba & bb] = 0; return patchup(o, ha & hb, g)
 def speed(s, i):
     """how far the fastest parts move during one frame, in pixels"""
     a, b = max(i - 1, 0), min(i + 1, s.n - 1); return float(np.percentile(np.abs(s.verts(b)[0] - s.verts(a)[0]) / max(b - a, 1), 99.8))
