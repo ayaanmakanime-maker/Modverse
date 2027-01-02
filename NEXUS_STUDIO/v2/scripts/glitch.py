@@ -8,6 +8,9 @@ def frames(p):
     for f in ([p] if os.path.isfile(p) else sorted(glob.glob(p + "/?????.mkv"))):
         for b in read(f):
             if len(b) == W_ * H_ * 3: yield np.frombuffer(b, np.uint8).reshape(H_, W_, 3)
+def picture(p, j):
+    """picture number j of a film or of the pieces of a shot"""
+    f, j = (p, j) if os.path.isfile(p) else (f"{p}/{j // 30 * 30:05d}.mkv", j % 30); c = cv2.VideoCapture(f); c.set(cv2.CAP_PROP_POS_FRAMES, j); ok, im = c.read(); return im if ok else np.zeros((480, 270, 3), np.uint8)
 def blocks(a): return a.reshape(H_ // B, B, W_ // B, B, 3).mean((1, 3, 4))
 def measure(p):
     """for every picture: the strongest block that is different from both neighbours although those two agree; and the movement to the next picture"""
@@ -29,10 +32,10 @@ if __name__ == "__main__":
     for i in L: print(f"{i:5d}  {i / 30:7.2f} s  strength {odd[i]:5.1f}  at x {where[i][0]} y {where[i][1]}")
     m = np.r_[mov, mov[-1:]]; still = [i for i in range(2, n - 2) if not k[i] and m[i] < .12 * min(m[i - 2:i].max(), m[i + 1:i + 3].max()) and m[i - 2:i + 3].max() > 1.5]; print(n, "pictures;", len(L), "odd ones;", "movement stops for one picture at", still[:30])
     if len(sys.argv) > 3 and L:
-        c = cv2.VideoCapture(p) if os.path.isfile(p) else None; R = []
+        R = []
         for i in L[:10]:
             row = []
-            for j in (i - 1, i, i + 1): c.set(cv2.CAP_PROP_POS_FRAMES, j); im = cv2.resize(c.read()[1], (270, 480), interpolation=cv2.INTER_AREA); cv2.putText(im, str(j), (6, 470), 0, .6, (90, 255, 120), 2); x, y = where[i]; cv2.circle(im, (x // 4 + 7, y // 4 + 7), 16, (0, 255, 255), 1); row.append(im)
+            for j in (i - 1, i, i + 1): im = cv2.resize(picture(p, j), (270, 480), interpolation=cv2.INTER_AREA).copy(); cv2.putText(im, str(j), (6, 470), 0, .6, (90, 255, 120), 2); x, y = where[i]; cv2.circle(im, (x // 4 + 7, y // 4 + 7), 16, (0, 255, 255), 1); row.append(im)
             R.append(np.hstack(row))
         while len(R) % 3: R.append(np.zeros_like(R[0]))
         cv2.imwrite(sys.argv[3], np.vstack([np.hstack(R[i:i + 3]) for i in range(0, len(R), 3)]), [1, 88])
