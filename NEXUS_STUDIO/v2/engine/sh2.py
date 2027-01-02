@@ -139,7 +139,7 @@ def _(S, t, q):
     def go(c):                                                                                      # the number stands in the room, a hand's width in front of the wall of light
         c.scale(M_, M_); text(c, f"{n:.1f}", 0, 0, 236, "A", 900, 106, al="c", paint=pt(HOT, k, 1.35)); text(c, "MILLION BARRELS A DAY", 0, 68, 46.5, "A", 900, 104, al="c", paint=pt(WHITE, k, 1.5)); text(c, "gone at the worst point", 0, 118, 39, "I", 700, al="c", paint=pt((.86, .92, 1), float(ss(a + 1.35, a + 1.65, t)), 1.3))
     if k > 0: s.on(V(-.03, 4.55, 4.22), V(1, 0, 0), V(0, 0, 1), lambda c: c.drawRect(skia.Rect.MakeXYWH(-1.5, -1.35, 3.0, 2.2), pt(a=k, shader=grad((0, -1.35), (0, .85), [(0, (.002, .004, .012), .0, 1), (.30, (.002, .004, .012), .74, 1), (.80, (.002, .004, .012), .74, 1), (1, (.002, .004, .012), .35, 1)]))), blur=0, mir=False); s.on(V(-.03, 4.5, 4.22), V(1, 0, 0), V(0, 0, 1), go, blur=0, mir=False)
-    src(s, "Real footage: US Navy, Arabian Sea, April 2026", t, a + .10, a + 1.30); src(s, "International Energy Agency, World Energy Outlook 2026", t, a + 1.50); return motes(s, s.render(), 180, k=.45 * (1 - near))
+    src(s, "Real footage: US Navy, Arabian Sea, April 2026", t, a + .10, a + 1.30); src(s, "International Energy Agency, World Energy Outlook 2026", t, a + 1.50, y=136); return motes(s, s.render(), 180, k=.45 * (1 - near))
 # ------------------------------------------------------------------ the map of the world
 def maptex(m, w=1500, h=844, hi=0.0, gr=0.0, t=0.0, k=1.0):
     """the whole world on the big wall, between the old map (m = 0, Mercator) and the new one (m = 1, Equal Earth); only coast lines, no borders"""

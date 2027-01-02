@@ -96,7 +96,7 @@ def words04():
 CAMS_ = L2.CAMS
 @shot2("S04", T0["S04"], T1["S04"], set="corridor", plates=[0, .05, .10, .15, .20, .25, .30, .36, .50, 1.0], scale=.52, spp=14, room=dict(haze=.55, fog=.016))
 def _(S, t, q):
-    a = T0["S04"]; s = room(S, t, q, focus=6.0, fstop=.20, screens=months(40 - t * 1.2, h=420, glowk=1.15), dims=dict(mon0=.04)); s.see()
+    a = T0["S04"]; s = room(S, t, q, focus=6.0, fstop=.20, screens=months(40 - t * 1.2, h=420, glowk=1.15), hides=dict(mon0=1, mon1=float(ss(PASS[2] - .16, PASS[2] - .02, t)))); s.see()
     for i, (w, O, z, c) in enumerate(words04()):
         x = t - PASS[i]
         if y04(t) < O[1] - .25: extrude(s, w, O + V(0, 0, z * .36), z, 0, 0, .22 if i != 1 else .10, c, (1.15 if i < 2 else 1.0) * (1 + 1.2 * math.exp(-max(x, 0) * 7)), (.13, .10, .12) if i < 2 else (.20, .004, .010), wdth=114, n=12)

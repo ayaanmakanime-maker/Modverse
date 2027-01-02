@@ -275,6 +275,13 @@ def darker(I, m, v, q):
     ys, xs = np.where(m); r = max(2, int(round(3.5 * q))); b = 4 * r + 2; y0, y1, x0, x1 = max(ys.min() - b, 0), ys.max() + b + 1, max(xs.min() - b, 0), xs.max() + b + 1; A = I[y0:y1, x0:x1]; M = m[y0:y1, x0:x1]; D = cv2.dilate(M.astype(np.uint8), np.ones((2 * r + 1, 2 * r + 1), np.uint8)) > 0; n = (4 * r + 1, 4 * r + 1)
     f, g = M.astype(np.float32), (~D).astype(np.float32); wf, wg = cv2.blur(f, n), cv2.blur(g, n); L = cv2.blur(A * f[..., None], n) / np.maximum(wf, 1e-4)[..., None]; O = np.where(wg[..., None] > 1e-3, cv2.blur(A * g[..., None], n) / np.maximum(wg, 1e-3)[..., None], A * v); e = D & ~M & (wf > 1e-4)
     a = np.clip((A - O).sum(-1) / np.maximum((L - O).sum(-1), 1e-3), 0, 1)[..., None]; A[e] = np.where((L - O).sum(-1, keepdims=True) > .05, np.minimum(A, (1 - a) * O + a * L * v), A)[e]; A[M] *= v
+def vanish(I, m, h, q):
+    """a white sign on a dark wall switched off (h = 1), in place: its letters and their white shine on the wall take the colour of the dark wall around them, coloured lines that cross it stay"""
+    if h <= 0 or not m.any(): return
+    ys, xs = np.where(m); b = int(70 * q) + 2; y0, y1, x0, x1 = max(ys.min() - b, 0), ys.max() + b + 1, max(xs.min() - b, 0), xs.max() + b + 1; A = I[y0:y1, x0:x1]; r = max(2, int(round(18 * q))); M = m[y0:y1, x0:x1].astype(np.uint8); D = cv2.GaussianBlur(cv2.dilate(M, np.ones((2 * r + 1, 2 * r + 1), np.uint8)).astype(np.float32), (0, 0), 3 * q); v = A.max(-1); n = (v - A.min(-1)) / np.maximum(v, 1e-5)
+    g = (v < .035).astype(np.float32) * (1 - cv2.dilate(M, np.ones((3, 3), np.uint8))); num, den = A * 0, g * 0
+    for sg, w in ((3 * q, 1.0), (10 * q, .05), (30 * q, .002)): num += cv2.GaussianBlur(A * g[..., None], (0, 0), sg) * w; den += cv2.GaussianBlur(g, (0, 0), sg) * w
+    W = D * np.maximum(np.clip((.85 - n) / .25, 0, 1) * np.clip((v - .012) / .02, 0, 1), cv2.dilate(M, np.ones((3, 3), np.uint8))); A += (cv2.GaussianBlur(cv2.dilate(W, np.ones((3, 3), np.uint8)), (0, 0), .8 * q) * h)[..., None] * (num / np.maximum(den, 1e-6)[..., None] - A)
 # ---------------------------------------------------------------- NEXUS as a body in the room
 import between as BT, quick as QK
 from quick import Quick
@@ -302,6 +309,17 @@ class Actor(BT.Scene):
         import look; p = f"{BT.R}/renders/nexus/{s.name}/{i:05d}.exr"
         if os.path.exists(p): return look.read(p)
         return s.rough(i) if os.environ.get("ROUGH") else None
+    def hands(s, i, size, q=.5):
+        """share of every pixel of his picture that is hand, from his body in space; size: height and width of the picture"""
+        if not hasattr(s, "_hf"): nm = [j for j, n in enumerate(s.q.names) if n.startswith("hand.")]; v = np.isin(s.Gv, nm); s._hc = np.repeat(v[:, None], 3, 1).astype(np.float32); s._hf = s.F.astype(np.int64)
+        V = s.world(i); P, Z = s.cam.project(V, i); C = s._hc[:len(V)]; W, H = int(s.cam.W * q), int(s.cam.H * q); im = QK.raster((P * q).astype(np.float32), Z.astype(np.float32), s._hf, C, C, W, H)[1][..., 0]; x0, y0, x1, y1 = [v * q * s.cam.W / 1080 for v in s.box[i]]; h, w = size; M = np.float32([[(x1 - x0) / w, 0, x0 + (x1 - x0) / w * .5 - .5], [0, (y1 - y0) / h, y0 + (y1 - y0) / h * .5 - .5]])
+        return cv2.GaussianBlur(cv2.warpAffine(cv2.dilate(im, np.ones((3, 3), np.uint8)), M, (w, h), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP), (0, 0), 1.2)
+    def blackhands(s, im, i, top=.045):
+        """his hands are black, also close under a strong lamp: what is brighter than top is held back softly. The brightness of the surroundings of a pixel decides, so the shape of the fingers stays; the coloured light along their edges stays too"""
+        M = s.hands(i, im.shape[:2])
+        if M.max() < .01: return None
+        c = im[..., :3]; m = c.max(-1); n = (m - c.min(-1)) / np.maximum(m, 1e-5); q = 4; h, w = m.shape; lo = lambda a: cv2.GaussianBlur(cv2.resize(a, (max(w // q, 1), max(h // q, 1)), interpolation=cv2.INTER_AREA), (0, 0), 3.0); b = cv2.resize(lo(np.minimum(m, .6) * M) / np.maximum(lo(M), 1e-3), (w, h), interpolation=cv2.INTER_LINEAR)
+        return 1 - M * np.clip((.80 - n) / .30, 0, 1) * (1 - (1 + (b / top) ** 3) ** (-1 / 3))
     def rough(s, i):
         """only for tests while his pictures are not rendered yet: a quick shaded body"""
         i = int(min(max(i, 0), s.n - 1)); V = s.world(i); F = s.F.astype(np.int64); C = np.concatenate([s.q.c, np.full((len(V) - len(s.q.c), 3), .9, np.float32)]).astype(np.float32); P, Z = s.cam.project(V, i); W, H = s.cam.W, s.cam.H; z, im, nm = QK.raster(P.astype(np.float32), Z.astype(np.float32), F, QK.normals(V, F), C, W, H); hit = (z < 1e8).astype(np.float32); nm /= np.linalg.norm(nm, axis=-1, keepdims=True) + 1e-9; nm *= np.sign((nm * -s.cam.R[i][2]).sum(-1, keepdims=True) + 1e-6); l = np.clip(nm @ nrm(np.array([[-.55, -.60, .55], [-.75, .55, .35], [.8, .5, .2]])).T, 0, None); em = im.max(-1, keepdims=True) > 1.2; o = np.where(em, im * 1.2, im * (.05 + .55 * l[..., :1]) + .5 * (im + .02) * l[..., 1:2] * np.array([.15, .45, 1.6]) + .5 * (im + .02) * l[..., 2:3] * np.array([1.6, .2, .2])); b = [int(round(v * s.scale)) for v in s.box[i]]; A = cv2.GaussianBlur(np.dstack([o * hit[..., None], hit]).astype(np.float32), (3, 3), .6); return A[b[1]:b[3], b[0]:b[2]]
@@ -332,8 +350,8 @@ def gbl(a, sg): return cv2.GaussianBlur(a, (0, 0), sg) if a.ndim == 2 or a.shape
 ONE = np.ones(3, np.float32); g3 = lambda g: np.broadcast_to(np.asarray(g, np.float32), (3,))
 class Room(Stage):
     """s = Room('S02', k, t=t, focus=3.2, fstop=.6, gains=dict(fx=1.4), actors=[('S02', 12)], screens=dict(city=picture), haze=1.0)"""
-    def __init__(s, name, k, t=0.0, focus=None, fstop=0.0, q=1.0, gains=None, actors=(), screens=None, haze=1.0, sig=.045, fogc=(.010, .013, .022), fog=.012, shadow=(("key", None), ("fx", None)), blur=True, mirror=1.0, lampk=None, steps=30, ao=.8, sky=None, shine=.8, dims=None):
-        st = s.st = setshot(name); k = s.k = int(min(max(k, 0), st.n - 1)); W, H = int(round(1080 * q)), int(round(1920 * q)); super().__init__(st.loc[k], st.look[k], float(st.lens[k]), float(st.roll[k]), W, H, t, focus, fstop); s.gains = {g: g3((gains or {}).get(g, 1.0)) for g in ("key", "amb", "prac", "fx")}; s.actors = [(actor(a), int(i)) for a, i in actors]; s.screens = screens or {}; s.hz, s.sig, s.fogk, s.fogcol, s.shk, s.mb, s.mir, s.lk, s.steps, s.aok = haze, sig, fog, np.asarray(fogc, np.float32), shadow, blur, mirror, lampk or {}, steps, ao; s.occ = []; s.base = None; s.dims = dims or {}; s.sky, s.shine = sky, shine                       # sky(directions (n,3)) -> light where there is no set; shine: how strongly type and lines are mirrored in the wet floor
+    def __init__(s, name, k, t=0.0, focus=None, fstop=0.0, q=1.0, gains=None, actors=(), screens=None, haze=1.0, sig=.045, fogc=(.010, .013, .022), fog=.012, shadow=(("key", None), ("fx", None)), blur=True, mirror=1.0, lampk=None, steps=30, ao=.8, sky=None, shine=.8, dims=None, hides=None):
+        st = s.st = setshot(name); k = s.k = int(min(max(k, 0), st.n - 1)); W, H = int(round(1080 * q)), int(round(1920 * q)); super().__init__(st.loc[k], st.look[k], float(st.lens[k]), float(st.roll[k]), W, H, t, focus, fstop); s.gains = {g: g3((gains or {}).get(g, 1.0)) for g in ("key", "amb", "prac", "fx")}; s.actors = [(actor(a), int(i)) for a, i in actors]; s.screens = screens or {}; s.hz, s.sig, s.fogk, s.fogcol, s.shk, s.mb, s.mir, s.lk, s.steps, s.aok = haze, sig, fog, np.asarray(fogc, np.float32), shadow, blur, mirror, lampk or {}, steps, ao; s.occ = []; s.base = None; s.dims = dims or {}; s.hides = hides or {}; s.sky, s.shine = sky, shine                       # sky(directions (n,3)) -> light where there is no set; shine: how strongly type and lines are mirrored in the wet floor
     # ---- the set seen from here
     def see(s):
         st, k, W, H = s.st, s.k, s.W, s.H; G = st.geo; v = st.verts(k); f = s.f; L, Rc = s.c.loc[0], s.c.R[0]; Z, T = zpass((v - L) @ Rc.T, G.f, f, W / 2, H / 2, W, H, .03); s.Z, s.T = Z, T; fr = st.frames; a = max([x for x in fr if x <= k], default=fr[0]); b = min([x for x in fr if x >= k], default=fr[-1]); use = [a] if a == b else [a, b]; wt = np.array([1.0] if a == b else [(b - k) / (b - a) + .02, (k - a) / (b - a) + .02]); im, pz, pf, pcx, pcy, nr = [], [], [], [], [], []
@@ -354,6 +372,8 @@ class Room(Stage):
         sk, sf = s.shadows("key"), s.shadows("fx"); I = lit(O, np.array(s.gains["key"], np.float32), np.array(s.gains["fx"], np.float32), sk, sf); s.wet = np.clip(O[..., 9], 0, 1); s.ob = np.where(T >= 0, G.ob[T], -1)
         for nm, v_ in s.dims.items():                                                            # single parts of the set made darker, for example a lit sign behind big type
             if v_ < 1 and nm in G.names: darker(I, s.ob == G.names.index(nm), v_, W / 1080)
+        for nm, v_ in s.hides.items():
+            if nm in G.names: vanish(I, s.ob == G.names.index(nm), v_, W / 1080)
         for o, (nm, c0, ru, uu) in G.scr.items():
             if nm not in s.screens: continue
             m = s.ob == o
@@ -423,11 +443,13 @@ class Room(Stage):
         key = (a.name, i)
         if getattr(s, "_bz", (None,))[0] != key: v = a.world(i); z, _ = zpass((v - s.c.loc[0]) @ s.c.R[0].T, a.F.astype(np.int32), s.f, s.W / 2, s.H / 2, s.W, s.H, .05); s._bz = (key, z)
         return s._bz[1]
-    def him(s, j=0, gain=1.0, tint=None, a=1.0, d=None, blur=0.0):
+    def him(s, j=0, gain=1.0, tint=None, a=1.0, d=None, blur=0.0, hand=.045):
         """puts the finished picture of NEXUS into the room, hidden where the set is in front of him"""
         A, i = s.actors[j]; im = A.picture(i)
         if im is None: return s
-        b = A.box[i]; im = im.copy(); im[..., :3] *= np.asarray(gain if tint is None else np.asarray(tint) * gain, np.float32); x0, y0, x1, y1 = [v * s.W / 1080 for v in b]; w, h = int(round(x1 - x0)), int(round(y1 - y0))
+        b = A.box[i]; im = im.copy(); g_ = A.blackhands(im, i, hand) if hand and os.path.exists(f"{BT.R}/renders/nexus/{A.name}/{i:05d}.exr") else None
+        if g_ is not None: im[..., :3] *= g_[..., None]
+        im[..., :3] *= np.asarray(gain if tint is None else np.asarray(tint) * gain, np.float32); x0, y0, x1, y1 = [v * s.W / 1080 for v in b]; w, h = int(round(x1 - x0)), int(round(y1 - y0))
         if w < 2 or h < 2: return s                                                                     # he has left the picture
         im = cv2.resize(im, (w, h), interpolation=cv2.INTER_CUBIC if w > im.shape[1] else cv2.INTER_AREA).clip(0); im[..., 3] = np.minimum(im[..., 3], 1); z = s.bodyz(A, i); X0, Y0 = int(round(x0)), int(round(y0)); zb, zs = z[Y0:Y0 + h, X0:X0 + w], s.Z[Y0:Y0 + h, X0:X0 + w]
         if zb.shape == im.shape[:2]:

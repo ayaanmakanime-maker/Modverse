@@ -130,6 +130,15 @@ def chip(c, txt, x, y, size, a=1.0, col=(.72, .008, .016)):
     """white words on a red strip: readable on any picture"""
     if a <= .01: return
     w = text_w(txt, size, "I", 750); c.save(); c.clipRect(skia.Rect.MakeXYWH(x - w / 2 - size, y - size * 1.4, (w + size * 2) * min(a * 1.15, 1), size * 2.4)); c.drawRRect(rrect(x - w / 2 - size * .42, y - size * .98, w + size * .84, size * 1.38, size * .20), pt(col, 1, 1.15)); text(c, txt, x, y, size, "I", 750, al="c", paint=pt(WHITE, 1, 1.15)); c.restore()
+def ribbon(s, P, w0, w1, col, k=1.5, a=1.0, halo=.6):
+    """the way of a flying thing as ONE smooth band: its width follows the depth without steps and it fades towards its old end; w0, w1: width in metres at the old and at the new end"""
+    P = np.asarray(P, float); q = P @ s.P[[0, 1, 3], :3].T + s.P[[0, 1, 3], 3]; bad = np.where(q[:, 2] <= .25)[0]; j = bad[-1] + 1 if len(bad) else 0; P, q = P[j:], q[j:]; n = len(P)
+    if n < 4: return s
+    def go(c):
+        z = q[:, 2]; X = np.stack([q[:, 0] / z, q[:, 1] / z], 1); d = np.gradient(X, axis=0); L = np.hypot(*d.T); N = np.stack([-d[:, 1], d[:, 0]], 1) / np.maximum(L, 1e-6)[:, None]; w = np.maximum(np.linspace(w0, w1, n) * s.f / z, .9); al = np.linspace(0, 1, n) ** .8; A_, B_ = tuple(map(float, X[0])), tuple(map(float, X[-1]))
+        def band(m, a_, k_, blur): e = (w * m / 2)[:, None]; pts = np.concatenate([X + N * e, (X - N * e)[::-1]]); p = skia.Path(); p.addPoly([skia.Point(float(u), float(v)) for u, v in pts], True); p.addCircle(*B_, float(w[-1] * m / 2)); p.setFillType(skia.PathFillType.kWinding); c.drawPath(p, pt(a=a * a_, blur=blur, add=blur > 0, shader=grad(A_, B_, [(0, col, 0, k_), (.35, col, .62, k_), (1, col, 1, k_)])))
+        wd = float(np.median(w)); band(4.2, .16 * halo, k, wd * 2.6); band(1.9, .22 * halo, k, wd * .7); band(1.0, 1, k, 0)
+    return s.add(float(s.depth(P[-1])) + .02, go, 0) or s
 def src(s, txt, t, t0=0.0, t1=9e9, y=176, solid_=.74):
     """source or explanation, large enough for a phone, above the picture's important part and below the app's own buttons"""
     a = float(ss(t0, t0 + .30, t) * (1 - ss(t1 - .25, t1, t)))

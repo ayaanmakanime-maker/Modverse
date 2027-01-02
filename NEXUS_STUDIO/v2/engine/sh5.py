@@ -54,7 +54,7 @@ def _(S, t, q):
     s = room(S, t, q, focus=9 if t < K.HIT + .1 else 6, fstop=.15, screens=dict(board=score18(t))); s.see(); stadium_lights(s, t, k=.9, fl=1.5); b = K.crick(t); x = t - K.HIT
     if t < K.HIT + .9: batsman(s, t, K.CREASE * [1, 1, 0] + V(-.42, -.10, 0))
     if s.depth(b) > .25: R_ = K.rot((1, .4, .1), -t * 1300)[0][:3, :3]; ball(s, b, .075 if x < 0 else .075, R_, "white", rim=(.5, .65, 1), gain=1.15)
-    tr = [K.crick(v) for v in np.linspace(max(t - .42, K.HIT - .6), t, 26)]; line3(s, np.array(tr), .016, (1, .80, .60), 1.5, .65, halo=.6, core=False) if t > K.HIT - .5 else None
+    tr = [K.crick(v) for v in np.linspace(max(t - .42, K.HIT - .6), t, 90)]; ribbon(s, tr, .008, .019, (1, .80, .60), 1.5, .75) if t > K.HIT - .5 else None
     if 0 < x < .5: O = K.CREASE; s.on(O, *s.face_cam(), lambda c: (c.drawCircle(0, 0, .12 + 2.2 * x, pt((1, .9, .75), (1 - x / .5) * .9, 3, stroke=.05 * (1 - x / .5) + .004)), c.drawCircle(0, 0, .9, pt(add=True, shader=rgrad((0, 0), .9, [(p_, (1, .88, .66), 1, 5 * a_ * math.exp(-x * 13)) for p_, a_ in ((0, 1), (.06, .62), (.16, .24), (.34, .075), (.62, .016), (1, 0))])))), blur=0, mir=False)
     if x > .25:                                                                                      # ball tracking: height and distance, measured on the drawn flight
         d = float(np.hypot(*(b - K.CREASE)[:2])); tagline(s, b, f"{d:.0f} M", "drawn flight", x - .25, -150, 70, 64, al="r", r=3, zone=(620, 1250), out=T1["S18"] - K.HIT - .25 - .62)
@@ -70,7 +70,7 @@ def ledstrip(s, t):
 @shot2("S18b", T0["S18b"], T1["S18b"], set="cricket", plates=3, acts=["S18b"], room=dict(haze=.45, fog=.002))
 def _(S, t, q):
     s = room(S, t, q, focus=2.3, fstop=.30, screens=dict(board=score18(t)), dims=dict(led0=.16, boards=.42)); s.see(); ledstrip(s, t); stadium_lights(s, t, k=.9); s.him(); b = K.crick(t); x = t - K.CATCH
-    if x < 0: ball(s, b, .036, np.eye(3), "white", rim=(.5, .65, 1)); tr = [K.crick(v) for v in np.linspace(max(t - .2, K.HIT), t, 20)]; line3(s, np.array(tr), .010, (1, .85, .7), 1.5, .6, halo=.6, core=False)
+    if x < 0: ball(s, b, .036, np.eye(3), "white", rim=(.5, .65, 1)); ribbon(s, [K.crick(v) for v in np.linspace(max(t - .2, K.HIT), t, 60)], .005, .012, (1, .85, .7), 1.5, .7)
     elif x < .4: s.on(K.HANDS, *s.face_cam(), lambda c: c.drawCircle(0, 0, .05 + .9 * x, pt((1, .9, .8), (1 - x / .4) * .8, 2.5, stroke=.010)), blur=0, mir=False)
     big(s, "NO HOST HAD DONE IT", 440, 84, t - W("N18", "host") + .05, "first team ever to win it at home", bed=.72, subs=42, subc=WHITE); return motes(s, s.render(), 120, k=.3)
 THR = W("N18", "three")
