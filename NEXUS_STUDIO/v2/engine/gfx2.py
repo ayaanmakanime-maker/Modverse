@@ -6,7 +6,7 @@ import places as PL, clockwork as CW, mech as K, acts2 as A2
 from mesh import marble, world, ball, draw as mdraw, put, tex, grid as mgrid, sphere, world_tex, equal_earth, mercator
 from cues import T0, T1, PUSH0, FLING, STEPB, LET, SNAP
 V = lambda *a: np.array(a, float); G = R + "/assets/geo/"; RAW = R + "/footage/raw/"; MON = PL.MON
-from stage import _splat
+from stage import _splat, BINS as LENS_BINS
 def borrow(file, *names, into=None):
     """takes single functions or tables out of a chapter of version 1"""
     src = open(f"{R}/engine/{file}.py", encoding="utf8").read(); want = set(names)
@@ -71,13 +71,17 @@ def paper(n, seed, tau, box, fall=.62, burst=None):
     e = np.stack([-diry, dirx, .25 * (q[:, 6] - .5)], 1); e = nrm(e); u0 = nrm(np.cross(e, [0, 0, 1.0])); U2 = u0 * np.cos(a)[:, None] + np.cross(e, u0) * np.sin(a)[:, None]; return P, e, U2, q
 def confetti2(s, tau, n=260, seed=3, box=((-3, 3), (-3.5, 4.5), (0, 5.2)), size=(.016, .026), k=1.0, key=(-.35, -.45, .82), dt=1 / 60, fall=.62, burst=None, a=1.0, cols=None, near=.30, avoid=()):
     """paper in the room, hidden by the set, blurred by the lens and by its own movement (dt: how long the shutter is open in paper time)"""
-    C_ = CF if cols is None else np.array(cols); J = [paper(n, seed, tau + d, box, fall, burst) for d in ((-dt / 2, 0, dt / 2) if abs(dt) > 1e-4 else (0,))]; P0, e, U2, q = J[len(J) // 2]; kl = nrm(np.array(key, float)); N = np.cross(e, U2); l = np.abs(N @ kl); col = C_[(q[:, 7] * len(C_)).astype(int)] * (.10 + .95 * l[:, None]) * k; h = nrm(kl - nrm(P0 - s.c.loc[0])); col = col + (np.clip(np.abs((N * h).sum(-1)), 0, 1) ** 60)[:, None] * 5 * k; sz = (.7 + .6 * q[:, 5])[:, None]; Q = []
+    C_ = CF if cols is None else np.array(cols); cp = 1
+    if abs(dt) > 1e-4:                                                                                   # as many copies as the fastest pieces need for an even streak
+        (xa, za), (xb, zb) = (s.c.project(paper(n, seed, tau + d, box, fall, burst)[0], 0) for d in (-dt / 2, dt / 2)); m_ = np.hypot(*(xa - xb).T)[(za > near) & (zb > near)]; cp = int(np.clip(np.percentile(m_, 88) / 2.6 if len(m_) else 1, 3, 27)) | 1
+    J = [paper(n, seed, tau + d, box, fall, burst) for d in (np.linspace(-dt / 2, dt / 2, cp) if cp > 1 else (0,))]; P0, e, U2, q = J[len(J) // 2]; kl = nrm(np.array(key, float)); N = np.cross(e, U2); l = np.abs(N @ kl); col = C_[(q[:, 7] * len(C_)).astype(int)] * (.10 + .95 * l[:, None]) * k; h = nrm(kl - nrm(P0 - s.c.loc[0])); col = col + (np.clip(np.abs((N * h).sum(-1)), 0, 1) ** 60)[:, None] * 5 * k; sz = (.7 + .6 * q[:, 5])[:, None]; Q = []
     for P, e_, U_, _ in J: E1, E2 = e_ * size[0] * sz, U_ * size[1] * sz; c4_ = np.stack([P - E1 - E2, P + E1 - E2, P + E1 + E2, P - E1 + E2], 1); x, z = s.c.project(c4_, 0); Q.append((x, z))
     x0, z0 = Q[len(Q) // 2]; d = z0.mean(1); cx, cy = x0[..., 0].mean(1), x0[..., 1].mean(1); ok = (z0.min(1) > near) & (cx > -60) & (cx < s.W + 60) & (cy > -60) & (cy < s.H + 60); al = np.full(n, a)
     if hasattr(s, "Z") and not isinstance(s.Z, type(None)): X, Y = np.clip(cx.astype(int), 0, s.W - 1), np.clip(cy.astype(int), 0, s.H - 1); ok &= s.Z[Y, X] > d - .03
     for c_, r_ in avoid: qx, qy, qz = s.xy(c_); g = np.hypot(cx - qx, cy - qy) / (s.px(qz) * r_); al = np.where(d < qz, al * np.clip((g - 1) / .5, 0, 1), al)
     mvp = np.hypot(*(Q[-1][0].mean(1) - Q[0][0].mean(1)).T) if len(Q) > 1 else np.zeros(n); ext = np.maximum(s.f / np.maximum(d, .05) * size[1] * 1.4, .6); w = al / (1 + .55 * np.maximum(mvp / ext - .4, 0)); idx = np.where(ok & (w > .01))[0]; idx = idx[np.argsort(-d[idx])]
-    for bn in np.array_split(idx, max(1, len(idx) // 34)) if len(idx) else ():
+    cb = np.array([0 if (c_ := s.coc(float(v))) < 1.3 else 1 + int(np.argmin([abs(math.log(b_ / c_)) for b_ in LENS_BINS[1:]])) for v in d[idx]]); cut = [k_ for k_ in range(1, len(idx)) if cb[k_] != cb[k_ - 1]]       # every piece gets the blur of its own distance
+    for bn in (g_ for G_ in np.split(idx, cut) for g_ in np.array_split(G_, max(1, len(G_) // 40))) if len(idx) else ():
         def go(c, bn=bn):
             for i in bn:
                 for x, _ in Q: p_ = skia.Path(); p_.addPoly([skia.Point(float(u_), float(v_)) for u_, v_ in x[i]], True); c.drawPath(p_, pt(tuple(col[i]), float(1 - (1 - min(w[i], 1)) ** (1 / len(Q)) if len(Q) > 1 else w[i])))
@@ -167,14 +171,14 @@ def tagline(s, p, head_, sub=None, t=9.0, dx=70, dy=-120, size=46, col=WHITE, su
 def zoomblur(A, k, cx=.5, cy=.46, n=9, scale=1.0):
     """light pulled towards a point; k: share of the distance; scale: enlarges at the same time. Drawn in two rounds (a fine one, then a wide one), so that no single copies can be seen"""
     if abs(k) < .002 and abs(scale - 1) < .002: return A
-    H, W_ = A.shape[:2]; X, Y = cx * W_, cy * H; far = abs(k) * max(X, W_ - X, Y, H - Y); n = int(np.clip(far / 26, 7, 13)); m = int(np.clip(far / n / 3.5, 1, 7))
+    H, W_ = A.shape[:2]; X, Y = cx * W_, cy * H; far = abs(k) * max(X, W_ - X, Y, H - Y); n = m = int(np.clip(math.ceil(math.sqrt(far / 1.8)), 2, 17))
     def go(P, c, b, r): o = np.zeros_like(P, np.float32); [cv2.accumulate(cv2.warpAffine(P, np.float32([[q, 0, X * (1 - q)], [0, q, Y * (1 - q)]]), (W_, H), flags=cv2.INTER_LINEAR, borderMode=b), o) for q in r]; return o / len(r)
     A = A.astype(np.float32); A = go(A, 0, cv2.BORDER_REFLECT, [1 + k / n * ((i + .5) / m - .5) for i in range(m)]) if m > 1 else A
     return go(A, 0, cv2.BORDER_REFLECT, [scale * (1 + k * ((i + .5) / n - .5)) for i in range(n)])
 def whip(A, d, ang=0.0, shift=0.0, n=13):
     """a fast swing of the camera: the picture is smeared along one direction; d, shift: share of the picture's width. Two rounds as above"""
     if abs(d) < .003 and abs(shift) < .002: return A
-    H, W_ = A.shape[:2]; cx, cy = math.cos(math.radians(ang)) * W_, math.sin(math.radians(ang)) * W_; far = abs(d) * W_; n = int(np.clip(far / 26, 7, 13)); m = int(np.clip(far / n / 3.5, 1, 7))
+    H, W_ = A.shape[:2]; cx, cy = math.cos(math.radians(ang)) * W_, math.sin(math.radians(ang)) * W_; far = abs(d) * W_; n = m = int(np.clip(math.ceil(math.sqrt(far / 1.8)), 2, 17))
     def go(P, r): o = np.zeros_like(P, np.float32); [cv2.accumulate(cv2.warpAffine(P, np.float32([[1, 0, q * cx], [0, 1, q * cy]]), (W_, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT), o) for q in r]; return o / len(r)
     A = A.astype(np.float32); A = go(A, [d / n * ((i + .5) / m - .5) for i in range(m)]) if m > 1 else A
     return go(A, [shift + d * ((i + .5) / n - .5) for i in range(n)])

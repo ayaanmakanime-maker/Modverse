@@ -131,6 +131,12 @@ def votes():
     r = np.random.default_rng(11); o = r.permutation(193); k = np.zeros(193, int); k[o[:164]] = 1; k[o[164]] = 2; k[o[165:171]] = 3; return k
 @shot2("S08", T0["S08"], T1["S08"], set="unhall", plates=[0, .3, .6, 1], acts=["S08"], room=dict(haze=.5, gains=dict(fx=1.15)))
 def _(S, t, q): g = float(ss(MAPW - .25, MAPW + .25, t)); s = room(S, t, q, focus=9, fstop=.10, screens=dict(map=maptex(0, hi=.0 + .30 * g, t=t, k=.75 + .45 * g))); s.see(); s.him(); big(s, "4 SEPTEMBER 2026", 430, 92, t - W("N08a", "September") + .1, "the UN votes on how we draw the world", out=9, bed=.5); src(s, "Illustration of the hall, not the real room", t, T0["S08"] + .5); return motes(s, s.render(), 200, k=.4)
+_RAY = np.random.default_rng(11).random(512).astype(np.float32)
+def projector(s, t, k=1.0, O=V(0, -12.3, 4.95)):
+    """the light that throws the big map, seen from the stage: a small bright window far back and its beam in the haze above the heads"""
+    x, y, _z = s.xy(O); w, h = s.W // 4, s.H // 4; Y, X = np.mgrid[0:h, 0:w].astype(np.float32); dx, dy = X * 4 + 2 - x, y - Y * 4 - 2; r = np.hypot(dx, dy) * 1080 / s.W + 1e-3; th = np.arctan2(dy, dx); n = lambda f, v: np.interp((th * f + v) % 512, np.arange(513), np.r_[_RAY, _RAY[:1]]).astype(np.float32)
+    ray = .46 * n(7, t * .35) + .34 * n(19, 90 - t * .55) + .20 * n(47, 200 + t * .9); fan = np.clip((dy / np.maximum(r * s.W / 1080, 1) + .16) / .55, 0, 1); fan = fan * fan * (3 - 2 * fan); body = fan * (.16 + 1.25 * ray ** 2.2) / (1 + (r / 210) ** 1.15)
+    I = k * (.150 * body + .50 * np.exp(-(r / 26) ** 1.3) + .10 * np.exp(-r / 90)); hot = k * 4.2 * np.exp(-(r / 8.5) ** 2); im = np.dstack([I * .46 + hot, I * .68 + hot, I * 1.0 + hot, 0 * I]).astype(np.float32); return s.layer(9.0, arr_img(im), 0, 0, s.W, s.H)
 ONE, SHW, SIZ = W("N08b", "one", 1), W("N08b", "showing"), W("N08b", "size")
 @functools.lru_cache(4)
 def _shape(which):
@@ -153,7 +159,7 @@ def country(s, O, which, km, col, k=1.0, a=1.0, yaw=180, fill=.32, gap=.02):
     return s
 @shot2("S08b", T0["S08b"], T1["S08b"], set="unhall", plates=3, acts=["S08b"], room=dict(haze=.34))
 def _(S, t, q):
-    a = T0["S08b"]; s = room(S, t, q, focus=2.9, fstop=.30, screens=dict(map=maptex(0, 300, 168))); s.see(); P, A_ = PL.seats(); K_ = votes(); d = np.hypot(P[:, 0], P[:, 1] - 6); wv = (t - a + .05) * 11; on = np.clip((wv - (d - 4.5)) / .8, 0, 1); col = np.array([(0, 0, 0), (.62, .80, 1.0), HOT, (1, .62, .20)])[K_]; k1 = np.where(K_ == 1, 2.6, np.where(K_ == 2, 9.0 * (t > ONE - .1), np.where(K_ == 3, 2.6, 0))); light_at(s, P + [0, 0, .80], np.where(K_ == 2, .085, .036), col, k1 * on); s.him(); e = float(s5(SHW - .10, SIZ + .10, t)); g0 = float(ss(SHW - .55, SHW - .15, t)); w = .16 + .30 * e
+    a = T0["S08b"]; s = room(S, t, q, focus=2.9, fstop=.30, screens=dict(map=maptex(0, 300, 168))); s.see(); P, A_ = PL.seats(); K_ = votes(); d = np.hypot(P[:, 0], P[:, 1] - 6); wv = (t - a + .05) * 11; on = np.clip((wv - (d - 4.5)) / .8, 0, 1); col = np.array([(0, 0, 0), (.62, .80, 1.0), HOT, (1, .62, .20)])[K_]; k1 = np.where(K_ == 1, 2.6, np.where(K_ == 2, 9.0 * (t > ONE - .1), np.where(K_ == 3, 2.6, 0))); light_at(s, P + [0, 0, .80], np.where(K_ == 2, .085, .036), col, k1 * on); projector(s, t); s.him(); e = float(s5(SHW - .10, SIZ + .10, t)); g0 = float(ss(SHW - .55, SHW - .15, t)); w = .16 + .30 * e
     if g0 > 0: country(s, V(0, 5.70, 1.24), 1, w * 2 * .86 / 7.4, HOT, 1.0, g0, fill=.26); country(s, s.c.place((868 + 50 * e) * q, (1065 + 30 * e) * q, 2.55, 0), 2, (.275 - .187 * e) * .60, (.45, .68, 1.0), 1.0, g0, fill=.30)
     f = ONE - a; x = t - a
     def go(c):
@@ -163,6 +169,6 @@ def _(S, t, q):
 Y0_, Y1_ = W("N08c", "four"), W("N08c", "years")
 @shot2("S08c", T0["S08c"], T1["S08c"], set="unhall", plates=2, acts=["S08c"], room=dict(haze=.34))
 def _(S, t, q):
-    s = room(S, t, q, focus=2.0, fstop=.55, screens=dict(map=maptex(1, 300, 168))); s.see(); P, A_ = PL.seats(); K_ = votes(); light_at(s, P + [0, 0, .80], .034, np.array([(0, 0, 0), (.62, .80, 1.0), HOT, (1, .62, .20)])[K_], np.where(K_ > 0, 1.7, 0)); s.him(); a = T0["S08c"]; e = float(s5(Y0_ - .05, Y1_ + .12, t)); yr = 1569 + 457 * e; yr = 2026.0 if e > .9995 else yr
+    s = room(S, t, q, focus=2.0, fstop=.55, screens=dict(map=maptex(1, 300, 168))); s.see(); P, A_ = PL.seats(); K_ = votes(); light_at(s, P + [0, 0, .80], .034, np.array([(0, 0, 0), (.62, .80, 1.0), HOT, (1, .62, .20)])[K_], np.where(K_ > 0, 1.7, 0)); projector(s, t, .9); s.him(); a = T0["S08c"]; e = float(s5(Y0_ - .05, Y1_ + .12, t)); yr = 1569 + 457 * e; yr = 2026.0 if e > .9995 else yr
     def go(c): k_ = float(ss(.05, .35, t - a)); odo(c, 540, 386, 176, yr, 4, sep="", k=1.05, a=k_, col=WHITE); f = float(ss(Y1_ + .05, Y1_ + .3, t)); text(c, "Mercator draws his map", 540, 446, 38, "I", 650, al="c", paint=pt((.80, .87, .98), k_ * (1 - float(ss(Y0_, Y0_ + .25, t))))); text(c, "457 YEARS LATER", 540, 448, 46, "A", 850, 108, al="c", paint=pt(HOT, f, 1.25))
     hud(s, go); return motes(s, s.render(), 200, k=.45)

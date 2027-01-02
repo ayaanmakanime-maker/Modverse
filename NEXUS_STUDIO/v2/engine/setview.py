@@ -348,7 +348,7 @@ class Room(Stage):
     # ---- haze with beams
     def beams(s):
         if not s.hz: return 0
-        L = [l for l in s.st.geo.lamps if l["beam"] > 0 and l["name"] not in s.lk or s.lk.get(l["name"], 0) > 0]; q = 4; w, h = s.W // q, s.H // q; D = s.Z[q // 2::q, q // 2::q][:h, :w].copy()
+        L = [l for l in s.st.geo.lamps if l["beam"] > 0 and l["name"] not in s.lk or s.lk.get(l["name"], 0) > 0]; q = 5; w, h = s.W // q, s.H // q; D = s.Z[q // 2::q, q // 2::q][:h, :w].copy()
         for a, i in s.actors: z = s.bodyz(a, i); D = np.minimum(D, z[q // 2::q, q // 2::q][:h, :w])
         if not L: return 0
         la, SR, Sf, Sn, SZ, NR, Nf, Nn, NZ = [], [], [], [], [], [], [], [], []
@@ -356,7 +356,7 @@ class Room(Stage):
             ax = np.array(l["look"]) - l["loc"]; ax /= np.linalg.norm(ax); gk = s.gains[l["group"]] * (s.lk.get(l["name"], l["beam"])) * l["e"] * .030 * np.array(l["col"]); half = np.radians(l["spot"] / 2); la.append([*l["loc"], *ax, *gk, np.cos(half) if l["kind"] == "spot" else .06, np.cos(half * (1 - l["blend"])) if l["kind"] == "spot" else .5, dict(area=0, spot=1, point=2)[l["kind"]]]); m = s.st.lampmap(l); SR.append(m.R); Sf.append(m.f); Sn.append(m.n); SZ.append(m.Z); d = (None, 1)
             if s.actors: a, i = s.actors[0]; v = a.world(i); c = (v.min(0) + v.max(0)) / 2; dd = np.linalg.norm(c - l["loc"]); sh = Shade(l["loc"], c, np.degrees(2 * np.arctan(1.15 / max(dd, 1.2))) + 2, 220).draw(v, a.F.astype(np.int32)); NR.append(sh.R); Nf.append(sh.f); Nn.append(sh.n); NZ.append(sh.Z)
             else: NR.append(np.eye(3)); Nf.append(1.0); Nn.append(0); NZ.append(np.zeros((1, 1), np.float32))
-        o = haze(D, s.c.loc[0], s.c.R[0], s.f, s.W / 2, s.H / 2, q, np.array(la), np.array(SR), np.array(Sf), np.array(Sn), nb.typed.List(SZ), np.array(NR), np.array(Nf), np.array(Nn), nb.typed.List(NZ), s.steps, s.sig, float(s.t), s.k % 16); o = cv2.GaussianBlur(o, (0, 0), 1.7); return cv2.resize(o, (s.W, s.H), interpolation=cv2.INTER_CUBIC).clip(0) * s.hz
+        o = haze(D, s.c.loc[0], s.c.R[0], s.f, s.W / 2, s.H / 2, q, np.array(la), np.array(SR), np.array(Sf), np.array(Sn), nb.typed.List(SZ), np.array(NR), np.array(Nf), np.array(Nn), nb.typed.List(NZ), s.steps, s.sig, float(s.t), s.k % 16); o = cv2.GaussianBlur(o, (0, 0), 1.36); return cv2.resize(o, (s.W, s.H), interpolation=cv2.INTER_CUBIC).clip(0) * s.hz
     def bodyz(s, a, i):
         key = (a.name, i)
         if getattr(s, "_bz", (None,))[0] != key: v = a.world(i); z, _ = zpass((v - s.c.loc[0]) @ s.c.R[0].T, a.F.astype(np.int32), s.f, s.W / 2, s.H / 2, s.W, s.H, .05); s._bz = (key, z)

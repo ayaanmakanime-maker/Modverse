@@ -15,7 +15,7 @@ def shift(A, dx, dy, k):
     return B
 def zoom(A, s0, s1, n=9):
     """pushes into the picture between two sizes while the shutter is open; drawn in a fine and a wide round, so that no single copies can be seen"""
-    h, w = A.shape[:2]; d = (s1 - s0) / n; m = int(np.clip(abs(d) * h * .55 / 3.5, 1, 7))
+    h, w = A.shape[:2]; n = m = int(np.clip(math.ceil(math.sqrt(abs(s1 - s0) * h * .55 / 1.8)), 2, 17)); d = (s1 - s0) / n
     def go(P, r): o = np.zeros(P.shape, np.float32); [cv2.accumulate(cv2.warpAffine(P, np.float32([[s, 0, w / 2 * (1 - s)], [0, s, h * .46 * (1 - s)]]), (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101), o) for s in r]; return o / len(r)
     A = A.astype(np.float32); A = go(A, [1 + d * ((i + .5) / m - .5) for i in range(m)]) if m > 1 else A
     return go(A, [s0 + d * (i + .5) for i in range(n)])
