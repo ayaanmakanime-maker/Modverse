@@ -60,11 +60,12 @@ def cub(t): t2, t3 = t * t, t * t * t; return -.5 * t + t2 - .5 * t3, 1 - 2.5 * 
 def solid(D):
     """1 where a plate pixel lies fully on one surface, 0 where an edge runs through it (its colour is a mixture there)"""
     q = 1 / np.maximum(D, 1e-3); l = np.zeros_like(q); l[:, 1:-1] = np.abs(q[:, 2:] + q[:, :-2] - 2 * q[:, 1:-1]); l[1:-1] = np.maximum(l[1:-1], np.abs(q[2:] + q[:-2] - 2 * q[1:-1])); e = (l > .018 * q + 1e-4).astype(np.uint8); return (cv2.dilate(e, np.ones((2, 2), np.uint8)) == 0).astype(np.float32)
+CH = 10                                                                                             # channels of a plate: three lights with three colours, and how wet the place is
 @nj
 def resolve(Z, T, ob, L, Rc, f, cx, cy, A, PL, PR, pf, pcx, pcy, pz, w0, img, ch, C2L, C2R, f2, S2, ok):
     """for every pixel: place in space -> place in both plates -> light. A: (objects, plates, 3, 4) movement since the plate; img[p]: (h, w, ch); pz[p]: distances; ok[p]: see solid(); C2*: camera a moment later (for motion blur).
     Only plate pixels of the same surface are used, so colours never leak over an edge; hole: 1 = seen by no plate, 2 = nothing there"""
-    H, W = Z.shape; out = np.zeros((H, W, ch), np.float32); hole = np.zeros((H, W), np.float32); mv = np.zeros((H, W, 2), np.float32); K = len(PL); acc = np.zeros(ch); tmp = np.zeros(ch); ca = np.zeros(4); cb = np.zeros(4)
+    H, W = Z.shape; out = np.zeros((H, W, CH), np.float32); hole = np.zeros((H, W), np.float32); mv = np.zeros((H, W, 2), np.float32); K = len(PL); acc = np.zeros(CH); tmp = np.zeros(CH); ca = np.zeros(4); cb = np.zeros(4)
     for y in range(H):
         for x in range(W):
             z = Z[y, x]
@@ -72,7 +73,7 @@ def resolve(Z, T, ob, L, Rc, f, cx, cy, A, PL, PR, pf, pcx, pcy, pz, w0, img, ch
             o = ob[T[y, x]]; dx, dy = (x + .5 - cx) / f, (cy - y - .5) / f; px = L[0] + z * (dx * Rc[0, 0] + dy * Rc[1, 0] + Rc[2, 0]); py = L[1] + z * (dx * Rc[0, 1] + dy * Rc[1, 1] + Rc[2, 1]); pz_ = L[2] + z * (dx * Rc[0, 2] + dy * Rc[1, 2] + Rc[2, 2]); ws = 0.0; best = -1; bd = 1e9; bu = 0.0; bv = 0.0
             a, b, c = S2[o, 0, 0] * px + S2[o, 0, 1] * py + S2[o, 0, 2] * pz_ + S2[o, 0, 3] - C2L[0], S2[o, 1, 0] * px + S2[o, 1, 1] * py + S2[o, 1, 2] * pz_ + S2[o, 1, 3] - C2L[1], S2[o, 2, 0] * px + S2[o, 2, 1] * py + S2[o, 2, 2] * pz_ + S2[o, 2, 3] - C2L[2]; qz = a * C2R[2, 0] + b * C2R[2, 1] + c * C2R[2, 2]
             if qz > .05: mv[y, x, 0] = cx + f2 * (a * C2R[0, 0] + b * C2R[0, 1] + c * C2R[0, 2]) / qz - x - .5; mv[y, x, 1] = cy - f2 * (a * C2R[1, 0] + b * C2R[1, 1] + c * C2R[1, 2]) / qz - y - .5
-            for k in range(ch): acc[k] = 0.0
+            for k in range(CH): acc[k] = 0.0
             for p in range(K):
                 M = A[o, p]; a, b, c = M[0, 0] * px + M[0, 1] * py + M[0, 2] * pz_ + M[0, 3] - PL[p, 0], M[1, 0] * px + M[1, 1] * py + M[1, 2] * pz_ + M[1, 3] - PL[p, 1], M[2, 0] * px + M[2, 1] * py + M[2, 2] * pz_ + M[2, 3] - PL[p, 2]; qz = a * PR[p, 2, 0] + b * PR[p, 2, 1] + c * PR[p, 2, 2]
                 if qz < .04: continue
@@ -84,14 +85,14 @@ def resolve(Z, T, ob, L, Rc, f, cx, cy, A, PL, PR, pf, pcx, pcy, pz, w0, img, ch
                         for i in range(-1, 3):
                             if G[iv + j, iu + i] < .5 or abs(D[iv + j, iu + i] - qz) > tol * 1.8: full = False; break
                         if not full: break
-                for k in range(ch): tmp[k] = 0.0
+                for k in range(CH): tmp[k] = 0.0
                 if full:
                     ca[0], ca[1], ca[2], ca[3] = cub(fu); cb[0], cb[1], cb[2], cb[3] = cub(fv)
                     for j in range(4):
                         for i in range(4):
                             g = cb[j] * ca[i]
-                            for k in range(ch): tmp[k] += g * I[iv + j - 1, iu + i - 1, k]
-                    for k in range(ch): acc[k] += w0[p] * max(tmp[k], 0.0)
+                            for k in range(CH): tmp[k] += g * I[iv + j - 1, iu + i - 1, k]
+                    for k in range(CH): acc[k] += w0[p] * max(tmp[k], 0.0)
                     ws += w0[p]; continue
                 for rad in (1, 3):                                                               # first the four nearest pixels, then a wider search on the same surface
                     sw = 0.0; r0, r1 = (0, 2) if rad == 1 else (-2, 4)
@@ -105,15 +106,15 @@ def resolve(Z, T, ob, L, Rc, f, cx, cy, A, PL, PR, pf, pcx, pcy, pz, w0, img, ch
                             g *= 1.0 if G[yy, xx] > .5 else .012
                             if g <= 0: continue
                             sw += g
-                            for k in range(ch): tmp[k] += g * I[yy, xx, k]
+                            for k in range(CH): tmp[k] += g * I[yy, xx, k]
                     q = sw if rad == 1 else .05 * min(sw, 1.0)
                     if sw > (.25 if rad == 1 else 1e-5):
                         q *= w0[p]
-                        for k in range(ch): acc[k] += q * tmp[k] / sw
+                        for k in range(CH): acc[k] += q * tmp[k] / sw
                         ws += q; break
-                    for k in range(ch): tmp[k] = 0.0
+                    for k in range(CH): tmp[k] = 0.0
             if ws > 1e-7:
-                for k in range(ch): out[y, x, k] = acc[k] / ws
+                for k in range(CH): out[y, x, k] = acc[k] / ws
             else: hole[y, x] = 1
     return out, hole, mv
 @nj
@@ -126,10 +127,10 @@ def smear(I, mv, n, lo):
             if l < lo:
                 for k in range(C): o[y, x, k] = I[y, x, k]
                 continue
-            m = min(n, max(3, int(l * .6) | 1)); s = np.zeros(C)
+            m = min(n, max(3, int(l * .95) | 1)); s = np.zeros(C)                      # about one look per pixel of way, between the pixels: no single copies of letters can be seen
             for i in range(m):
-                u = i / (m - 1) - .5; xx = min(max(int(x + u * dx + .5), 0), W - 1); yy = min(max(int(y + u * dy + .5), 0), H - 1)
-                for k in range(C): s[k] += I[yy, xx, k]
+                u = i / (m - 1) - .5; a = min(max(x + u * dx, 0.), W - 1.001); b = min(max(y + u * dy, 0.), H - 1.001); xx, yy = int(a), int(b); a -= xx; b -= yy; w0, w1, w2, w3 = (1 - a) * (1 - b), a * (1 - b), (1 - a) * b, a * b
+                for k in range(C): s[k] += w0 * I[yy, xx, k] + w1 * I[yy, xx + 1, k] + w2 * I[yy + 1, xx, k] + w3 * I[yy + 1, xx + 1, k]
             for k in range(C): o[y, x, k] = s[k] / m
     return o
 # ---------------------------------------------------------------- shadows
@@ -164,16 +165,26 @@ def _spiral(n): i = np.arange(n) + .5; r = np.sqrt(i / n); a = i * 2.39996; retu
 OFS = _spiral(20)
 # ---------------------------------------------------------------- light in the haze
 @nj
+def fsin(x):
+    """sine, exact to a thousandth, many times faster"""
+    x = x - 6.283185307 * np.floor(x * .159154943 + .5); y = 1.27323954 * x - .405284735 * x * abs(x); return .225 * (y * abs(y) - y) + y
+@nj
+def fexp(x):
+    """e to the power of -x for x >= 0, exact to about a hundredth of a percent in the range of the haze"""
+    y = 1.0 / (1.0 + x * .0078125 * (1.0 + x * .00390625 * (1.0 + x * .002604167))); y *= y; y *= y; y *= y; y *= y; y *= y; y *= y; y *= y; return y
+@nj
 def haze(D, L, Rc, f, cx, cy, step, lamps, SR, Sf, Sn, SZ, NR, Nf, Nn, NZ, N, sig, t, seed):
     """light scattered towards the camera up to the distance D (already small picture); lamps: loc 3, axis 3, rgb 3, cos outer, cos inner, kind (0 area, 1 spot, 2 point), has nexus map"""
-    h, w = D.shape; o = np.zeros((h, w, 3), np.float32); m = len(lamps)
+    h, w = D.shape; o = np.zeros((h, w, 3), np.float32); m = len(lamps); U = np.empty((N, 64)); V_ = np.empty((N, 64))
+    for i in range(N):
+        for k in range(64): u0 = (i + (k + .5) / 64) / N; U[i, k] = u0 ** 1.35; V_[i, k] = 1.35 * u0 ** .35 / N
     for y in range(h):
         for x in range(w):
-            dx, dy = ((x + .5) * step - cx) / f, (cy - (y + .5) * step) / f; rx, ry, rz = dx * Rc[0, 0] + dy * Rc[1, 0] + Rc[2, 0], dx * Rc[0, 1] + dy * Rc[1, 1] + Rc[2, 1], dx * Rc[0, 2] + dy * Rc[1, 2] + Rc[2, 2]; ln = np.sqrt(rx * rx + ry * ry + rz * rz); zm = min(D[y, x], 42.0); j = (52.9829189 * ((.06711056 * (x + seed * 5.588) + .00583715 * (y + seed * 5.588)) % 1.0)) % 1.0
+            dx, dy = ((x + .5) * step - cx) / f, (cy - (y + .5) * step) / f; rx, ry, rz = dx * Rc[0, 0] + dy * Rc[1, 0] + Rc[2, 0], dx * Rc[0, 1] + dy * Rc[1, 1] + Rc[2, 1], dx * Rc[0, 2] + dy * Rc[1, 2] + Rc[2, 2]; ln = np.sqrt(rx * rx + ry * ry + rz * rz); zm = min(D[y, x], 42.0); jj = int(((52.9829189 * ((.06711056 * (x + seed * 5.588) + .00583715 * (y + seed * 5.588)) % 1.0)) % 1.0) * 64) & 63
             for i in range(N):
-                u0 = (i + j) / N; z = zm * u0 ** 1.35; dz = zm * 1.35 * u0 ** .35 / N * ln; X, Y, Zz = L[0] + rx * z, L[1] + ry * z, L[2] + rz * z
+                z = zm * U[i, jj]; dz = zm * V_[i, jj] * ln; X, Y, Zz = L[0] + rx * z, L[1] + ry * z, L[2] + rz * z
                 if Zz < 0: break
-                dn = sig * (.72 + .28 * np.sin(X * 1.3 + .35 * t + 1.7 * np.sin(Zz * .9 - .2 * t)) * np.sin(Y * .9 - .22 * t + 1.3 * np.sin(X * .7))) * (1.0 + .6 * np.exp(-Zz * 1.1)); at = np.exp(-sig * .9 * z * ln)
+                dn = sig * (.72 + .28 * fsin(X * 1.3 + .35 * t + 1.7 * fsin(Zz * .9 - .2 * t)) * fsin(Y * .9 - .22 * t + 1.3 * fsin(X * .7))) * (1.0 + .6 * fexp(Zz * 1.1)); at = fexp(sig * .9 * z * ln)
                 for k in range(m):
                     q = lamps[k]; a, b, c = X - q[0], Y - q[1], Zz - q[2]; d2 = a * a + b * b + c * c + .25; d = np.sqrt(d2); cs = (a * q[3] + b * q[4] + c * q[5]) / d
                     if q[11] < 2:
@@ -192,7 +203,7 @@ def haze(D, L, Rc, f, cx, cy, step, lamps, SR, Sf, Sn, SZ, NR, Nf, Nn, NZ, N, si
                         if e > .05:
                             uu, vv = int(Nn[k] / 2 + Nf[k] * (a * r[0, 0] + b * r[0, 1] + c * r[0, 2]) / e), int(Nn[k] / 2 - Nf[k] * (a * r[1, 0] + b * r[1, 1] + c * r[1, 2]) / e)
                             if 0 <= uu < Nn[k] and 0 <= vv < Nn[k] and NZ[k][vv, uu] < e - .05: continue
-                    cp = -(a * rx + b * ry + c * rz) / (d * ln); ph = .55 + .45 * cp * cp + .55 * max(-cp, 0.0) ** 6; s = dn * dz * at * g * ph / d2
+                    cp = -(a * rx + b * ry + c * rz) / (d * ln); c2 = cp * cp; ph = .55 + .45 * c2 + (.55 * c2 * c2 * c2 if cp < 0 else 0.0); s = dn * dz * at * g * ph / d2
                     o[y, x, 0] += s * q[6]; o[y, x, 1] += s * q[7]; o[y, x, 2] += s * q[8]
     return o
 # ---------------------------------------------------------------- lens blur of the set
@@ -303,7 +314,7 @@ class Room(Stage):
         if s.sky is not None and h2.any(): ys, xs = np.where(h2); I[h2] = s.sky(nrm(np.stack([(xs + .5 - W / 2) / f, (H / 2 - ys - .5) / f, np.ones(len(xs))], 1) @ Rc), s)
         zz = 1 / np.maximum(Z, .05); ed = (cv2.dilate(zz, np.ones((3, 3), np.uint8)) - cv2.erode(zz, np.ones((3, 3), np.uint8)) > .03 * zz) | (cv2.Laplacian(s.ob.astype(np.float32), cv2.CV_32F) != 0); I[ed] = cv2.GaussianBlur(I, (3, 3), .75)[ed]                     # smooth edges
         if s.fs and s.focus: C = np.abs(1 / np.maximum(Z, .05) - 1 / s.focus) * f * .016 * s.fs; I = lens(I, np.minimum(C, 32).astype(np.float32), Z < s.focus)
-        if s.mb: m = mv * .5; I = smear(I, m, 21, 1.6) if np.abs(m).max() > 1.6 else I
+        if s.mb: m = mv * .5; I = smear(I, m, 45, 1.6) if np.abs(m).max() > 1.6 else I
         s.base = I.astype(np.float32); return s
     def shadows(s, g):
         """NEXUS' shadow in the light of group g"""

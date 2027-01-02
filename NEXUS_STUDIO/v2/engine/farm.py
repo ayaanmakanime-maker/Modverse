@@ -5,6 +5,7 @@ H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); R = os.pa
 from shots2 import SHOT
 from film2 import count, OUT
 import functools, numpy as np
+NEED = {"S18": "nexus/batter/done"}                                                             # other rendered things a shot waits for
 @functools.lru_cache(200)
 def pictures(a, when): return len(np.load(f"{D}/perf/{a}.npz")["root"])
 def ready(S):
@@ -12,6 +13,7 @@ def ready(S):
     if S["set"]:
         j = f"{D}/sets/{S['name']}/job.json"
         if not os.path.exists(j) or not all(os.path.exists(f"{D}/sets/{S['name']}/{f:05d}.exr") for f in json.load(open(j))["frames"]): return False
+    if S["name"] in NEED and not os.path.exists(f"{D}/{NEED[S['name']]}"): return False
     for a in S["acts"]:
         if not os.path.exists(f"{D}/perf/{a}.npz"): return False
         n = pictures(a, os.path.getmtime(f"{D}/perf/{a}.npz")); d = f"{D}/nexus/{a}"

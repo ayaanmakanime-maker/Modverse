@@ -2,6 +2,7 @@
 from gfx2 import *; import gfx2 as _G
 from sh3 import panel
 from sh4 import board, stadium_lights, photo, _raw
+import between as BT
 GO_, GR_ = PL.GL_O, PL.GL_R
 def globe_mv(lon, tilt):
     """the globe of the set with the length `lon` in the middle"""
@@ -32,38 +33,16 @@ def _(S, t, q):
 @L2.camera("S18")
 def _(t):
     h = K.HIT; b = K.crick(min(t, K.CATCH)); w = V(-.95, -12.6, .72), V(.25, 2.0, 1.02); u_ = float(s5(h + .02, h + .75, t)); ch = b + V(1.5 * (1 - .4 * u_), -5.2 + 1.0 * u_, .25 - 1.1 * u_); ch[2] = max(ch[2], .6); loc = w[0] * (1 - u_) + ch * u_; lk = w[1] * (1 - u_) + (b + V(-.2, 2.5, .2)) * u_; j = .045 * math.exp(-max(t - h, 0) * 6) * (t > h); return loc + V(math.sin(t * 77) * j, 0, math.sin(t * 91) * j), lk, 30 - 3 * u_, -3 + 9 * u_
-RIMW, RIMB = (.72, .86, 1.0), (.20, .42, 1.0)
-def limb(c, p, q, r1, r2, col, k=1.0, up=(-.55, -.84)):
-    """a rounded part of the body between two joints: lit from the floodlights, dark in the middle, a second cooler edge of light"""
-    p, q = np.array(p, float), np.array(q, float); d = q - p; L_ = math.hypot(*d) + 1e-6; d /= L_; n = np.array([-d[1], d[0]]); n = n if n @ up > 0 else -n; r = max(r1, r2); a0 = math.atan2(d[1], d[0]); pa = skia.Path()
-    for m, (o, rr, b) in enumerate(((q, r2, a0 - math.pi / 2), (p, r1, a0 + math.pi / 2))):
-        for i in range(13): v = b + math.pi * i / 12; x, y = o[0] + rr * math.cos(v), o[1] + rr * math.sin(v); pa.lineTo(x, y) if (m or i) else pa.moveTo(x, y)
-    pa.close(); e = (p + q) / 2; g = lambda f: tuple(min(x * f, 1.2) for x in col); c.drawPath(pa, pt(shader=grad(tuple(e + n * r), tuple(e - n * r), [(0, RIMW, 1, 2.1 * k), (.10, RIMW, 1, 1.15 * k), (.20, g(1.25), 1, k), (.52, g(.62), 1, k), (.84, g(.26), 1, k), (.95, tuple(.55 * x + .22 * y for x, y in zip(g(.4), RIMB)), 1, k), (1, RIMB, 1, .9 * k)])))
-def elbow(a, b, l1, l2, s_=1):
-    """the joint between two bones of known length"""
-    a, b = np.array(a, float), np.array(b, float); d = b - a; L_ = min(max(math.hypot(*d), 1e-3), (l1 + l2) * .999); d /= math.hypot(*d) + 1e-9; x = (l1 * l1 - l2 * l2 + L_ * L_) / (2 * L_); return a + d * x + np.array([-d[1], d[0]]) * s_ * math.sqrt(max(l1 * l1 - x * x, 0))
-JER, TRO, PAD_, GLO, WOOD = (.035, .13, .62), (.022, .070, .34), (.66, .70, .78), (.60, .64, .72), (.74, .50, .27)
-def batsman(s, t, O):
-    """a batsman drawn for this film (no real person, no team badge), lit by the floodlights; the bat comes through exactly at the moment of the hit"""
-    def pose(tt):
-        x = tt - K.HIT; w = float(ss(-.34, -.02, x)) ** 1.7; f = float(1 - (1 - np.clip(x / .46, 0, 1)) ** 2.4); a = 212 - 152 * w - 176 * f; H1, H2, H3 = np.array([-.17, -1.25]), np.array([.19, -1.00]), np.array([.17, -1.60]); hand = H1 * (1 - w) + H2 * w + (H3 - H2) * f + np.array([.22, .0]) * math.sin(math.pi * f) * .9 - np.array([0, -.10]) * math.sin(math.pi * w) * .6; m = .6 * w + .4 * f; return dict(a=math.radians(a), hand=hand, hip=np.array([-.02 + .05 * m, -.90 + .02 * w * (1 - f)]), chest=np.array([.05 + .07 * m, -1.28]), neck=np.array([.10 + .08 * m, -1.43]), kn1=np.array([.19 + .07 * m, -.49]), an1=np.array([.33 + .05 * m, -.09]), kn2=np.array([-.17 + .04 * m, -.48]), an2=np.array([-.34 + .06 * m, -.10 - .03 * f]), w=w, f=f)
-    def bat(c, p, al=1.0):
-        h, a = p["hand"], p["a"]; c.save(); c.translate(*map(float, h)); c.rotate(math.degrees(a)); c.drawRRect(rrect(-.13, -.017, .36, .034, .015), pt((.06, .06, .07), al, 1)); [c.drawRect(skia.Rect.MakeXYWH(-.11 + .035 * i, -.017, .010, .034), pt((.35, .05, .06), al, 1)) for i in range(7)]; b = skia.Path(); [b.lineTo(*z) if i else b.moveTo(*z) for i, z in enumerate(((.20, -.020), (.27, -.052), (.74, -.056), (.79, -.040), (.795, .030), (.75, .052), (.27, .050), (.20, .020)))]; b.close(); c.drawPath(b, pt(shader=grad((0, -.056), (0, .056), [(0, (1, .90, .74), al, 2.0), (.12, WOOD, al, 1.35), (.45, WOOD, al, .95), (.55, tuple(.55 * v for v in WOOD), al, .9), (1, tuple(.30 * v for v in WOOD), al, .8)]))); c.restore()
-    def go(c):
-        p = pose(t); sh1, sh2 = p["chest"] + [-.16, -.05], p["chest"] + [.17, -.03]; hb, hf = p["hand"] + .06 * np.array([math.cos(p["a"]), math.sin(p["a"])]), p["hand"] - .05 * np.array([math.cos(p["a"]), math.sin(p["a"])]); e1, e2 = elbow(sh1, hb, .30, .29, -1 if p["f"] < .5 else 1), elbow(sh2, hf, .29, .28, -1)
-        c.drawOval(skia.Rect.MakeXYWH(-.52, -.035, 1.10, .07), pt((0, 0, 0), .55, blur=.03))
-        for kn, an, dk in ((p["kn2"], p["an2"], .72), (p["kn1"], p["an1"], 1.0)):
-            limb(c, p["hip"] + ([.07, .02] if dk == 1 else [-.07, .02]), kn, .118, .082, TRO, dk); limb(c, an + [.02, .045], an + [.155, .055], .046, .034, (.70, .72, .78), dk); up_ = (an - kn) / (math.hypot(*(an - kn)) + 1e-6); limb(c, kn - up_ * .10, an + up_ * .02, .104, .080, PAD_, dk); nn = np.array([-up_[1], up_[0]])
-            for o in (-.045, 0, .045): a_, b_ = kn - up_ * .05 + nn * o, an - up_ * .03 + nn * o * .8; c.drawLine(*map(float, a_), *map(float, b_), pt((.20, .24, .34), .9 * dk, 1, stroke=.007))
-            for z in (.28, .72): m_ = kn * (1 - z) + an * z; c.drawLine(*map(float, m_ - nn * .092), *map(float, m_ + nn * .092), pt((.10, .12, .20), .9, 1, stroke=.020))
-        limb(c, sh2, e2, .066, .052, JER, .62); limb(c, e2, hf, .050, .040, (.34, .22, .16), .62)
-        limb(c, p["hip"] + [0, .02], p["chest"] + [0, .02], .158, .188, JER); limb(c, p["chest"] + [-.10, -.045], p["chest"] + [.12, -.035], .125, .120, JER, 1.0, (-.3, -.95)); c.drawLine(*map(float, p["hip"] + [-.155, -.02]), *map(float, p["chest"] + [-.185, .03]), pt((1, .36, .04), .95, 1.3, stroke=.022))
-        ne = p["neck"]; limb(c, ne + [0, .03], ne + [.01, -.05], .052, .050, (.30, .19, .14), .7); hd = ne + [.035, -.165]; limb(c, hd + [-.012, .01], hd + [.018, -.012], .122, .118, (.03, .09, .42)); c.drawArc(skia.Rect.MakeXYWH(float(hd[0]) - .02, float(hd[1]) - .03, .215, .075), 180, 170, False, pt((.05, .14, .55), 1, 1.3, stroke=.022)); [c.drawLine(float(hd[0]) + .085, float(hd[1]) + .012 + .028 * i, float(hd[0]) + .165 - .012 * i, float(hd[1]) + .016 + .028 * i, pt((.55, .62, .75), .9, 1.1, stroke=.007)) for i in range(4)]
-        fast = math.exp(-((t - K.HIT + .01) / .10) ** 2); n = 9 if fast > .15 else 1                       # the quick part of the swing is smeared like on film
-        if n > 1: [bat(c, pose(t + (i / (n - 1) - .5) * .030), 1 / (i + 1)) for i in range(n)]
-        else: bat(c, p)
-        limb(c, sh1, e1, .074, .058, JER); limb(c, e1, hb, .054, .044, (.38, .25, .18)); [limb(c, h_ + [-.012, -.012], h_ + [.014, .012], .055, .052, GLO) for h_ in (hf, hb)]
-    arc = [pose(v) for v in np.linspace(max(t - .17, K.HIT - .34), min(t, K.HIT + .46), 22)]; P_ = np.array([V(*O) + V(*(a["hand"] + .74 * np.array([math.cos(a["a"]), math.sin(a["a"])])) * [1, -1], 0)[[0, 2, 1]] for a in arc]); amp = float(math.exp(-max(abs(t - K.HIT) - .05, 0) * 9)); s.on(O, V(1, 0, 0), V(0, 0, 1), go, mir=True); amp > .05 and line3(s, P_, .030, (1, .78, .52), 1.1 * amp, .30 * amp, halo=.7, core=False); return s
+_BAT = {}
+def batsman(s, t, O, gain=1.0):
+    """the modelled batsman (batter.py), put into the picture with his soft shadow on the pitch; the light trail of the bat exactly at the moment of the hit"""
+    d = f"{V2}/renders/nexus/batter"
+    if not _BAT: q = np.load(f"{d}/box.npz"); _BAT.update({int(f): b / float(q["scale"]) for f, b in zip(q["f"], q["b"])})
+    i = int(round((t - T0["S18"]) * FPS))
+    if i not in _BAT: return s
+    x0, y0, x1, y1 = [v * s.W / 1080 for v in _BAT[i]]; w, h = int(round(x1 - x0)), int(round(y1 - y0)); im = np.maximum(np.asarray(BT.read(f"{d}/{i:05d}.exr"), np.float32), 0); im[..., :3] *= gain; im = cv2.resize(im, (w, h), interpolation=cv2.INTER_CUBIC if w > im.shape[1] else cv2.INTER_AREA).clip(0); im[..., 3] = np.minimum(im[..., 3], 1)
+    for f, k in ((V(-.28, -9.45, 0), 1.0), (V(-.24, -8.85, 0), .9)): s.on(f + V(.04, .02, .004), V(1, 0, 0), V(0, 1, 0), lambda c, k=k: c.drawOval(skia.Rect.MakeXYWH(-.24, -.16, .52, .30), pt((0, 0, 0), .72 * k, blur=.045)), mir=False, bias=-.4)
+    return s.layer(3.4, arr_img(im), int(round(x0)), int(round(y0)), w, h)
 def _pl(P): p = skia.Path(); p.moveTo(*P[0]); [p.lineTo(*z) for z in P[1:]]; return p
 MAR, T20_, WC = W("N18", "March"), W("N18", "T20"), W("N18", "home")
 def score18(t, w=1100, h=520):
@@ -78,7 +57,7 @@ def _(S, t, q):
     tr = [K.crick(v) for v in np.linspace(max(t - .42, K.HIT - .6), t, 26)]; line3(s, np.array(tr), .016, (1, .80, .60), 1.5, .65, halo=.6, core=False) if t > K.HIT - .5 else None
     if 0 < x < .5: O = K.CREASE; s.on(O, *s.face_cam(), lambda c: (c.drawCircle(0, 0, .12 + 2.2 * x, pt((1, .9, .75), (1 - x / .5) * .9, 3, stroke=.05 * (1 - x / .5) + .004)), c.drawCircle(0, 0, .9, pt(add=True, shader=rgrad((0, 0), .9, [(p_, (1, .88, .66), a_ * math.exp(-x * 13), 5) for p_, a_ in ((0, 1), (.06, .62), (.16, .24), (.34, .075), (.62, .016), (1, 0))])))), blur=0, mir=False)
     if x > .25:                                                                                      # ball tracking: height and distance, measured on the drawn flight
-        d = float(np.hypot(*(b - K.CREASE)[:2])); tagline(s, b, f"{d:.0f} M", "drawn flight", x - .25, -150, 70, 64, al="r", r=3, zone=(620, 1250))
+        d = float(np.hypot(*(b - K.CREASE)[:2])); tagline(s, b, f"{d:.0f} M", "drawn flight", x - .25, -150, 70, 64, al="r", r=3, zone=(620, 1250), out=T1["S18"] - K.HIT - .25 - .62)
     big(s, "8 MARCH", 330, 112, t - MAR + .05, None, out=9, al="l", x=66); big(s, "2026", 432, 112, t - MAR - .07, None, out=9, al="l", x=66, col=HOT); hud(s, lambda c: text(c, "T20 World Cup final, Ahmedabad", 68, 498, 40, "I", 700, paint=pt(WHITE, float(ss(MAR + .25, MAR + .55, t)), 1.1))); src(s, "Reconstruction, not match footage", t, T0["S18"] + .3); A = s.render(); A = A * (1 + .9 * math.exp(-max(x, 0) * 10) * (x > 0)); return motes(s, A, 100, k=.3)
 @shot2("S18b", T0["S18b"], T1["S18b"], set="cricket", plates=3, acts=["S18b"], room=dict(haze=.45, fog=.002))
 def _(S, t, q):
@@ -186,8 +165,8 @@ GOA, GRPW, PLN = W("N20b", "Goa"), W("N20b", "group"), W("N20b", "planning")
 CHAT2 = [(GRPW - .55, "sys", "Group created in 2011"), (GRPW - .22, "Rohan", "Goa this year. Final."), (GRPW + .08, "Aisha", "100% in"), (PLN - .22, "Dev", "dates??"), (PLN + .16, "Priya", "next month, pakka"), (GOA - .42, "sys", "15 years later"), (GOA - .12, "Rohan", "so… Goa?"), (GOA + .42, "sys", "Seen by everyone")]
 @shot2("S20c", T0["S20c"], T1["S20c"], set="globe", mv=globe_mv(lambda x: 54, 25), plates=3, acts=["S20c"], room=dict(haze=.45))
 def _(S, t, q):
-    s = room(S, t, q, focus=2.0, fstop=.45, screens=dict(city=city(t, .2, .7))); s.see(); s.him(); e = sp(t - CHAT2[0][0] + .32, 2.0, .62) if t > CHAT2[0][0] - .32 else 0; w, h, B_ = .98, 1.52, .545
-    if e: panel(s, V(-.272 + .014 * float(s5(T0["S20c"], T1["S20c"], t)) - .8 * (1 - e), -1.27, 1.665 + .006 * math.sin(t * 2.1)), B_, B_ * h / w, 10 - 46 * (1 - e), lambda c: (c.scale(B_ / w, B_ / w), goa_chat(c, w, h, t, 1.1)), edge=(.35, .9, .6), r=.035)
+    s = room(S, t, q, focus=2.0, fstop=.45, screens=dict(city=city(t, .2, .7))); s.see(); s.him(); e = sp(t - CHAT2[0][0] + .32, 2.0, .62) if t > CHAT2[0][0] - .32 else 0; w, h, B_ = .98, 1.52, .505
+    if e: panel(s, V(-.290 + .014 * float(s5(T0["S20c"], T1["S20c"], t)) - .8 * (1 - e), -1.27, 1.665 + .006 * math.sin(t * 2.1)), B_, B_ * h / w, 10 - 46 * (1 - e), lambda c: (c.scale(B_ / w, B_ / w), goa_chat(c, w, h, t, 1.1)), edge=(.35, .9, .6), r=.035)
     return motes(s, s.render(), 140, k=.4)
 def goa_chat(c, w, h, t, k):
     """the group chat, .98 wide, large type; new messages push the old ones up under the head line"""

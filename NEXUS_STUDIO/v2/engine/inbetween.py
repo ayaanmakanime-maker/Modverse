@@ -129,7 +129,7 @@ def hidden(r, zz, mx, my, rk, zk, J):
             for j in range(2):
                 for i in range(2):
                     q = rk[cy + j, cx + i]
-                    if q >= 0 and zk[cy + j, cx + i] < z - (.004 if q != r[y, x] else max(.008, J[q, q] * .6)): n += 1
+                    if q >= 0 and zk[cy + j, cx + i] < z - (max(.008, J[q, q] * .6) if q == r[y, x] else .0006 if q >= 37 and q < 40 and (r[y, x] == 31 or r[y, x] >= 37 and r[y, x] < 40) else .004): n += 1
             o[y, x] = n >= 3
     return o
 @nb.njit(fastmath=True, cache=True)
@@ -190,10 +190,10 @@ def regions(s):
     for k, w in enumerate("LR"):
         R[nm == f"sneaker.{w}"] = 9 + k; h = nm == f"hand.{w}"; R[h] = 11 + 10 * k
         for j, f in enumerate(("thumb", "index", "middle", "ring", "pinky")): R[h & has(f)] = 12 + 10 * k + j
-    fc = np.isin(nm, ["face", "neck", "eye.L", "eye.R", "lids.L", "lids.R", "brow.L", "brow.R"]); R[fc] = 31; n = 40 + len(s.props); J = np.zeros((n, n), np.float32); J[np.arange(n), np.arange(n)] = .020
+    R[np.isin(nm, ["face", "neck"])] = 31; R[np.isin(nm, ["brow.L", "brow.R"])] = 37; R[np.isin(nm, ["eye.L", "eye.R"])] = 38; R[np.isin(nm, ["lids.L", "lids.R"])] = 39; n = 44 + len(s.props); J = np.zeros((n, n), np.float32); J[np.arange(n), np.arange(n)] = .020
     for a, b in ((0, 1), (0, 2), (0, 3), (8, 6), (8, 7), (3, 33), (36, 33), (1, 34), (2, 35)): J[a, b] = J[b, a] = .020
     for o in (11, 21): J[o:o + 6, o:o + 6] = .0075
-    _, F, home, _, inner = fine(q); Rf = R[home]; Rf[inner & (Rf == 3)] = 36; G = Rf[F[:, 0]]; G = np.concatenate([G] + [np.full((s.G == 200 + j + 1).sum(), 40 + j, np.int16) for j in range(len(s.props))]).astype(np.int16); s._reg = G, J, R; return s._reg
+    _, F, home, _, inner = fine(q); Rf = R[home]; Rf[inner & (Rf == 3)] = 36; G = Rf[F[:, 0]]; G = np.concatenate([G] + [np.full((s.G == 200 + j + 1).sum(), 44 + j, np.int16) for j in range(len(s.props))]).astype(np.int16); s._reg = G, J, R; return s._reg
 def buffers(s):
     H, W = s.cam.H, s.cam.W; return np.empty((H, W), np.float32), np.empty((H, W), np.int32), np.empty((H, W), np.float32), np.empty((H, W), np.float32)
 def centre(s, i):
@@ -221,7 +221,7 @@ def layers(s, k, I):
             g = ok & (~two | ((zz > mid) == far)) if two.any() else ok
             if not g.any(): g = ok
             if far and not two.any(): L = out[-1]
-            else: ix, _ = near(g); L = cw[ix].astype(np.float32).reshape(*g.shape, 3); L = np.where(g[..., None], L, cv2.GaussianBlur(L, (0, 0), 1.8)).ravel()
+            else: g1 = g & mm; ix, _ = near(g1 if g1.any() else g); L = cv2.GaussianBlur(cw[ix].astype(np.float32).reshape(*g.shape, 3), (0, 0), 1.8); L = np.where(g[..., None], C[w], L).ravel()
             out.append(L); st += L.size
         mids.append(mid.ravel()); mt += mid.size
     s.cache[key] = (off, np.concatenate(out) if out else np.zeros(3, np.float32), np.concatenate(mids) if mids else np.zeros(1, np.float32)); return s.cache[key]
