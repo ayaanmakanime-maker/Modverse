@@ -13,6 +13,9 @@ def tick(t, t0, a=6.0, f=7.5, z=.28):
     """one step of the hand: a hard push that rings out"""
     x = np.maximum(np.asarray(t, float) - t0, 0); w = 2 * np.pi * f; wd = w * np.sqrt(1 - z * z); return np.where(x > 0, a * (1 - np.exp(-z * w * x) * (np.cos(wd * x) + z * w / wd * np.sin(wd * x))), 0.0)
 def sm(u): u = np.clip(u, 0, 1); return u * u * (3 - 2 * u)
+def back(t):
+    """0 .. 1: how far the time has been turned back in the last shot; it ends exactly where the film begins"""
+    q = np.clip((np.asarray(t, float) - C["loop"]) / (C["end"] - C["loop"]), 0, 1); return 1 - (1 - q) ** 2.3
 def second(t):
     """angle of the red hand in degrees at film time t (0 = midnight)"""
     t = np.asarray(t, float); a = -24 + tick(t, COUNT[0]) + tick(t, COUNT[1]) + tick(t, COUNT[2]); r = np.maximum(t - GRAB, 0); a = np.where(t > GRAB, -6.0 + .9 * np.exp(-r * 9) * np.sin(70 * r), a)
@@ -20,10 +23,10 @@ def second(t):
     b = C["back"]; a = a - 6.0 * sm((t - b) / .16) - np.where(t > b + .16, .5 * np.exp(-np.maximum(t - b - .16, 0) * 12) * np.sin(60 * (t - b - .16)), 0)
     L = C["fling"] - C["push"]; u = np.clip((t - C["push"]) / L, 0, 1); a = a - 50 * u ** 2.3; v = np.maximum(t - C["fling"], 0); a = a - 2.3 * 50 / L * v - 1500 * v ** 2.1
     hold = -6.0 + .35 * np.sin(t * 2.1) * np.sin(t * .7 + 1); w = np.maximum(t - C["let"], 0); end = np.where(t < C["let"], hold, np.where(t < C["snap"], -6 + 6 * np.clip(w / (C["snap"] - C["let"]), 0, 1) ** 2.4, 0.0)); k = np.maximum(t - C["snap"], 0); run = np.floor(k / .5) * 6 + tick(k % .5, 0) * (k > 0); end = np.where(t > C["snap"], run, end)
-    q = np.clip((t - C["loop"]) / (C["end"] - C["loop"]), 0, 1); end = np.where(t > C["loop"], -24 + (1 - q) ** 2.2 * (-360 * 9), end); return np.where(t > 60, end, a)
+    q = back(t); kl = C["loop"] - C["snap"]; a0 = np.floor(kl / .5) * 6 + tick(kl % .5, 0); end = np.where(t > C["loop"], a0 + (-24 - a0) * q, end); return np.where(t > 60, end, a)
 def moves(t):
     """{part: (n,4,4)} for the film times t"""
-    t = np.atleast_1d(np.asarray(t, float)); s = second(t); o = dict(hand_s=rotT(CC, s)); v = np.maximum(t - C["fling"], 0) * (t < 60); spin = v ** 2 * 420; q = np.clip((t - C["loop"]) / (C["end"] - C["loop"]), 0, 1); year = np.where(t > C["loop"], (1 - q) ** 2.0 * 360 * 12, 0); k = np.where(t > 60, np.maximum(t - C["snap"], 0) * .1, 0); o["hand_m"] = rotT(CC, np.clip(s, -80, 0) * .02 - .1 - spin - year + k); o["hand_h"] = rotT(CC, -.01 - spin / 12 - year / 12)
+    t = np.atleast_1d(np.asarray(t, float)); s = second(t); o = dict(hand_s=rotT(CC, s)); v = np.maximum(t - C["fling"], 0) * (t < 60); spin = v ** 2 * 420; year = 0.0; k = np.where(t > 60, np.maximum(t - C["snap"], 0) * .1, 0) * (1 - back(t)); o["hand_m"] = rotT(CC, np.clip(s, -80, 0) * .02 - .1 - spin - year + k); o["hand_h"] = rotT(CC, -.01 - spin / 12 - year / 12)
     for n, c, r, te, th, m, kk in GEARS: o[n] = rotT(CC + np.array(c), kk * (s + 6))
     return o
 def grip(t, l=.60, dy=-.27): a = np.radians(second(t)); a = np.atleast_1d(a); return CC + np.stack([np.sin(a) * l, np.full(len(a), dy), np.cos(a) * l], 1)

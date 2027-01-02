@@ -88,26 +88,36 @@ def smoke(s, A, t, x, n=90):
         if x1 <= x0 or y1 <= y0: continue
         yy, xx = np.mgrid[y0:y1, x0:x1]; g = np.clip(1 - ((xx - X) ** 2 + (yy - Y) ** 2) / (R2 * R2 + 1e-6), 0, 1) ** 1.5; n2 = .7 + .3 * np.sin(xx * .31 + i * 3) * np.sin(yy * .27 + i * 1.7); al = g * n2 * .34 * min(d[i] * 4, 1) * np.clip((Zq[y0:y1, x0:x1] - z[i]) / .35 + .6, 0, 1); near = math.exp(-R_[i] * 1.5); col = np.float32([.34, .36, .44]) * .16 + np.float32([1.5, .72, .26]) * near * 1.1 * math.exp(-max(x - .9, 0) * .6); up_ = np.clip((Y - yy) / (R2 + 1e-6) * .5 + .6, .2, 1)[..., None]; C[y0:y1, x0:x1] = C[y0:y1, x0:x1] * (1 - al[..., None]) + col * al[..., None] * up_; T_[y0:y1, x0:x1] *= 1 - al
     C = cv2.resize(cv2.GaussianBlur(C, (0, 0), 1.6), (A.shape[1], A.shape[0]), interpolation=cv2.INTER_CUBIC); T_ = cv2.resize(cv2.GaussianBlur(T_, (0, 0), 1.6), (A.shape[1], A.shape[0]), interpolation=cv2.INTER_CUBIC)[..., None]; him = s.actmask() if hasattr(s, "actmask") else None; o_ = A * T_ + np.maximum(C, 0); return o_ if him is None else o_ * (1 - him) + A * him
-def orbit_earth(s, t, x):
-    """the real Earth from 450 kilometres: the curve, the thin air, clouds and the land below"""
-    return planet(s, V(0, 0, -6371 - 0) / 100, 63.71, 86 + 2 * x, -14, sun=(.55, -.35, .55), night=.8, atm=1.0)
-@shot2("S19b", T0["S19b"], T1["S19b"])
+@functools.lru_cache(1)
+def _bob(): return cv2.imread(f"{R}/v2/assets/maps/bengal_20260718.jpg")[..., ::-1].copy(), cv2.imread(f"{R}/v2/assets/maps/bengal_hi.jpg")[..., ::-1].copy()
+LUT_ = (look.lin(np.arange(256, dtype=np.float32) / 255)).astype(np.float32)
+def lowearth(lo, la, az, h=450.0):
+    """the Earth seen from `h` kilometres above (lo, la), looking along the compass direction az: every ray is followed to the ground, where NASA's satellite picture of the launch day lies; the air glows at the edge"""
+    def f(D, s):
+        lo_, la_, a = map(math.radians, (lo, la, az)); U = V(math.cos(la_) * math.cos(lo_), math.cos(la_) * math.sin(lo_), math.sin(la_)); E_ = V(-math.sin(lo_), math.cos(lo_), 0); N_ = np.cross(U, E_); F = N_ * math.cos(a) + E_ * math.sin(a); R_ = np.cross(F, U); D = D.astype(np.float64); d = D[:, :1] * R_ + D[:, 1:2] * F + D[:, 2:3] * U; P = U * (1 + h / 6371.0); b = d @ P; c_ = P @ P - 1; q_ = b * b - c_; hit = (b < 0) & (q_ > 0); o = np.zeros((len(D), 3), np.float32)
+        X = P + (-b[hit] - np.sqrt(q_[hit]))[:, None] * d[hit]; lat, lon = np.degrees(np.arcsin(np.clip(X[:, 2], -1, 1))), np.degrees(np.arctan2(X[:, 1], X[:, 0])); A, H_ = _bob()
+        c1 = _sample(A, lon, lat, BOB); inn = (lon > BOBH[0] + .3) & (lon < BOBH[1] - .3) & (lat < BOBH[2] - .3) & (lat > BOBH[3] + .3)
+        if inn.any(): lo2, la2 = lon[inn], lat[inn]; c2 = _sample(H_, lo2, la2, BOBH); w = np.clip(np.minimum.reduce([lo2 - BOBH[0], BOBH[1] - lo2, BOBH[2] - la2, la2 - BOBH[3]]) - .3, 0, 1)[:, None]; c1[inn] = c1[inn] * (1 - w) + c2 * w
+        mu = np.clip(-(d[hit] * X).sum(1), .015, 1); tau = .055 / mu; T = np.exp(-tau[:, None] * np.float32([.55, 1.0, 2.1])); o[hit] = (np.maximum(c1 - .010, 0) ** 1.14 * .80 * T + np.float32([.30, .52, .98]) * .82 * (1 - T)).astype(np.float32)
+        m = (~hit) & (b < 0); hh = (np.sqrt(np.maximum(P @ P - b[m] ** 2, 0)) - 1) * 6371; o[m] = (np.exp(-np.maximum(hh, 0) / 7.5)[:, None] * np.float32([.42, .66, 1.05]) * 1.25 + np.exp(-np.maximum(hh, 0) / 24)[:, None] * np.float32([.07, .24, .85]) * .60).astype(np.float32); return o
+    return f
+BOB, BOBH = (58.5, 112.5, 36.0, -9.0), (74.25, 99.0, 22.5, 4.5)
+def _sample(M, lon, lat, B_):
+    """colours of a map at many places (in slices, because the picture tools only take 32,000 lines at once)"""
+    h, w = M.shape[:2]; x = ((lon - B_[0]) / (B_[1] - B_[0]) * w - .5).astype(np.float32); y = ((B_[2] - lat) / (B_[2] - B_[3]) * h - .5).astype(np.float32); n = len(x); k = 30000; p = -n % k; x, y = np.pad(x, (0, p), "edge").reshape(-1, k), np.pad(y, (0, p), "edge").reshape(-1, k); return LUT_[cv2.remap(M, x, y, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).reshape(-1, 3)[:n]]
+def sat_mv(t):
+    """the satellite drifts away from the stage and opens its wings"""
+    t = np.atleast_1d(t); C = V(1.14, 0, 0); o = {k: [] for k in ("sat", "w0", "w1")}
+    for x in t:
+        d = float(np.clip((x - T0["S19b"] - .15) / 2.2, 0, 2)); M = np.eye(4); M[:3, 3] = V(.62 * d ** 1.15, 0, .07 * d); S_ = M @ K.rot((1, .15, 0), 16 * d, C)[0] if True else M; f = float(sp(x - T0["S19b"] - .35, 1.1, .75)) if x > T0["S19b"] + .35 else 0.0; o["sat"].append(S_)
+        for i, sg in enumerate((-1, 1)): o[f"w{i}"].append(S_ @ K.rot((1, 0, 0), sg * 88 * (1 - min(f, 1.08)), C + V(0, sg * .30, 0))[0])
+    return {k: np.array(v) for k, v in o.items()}
+@L2.camera("S19b")
+def _(t): u_ = (t - T0["S19b"]) / (T1["S19b"] - T0["S19b"]); return V(-1.75 + 1.35 * u_, -5.0 + .55 * u_, .62 + .16 * u_), V(.62 + .10 * u_, 0, -.62 + .06 * u_), 25.5, 7 - 6 * u_
+@shot2("S19b", T0["S19b"], T1["S19b"], set="orbit", mv=sat_mv, plates=[0, .2, .4, .65, 1], room=dict(haze=0, sig=0, fog=0, shine=0, mirror=False))
 def _(S, t, q):
-    x = t - T0["S19b"]; d = T1["S19b"] - T0["S19b"]; u_ = x / d; h = 6.4 - .5 * u_; loc = V(-2.3 + 1.5 * u_, -9.5 + .6 * u_, h + 1.3); s = stage(loc, V(.6 + .1 * u_, 14, h - 3.6), 24, 9 - 7 * u_, t, q, focus=9, fstop=0, bg=(.0002, .0003, .0007)); orbit_earth(s, t, x); O = V(.15 + .9 * u_, 0, h + .05); stagev(s, O, t, x); A = s.render(); A = A + _starfield(s, A) ; Z = Stage(loc, V(0, 1, 0), 25, 0, s.W, s.H, t); n = int(round(450 * float(expo(ORB - .25, ORB + .55, t))))
-    hud(Z, lambda c: (odo(c, 500, 440, 200, n, 3, a=float(ss(ORB - .25, ORB - .05, t)), k=1.15, col=WHITE), text(c, "KM", 760, 440, 90, "A", 900, 108, paint=pt(HOT, float(ss(ORB - .25, ORB - .05, t)), 1.25)), text(c, "orbit on the very first try", 540, 516, 42, "I", 700, al="c", paint=pt(WHITE, float(ss(VER - .1, VER + .15, t)))))); src(Z, "Illustration. Earth: NASA Blue Marble", t, T0["S19b"] + .2); Z.layer(1e6, arr_img(A), 0, 0, A.shape[1], A.shape[0]); return Z.render() * (1 + 2.0 * math.exp(-x * 11))
-def _starfield(s, A):
-    d, b = _G_stars(); q_, z = s.c.project(s.c.loc[0] + d * 50, 0); m = (z > 1) & (q_[:, 0] > 0) & (q_[:, 0] < s.W) & (q_[:, 1] > 0) & (q_[:, 1] < s.H); o = np.zeros_like(A); lum = cv2.GaussianBlur(A.max(-1), (0, 0), 3); _G._splat(o, q_[m, 0], q_[m, 1], (.55 + .8 * b[m]) * s.H / 1920, np.repeat(np.array([[.8, .88, 1.0]]), m.sum(), 0), b[m] * 1.2); return o * np.clip(1 - lum * 30, 0, 1)[..., None]
-import gfx2 as _G; _G_stars = _G._stars
-def stagev(s, O, t, x):
-    """the last stage with its satellite: a simple lit body of rings (illustration)"""
-    ax = nrm(V(.92, .30, .10)); sd = nrm(np.cross(ax, V(0, 0, 1))); up = np.cross(sd, ax); L_ = 1.75; r0 = .30
-    for i in range(44):
-        v = i / 43; p = O + ax * (v - .5) * L_; r = r0 * (1 if v < .72 else 1 - .55 * ((v - .72) / .28) ** 1.6); k = 1.0; dark = .09 < v < .13 or .55 < v < .58
-        def disc_(c, r=r, dark=dark, i=i): c.drawCircle(0, 0, r, pt(shader=grad((-r * .8, -r), (r * .6, r), [(0, (.85, .86, .9) if not dark else (.05, .05, .06), 1, 2.3), (.45, (.70, .72, .78) if not dark else (.03, .03, .04), 1, .75), (1, (.06, .10, .22), 1, .22)])))
-        s.on(p, sd, up, disc_, bias=-i * 1e-3, mir=False, blur=0)
-    n = O - ax * L_ * .5; [s.on(n - ax * .05 * i, sd, up, lambda c, i=i: c.drawCircle(0, 0, .10 + .035 * i, pt((.25, .25, .28), 1, .6)), bias=.01 + i * 1e-3, mir=False, blur=0) for i in range(5)]
-    for sgn in (-1, 1): s.on(O + ax * .25 + sd * sgn * .95, ax, sd * sgn, lambda c: [c.drawRect(skia.Rect.MakeXYWH(-.26, -.52 + .21 * j, .52, .19), pt(shader=grad((-.26, 0), (.26, 0), [(0, (.02, .05, .20), 1, 1.6), (.5, (.05, .12, .42), 1, 2.4), (1, (.02, .05, .20), 1, 1.0)]))) for j in range(5)], mir=False, blur=0)
-    return s
+    x = t - T0["S19b"]; s = room(S, t, q, focus=5.0, fstop=.05, sky=lowearth(86.9 - .30 * x, 5.2 + .75 * x, -8)); s.see(); n = int(round(450 * float(expo(ORB - .25, ORB + .55, t))))
+    hud(s, lambda c: (odo(c, 500, 440, 200, n, 3, a=float(ss(ORB - .25, ORB - .05, t)), k=1.15, col=WHITE), text(c, "KM UP", 740, 440, 78, "A", 900, 104, paint=pt(HOT, float(ss(ORB - .25, ORB - .05, t)), 1.25)), text(c, "orbit on the very first try", 540, 520, 44, "I", 700, al="c", paint=pt(WHITE, float(ss(VER - .1, VER + .15, t)))))); src(s, "Vehicle: illustration. Earth: NASA satellite picture of that day", t, T0["S19b"] + .2); return s.render() * (1 + 2.0 * math.exp(-x * 11))
 # ------------------------------------------------------------------ India and Europe
 DEC, SGN, BILL, NIN, BEG = W("N20a", "December"), W("N20a", "signed"), W("N20a", "billion"), W("N20a", "nineteen"), W("N20a", "began")
 CAP = [(77.2, 28.6, "NEW DELHI"), (4.35, 50.85, "BRUSSELS")]

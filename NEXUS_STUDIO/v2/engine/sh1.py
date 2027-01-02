@@ -4,6 +4,7 @@ GR = CW.GRAB; SEC = lambda t: float(CW.second(t))
 def wt(t):
     """time of the world: the red hand drives it. It stands when he holds the hand, jerks when the works jerk, and runs backwards when he pushes"""
     if t <= GR: return t
+    if t >= 60: a = max(t - SNAP, 0) + GR + .01; return a * (1 - float(CW.back(t)))                 # the ending: it stands until midnight, runs, and is turned back to the very first moment
     if t < 60: f = min(t, FLING); w = GR + (SEC(f) + 6.0) / 6 + .004 * (f - GR); v = max(t - FLING, 0); return w - 7.5 * v - 16 * v * v
     return t
 SKY0 = 2.2
@@ -16,7 +17,7 @@ def pieces(s, t, n=300, k=1.0, **kw): x = wt(t); sp_ = (wt(t + .01) - wt(t - .01
 def world_date(t):
     """date and time of the world at film time t"""
     import datetime as dt
-    n = 86400 * 365 - 1 + (round(SEC(t) / 6) if t < 60 else 0) + 1
+    n = 86400 * 365 - 1 + (round(SEC(t) / 6) if t < 60 or t > T0["S30"] - .01 else 0) + 1
     if FLING < t < 60: n = int(86400 * 365 - 9 - 86400 * 365 * min(((t - FLING) / .44) ** 2.6, 1))
     return dt.datetime(2026, 1, 1) + dt.timedelta(seconds=max(int(n), 0))
 def readout(s, t, a=1.0, y=300):

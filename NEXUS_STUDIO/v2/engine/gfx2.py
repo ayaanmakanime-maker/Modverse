@@ -6,6 +6,7 @@ import places as PL, clockwork as CW, mech as K, acts2 as A2
 from mesh import marble, world, ball, draw as mdraw, put, tex, grid as mgrid, sphere, world_tex, equal_earth, mercator
 from cues import T0, T1, PUSH0, FLING, STEPB, LET, SNAP
 V = lambda *a: np.array(a, float); G = R + "/assets/geo/"; RAW = R + "/footage/raw/"; MON = PL.MON
+from stage import _splat
 def borrow(file, *names, into=None):
     """takes single functions or tables out of a chapter of version 1"""
     src = open(f"{R}/engine/{file}.py", encoding="utf8").read(); want = set(names)
