@@ -13,7 +13,7 @@ def row(name):
     q = qc(name)
     if not q: return f"| {name}.mp4 | not measured | | | | | |"
     g = lambda k, s="": f"{q[k]}{s}" if k in q else "not measured"
-    return f"| {name}.mp4 | {g('picture')}, {g('rate')}, {g('codec')}, {g('pixel')} | {g('seconds', ' s')} | {g('pictures')} of {g('wanted')} | {g('black')} / {g('unchanged')} | {g('loudness_LUFS', ' LUFS')}, peak {g('true_peak_dB', ' dBTP')} | {', '.join(q.get('problems') or []) or 'none'} |"
+    return f"| {name}.mp4 | {g('picture')}, {g('rate')}, {g('codec')}, {g('pixel')} | {g('seconds', ' s')} | {g('pictures')} of {g('wanted')} | {g('black')} / {g('unchanged')} | {g('loudness_LUFS', ' LUFS')}, peak {g('true_peak_dBTP', ' dBTP')} | {', '.join(q.get('problems') or []) or 'none'} |"
 
 
 def flash():
@@ -45,7 +45,7 @@ def main():
          "| Repeated transitions | list of all 51 cuts | the red line carries the change each time in a different form |",
          "| Captions | times against the spoken words, two lines at most, outside the buttons of the platforms | no card overlaps another; soft shadow instead of a box |",
          "| Narration | recognised again by a second program and compared with the script; several takes per line judged by listening model and pitch range | words match; pauses follow the meaning |",
-         "| Sound | loudness, true peak, mono sum, distance of voice to music | voice 9 to 20 dB above the bed |",
+         "| Sound | loudness, true peak, mono sum, distance of voice to music; a speech recogniser listened to the finished mix (`docs/speech_in_mix.txt`) | voice 9 to 20 dB above the bed; every word was understood, only the spelling of numbers and "US" differs |",
          "| Claims | every event needs two independent confirmations | see `exports/NEXUS_SOURCES.csv`, with the uncertainty of each claim |",
          "| Footage | every real picture carries a source line; illustrations and reconstructions are labelled on screen | no generated picture is shown as evidence |",
          flash(),

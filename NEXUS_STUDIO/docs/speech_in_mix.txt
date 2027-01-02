@@ -1,0 +1,30 @@
+N01    3.2 s 0 of 7 words differ
+N02    5.9 s 0 of 6 words differ
+N03    9.4 s 0 of 12 words differ
+N04   14.3 s 0 of 9 words differ
+N05   18.9 s 0 of 12 words differ
+N06   25.2 s 2 of 27 words differ | script: Eight weeks later, the US and Israel strike Iran, and the Strait of Hormuz nearly empties. One narrow gap that carried a fifth of the world's oil. | heard: Eight weeks later, the U.S. and Israel strike Iran, and the Strait of Hormuz nearly empties, one narrow gap that carried a fifth of the world's oil.
+N07   33.3 s 0 of 7 words differ
+N08   36.6 s 1 of 24 words differ | script: In September, the UN even voted on the map itself. One sixty-four to one, for showing Africa at its true size. It only took four hundred and fifty-seven years. | heard: In September, the UN even voted on the map itself, 164 to 1, for showing Africa at its true size. It only took 457 years.
+N09   47.2 s 0 of 26 words differ
+N10   57.7 s 0 of 30 words differ
+N11   68.5 s 0 of 14 words differ
+N12   73.9 s 0 of 18 words differ
+N13   80.4 s 0 of 13 words differ
+N14   85.1 s 0 of 18 words differ
+N15   92.0 s 0 of 16 words differ
+N16   98.4 s 1 of 12 words differ | script: And after thirteen years, GTA Six made almost four billion dollars. In one day. | heard: And after 13 years, GTA 6 made almost $4 billion. In one day.
+N17  103.2 s 0 of 6 words differ
+N18  106.9 s 0 of 22 words differ
+N19  115.5 s 0 of 13 words differ
+N20  120.3 s 0 of 29 words differ
+N21  130.3 s 0 of 8 words differ
+N22  133.7 s 0 of 9 words differ
+N23  137.3 s 0 of 11 words differ
+N24  141.6 s 0 of 18 words differ
+N25  149.0 s 0 of 24 words differ
+N26  158.7 s 0 of 10 words differ
+N27  165.4 s 0 of 8 words differ
+N28  169.7 s 0 of 3 words differ
+N29  173.0 s 0 of 7 words differ
+419 words, 4 differ (1.0 %)
