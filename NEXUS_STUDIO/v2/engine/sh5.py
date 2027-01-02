@@ -1,5 +1,5 @@
 """Shots of the India chapter: the globe, cricket, the rocket, the trade deal, the group chat."""
-from gfx2 import *
+from gfx2 import *; import gfx2 as _G
 from sh3 import panel
 from sh4 import board, stadium_lights, photo, _raw
 GO_, GR_ = PL.GL_O, PL.GL_R
@@ -26,7 +26,7 @@ def _(S, t, q):
         P_ = np.array([GO_ + PL.sph(a, b, GR_ * 1.006, spin=lon, tilt=12) for a, b, _k in outline()]); k = np.array([c for _, _, c in outline()]); light_at(s, P_, .020 + .016 * k, (1, .62, .28), (2.0 + 2.6 * k) * float(ss(0, .3, x))); g = GO_ + PL.sph(79, 22, GR_ * 1.01, spin=lon, tilt=12); nn = nrm(g - GO_); a_ = nrm(np.cross((0, 0, 1), nn)); b_ = np.cross(nn, a_)
         for j in range(2): v = (x * .8 - j * .4); 0 < v < 1 and s.on(g, a_, b_, lambda c, v=v: c.drawCircle(0, 0, .05 + .42 * v, pt(HOT, (1 - v) * .9, 2.6, stroke=.006)), mir=False)
     s.him(); big(s, "INDIA", 420, 190, x + .08, None, out=ONE6 - IND - .05); y = ONE6
-    hud(s, lambda c: (sixpeople(c, t, 318, 420, 150), text(c, "1 IN 6 HUMANS", 540, 520, 88, "A", 900, 104, al="c", paint=pt(WHITE, float(ss(W("N17", "six") - .1, W("N17", "six") + .1, t)), 1.1)), text(c, "lives here", 540, 574, 42, "I", 700, al="c", paint=pt(HOT, float(ss(W("N17", "six") + .1, W("N17", "six") + .35, t)), 1.3))) if t > y - .15 else None); src(s, "Share of world population: United Nations estimate", t, y + .2); return motes(s, s.render(), 180, k=.45)
+    hud(s, lambda c: (bed(c, 190, 720, .62 * float(ss(y - .1, y + .2, t))), sixpeople(c, t, 306, 408, 150), text(c, "1 IN 6 HUMANS", 540, 508, 92, "A", 900, 104, al="c", paint=pt(WHITE, float(ss(W("N17", "six") - .1, W("N17", "six") + .1, t)), 1.15)), chip(c, "lives here", 540, 582, 46, float(ss(W("N17", "six") + .1, W("N17", "six") + .38, t)))) if t > y - .15 else None); src(s, "Share of world population: United Nations estimate", t, y + .2); return motes(s, s.render(), 180, k=.45)
 # ------------------------------------------------------------------ the ball
 @L2.camera("S18")
 def _(t):
@@ -76,7 +76,7 @@ def _(S, t, q):
         for i in range(7): L_ = (.35 + 1.5 * min(x * 1.5, 1)) * (1 - .10 * i); w = .16 - .017 * i; s.on(O + V(0, 0, -.10), rr, V(0, 0, 1), lambda c, L_=L_, w=w, i=i: c.drawPath(_flame(w, L_, t * 31 + i), pt(add=True, shader=grad((0, 0), (0, L_), [(0, (1, .92, .75), .5, 5), (.25, (1, .62, .22), .42, 4), (1, (1, .18, .03), 0, 1)]))), mir=False)
     A = s.render(); A = smoke(s, A, t, x) if x > 0 else A; 0 < x < 1.6 and None
     if x > 0: A = bust(s, A, K.RK * [1, 1, 0] + V(0, -.1, .42), min(x, 1.1), n=150, sp=3.4, life=1.1, col=(1, .62, .26), k=6)
-    Z = Stage(s.c.loc[0], V(0, 1, 0), 25, 0, s.W, s.H, t); big(Z, "18 JULY 2026", 420, 108, t - JUL + .05, "Skyroot, a startup from Hyderabad", out=9, bed=.25); src(Z, "Own model of Vikram-1, simplified", t, T0["S19"] + .3); Z.layer(1e6, arr_img(A), 0, 0, A.shape[1], A.shape[0]); return motes(s, Z.render(), 160, k=.5)
+    Z = Stage(s.c.loc[0], V(0, 1, 0), 25, 0, s.W, s.H, t); big(Z, "18 JULY", 340, 116, t - JUL + .05, None, out=9, al="l", x=66); big(Z, "2026", 446, 116, t - JUL - .07, None, out=9, al="l", x=66, col=HOT); hud(Z, lambda c: [text(c, w_, 68, 512 + 50 * i, 40, "I", 700, paint=pt(WHITE, float(ss(JUL + .25 + .12 * i, JUL + .55 + .12 * i, t)), 1.1)) for i, w_ in enumerate(("Skyroot, a startup", "from Hyderabad"))]); src(Z, "Own model of Vikram-1, simplified", t, T0["S19"] + .3); Z.layer(1e6, arr_img(A), 0, 0, A.shape[1], A.shape[0]); return motes(s, Z.render(), 160, k=.5)
 def _flame(w, L_, ph): p = skia.Path(); n = 14; P = [(w * (1 - i / n) ** .7 * (1 + .18 * math.sin(ph + i * 1.3)), L_ * i / n) for i in range(n + 1)]; p.moveTo(-P[0][0], 0); [p.lineTo(a, b) for a, b in P]; [p.lineTo(-a, b) for a, b in reversed(P)]; p.close(); return p
 def smoke(s, A, t, x, n=90):
     """clouds roll out from the pad over the floor, lit by the flame"""
@@ -117,7 +117,7 @@ def _(t): u_ = (t - T0["S19b"]) / (T1["S19b"] - T0["S19b"]); return V(-1.75 + 1.
 @shot2("S19b", T0["S19b"], T1["S19b"], set="orbit", mv=sat_mv, plates=[0, .2, .4, .65, 1], room=dict(haze=0, sig=0, fog=0, shine=0, mirror=False))
 def _(S, t, q):
     x = t - T0["S19b"]; s = room(S, t, q, focus=5.0, fstop=.05, sky=lowearth(86.9 - .30 * x, 5.2 + .75 * x, -8)); s.see(); n = int(round(450 * float(expo(ORB - .25, ORB + .55, t))))
-    hud(s, lambda c: (odo(c, 500, 440, 200, n, 3, a=float(ss(ORB - .25, ORB - .05, t)), k=1.15, col=WHITE), text(c, "KM UP", 740, 440, 78, "A", 900, 104, paint=pt(HOT, float(ss(ORB - .25, ORB - .05, t)), 1.25)), text(c, "orbit on the very first try", 540, 520, 44, "I", 700, al="c", paint=pt(WHITE, float(ss(VER - .1, VER + .15, t)))))); src(s, "Vehicle: illustration. Earth: NASA satellite picture of that day", t, T0["S19b"] + .2); return s.render() * (1 + 2.0 * math.exp(-x * 11))
+    hud(s, lambda c: (odo(c, 380, 440, 200, n, 3, a=float(ss(ORB - .25, ORB - .05, t)), k=1.15, col=WHITE), text(c, "KM UP", 620, 440, 78, "A", 900, 104, paint=pt(HOT, float(ss(ORB - .25, ORB - .05, t)), 1.25)), text(c, "orbit on the very first try", 540, 520, 44, "I", 700, al="c", paint=pt(WHITE, float(ss(VER - .1, VER + .15, t)))))); src(s, "Vehicle: illustration. Earth: NASA satellite picture of that day", t, T0["S19b"] + .2); return s.render() * (1 + 2.0 * math.exp(-x * 11))
 # ------------------------------------------------------------------ India and Europe
 DEC, SGN, BILL, NIN, BEG = W("N20a", "December"), W("N20a", "signed"), W("N20a", "billion"), W("N20a", "nineteen"), W("N20a", "began")
 CAP = [(77.2, 28.6, "NEW DELHI"), (4.35, 50.85, "BRUSSELS")]

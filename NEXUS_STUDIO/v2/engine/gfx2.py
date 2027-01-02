@@ -113,6 +113,10 @@ def big(s, txt, y, size, t, sub=None, col=WHITE, k=1.0, out=9e9, al="c", x=540, 
 def bed(c, y0, y1, a):
     """a soft dark ground behind type, full width, no edge"""
     c.drawRect(skia.Rect.MakeXYWH(0, y0, 1080, y1 - y0), pt(shader=grad((0, y0), (0, y1), [(0, (.002, .003, .008), 0, 1), (.32, (.002, .003, .008), a, 1), (.72, (.002, .003, .008), a, 1), (1, (.002, .003, .008), 0, 1)])))
+def chip(c, txt, x, y, size, a=1.0, col=(.72, .008, .016)):
+    """white words on a red strip: readable on any picture"""
+    if a <= .01: return
+    w = text_w(txt, size, "I", 750); c.save(); c.clipRect(skia.Rect.MakeXYWH(x - w / 2 - size, y - size * 1.4, (w + size * 2) * min(a * 1.15, 1), size * 2.4)); c.drawRRect(rrect(x - w / 2 - size * .42, y - size * .98, w + size * .84, size * 1.38, size * .20), pt(col, 1, 1.15)); text(c, txt, x, y, size, "I", 750, al="c", paint=pt(WHITE, 1, 1.15)); c.restore()
 def src(s, txt, t, t0=0.0, t1=9e9, y=176, solid_=.74):
     """source or explanation, large enough for a phone, above the picture's important part and below the app's own buttons"""
     a = float(ss(t0, t0 + .30, t) * (1 - ss(t1 - .25, t1, t)))
@@ -175,7 +179,7 @@ def light_at(s, P, size, col, k, a=1.0, d=None, blur=None):
     col = np.broadcast_to(np.asarray(col, float), (len(P), 3)); k = np.broadcast_to(np.asarray(k, float), (len(P),)); size = np.broadcast_to(np.asarray(size, float), (len(P),)); i_ = np.where(m & (k > .01))[0]
     if not len(i_): return s
     def go(c):
-        for i in i_: r = max(size[i] * s.f / z[i], .8); x, y = map(float, q[i]); c.drawCircle(x, y, r * 4.2, pt(add=True, shader=rgrad((x, y), r * 4.2, [(0, tuple(col[i]), .30 * a, float(k[i])), (.3, tuple(col[i]), .09 * a, float(k[i])), (1, tuple(col[i]), 0, 1)]))); c.drawCircle(x, y, r, pt(tuple(col[i]), a, float(k[i])))
+        for i in i_: r = max(size[i] * s.f / z[i], .8); x, y = map(float, q[i]); c.drawCircle(x, y, r * 4.2, pt(add=True, shader=rgrad((x, y), r * 4.2, [(0, tuple(col[i]), .30 * a, float(k[i])), (.14, tuple(col[i]), .15 * a, float(k[i])), (.32, tuple(col[i]), .052 * a, float(k[i])), (.6, tuple(col[i]), .011 * a, float(k[i])), (1, tuple(col[i]), 0, float(k[i]))]))); c.drawCircle(x, y, r, pt(tuple(col[i]), a, float(k[i])))
     s.add(float(np.median(z[i_])) if d is None else d, go, blur, False); return s
 # ------------------------------------------------------------------ pictures of the twelve months
 def _rep(n, alt): return n if has(n) else alt

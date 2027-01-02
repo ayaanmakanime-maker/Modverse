@@ -13,7 +13,7 @@ BIGG, QUI = W("N21", "biggest"), W("N21", "quiet")
 @shot2("S21", T0["S21"], T1["S21"], set="corridor", plates=2, acts=["S21"], room=dict(haze=.5, fog=.014))
 def _(S, t, q):
     d = float(ss(BIGG, QUI + .1, t)); s = room(S, t, q, focus=1.45, fstop=.55, screens=months(t * .5, [1 - .86 * d] * 12), gains=dict(fx=1 - .66 * d, prac=1 - .5 * d, amb=1 - .3 * d)); s.see(); s.him()
-    hud(s, lambda c: [text(c, w, 540, 330 + 92 * i, 84, "A", 900, 112, track=.02 + .03 * (1 - e), al="c", paint=pt(HOT if i else WHITE, e, 1.1)) for i, w in enumerate(("THE QUIET", "STORIES")) for e in [float(ss(QUI - .25 + .12 * i, QUI + .2 + .12 * i, t))]]); return motes(s, s.render(), 320, t=t * .4, k=.75)
+    return motes(s, s.render(), 320, t=t * .4, k=.75)
 # ------------------------------------------------------------------ under two hours
 UNDER, HRS, MAR_ = W("N22", "under"), W("N22", "hours"), W("N22", "marathon")
 @shot2("S22", T0["S22"], T1["S22"])
@@ -51,7 +51,7 @@ def _(S, t, q):
     x = t - T0["S23b"]; s = room(S, t, q, focus=float(np.linalg.norm(L2.CAMS["S23b"](t)[0] - V(0, -.25, 1.5))), fstop=.14, gains=dict(prac=1.25 + 1.2 * math.exp(-max(t - DBL - .36, 0) * 4) * (t > DBL + .36))); s.see(); g = t - DBL - .36
     if 0 < g < .7: s.on(V(0, -.2, 1.5), *s.face_cam(), lambda c: c.drawCircle(0, 0, .25 + 2.2 * g, pt((1, .78, .45), (1 - g / .7) * .8, 2.5, stroke=.014)), blur=0, mir=False)
     def go(c): a = float(ss(DBL - .25, DBL + .05, t)); bed(c, 120, 1010, .72 * a); text(c, "MEDIAN SURVIVAL", 76, 318, 74, "A", 900, 104, paint=pt(WHITE, a, 1.1)); months_row(c, 520, 6.7, "6.7 months", "Chemotherapy", False, t, DBL + .02, .050); months_row(c, 770, 13.2, "13.2 months", "The pill: daraxonrasib", True, t, DBL + .34, .068); text(c, "one capsule is one month", 76, 888, 36, "I", 600, paint=pt((.76, .84, .98), float(ss(SURV, SURV + .3, t))))
-    hud(s, go); tagline(s, V(.0, -.35, 1.52), "THE DRUG", "holds KRAS still", x - .06, -300, 210, 46, out=DBL - T0["S23b"] - .05, zone=(250, 1330)); src(s, "500 patients, pancreatic cancer treated before. Molecule: PDB 9AX6", t, DBL + .2); A = motes(s, s.render(), 200, k=.5); return A * (1 + 1.6 * math.exp(-x * 12))
+    hud(s, go); tagline(s, V(.0, -.35, 1.50), "THE DRUG", "holds the KRAS protein still", t - SURV - .15, -420, 60, 46, zone=(1020, 1360)); src(s, "500 patients, pancreatic cancer treated before. Molecule: PDB 9AX6", t, DBL + .2); A = motes(s, s.render(), 200, k=.5); return A * (1 + 1.6 * math.exp(-x * 12))
 # ------------------------------------------------------------------ Voyager 1
 Y77, WENT, EVEN, LIG, REACH = W("N24", "1977"), W("N24", "went"), W("N24", "even"), W("N24", "light"), W("N24", "reach")
 @functools.lru_cache(2)
@@ -83,7 +83,7 @@ GATE24 = [(4.16, "NEPTUNE", "4 hours"), (16.8, "LAST OF THE SOLAR WIND", "17 hou
 @shot2("S24b", T0["S24b"], T1["S24b"], set="voyager", mv=voy_mv, plates=[0, .4, .55, .65, .72, .80, .9, 1], room=dict(haze=0, sig=0, fog=0, shine=0, mirror=False))
 def _(S, t, q):
     h = hour24(t); y = y24(h); got = t - TB24; s = room(S, t, q, focus=3.2 if got < -.4 else 6.5, fstop=.10, sky=stars_at(.9), gains=dict(key=.34 + .55 * math.exp(-max(got, 0) * 2.5) * (got > 0), amb=.8)); s.see(); O = V(0, y, 0); tail = np.stack([0 * np.linspace(0, 1, 60), np.linspace(y - min(7 * (h > 0), 46), y, 60) if got < 0 else np.linspace(-7, -1.45, 60), 0 * np.linspace(0, 1, 60)], 1)
-    line3(s, tail, .016, HOT, 3.4, 1 if got < 0 else math.exp(-got * 2.2)); got < .5 and light_at(s, O[None], .16, (1, .74, .66), 11 * (1 if got < 0 else math.exp(-got * 4))); rr, up = turn(0)
+    line3(s, tail, .016, HOT, 3.4, 1 if got < 0 else math.exp(-got * 2.2)); got < .5 and light_at(s, O[None], .11, (1, .74, .66), 9 * (1 if got < 0 else math.exp(-got * 4))); rr, up = turn(0)
     for i in range(1, 24):                                                                           # one ring for every hour of the way, at its true distance
         z = y24(i) - s.c.loc[0][1]
         if .6 < z < 34: s.on(V(0, y24(i), 0), rr, up, lambda c, i=i, z=z: c.drawCircle(0, 0, 1.25, pt((.42, .58, 1.0) if i > h else HOT, .75 * min(1, z / 2.5) * min(1, (34 - z) / 10), 1.0 if i > h else 1.5, stroke=.014)), mir=False)
@@ -124,7 +124,7 @@ TECH, EVN, ONE_ = W("N25b", "technically"), W("N25b", "even"), W("N25b", "one")
 def hall(S, t, q, **k): """the hall of the clock in the ending: it stands still until midnight""" ; return clock_room(S, t, q, **k)
 @shot2("S25b", T0["S25b"], T1["S25b"], set="clockhall", mv=CW.moves, plates=2, acts=["S25b"], room=dict(haze=.26))
 def _(S, t, q):
-    s = hall(S, t, q, focus=1.30, fstop=.60); s.see(); s.him(); pieces(s, t, 380, near=.30, avoid=[(V(.16, .5, 1.72), .26)]); tip = V(-.155, .05, 1.60); tagline(s, tip, "SECOND NO. 61", "officially abolished", t - TECH + .1, 60, -500, 50, zone=(250, 700)); A = motes(s, s.render(), 260, t=GR_ + t * .05, k=.7); return drain(A, 9, 0, 0, q, .46)
+    s = hall(S, t, q, focus=1.30, fstop=.60); s.see(); s.him(); pieces(s, t, 380, near=.30, avoid=[(V(.16, .5, 1.72), .26)]); tip = propat("S25b", "sec", t); tagline(s, tip, "SECOND NO. 61", "officially abolished", t - TECH + .1, 60, -760, 50, zone=(250, 700)); A = motes(s, s.render(), 260, t=GR_ + t * .05, k=.7); return drain(A, 9, 0, 0, q, .46)
 GR_ = CW.GRAB
 # ------------------------------------------------------------------ still here
 TWE, BILS, AND_, SOM, STILL, HERE = W("N26"), W("N26", "Billions"), W("N26", "And"), W("N26", "somehow"), W("N26", "still"), W("N26", "here")
@@ -133,10 +133,10 @@ def _stories(n=2600): r = np.random.default_rng(15); return r.integers(0, 12, n)
 def stories(t):
     """every light is a story: they come out of the twelve months and run together towards the end of the hall"""
     i, r = _stories(); t0 = BILS - .15 + .9 * r[:, 0]; x = np.maximum(t - t0, 0); sd = np.where(i % 2 == 0, -1, 1); u_ = 1 - np.exp(-x * (1.0 + 1.2 * r[:, 1])); a = 6.283 * r[:, 2] + x * (1.1 + r[:, 3]) * np.where(r[:, 4] > .5, 1, -1); R_ = .35 + 1.0 * r[:, 5]; X = sd * 2.2 * (1 - u_) + np.cos(a) * R_ * u_; Z = (.6 + 2.8 * r[:, 6]) * (1 - u_) + (2.35 + np.sin(a) * R_ * .8) * u_; Y = 5.2 * i + (r[:, 5] - .5) * 2.2 * (1 - u_) + x ** 1.35 * (2.0 + 3.0 * r[:, 1]); return np.stack([X, Y, Z], 1), np.clip(x * 3, 0, 1) * (.55 + .45 * np.sin(t * 5 + 40 * r[:, 2])), r
-@shot2("S26", T0["S26"], T1["S26"], set="corridor", plates=[0, .25, .5, .75, 1], acts=["S26"], room=dict(haze=.55, fog=.014))
+@shot2("S26", T0["S26"], T1["S26"], set="corridor", plates=[0, .125, .25, .375, .5, .625, .75, .875, 1], acts=["S26"], room=dict(haze=.55, fog=.014))
 def _(S, t, q):
     dim = [float(ss(TWE - .15 + .115 * i, TWE + .15 + .115 * i, t)) * .94 + .06 for i in range(12)]; g = float(np.mean(dim)); up_ = float(ss(STILL - .2, HERE + .4, t)); s = room(S, t, q, focus=2.9, fstop=.32, screens=months(t, dim, glowk=1.0 + .5 * up_), gains=dict(fx=.30 + .80 * g + .5 * up_, prac=.6 + .4 * g)); s.see(); P, k, r = stories(t); m = k > .01; w = r[:, 3:4]; light_at(s, P[m], (.010 + .016 * r[:, 1])[m], (1, .80, .62) if False else (1, .78, .60), (k * (1.2 + 3.0 * r[:, 4] ** 3))[m] * (1 + .6 * up_)); s.him()
-    n = int(round(12 * float(ss(TWE - .15, TWE + 1.5, t)))); hud(s, lambda c: (text(c, "12 MONTHS", 540, 420, 128, "A", 900, 106, al="c", paint=pt(WHITE, float(ss(TWE, TWE + .25, t) * (1 - ss(BILS - .25, BILS - .02, t))), 1.1)), text(c, "BILLIONS", 540, 400, 150, "A", 900, 108, al="c", paint=pt(WHITE, float(ss(BILS, BILS + .2, t) * (1 - ss(SOM - .3, SOM - .05, t))), 1.1)), text(c, "of stories", 540, 470, 56, "I", 700, al="c", paint=pt(HOT, float(ss(BILS + .35, BILS + .6, t) * (1 - ss(SOM - .3, SOM - .05, t))), 1.3)), text(c, "STILL HERE", 540, 420, 150, "A", 900, 108, al="c", paint=pt(WHITE, float(ss(STILL - .05, STILL + .2, t)), 1.15)))); return motes(s, s.render(), 300, k=.6)
+    n = int(round(12 * float(ss(TWE - .15, TWE + 1.5, t)))); hud(s, lambda c: (bed(c, 190, 620, .55 * float(ss(TWE, TWE + .3, t))), text(c, "12 MONTHS", 540, 420, 128, "A", 900, 106, al="c", paint=pt(WHITE, float(ss(TWE, TWE + .25, t) * (1 - ss(BILS - .25, BILS - .02, t))), 1.1)), text(c, "BILLIONS", 540, 400, 150, "A", 900, 108, al="c", paint=pt(WHITE, float(ss(BILS, BILS + .2, t) * (1 - ss(SOM - .3, SOM - .05, t))), 1.1)), text(c, "of stories", 540, 486, 66, "I", 750, al="c", paint=pt(HOT, float(ss(BILS + .35, BILS + .6, t) * (1 - ss(SOM - .3, SOM - .05, t))), 1.3)), text(c, "STILL HERE", 540, 420, 132, "A", 900, 106, al="c", paint=pt(WHITE, float(ss(STILL - .05, STILL + .2, t)), 1.15)))); return motes(s, s.render(), 300, k=.6)
 # ------------------------------------------------------------------ the second goes back
 NUM_Z, NUM_S = 4.52, 1.56
 def yearsign(s, t):
@@ -164,16 +164,16 @@ def release(s, t, n=900, **k):
     """everything that hung in the air is let go, and more: paper shot up from the foot of the clock"""
     x = wt(t) - GR_ - .01; return confetti2(s, 2 + x, n, 21, ((-4.2, 4.2), (-3.0, 7.0), (0, 7.2)), size=(.020, .034), fall=.85, burst=(V(0, 1.1, 1.4), 8.5, 2.0), cols=[(1, .93, .90), (.88, .02, .04), (1, .70, .32), (.88, .02, .04), (.80, .86, 1)], a=float(ss(0, .10, x)), **k) if x > .01 else s
 def fireworks(t): x = max(t - SNAP, 0) * (1 - float(CW.back(t))); return 1 + 1.15 * float(ss(0, .25, x))
-@shot2("S28", T0["S28"], T1["S28"], set="clockhall", mv=CW.moves, plates=3, acts=["S28"], room=dict(haze=.34))
+@shot2("S28", T0["S28"], T1["S28"], set="clockhall", mv=CW.moves, plates=3, acts=["S28"], room=dict(haze=.22))
 def _(S, t, q):
     x = t - SNAP; hit = math.exp(-max(x, 0) * 5) * (x > 0); s = hall(S, t, q, fire=fireworks(t), win=1.15, focus=4.2, fstop=.16, gains=dict(key=1 + 1.6 * hit, prac=1.1 + 2.4 * hit)); s.see(); yearsign(s, t); secmark(s, K.sec_slot(), K.SLOT, 1.2 + 3 * hit, size=1.5); r_, up = turn(0)
     if 0 < x < 1.1: [s.on(CW.CC + V(0, -.12, 0), r_, up, lambda c, j=j, y=y: c.drawCircle(0, 0, .3 + 5.5 * (1 - math.exp(-y * 2.2)), pt(HOT if j % 2 == 0 else (1, .85, .7), max(0, 1 - y / .9) * .9, 3, stroke=.05 * max(0, 1 - y) + .006)), blur=0, mir=False) for j in range(3) for y in [x - .10 * j] if y > 0]
-    s.him(); pieces(s, t, 420, near=.30); release(s, t, near=.34); A = s.render()
+    av = [(V(.62, .28, 1.70), .30)]; s.him(); pieces(s, t, 420, near=.30, avoid=av); release(s, t, near=.34, avoid=av); A = s.render()
     if 0 < x < 1.3: A = bust(s, A, CW.CC + V(0, -.2, 1.9), x, n=260, sp=4.6, life=1.25, col=(1, .66, .30), k=9); A = bust(s, A, CW.CC + V(0, -.2, .2), x, n=160, sp=5.2, life=1.1, seed=5, col=(1, .30, .20), k=8)
     A = motes(s, A, 300, t=wt(t), k=.8); k_ = .46 + .54 * float(ss(-.01, .30, x)); A = drain(A, 9, 0, 0, q, k_) if k_ < .995 else A; P = s.xy(CW.CC + V(0, 0, 1.2)); return zoomblur(A, .16 * hit, P[0] / s.W, P[1] / s.H, 9, 1 + .05 * hit) * (1 + 2.6 * math.exp(-max(x, 0) * 11) * (x > 0))
 # ------------------------------------------------------------------ the last look
 ENDW = E("N29")
-@shot2("S29", T0["S29"], T1["S29"], set="clockhall", mv=CW.moves, plates=2, acts=["S29"], room=dict(haze=.34))
+@shot2("S29", T0["S29"], T1["S29"], set="clockhall", mv=CW.moves, plates=2, acts=["S29"], room=dict(haze=.24))
 def _(S, t, q):
     s = hall(S, t, q, fire=fireworks(t), win=1.15, focus=float(1.02 - .30 * ss(T0["S29"], T1["S29"], t)), fstop=.95, gains=dict(prac=1.25)); s.see(); yearsign(s, t); s.him(); pieces(s, t, 420, near=.24, avoid=[(V(.21, .30, 1.68), .22)]); release(s, t, near=.24, avoid=[(V(.21, .30, 1.68), .22)]); A = motes(s, s.render(), 260, t=wt(t), k=.7); d = float(np.clip((t - T1["S29"] + .20) / .20, 0, 1)) ** 2.2; P = s.xy(V(.245, .20, 1.665)); return zoomblur(A, .60 * d, P[0] / s.W, P[1] / s.H, 11, 1 + 1.8 * d) * (1 + 1.2 * d)
 # ------------------------------------------------------------------ the time is turned back once more: the last picture is the one before the first
@@ -183,7 +183,7 @@ def _(t):
     D = T1["S30"] - T0["S30"]; u_ = float(np.clip((t - T0["S30"]) / D, 0, 1)); p0, p1, pa = cam01(0.0), cam01(.01), cam01(-.01); v = [(np.asarray(p1[i], float) - np.asarray(pa[i], float)) / .02 for i in range(4)]; A_ = (V(.12, -1.30, 1.72), V(.02, 1.3, 1.50), 27.0, -5.0); return tuple(_herm(np.asarray(A_[i], float), np.asarray(p0[i], float), (np.asarray(p0[i], float) - np.asarray(A_[i], float)) / D * 2.2, v[i], u_, D) for i in range(4))
 @shot2("S30", T0["S30"], T1["S30"], set="clockhall", mv=CW.moves, plates=[0, .2, .45, 1], room=dict(haze=.22))
 def _(S, t, q):
-    b = float(CW.back(t)); s = clock_room(S, t, q, focus=5.4 * b + 2.6 * (1 - b), fstop=.30, fire=1 + (fireworks(t) - 1) * (1 - b), gains=dict(key=1.0, prac=1.0)); s.see(); b < .97 and yearsign_back(s, t, b); pieces(s, t, 360); b < .9 and release(s, t, near=.34); readout(s, t, float(ss(.10, .28, t - T0["S30"]))); A = motes(s, s.render(), 240, t=wt(t), k=.5); x = t - T0["S30"]; d = math.exp(-x * 10) * (1 - b); return zoomblur(A, .55 * d, .5, .40, 11, 1 + .5 * d) * (1 + 1.0 * d)
+    b = float(CW.back(t)); s = clock_room(S, t, q, focus=5.4 * b + 2.6 * (1 - b), fstop=.30, fire=1 + (fireworks(t) - 1) * (1 - b), gains=dict(key=1.0, prac=1.0)); s.see(); b < .97 and yearsign_back(s, t, b); pieces(s, t, 360); b < .9 and release(s, t, near=.34); readout(s, t, float(ss(.30, .46, t - T0["S30"]))); A = motes(s, s.render(), 240, t=wt(t), k=.5); x = t - T0["S30"]; d = math.exp(-x * 10) * (1 - b); return zoomblur(A, .55 * d, .5, .40, 11, 1 + .5 * d) * (1 + 1.0 * d)
 def yearsign_back(s, t, b):
     """the year sinks back into the dark above the clock"""
     return extrude(s, "2026" if b > .35 else "2027", V(0, 1.45 + 1.2 * b, NUM_Z + 2.6 * b * b), NUM_S, 0, 50 * b, .22, WHITE, 1.1 * (1 - b) ** 1.5, (.06, .065, .08), wdth=112, n=8, a=float(1 - ss(.55, .95, b)))

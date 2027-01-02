@@ -84,18 +84,18 @@ def card(c, w, h, m, t, x, k=1.0):
 def cardh(m, w): return (.31 + .080 * len(wrap(m[3], .062, .86, "I", 600))) * w
 @shot2("S15", T0["S15"], T1["S15"], set="servers", plates=3, acts=["S15"], room=dict(haze=.45))
 def _(S, t, q):
-    s = room(S, t, q, focus=1.75, fstop=.30); s.see(); s.him(); x = t - T0["S15"] + .25; scr = sum(float(s5(m[0] - .05, m[0] + .30, x)) * (cardh(m, .62) + .035) for m in MSG[1:]); y = 1.98; r_ = np.random.default_rng(2)
+    s = room(S, t, q, focus=1.75, fstop=.30); s.see(); s.him(); x = t - T0["S15"] + .25; u_ = float(s5(0, 1, (t - T0["S15"]) / (T1["S15"] - T0["S15"]))); scr = sum(float(s5(m[0] - .05, m[0] + .30, x)) * (cardh(m, .62) + .035) for m in MSG[1:]); y = 1.98; r_ = np.random.default_rng(2)
     for i in range(16):                                                                              # the same talk goes on far into the room
         px, py = (-1) ** i * (.95 + .5 * r_.random()), .9 + .9 * i * .45; m = MSG[i % len(MSG)]; panel(s, V(px, py, 1.0 + 1.5 * r_.random() + .03 * math.sin(t + i)), .46, cardh(m, .46), (-1) ** (i + 1) * 24, lambda c, m=m: card(c, .46, cardh(m, .46), m, t, 9, .55), edge=(.25, .36, .6))
     for i, m in enumerate(MSG):
         h = cardh(m, .62); d = x - m[0]; zc = y - h / 2 + scr - sum(cardh(MSG[j], .62) + .035 for j in range(i)) - .62
-        if d > 0 and .7 < zc < 2.6: e = sp(d, 2.6, .55); yaw = 7 * (-1) ** i; O = V(-.10 + .10 * (-1) ** i, .72 - .05 * i * 0 - .22 * (1 - e), zc - .25 * (1 - e)); f = float(ss(2.45, 2.15, zc) * ss(.75, .95, zc)); panel(s, O, .62 * (.7 + .3 * e), h * (.7 + .3 * e), yaw, lambda c, m=m, d=d, e=e: (c.scale(.7 + .3 * e, .7 + .3 * e), card(c, .62, h, m, t, d, 1.05)), a=f, edge=(1, .25, .25) if d < .5 else (.5, .65, 1.0))
+        if d > 0 and .7 < zc < 2.6: e = sp(d, 2.6, .55); yaw = 20 - 16 * u_ + 5 * (-1) ** i; O = V(-.38 - .22 * u_ + .035 * (-1) ** i, .72 - .22 * (1 - e), zc - .25 * (1 - e)); f = float(ss(2.20, 1.96, zc) * ss(.75, .95, zc)) * (1 - .62 * float(ss(HUS - .12, HUS + .12, t))); panel(s, O, .62 * (.7 + .3 * e), h * (.7 + .3 * e), yaw, lambda c, m=m, d=d, e=e: (c.scale(.7 + .3 * e, .7 + .3 * e), card(c, .62, h, m, t, d, 1.05)), a=f, edge=(1, .25, .25) if d < .5 else (.5, .65, 1.0))
     h_ = t - HUS + .12
     if h_ > 0:
         e = sp(h_, 2.4, .5); cam = s.c.place(540 * q, 560 * q, .9, 0); rr, up = s.face_cam(); pm = s.px(.9) / q
         def stamp(c): w, h = 760 / pm, 190 / pm; c.scale(e, e); c.drawRRect(rrect(-w / 2, -h / 2, w, h, .012), pt((.55, .006, .012), .95, 1.3)); eye_icon(c, -w / 2 + 110 / pm, 0, 62 / pm, WHITE, 1.3); text(c, "HUMANS", -w / 2 + 210 / pm, -8 / pm, 88 / pm, "A", 900, 106, paint=pt(WHITE, 1, 1.25)); text(c, "may only watch", -w / 2 + 214 / pm, 58 / pm, 50 / pm, "I", 700, paint=pt(WHITE, 1, 1.15))
         s.on(cam, rr, up, stamp, blur=0, mir=False)
-    src(s, "Messages written for this film", t, T0["S15"] + .3); return motes(s, s.render(), 140, k=.45)
+    src(s, "Messages written for this film", t, T0["S15"] + .3, solid_=.95); return motes(s, s.render(), 140, k=.45)
 @shot2("S15b", T0["S15b"], T1["S15b"], set="servers", plates=2, acts=["S15b"], room=dict(haze=.4))
 def _(S, t, q):
     s = room(S, t, q, focus=1.32, fstop=.60); s.see(); s.him(); x = t - T0["S15b"]; e = sp(x + .02, 2.6, .6); k = float(ss(NOC + .05, NOC + .3, t))

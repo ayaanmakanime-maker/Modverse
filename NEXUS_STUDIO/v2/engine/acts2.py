@@ -137,13 +137,16 @@ def _(t): u = mv(t, "S14b"); return V(.62 - .30 * u, -.52 + .10 * u, 1.50 + .08 
 def _(p, T, c): p.at = V(0, 1.1, 0); p.yaw = 8; p.mocap(GEST, [(0, 20.6), (1.2, 21.9), (3.4, 24.3)]); k = T(W("N14b", "strangest")); p.look(0, V(-1.2, -.2, 1.9), .55); p.look(T(W("N14b", "somehow")) - .15, "cam", .8); p.face(0, "amused", "L"); p.face(k - .15, "suspicious", "L"); p.face(T(W("N14b", "year")), "deadpan", "L"); p.set(k - .2, chest=(0, 9, 0), hips=(0, -.05, -.02)); p.arm(k - .35, "R", "count", off=(-.02, .02, .02)); p.free(T(W("N14b", "year")) + .1, "R"); p.shake(T(W("N14b", "wasn't")), .7)
 # ---------------------------------------------------------------- where only machines talk
 @camera("S15")
-def _(t): u = mv(t, "S15"); return V(.55 - .95 * u, -1.15 + .18 * u, 1.46 + .10 * u), V(-.02, 1.9, 1.58), 32, 1 - 2 * u
+def _(t): u = mv(t, "S15"); return V(.55 - .95 * u, -1.15 + .18 * u, 1.46 + .10 * u), V(-.41, 1.9, 1.58), 32, 1 - 2 * u
 @act("S15", T0["S15"], T1["S15"], set="servers", lights=RIM(1, 1.3, .9, .6, 1.0, bc=(.16, .42, 1)) + [dict(loc=(0, -1.4, 1.7), look=(0, 0, 1.55), size=1.3, e=34, col=(.55, .74, 1))])
-def _(p, T, c): p.at = V(0, 2.0, 0); p.yaw = 0; p.mocap(GEST, [(0, 25.0), (3.0, 27.9), (5, 29.0)]); h = T(W("N15", "humans")); p.look(0, lambda t: V(-.5 + .25 * np.sin(t * 2.2), .6, 1.9 - .16 * (t % 1.3)), .7); p.look(h - .1, "cam", .8); p.look(h + .9, V(.5, .5, 1.5), .6); p.face(0, "curious", "L"); p.face(T(W("N15", "AIs")), "suspicious", "R"); p.face(h, "surprised", "L", .6)
+def _(p, T, c):
+    p.at = V(0, 2.0, 0); p.yaw = 0; p.mocap(GEST, [(0, 25.0), (3.0, 27.9), (5, 29.0)]); h = T(W("N15", "humans")); o = T(W("N15", "only")); p.look(0, lambda t: V(-.62 + .10 * np.sin(t * 2.2), .9, 1.9 - .16 * (t % 1.3)), .75); p.look(h + .10, "cam", .85); p.look(h + 1.0, V(-.5, .6, 1.5), .5)
+    tip = lambda t: V(-.20, 1.66, 1.30) + (V(-.335, 1.44, 1.52) - V(-.20, 1.66, 1.30)) * float(s5(o - .30, o + .12, t)) + V(.0, .012, 0) * np.sin(t * 5.0); p.arm(0, "R", "chin"); p.reach("R", o - .45, h - .02, tip, nrm(V(-.38, -.90, .18)), V(.15, .10, -1), "point"); p.arm(h + .0, "R", "stop", off=(.02, .04, -.02)); p.arm(h + .05, "L", "stop", off=(.0, .10, -.10))                       # he wants to answer, the machine shuts the door on his finger
+    p.set(0, chest=(4, 4, 2)); p.set(o - .3, hips=(-.03, -.04, -.01), chest=(7, 9, 2)); p.set(h, hips=(.02, .05, -.01), chest=(-5, -3, 0), head=(-4, 0, 0)); p.face(0, "curious", "L"); p.face(o - .2, "amused", "R"); p.face(h - .02, "surprised", "L", 1.0); p.face(h + .75, "sarcastic", "R"); p.blink(h + .06, 1.0)
 @camera("S15b")
 def _(t): u = mv(t, "S15b"); return V(-.16 + .06 * u, .62 + .08 * u, 1.66), V(-.055, 2.0, 1.65), 46, 0
 @act("S15b", T0["S15b"], T1["S15b"], set="servers", lights=RIM(1, 1.3, .9, .9, 1.4, bc=(.16, .42, 1)), scale=.8)
-def _(p, T, c): p.at = V(0, 2.0, 0); p.yaw = 0; p.mocap(SWAY, [(0, 7.0), (2, 8.6)]); k = T(W("N15", "No")); p.arm(0, "R", "count", off=(.0, -.01, .0)); p.inhale(max(k - .42, .02)); p.look(0, "cam", .85); p.look(k + .62, V(1.1, .6, 1.5), .8); p.face(0, "curious", "L"); p.face(k - .10, "deadpan", "L"); p.arm(k + .22, "R", "hang"); p.blink(k + .30, 1.5); p.set(k, head=(0, 2, 0))
+def _(p, T, c): p.at = V(0, 2.0, 0); p.yaw = 0; p.mocap(SWAY, [(0, 7.0), (2, 8.6)]); k = T(W("N15", "No")); p.arm(0, "R", "stop", off=(.02, .04, -.02)); p.arm(0, "L", "stop", off=(.0, .10, -.10)); p.arm(k + .10, "L", "hang"); p.inhale(max(k - .42, .02)); p.look(0, "cam", .85); p.look(k + .62, V(1.1, .6, 1.5), .8); p.face(0, "curious", "L"); p.face(k - .10, "deadpan", "L"); p.arm(k + .22, "R", "hang"); p.blink(k + .30, 1.5); p.set(k, head=(0, 2, 0))
 # ---------------------------------------------------------------- thirteen years, one day
 @camera("S16")
 def _(t):
@@ -204,7 +207,7 @@ def finger_up(p, side, t0, t1, pos, tilt=(0, 0, 1), palm=None, ease=.30): s_ = 1
 @camera("S21")
 def _(t): u = mv(t, "S21"); return V(-.30 + .16 * u, 12.62 + .16 * u, 1.60 + .02 * u), V(.02, 14, 1.63), 48, 0
 @act("S21", T0["S21"], T1["S21"], set="corridor", lights=lambda p, c: [dict(l, keys=[[0, l["e"]], [26, l["e"]], [40, l["e"] * .45], [70, l["e"] * .30]]) if i in (0, 1, 2) else l for i, l in enumerate(RIM(1, 1.0, .9, .9, 1.2))], scale=.8)
-def _(p, T, c): p.at = V(0, 14, 0); p.yaw = -4; p.mocap(SWAY, [(0, 10.0), (5, 13.6)]); b = T(W("N21", "biggest")); k = T(W("N21", "quiet")); finger_up(p, "R", k - .18, k + 1.0, lambda t: V(-.030, 13.80, 1.455), ease=.42); p.look(0, V(.9, 12.8, 1.7), .5); p.look(.34, "cam", .8); p.look(k + .85, V(-.8, 13.2, 1.5), .6); p.face(0, "serious"); p.face(b, "soft", "L"); p.face(k - .1, "suspicious", "L", .8); p.face(k + .7, "soft", "L"); p.set(k - .2, chest=(0, 7, 0), hips=(0, -.03, -.01))
+def _(p, T, c): p.at = V(0, 14, 0); p.yaw = -4; p.mocap(SWAY, [(0, 10.0), (5, 13.6)]); b = T(W("N21", "biggest")); k = T(W("N21", "quiet")); finger_up(p, "R", k - .18, k + 1.0, lambda t: V(-.040, 13.700, 1.438), ease=.42); p.look(0, V(.9, 12.8, 1.7), .5); p.look(.34, "cam", .8); p.look(k + .85, V(-.8, 13.2, 1.5), .6); p.face(0, "serious"); p.face(b, "soft", "L"); p.face(k - .1, "suspicious", "L", .8); p.face(k + .7, "soft", "L"); p.set(k - .2, chest=(0, 7, 0), hips=(0, -.03, -.01))
 PILL = {"pill": dict(kind="box", size=(.0250, .0105, .0140), col=(.86, .85, .82), rough=.32, bevel=.0046)}
 @camera("S23")
 def _(t): u = mv(t, "S23", e=.2); return V(.0 - .02 * u, -2.54 + .10 * u, 1.548), V(-.052, -1.3, 1.60), 50, 0
@@ -236,7 +239,7 @@ def _(t): u = mv(t, "S27"); k = float(s5(K.FLICK + .10, LET - .02, t)); return V
 def _(p, T, c):
     p.at = V(.30, .72, 0); p.yaw = -24; p.mocap(SWAY, [(0, 6.0), (4, 9.0)]); k = T(K.FLICK); a = T(W("N27", "You")); A = V(-.13, .24, 1.44); dip = lambda t: V(0, -.01, -.075) * float(s5(k - .26, k - .05, t)) + V(.01, 0, .15) * float(s5(k - .05, k + .10, t)) - V(0, 0, .05) * float(s5(k + .12, k + .5, t)); tip = lambda t: A + dip(t) + V(0, 0, .008 * np.sin(t * 2)); p.reach("R", 0, 9, tip, V(.24, -.80, .55), V(.42, .42, .80)); p.hold("sec", "R", out=.022, t1=k); p.fingers(k - .02, "R", point=.55, open=.45); p.curl("R", k - .02, (0, 0, 0, 0, -16), 9); p.arm(0, "L", "hang"); p.look(0, lambda t: tip(t), .7); p.look(a - .12, "cam", .85); p.look(k - .30, lambda t: tip(t), .7); fl = lambda t: K.sec_fly(t + T0["S27"]); p.look(k + .05, lambda t: fl(t), .9, .2); p.face(0, "soft", "L"); p.face(a, "amused", "L"); p.face(k + .1, "curious", "L"); p.nod(T(W("N27", "right")), .9); p.set(k, chest=(0, 4, 0)); p.set(k + .3, chest=(0, -6, 0), hips=(0, .02, 0))
 @camera("S28")
-def _(t): u = mv(t, "S28", e=.3); w = t - SNAP; return V(-.55 + .30 * u, -3.55 + .55 * u, .52 + .28 * u) + shake(t, .020 * np.exp(-max(w, 0) * 3.5) * (w > 0), 9), V(.06, 1.1, 2.02 - .10 * u), 22.5, -2 + 3 * u
+def _(t): u = mv(t, "S28", e=.3); w = t - SNAP; return V(-.55 + .30 * u, -3.55 + .55 * u, .52 + .28 * u) + shake(t, .020 * np.exp(-max(w, 0) * 3.5) * (w > 0), 9), V(-.05, 1.1, 2.02 - .10 * u), 22.5, -2 + 3 * u
 @act("S28", T0["S28"], T1["S28"], set="clockhall", lights=RIM(1, 1.1, 1.0, 1.2, 1.0) + [BACK((0, 3.4, 3.8), (.2, .6, 1.5), 420, (1, .60, .40), 2.2)], scale=.65)
 def _(p, T, c): p.at = V(.62, .30, 0); p.yaw = 10; k = T(W("N28")); p.mocap(GEST, [(0, 32.9), (k, 33.6), (k + 2.2, 35.9)]); p.look(0, V(0, 1.2, 3.4), .6); p.look(k - .22, "cam", .8); p.look(k + .95, V(-.6, .6, 3.2), .8); p.face(0, "surprised", "L"); p.face(k, "happy", "L"); p.set(0, hips=(0, .03, -.05), chest=(0, -8, 0)); p.set(k - .1, hips=(0, 0, 0), chest=(0, 2, 0))
 @camera("S29")

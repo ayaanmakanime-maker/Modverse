@@ -162,7 +162,7 @@ for b in range(3):
         elif t < E("N29") - .1: DR.add(rim(.4), t, .14, room=.4)
 en = E("N29"); hush(en + .10, T["S30"] + .01, .10, .02, .12)
 # the time is turned back once more; the last sound pulls into the first beat of the countdown
-t30, end = T["S30"], END; L_ = end - t30; n = int(L_ * SR); y = (strings(chord("D3", "A3", "D4", "Fs4"), L_, .8, .05, .05) + .6 * np.r_[bell(H("D4"), L_ + .1, .8)][:n + 9999][:len(strings(chord("D3"), L_, .1, .05, .05))]); HM.rev(y, end - .01, .50, hall=.2); DR.rev(crash(.7, L_), end, .5); HM.add(riser(L_, 73, 2.2, v=.55), t30, .40)
+t30, end = T["S30"], END; L_ = end - t30; HM.rev(strings(chord("D3", "A3", "D4", "Fs4"), L_, .8, .05, .05), end - .01, .50, hall=.2); ML.rev(bell(H("D4"), L_, .8), end - .01, .26, hall=.2); DR.rev(crash(.7, L_), end, .5); HM.add(riser(L_, 73, 2.2, v=.55), t30, .40)
 if __name__ == "__main__":
     t_0 = time.time(); os.makedirs(V2 + "/audio/stems", exist_ok=True); N = int(round(END * SR))
     for n_, b_ in dict(drums=DR, bass=BS, harmony=HM, melody=ML).items(): y = b_.out()[PAD:PAD + N]; sf.write(f"{V2}/audio/stems/{n_}.wav", y.astype(np.float32), SR, subtype="FLOAT"); print(n_, "peak", round(float(np.abs(y).max()), 2), "rms dB", round(float(20 * np.log10(np.sqrt((y ** 2).mean()) + 1e-9)), 1))

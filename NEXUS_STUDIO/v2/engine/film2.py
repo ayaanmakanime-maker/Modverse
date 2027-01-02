@@ -20,6 +20,11 @@ def place_order(S):
 def room(S, t, q=1.0, **k):
     """the filmed set at film time t with the actors of this shot"""
     i = int(round((t - S["a"]) * FPS)); A = [(a, int(round((t - L2.ACTS[a]["a"]) * FPS))) for a in S["acts"] if L2.ACTS[a]["a"] - .02 <= t <= L2.ACTS[a]["b"] + .02 and os.path.exists(f"{SV.BT.R}/renders/perf/{a}.json")]; o = dict(S["room"]); o.update(k); return Room(S["name"], i, t=t, q=q, actors=A, **o)
+_PP = {}
+def propat(act, name, t):
+    """where a thing in his hand is at the film time t (from the exported performance)"""
+    if act not in _PP: d = np.load(f"{V2}/renders/perf/{act}.npz"); _PP[act] = {k: d[k] for k in d.files if k.startswith("prop|")}
+    L = _PP[act][f"prop|{name}|loc"]; x = float(np.clip((t - L2.ACTS[act]["a"]) * FPS, 0, len(L) - 1)); i = int(x); j = min(i + 1, len(L) - 1); return L[i] * (1 - x + i) + L[j] * (x - i)
 def stage2(S, t, q=1.0, **k):
     """a free stage with the camera of the shot (no set)"""
     c = CAMS[S["cam"]](t); return Stage(c[0], c[1], c[2], c[3] if len(c) > 3 else 0, int(round(1080 * q)), int(round(1920 * q)), t, **k)
