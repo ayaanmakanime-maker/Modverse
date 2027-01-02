@@ -51,6 +51,7 @@ Narration: 432 words. Events researched and confirmed: 33, with 100 source entri
 14. Fireworks: two clips ended in straight edges in the sky of the first and the last scenes. All clips now fade out as ovals.
 15. Episode system: a test episode showed the captions of episode 001, and single words stood alone on a card. Every episode now uses its own captions, split by whole phrases.
 16. Sound: the AAC encoder lifted one impact to -0.8 dBTP. The exporter now measures the encoded sound and lowers only such moments; the film peaks at -1.5 dBTP.
+17. Thumbnail: the wrist was bent so far that the cuff tore open, and the glow of the Earth fogged his hands in concept B. New grip, smaller glow.
 
 ## Honest limits
 
