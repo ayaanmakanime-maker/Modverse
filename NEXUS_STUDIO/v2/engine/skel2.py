@@ -6,6 +6,7 @@ from skel import *
 import skel as _S
 # a true fingertip pinch for small things, and a light hold; measured on his own hand so that thumb and first finger stay 1 cm apart
 REST["tips"] = dict(index=(40, 42, 20), middle=(24, 28, 15), ring=(27, 31, 16), pinky=(28, 31, 16), thumb=(27, 18, 10), spread=.0)
+REST["three"] = dict(index=(-14, -22, -10), middle=(-12, -22, -12), ring=(-12, -22, -12), pinky=(64, 86, 44), thumb=(30, 34, 34), spread=.55)                       # three fingers up, thumb and little finger folded
 TIPS, TIPL = V(.0321, -.0973, -.1310), V(-.994, .014, .104)                                       # left hand at rest: from the wrist to the place between the fingertips; line from first finger to thumb
 TIPO = nrm(TIPS - TIPL * (TIPS @ TIPL)); POINT = V(.1625, -.1248, -.1035)                          # direction in which a held thing sticks out; tip of the pointing finger
 def limit(H, A, side, flex=72, dev=32):

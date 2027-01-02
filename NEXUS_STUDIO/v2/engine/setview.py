@@ -216,7 +216,7 @@ def lens(I, C, near):
         cn = float(np.median(C[ne > 0])); cn = max(cn, 1.5); q = 1 if cn < 4 else 2 if cn < 12 else 4; J = np.dstack([I * ne[..., None], ne]); S = cv2.resize(J, (W // q, H // q), interpolation=cv2.INTER_AREA); B = cv2.resize(cv2.filter2D(S, -1, disc(round(cn / q, 1)), borderType=cv2.BORDER_REPLICATE), (W, H)); bg = o * (1 - ne[..., None]) + cv2.GaussianBlur(o * (1 - ne[..., None]), (0, 0), cn * 1.5) / np.maximum(cv2.GaussianBlur(1 - ne, (0, 0), cn * 1.5), 1e-2)[..., None] * ne[..., None]; o = bg * (1 - B[..., 3:]) + B[..., :3]
     return o
 # ---------------------------------------------------------------- NEXUS as a body in the room
-import between as BT
+import between as BT, quick as QK
 from quick import Quick
 V2 = os.path.abspath(H_ + "/.."); BT.R = os.environ.get("V2R", V2); _Q = []
 class Actor(BT.Scene):
@@ -238,7 +238,13 @@ class Actor(BT.Scene):
             P, Z = s.cam.project(s.world(i), i); s.cache[i] = (P.astype(np.float32), Z.astype(np.float32))
             if len(s.cache) > 14: s.cache.pop(next(iter(s.cache)))
         return s.cache[i]
-    def picture(s, i): import look; p = f"{BT.R}/renders/nexus/{s.name}/{i:05d}.exr"; return look.read(p) if os.path.exists(p) else None
+    def picture(s, i):
+        import look; p = f"{BT.R}/renders/nexus/{s.name}/{i:05d}.exr"
+        if os.path.exists(p): return look.read(p)
+        return s.rough(i) if os.environ.get("ROUGH") else None
+    def rough(s, i):
+        """only for tests while his pictures are not rendered yet: a quick shaded body"""
+        i = int(min(max(i, 0), s.n - 1)); V = s.world(i); F = s.F.astype(np.int64); C = np.concatenate([s.q.c, np.full((len(V) - len(s.q.c), 3), .9, np.float32)]).astype(np.float32); P, Z = s.cam.project(V, i); W, H = s.cam.W, s.cam.H; z, im, nm = QK.raster(P.astype(np.float32), Z.astype(np.float32), F, QK.normals(V, F), C, W, H); hit = (z < 1e8).astype(np.float32); nm /= np.linalg.norm(nm, axis=-1, keepdims=True) + 1e-9; nm *= np.sign((nm * -s.cam.R[i][2]).sum(-1, keepdims=True) + 1e-6); l = np.clip(nm @ nrm(np.array([[-.55, -.60, .55], [-.75, .55, .35], [.8, .5, .2]])).T, 0, None); em = im.max(-1, keepdims=True) > 1.2; o = np.where(em, im * 1.2, im * (.05 + .55 * l[..., :1]) + .5 * (im + .02) * l[..., 1:2] * np.array([.15, .45, 1.6]) + .5 * (im + .02) * l[..., 2:3] * np.array([1.6, .2, .2])); b = [int(round(v * s.scale)) for v in s.box[i]]; A = cv2.GaussianBlur(np.dstack([o * hit[..., None], hit]).astype(np.float32), (3, 3), .6); return A[b[1]:b[3], b[0]:b[2]]
 import skel as S_
 @functools.lru_cache(4)
 def actor(name): return Actor(name)
@@ -266,8 +272,8 @@ def gbl(a, sg): return cv2.GaussianBlur(a, (0, 0), sg) if a.ndim == 2 or a.shape
 ONE = np.ones(3, np.float32); g3 = lambda g: np.broadcast_to(np.asarray(g, np.float32), (3,))
 class Room(Stage):
     """s = Room('S02', k, t=t, focus=3.2, fstop=.6, gains=dict(fx=1.4), actors=[('S02', 12)], screens=dict(city=picture), haze=1.0)"""
-    def __init__(s, name, k, t=0.0, focus=None, fstop=0.0, q=1.0, gains=None, actors=(), screens=None, haze=1.0, sig=.045, fogc=(.010, .013, .022), fog=.012, shadow=(("key", None), ("fx", None)), blur=True, mirror=1.0, lampk=None, steps=30, ao=.8):
-        st = s.st = setshot(name); k = s.k = int(min(max(k, 0), st.n - 1)); W, H = int(round(1080 * q)), int(round(1920 * q)); super().__init__(st.loc[k], st.look[k], float(st.lens[k]), float(st.roll[k]), W, H, t, focus, fstop); s.gains = {g: g3((gains or {}).get(g, 1.0)) for g in ("key", "amb", "prac", "fx")}; s.actors = [(actor(a), int(i)) for a, i in actors]; s.screens = screens or {}; s.hz, s.sig, s.fogk, s.fogcol, s.shk, s.mb, s.mir, s.lk, s.steps, s.aok = haze, sig, fog, np.asarray(fogc, np.float32), shadow, blur, mirror, lampk or {}, steps, ao; s.occ = []; s.base = None
+    def __init__(s, name, k, t=0.0, focus=None, fstop=0.0, q=1.0, gains=None, actors=(), screens=None, haze=1.0, sig=.045, fogc=(.010, .013, .022), fog=.012, shadow=(("key", None), ("fx", None)), blur=True, mirror=1.0, lampk=None, steps=30, ao=.8, sky=None, shine=.8):
+        st = s.st = setshot(name); k = s.k = int(min(max(k, 0), st.n - 1)); W, H = int(round(1080 * q)), int(round(1920 * q)); super().__init__(st.loc[k], st.look[k], float(st.lens[k]), float(st.roll[k]), W, H, t, focus, fstop); s.gains = {g: g3((gains or {}).get(g, 1.0)) for g in ("key", "amb", "prac", "fx")}; s.actors = [(actor(a), int(i)) for a, i in actors]; s.screens = screens or {}; s.hz, s.sig, s.fogk, s.fogcol, s.shk, s.mb, s.mir, s.lk, s.steps, s.aok = haze, sig, fog, np.asarray(fogc, np.float32), shadow, blur, mirror, lampk or {}, steps, ao; s.occ = []; s.base = None; s.sky, s.shine = sky, shine                       # sky(directions (n,3)) -> light where there is no set; shine: how strongly type and lines are mirrored in the wet floor
     # ---- the set seen from here
     def see(s):
         st, k, W, H = s.st, s.k, s.W, s.H; G = st.geo; v = st.verts(k); f = s.f; L, Rc = s.c.loc[0], s.c.R[0]; Z, T = zpass((v - L) @ Rc.T, G.f, f, W / 2, H / 2, W, H, .03); s.Z, s.T = Z, T; fr = st.frames; a = max([x for x in fr if x <= k], default=fr[0]); b = min([x for x in fr if x >= k], default=fr[-1]); use = [a] if a == b else [a, b]; wt = np.array([1.0] if a == b else [(b - k) / (b - a) + .02, (k - a) / (b - a) + .02]); im, pz, pf, pcx, pcy = [], [], [], [], []
@@ -293,7 +299,8 @@ class Room(Stage):
             tex = s.screens[nm]; ys, xs = np.where(m); z = Z[m]; d = np.stack([(xs + .5 - W / 2) / f, (H / 2 - ys - .5) / f, np.ones(len(xs))], 1) @ Rc; p = L + d * z[:, None] - c0; u = p @ ru / (ru @ ru); w_ = p @ uu / (uu @ uu); h, w = tex.shape[:2]; I[m] = rmap(tex, u * w - .5, (1 - w_) * h - .5)
         I = I * s.contact()[..., None]; I = I + s.image_of_him()
         if s.fogk: e = np.exp(-s.fogk * np.minimum(Z, 90)); I = I * e[..., None] + s.fogcol * (1 - e[..., None])
-        I[hole == 2] = s.fogcol * (1 - np.exp(-s.fogk * 90)) if s.fogk else 0
+        h2 = hole == 2; I[h2] = s.fogcol * (1 - np.exp(-s.fogk * 90)) if s.fogk else 0
+        if s.sky is not None and h2.any(): ys, xs = np.where(h2); I[h2] = s.sky(nrm(np.stack([(xs + .5 - W / 2) / f, (H / 2 - ys - .5) / f, np.ones(len(xs))], 1) @ Rc), s)
         zz = 1 / np.maximum(Z, .05); ed = (cv2.dilate(zz, np.ones((3, 3), np.uint8)) - cv2.erode(zz, np.ones((3, 3), np.uint8)) > .03 * zz) | (cv2.Laplacian(s.ob.astype(np.float32), cv2.CV_32F) != 0); I[ed] = cv2.GaussianBlur(I, (3, 3), .75)[ed]                     # smooth edges
         if s.fs and s.focus: C = np.abs(1 / np.maximum(Z, .05) - 1 / s.focus) * f * .016 * s.fs; I = lens(I, np.minimum(C, 32).astype(np.float32), Z < s.focus)
         if s.mb: m = mv * .5; I = smear(I, m, 21, 1.6) if np.abs(m).max() > 1.6 else I
@@ -367,6 +374,7 @@ class Room(Stage):
     def behind(s, d, fn, tol=.02):
         """wraps a drawing so that the set (and only the set) hides it"""
         def go(c):
+            if s.mirror: return fn(c)
             m = np.clip((s.Z - (d - tol)) / .03 + .5, 0, 1); a = (m * 255).astype(np.uint8); z = np.dstack([a, a, a, a]); im = skia.Image.fromarray(np.ascontiguousarray(z), skia.ColorType.kRGBA_8888_ColorType, skia.AlphaType.kPremul_AlphaType); c.saveLayer(); fn(c); c.save(); p = skia.Paint(); p.setBlendMode(skia.BlendMode.kDstIn); M = c.getTotalMatrix(); c.resetMatrix(); k = c.imageInfo().width() / s.W; c.scale(k, k); c.drawImageRect(im, skia.Rect.MakeWH(s.W, s.H), skia.Rect.MakeWH(s.W, s.H), ST.SM0, p); c.restore(); c.restore()
         return go
     def on(s, O, right, up, fn, k=1.0, blur=None, bias=0.0, mir=True, occ=True):
@@ -392,6 +400,11 @@ class Room(Stage):
         flush(); del m; return A.astype(np.float32)
     def render(s, **k):
         if s.base is None: s.see()
+        if s.shine and any(q[4] for q in s.items):
+            fl = np.where(s.ob >= 0, s.st.geo.floor[np.maximum(s.ob, 0)], 0)
+            if fl.max() > 0:
+                Rf = s.reflection(1.0, 7.0)
+                if Rf is not None: s.base = s.base + Rf[..., :3] * (s.wet * s.shine * 1.6 * fl)[..., None]
         s.cur = s.base; A = s._draw([q for q in s.items if q[0] > .25])[..., :3]; A = A + s.beams(); s.cur = A; return s._draw([q for q in s.items if q[0] <= .25])[..., :3]
 # ---------------------------------------------------------------- ordering plates
 def order(name, set_, cam, frames, mv=None, args=None, scale=.6, spp=24, geo_name=None, over=.04):

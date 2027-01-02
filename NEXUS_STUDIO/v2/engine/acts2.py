@@ -60,7 +60,7 @@ def _(t): u = mv(t, "S05b"); return V(.92 - .55 * u, -2.35 + .15 * u, 1.72 + .34
 def _(p, T, c):
     d = PL.terrain("caracas").hgt / 2 + .07; p.at = V(0, d + .36, 0); p.yaw = 0; p.mocap(SWAY, [(0, 9.0), (4, 12.0)]); [p.lock(s, 0, 9, V(x * .40, d + .075, PL.TOP + .085), V(x * .30, -.93, -.18), V(0, -.10, -1), fing=dict(grip=.30, relaxed=.70)) for s, x in (("L", 1), ("R", -1))]; p.set(0, hips=(0, -.04, -.05), hips_r=(0, 12, 0), chest=(0, 24, 0)); r = T(W("N05", "fly")); p.look(0, lambda t: V(.0, .15, .96), .7); p.look(r - .10, lambda t: V(.06, .45, 1.05) + V(.0, .5, .55) * float(s5(r, r + 1.3, t)), .75); p.look(r + 1.15, "cam", .7); p.set(r + .9, hips=(0, -.02, -.03), hips_r=(0, 8, 0), chest=(4, 15, 2)); p.face(0, "serious"); p.face(r + 1.2, "concerned", "L")
 @camera("S06")
-def _(t): u = mv(t, "S06"); return V(.42 - .20 * u, -3.05 + .35 * u, 2.12 - .12 * u), V(-.10, .0, 1.02), 32, 1 - u
+def _(t): u = mv(t, "S06"); return V(.42 - .20 * u, -3.05 + .35 * u, 2.12 - .12 * u), V(-.19 + .06 * u, .0, 1.02), 32, 1 - u
 @act("S06", T0["S06"], T1["S06"], set="warroom", lights=RIM(1, 1.1, 1.4, .35, .8) + [BACK((0, 0, 2.9), (-.3, -1.2, 1.3), 120, (1, .84, .68), 1.7)])
 def _(p, T, c):
     p.at = V(-.34, -1.34, 0); p.yaw = 176; p.mocap(GEST, [(0, 21.6), (3, 24.4)]); k = T(W("N06a", "strike")); M = PL.terrain("hormuz"); g = M.at(56.3, 27.3, .30); p.arm(0, "L", "hang"); p.arm(k - .25, "R", "point_side", off=(-.10, -.10, -.10)); p.set(k - .3, chest=(6, 9, 0), hips=(0, -.03, -.01)); p.look(0, lambda t: M.at(55.6, 26.9), .7); p.look(k - .3, lambda t: M.at(56.6, 27.2), .8); p.face(0, "serious")
@@ -92,7 +92,7 @@ def _(t): u = mv(t, "S08c"); return V(-.60 + .18 * u, 7.05 - .10 * u, 1.78), V(.
 def _(p, T, c): p.at = V(0, 5.1, .2); p.yaw = 178; k = T(W("N08c", "four")); p.mocap(GEST, [(0, 28.2), (k + .55, 29.7), (k + 2.2, 31.9)]); p.look(0, "cam", .6); p.face(0, "deadpan", "L"); p.face(k + .05, "sarcastic", "L"); p.look(T(W("N08c", end=True)) + .05, V(1.5, 6.4, 1.6), .6); p.blink(T(W("N08c", "years")), 1.3)
 # ---------------------------------------------------------------- the Moon
 @camera("S09c")
-def _(t): u = mv(t, "S09c"); return V(1.55 - .75 * u, -2.5 + .25 * u, .95 + .12 * u), V(.02 - .1 * u, 1.2, 1.16 + .04 * u), 33, 1 - 2 * u
+def _(t): u = mv(t, "S09c"); return V(1.55 - .75 * u, -2.5 + .25 * u, .95 + .12 * u), V(-.14 - .08 * u, 1.2, 1.16 + .04 * u), 33, 1 - 2 * u
 @act("S09c", T0["S09c"], T1["S09c"], set="moon", lights=[dict(loc=(-6.5, 2.4, 2.9), look=(0, 0, 1.0), size=.30, e=2600, col=(1, .97, .92)), dict(loc=(1.2, 3.2, 3.2), look=(0, 0, 1.2), size=1.0, e=120, col=(.30, .52, 1)), dict(loc=(1.5, -2.8, .6), look=(0, 0, .9), size=1.6, e=14, col=(.75, .78, .85)), dict(loc=(2.2, .8, 2.2), look=(0, 0, 1.3), size=.4, e=40, col=(1, .05, .05))], world=(.002, .002, .003))
 def _(p, T, c):
     p.at = V(0, .02, 0); p.yaw = 150; p.mocap(SWAY, [(0, 3.0), (5, 7.0)]); p.set(0, hips=(0, .16, -.445), hips_r=(0, -6, 0), chest=(0, 12, 0)); k = T(W("N09b", "understand")); s = T(W("N09b", "started")); p.seat = True
@@ -164,7 +164,7 @@ def india(t):
 def _(t): u = mv(t, "S17"); return V(.35 - .25 * u, -3.55 + .45 * u, 1.38 + .22 * u), V(-.17 + .07 * u, .9, 1.78), 30, -1 + u
 @act("S17", T0["S17"], T1["S17"], set="globe", lights=RIM(1, 1.1, .9, 1.25, 1.2))
 def _(p, T, c):
-    p.at = V(-.60, -.56, 0); p.yaw = 38; p.mocap(SWAY, [(0, 2.0), (4, 5.4)]); k = T(W("N17", "India")); g = PL.GL_O + PL.sph(76.5, 21.5, PL.GL_R, spin=74, tilt=12); n = nrm(g - PL.GL_O); sw = lambda t: V(.34 * max(0, 1 - t / max(k, .1)) - .0, -.04, .02 + .05 * np.sin(np.pi * np.clip(t / max(k, .1), 0, 1))); p.reach("L", 0, k + 1.0, lambda t: g + n * .010 + sw(t) * (t < k), V(.80, .46, .10), V(-.15, .30, -.95), "point"); p.look(0, lambda t: g, .7); p.look(k + .12, "cam", .8); p.face(0, "curious", "L"); p.face(k, "happy", "L", .8); p.arm(k + 1.0, "L", "present", off=(.06, .0, .02)); p.arm(0, "R", "hang"); p.set(0, chest=(8, 4, 0))
+    p.at = V(-.53, -.56, 0); p.yaw = 38; p.mocap(SWAY, [(0, 2.0), (4, 5.4)]); k = T(W("N17", "India")); g = PL.GL_O + PL.sph(76.5, 21.5, PL.GL_R, spin=74, tilt=12); n = nrm(g - PL.GL_O); sw = lambda t: V(.34 * max(0, 1 - t / max(k, .1)) - .0, -.04, .02 + .05 * np.sin(np.pi * np.clip(t / max(k, .1), 0, 1))); p.reach("L", 0, k + 1.0, lambda t: g + n * .010 + sw(t) * (t < k), V(.80, .46, .10), V(-.15, .30, -.95), "point"); p.look(0, lambda t: g, .7); p.look(k + .12, "cam", .8); p.face(0, "curious", "L"); p.face(k, "happy", "L", .8); p.arm(k + 1.0, "L", "present", off=(.06, .0, .02)); p.arm(0, "R", "hang"); p.set(0, chest=(8, 4, 0))
 # ---------------------------------------------------------------- cricket
 BALL = {"ball": dict(kind="ball", size=(.072,) * 3, col=(.80, .79, .76), rough=.42, seam=True)}
 CATCH, CY = K.CATCH, K.HANDS[1] + .28
@@ -179,7 +179,7 @@ def held_ball(t):
 @camera("S18c")
 def _(t): u = mv(t, "S18c"); return orbit((0, CY, 1.55), 2.25 - .2 * u, -24 + 40 * u, -.20), V(0, CY, 1.66), 37, 0
 @act("S18c", T0["S18c"], T1["S18c"], set="cricket", lights=RIM(1, 1.1, .6, 1.3, 2.0, kc=(.92, .96, 1)) + [BACK((2, 65, 7), (0, 58.8, 1.3), 1500, (.80, .90, 1), 1.2)], props=BALL)
-def _(p, T, c): p.at = V(0, CY, 0); p.yaw = -4; p.mocap(GEST, [(0, 46.0), (3, 49.0)]); k = T(W("N18", "three")); h, q = nrm(V(.50, -.60, .35)), nrm(V(.35, -.20, .92)); p.reach("R", 0, 9, lambda t: held_ball(t + T0["S18c"]), h, q, "ball"); p.hold("ball", "R", "ball"); p.arm(0, "L", "hang"); p.arm(k - .55, "L", "stop", off=(.12, .05, .06)); p.fingers(k - .55, "L", open=.9); p.curl("L", k - .55, (0, 0, 0, 78, 46), 6); p.look(0, "cam", .8); p.look(k - .12, V(.5, CY - .8, 2.1), .5); p.look(k + .45, "cam", .8); p.face(0, "amused", "L"); p.face(k, "happy", "L")
+def _(p, T, c): p.at = V(0, CY, 0); p.yaw = -4; p.mocap(GEST, [(0, 46.0), (3, 49.0)]); k = T(W("N18", "three")); h, q = nrm(V(.50, -.60, .35)), nrm(V(.35, -.20, .92)); p.reach("R", 0, 9, lambda t: held_ball(t + T0["S18c"]), h, q, "ball"); p.hold("ball", "R", "ball"); p.arm(0, "L", "hang"); p.arm(k - .55, "L", "stop", off=(.12, .05, .06)); p.fingers(k - .50, "L", three=1); p.look(0, "cam", .8); p.look(k - .12, V(.5, CY - .8, 2.1), .5); p.look(k + .45, "cam", .8); p.face(0, "amused", "L"); p.face(k, "happy", "L")
 # ---------------------------------------------------------------- the rocket
 REMOTE = {"remote": dict(kind="box", size=(.046, .024, .128), col=(.03, .03, .034), rough=.35, bevel=.006), "button": dict(kind="box", size=(.020, .006, .020), col=(.7, .02, .02), rough=.3, emit=3.0, ecol=(1, .03, .03), bevel=.002)}
 @camera("S19")
@@ -191,10 +191,10 @@ def _(p, T, c):
 SPIN, TILT = 54, 25
 geo_at = lambda lo, la, k=1.0: PL.GL_O + PL.sph(lo, la, PL.GL_R * k, spin=SPIN, tilt=TILT)
 @camera("S20")
-def _(t): u = mv(t, "S20"); return V(-.02 - .40 * u, -3.45 + .40 * u, 1.66 + .18 * u), V(.04 - .06 * u, .6, 1.98 + .10 * u), 26.5, -1 + 2 * u
+def _(t): u = mv(t, "S20"); return V(.18 - .26 * u, -3.45 + .38 * u, 1.66 + .18 * u), V(.06 + .05 * u, .6, 1.98 + .10 * u), 26.5, -1 + 2 * u
 @act("S20", T0["S20"], T1["S20"], set="globe", lights=RIM(1, 1.1, 1.0, 1.0, .7) + [BACK((.2, .0, 2.2), (.8, -.9, 1.5), 34, (1, .70, .46), .8)])
 def _(p, T, c):
-    p.at = V(.70, -.70, 0); p.yaw = 176; p.mocap(SWAY, [(0, 7.0), (6, 11.6)]); a = T(W("N20a", "India")); b = T(W("N20a", "signed")); d = T(W("N20a", "two")); g = geo_at(77.2, 24.0); e = geo_at(20.0, 42.0) + V(.30, -.34, -.22); w = lambda t: float(s5(b - .05, b + .62, t)); pos = lambda t: g * (1 - w(t)) + e * w(t) + V(0, -.20, .05) * np.sin(np.pi * w(t)) - V(0, .12, .10) * float(1 - s5(a - .35, a, t)); p.reach("L", 0, d + .10, pos, V(-.28, .86, .42), V(.35, .10, -.93), "point"); p.look(0, pos, .75); p.look(b + .15, lambda t: geo_at(10, 50), .75); p.look(d, V(-.9, -1.6, 1.75), .8, .3); p.face(0, "curious", "L"); p.face(d, "happy", "L"); p.arm(d + .05, "L", "wide", off=(.0, .05, -.05)); p.set(a, chest=(4, 2, 2)); p.set(b + .4, chest=(10, -2, 4)); p.arm(0, "R", "hang")
+    p.at = V(.64, -.70, 0); p.yaw = 176; p.mocap(SWAY, [(0, 7.0), (6, 11.6)]); a = T(W("N20a", "India")); b = T(W("N20a", "signed")); d = T(W("N20a", "two")); g = geo_at(77.2, 24.0); e = geo_at(20.0, 42.0) + V(.30, -.34, -.22); w = lambda t: float(s5(b - .05, b + .62, t)); pos = lambda t: g * (1 - w(t)) + e * w(t) + V(0, -.20, .05) * np.sin(np.pi * w(t)) - V(0, .12, .10) * float(1 - s5(a - .35, a, t)); p.reach("L", 0, d + .10, pos, V(-.28, .86, .42), V(.35, .10, -.93), "point"); p.look(0, pos, .75); p.look(b + .15, lambda t: geo_at(10, 50), .75); p.look(d, V(-.9, -1.6, 1.75), .8, .3); p.face(0, "curious", "L"); p.face(d, "happy", "L"); p.arm(d + .05, "L", "wide", off=(.0, .05, -.05)); p.set(a, chest=(4, 2, 2)); p.set(b + .4, chest=(10, -2, 4)); p.arm(0, "R", "hang")
 @camera("S20c")
 def _(t): u = mv(t, "S20c"); return V(-.52 + .24 * u, -3.1 + .20 * u, 1.50 + .08 * u), V(.14, -.9, 1.52), 43, 0
 @act("S20c", T0["S20c"], T1["S20c"], set="globe", lights=RIM(1, 1.1, 1.0, 1.0, 1.5) + [dict(loc=(-1.0, -1.1, 1.5), look=(0, 0, 1.55), size=.8, e=13, col=(.50, .95, .72))])
@@ -207,21 +207,20 @@ def _(t): u = mv(t, "S21"); return V(-.30 + .16 * u, 12.62 + .16 * u, 1.60 + .02
 def _(p, T, c): p.at = V(0, 14, 0); p.yaw = -4; p.mocap(SWAY, [(0, 10.0), (5, 13.6)]); b = T(W("N21", "biggest")); k = T(W("N21", "quiet")); finger_up(p, "R", k - .18, k + 1.0, lambda t: V(-.030, 13.80, 1.455), ease=.42); p.look(0, V(.9, 12.8, 1.7), .5); p.look(.34, "cam", .8); p.look(k + .85, V(-.8, 13.2, 1.5), .6); p.face(0, "serious"); p.face(b, "soft", "L"); p.face(k - .1, "suspicious", "L", .8); p.face(k + .7, "soft", "L"); p.set(k - .2, chest=(0, 7, 0), hips=(0, -.03, -.01))
 PILL = {"pill": dict(kind="box", size=(.0250, .0105, .0140), col=(.86, .85, .82), rough=.32, bevel=.0046)}
 @camera("S23")
-def _(t): u = mv(t, "S23", e=.2); return V(.045 - .03 * u, -2.52 + .10 * u, 1.545), V(-.012, -1.3, 1.60), 52, 0
+def _(t): u = mv(t, "S23", e=.2); return V(.0 - .02 * u, -2.54 + .10 * u, 1.548), V(-.052, -1.3, 1.60), 50, 0
 @act("S23", T0["S23"], T1["S23"] + .07, set="cell", lights=RIM(1, .7, 1.3, 1.2, 1.5, bc=(.25, .30, 1)), scale=.85, props=PILL)
 def _(p, T, c):
     p.at = V(0, -1.30, 0); p.yaw = 0; p.mocap(SWAY, [(0, 1.0), (2, 2.4)]); tip = V(-.030, -1.92, 1.550); up_ = lambda t: V(0, .05, -.10) * float(1 - s5(-.15, .28, t)); p.reach("R", 0, 9, lambda t: tip + up_(t), V(.22, -.30, .93), V(.30, -.95, -.05)); p.hold("pill", "R", out=.004); p.look(0, lambda t: tip, .8); p.look(.42, "cam", .7); p.face(0, "curious", "R")
 # ---------------------------------------------------------------- the extra second
 SECP = {n: dict(kind="box", size=K.SEC, col=(1, .05, .04), rough=.3, emit=34.0, ecol=(1, .045, .035), bevel=.003) for n in ("sec",)}
-FALL = {**SECP, "fall": SECP["sec"]}
 @camera("S25")
-def _(t): u = mv(t, "S25"); k = float(ss(K.TAKE - .3, K.TAKE + .9, t)); return V(.85 - .75 * u, -3.55 + .35 * u + .55 * k, .82 + .42 * u + .12 * k), V(-.10 - .22 * k, 1.9 - .9 * k, 2.32 - .44 * k), 25 + 6 * k, 2 - 3 * u
-@act("S25", T0["S25"], T1["S25"], set="earthclock", lights=RIM(1, 1.1, 1.0, 1.1, 1.2), props=FALL)
+def _(t): u = mv(t, "S25"); k = float(ss(K.TAKE - .3, K.TAKE + .9, t)); return V(-.85 + .75 * u, -3.55 + .35 * u + .55 * k, .82 + .42 * u + .12 * k), V(.10 + .22 * k, 1.9 - .9 * k, 2.32 - .44 * k), 25 + 6 * k, -2 + 3 * u
+@act("S25", T0["S25"], T1["S25"], set="earthclock", lights=RIM(1, 1.1, 1.0, 1.1, 1.2), props=SECP)
 def _(p, T, c):
-    p.at = V(-.78, .10, 0); p.yaw = 78; p.mocap(SWAY, [(0, 2.0), (6, 7.2)]); k = T(K.TAKE); e = T(W("N25a", "No")); A = V(-.40, -.28, 1.98); B = V(-.47, -.36, 1.60); tip = lambda t: A + (B - A) * float(s5(k + .25, k + .95, t)) + V(0, 0, -.05) * np.exp(-max(t - k, 0) * 9) * np.sin(max(t - k, 0) * 26); p.reach("R", k - .10, 9, tip, V(.34, -.20, .92), V(-.55, .78, .25), ease=.48, fing=dict(open=1)); p.fingers(k - .55, "R", open=.9); p.fingers(k - .035, "R", tips=1); p.hold("sec", "R", out=.024, t0=k); p.look(0, lambda t: V(.1, 3.0, 2.6 + 1.6 * min(t / 2.2, 1)), .75, .25); p.look(k - .45, lambda t: tip(t), .8, .3); p.look(e - .10, "cam", .8, .35); p.look(e + .75, lambda t: tip(t), .8, .3); p.face(0, "curious", "R"); p.face(k, "surprised", "R", .8); p.face(e - .1, "sad", "R", .8); p.face(e + .7, "amused", "R"); p.set(k - .4, chest=(0, -6, 0)); p.set(k + .5, chest=(0, 2, 0))
-    f = lambda t: float(np.clip((t - (k - .62)) / .62, 0, 1)); top = V(.15, 3.1, 4.84); L = np.array([tip(t) if t >= k else top + (A - top) * f(t) ** 1.7 + V(.35, -.2, .35) * np.sin(np.pi * f(t)) for t in p.t]); ang = np.array([0 if t >= k else 540 * (1 - f(t)) for t in p.t]); ax = np.stack([np.sin(np.radians(ang + 8)), 0 * ang, np.cos(np.radians(ang + 8))], 1); return sec_prop(p, L, ax, (p.t > k - .62) & (p.t < k), nm="fall")
+    p.at = V(.78, .10, 0); p.yaw = -76; k = T(K.TAKE); e = T(W("N25a", "No")); p.mocap(SWAY, [(0, 2.0), (6, 7.2)]); p.mocap(SWAY, [(0, 5.0), (7, 10.6)], t0=k + 1.35, fade=.75, yaw=-30); A = K.SECA; B = V(.455, -.20, 1.60); tip = lambda t: A + (B - A) * float(s5(k + .25, k + 1.05, t)) + V(0, 0, -.05) * np.exp(-max(t - k, 0) * 9) * np.sin(max(t - k, 0) * 26)
+    p.reach("R", k - .10, 9, tip, lambda t: V(-.34, -.10, .94) + V(.24, -.16, 0) * float(s5(k + .25, k + 1.05, t)), V(.16, -.98, .0), ease=.48, fing=dict(open=1)); p.fingers(k - .55, "R", open=.9); p.fingers(k - .035, "R", tips=1); p.hold("sec", "R", out=.024, t0=k); p.look(0, lambda t: V(.1, 3.0, 2.6 + 1.6 * min(t / 2.2, 1)), .75, .25); p.look(k - .55, lambda t: K.sec_fall(t + T0["S25"])[0] if t < k else tip(t), .8, .3); p.look(e - .10, "cam", .8, .35); p.look(e + .75, lambda t: tip(t), .8, .3); p.face(0, "curious", "L"); p.face(k, "surprised", "L", .8); p.face(e - .1, "sad", "L", .8); p.face(e + .7, "amused", "L"); p.set(k - .4, chest=(0, -6, 0)); p.set(k + .5, chest=(0, 2, 0))
 @camera("S25b")
-def _(t): u = mv(t, "S25b"); return V(-.34 + .20 * u, -1.10 + .20 * u, 1.50 + .06 * u), V(.06, .5, 1.62), 45, 0
+def _(t): u = mv(t, "S25b"); return V(-.34 + .20 * u, -1.14 + .18 * u, 1.50 + .06 * u), V(.008, .5, 1.62), 44, 0
 @act("S25b", T0["S25b"], T1["S25b"], set="clockhall", lights=RIM(1, 1.0, 1.0, .9, 1.4) + [BACK((0, 3.4, 3.4), (.2, .5, 1.5), 130, (1, .62, .46))], scale=.8, props=SECP)
 def _(p, T, c):
     p.at = V(.16, .5, 0); p.yaw = -12; p.mocap(SWAY, [(0, 12.0), (4, 15.0)]); k = T(W("N25b", "even")); e = T(W("N25b", "one")); A = V(-.150, .07, 1.515); tip = lambda t: A + V(.012 * np.sin(t * 1.3), 0, .010 * np.sin(t * 1.9 + 1)) + V(-.03, -.05, .035) * float(s5(e - .30, e, t)); p.reach("R", 0, 9, tip, V(.16, -.26, .95), V(.42, -.90, .0)); p.hold("sec", "R", out=.024); p.look(0, lambda t: tip(t), .75); p.look(k - .2, "cam", .85); p.look(e - .25, lambda t: tip(t), .7); p.look(e + .45, "cam", .85); p.face(0, "curious", "R"); p.face(k - .2, "suspicious", "R"); p.face(e - .1, "amused", "R"); p.face(e + .4, "sarcastic", "R", 1.2); p.arm(0, "L", "pocket")

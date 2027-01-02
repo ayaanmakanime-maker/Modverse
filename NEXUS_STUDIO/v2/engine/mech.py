@@ -49,6 +49,10 @@ def foot(t):
     v = 1 - np.exp(-u * 7); p = b + V(.10, 1.05, -.1) * v; p[2] = max(.11, p[2] - 4.9 * max(u - .18, 0) ** 2); return p
 # ---------------------------------------------------------------- the borrowed second: a small red stroke of light
 SEC = (.0125, .0100, .078); TAKE = W("N25a", "abolish") + .10; FLICK = W("N27", "back") - .02; SLOT = -3.0                   # size; when he catches it; when he flicks it back; its place on the dial (degrees)
+SECA = V(.40, .04, 1.98)                                                                         # where he catches it
+def sec_fall(t):
+    """the sixty-first mark: it hangs on the ring of S25, comes off and falls into his fingers -> place, angle in degrees"""
+    f = float(np.clip((t - (TAKE - .62)) / .62, 0, 1)); top = V(.15, 3.05, 4.84); return top + (SECA - top) * f ** 1.7 + V(-.35, -.2, .35) * np.sin(np.pi * f), 3 + 540 * f ** 1.2 * (f > 0)
 def sec_slot(): a = np.radians(SLOT); return V(np.sin(a) * 1.845, 1.30 - .15, 1.36 + np.cos(a) * 1.845)
 def sec_fly(t):
     """the flight of the second from his thumb to its place in the dial"""

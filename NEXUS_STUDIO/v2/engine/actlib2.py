@@ -53,13 +53,13 @@ def strip(names, count=10, size=(162, 288), out=None):
         for i in np.linspace(0, p.n - 1, count).astype(int): im = q.draw(q.skin(D, X, i, {a: v[i] for a, v in p.shapes.items()}), c2, i, extra=solid(x, A, i))[0].copy(); cv2.putText(im, f"{name} {A['a'] + i / FPS:.1f}", (3, 11), 0, .34, (255, 220, 60), 1); o.append(im)
         r = p.P["root"]; print(name, p.n, "slide", round(p.slide(), 1), "mm  walks", np.round(r[-1] - r[0], 2), flush=True); rows.append(np.concatenate(o, 1))
     cv2.imwrite(out or V2 + "/previews/strip.jpg", np.concatenate(rows, 0)[..., ::-1], [1, 86])
-def boxes(q, p, c, D, X, pad=42, step=20):
+def boxes(q, p, c, D, X, pad=42, step=20, A=None, x=None):
     o = np.zeros((p.n, 4), int)
     for i in range(p.n):
-        v = q.skin(D, X, i, {a: s_[i] for a, s_ in p.shapes.items()}); P, Z = c.project(v, i); m = Z > .05
+        v = q.skin(D, X, i, {a: s_[i] for a, s_ in p.shapes.items()}); e = solid(x, A, i) if A is not None else None; v = v if e is None else np.concatenate([v, e[0]]); P, Z = c.project(v, i); m = Z > .05
         if not m.any(): continue
         a, b = P[m].min(0) - pad, P[m].max(0) + pad; a = np.clip(np.floor(a / step) * step, 0, [1080, 1920]); b = np.clip(np.ceil(b / step) * step, 0, [1080, 1920]); o[i] = [a[0], a[1], b[0], b[1]] if b[0] > a[0] and b[1] > a[1] else [0, 0, 0, 0]
     return o
 def export(name):
-    q = quick(); A, p, c, D, X, x = build(name); d = V2 + "/renders"; [os.makedirs(f"{d}/{k}", exist_ok=True) for k in ("perf", "cy/" + name, "nexus/" + name, "cloth/" + name)]; f = f"{d}/perf/{name}.npz"; p.save(f, c, **x); b = boxes(q, p, c, D, X); np.savez(f"{d}/nexus/{name}/box.npz", b=b); L = A["lights"](p, c) if callable(A["lights"]) else A["lights"]
+    q = quick(); A, p, c, D, X, x = build(name); d = V2 + "/renders"; [os.makedirs(f"{d}/{k}", exist_ok=True) for k in ("perf", "cy/" + name, "nexus/" + name, "cloth/" + name)]; f = f"{d}/perf/{name}.npz"; p.save(f, c, **x); b = boxes(q, p, c, D, X, A=A, x=x); np.savez(f"{d}/nexus/{name}/box.npz", b=b); L = A["lights"](p, c) if callable(A["lights"]) else A["lights"]
     j = dict(perf=f, out=f"{d}/cy/{name}", lights=L or "film", scale=A["scale"], spp=A["spp"], boxes=f"{d}/nexus/{name}/box.npz", tag=name, props=A.get("props"), cache=f"{d}/cloth/{name}", world=A.get("world", (.006, .007, .010)), floor=A.get("floor", False)); json.dump(j, open(f"{d}/perf/{name}.json", "w"), indent=1); print(name, p.n, "pictures, foot slide", round(p.slide(), 1), "mm")
