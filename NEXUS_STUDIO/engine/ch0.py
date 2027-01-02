@@ -19,7 +19,7 @@ def shout(s, t, q, d=3.3):
     """the crowd's THREE, TWO, ONE as solid letters in the air"""
     for i, (c, w) in enumerate(zip(COUNT, ("THREE!", "TWO!", "ONE!"))):
         x = t - c; nxt = COUNT[i + 1] if i < 2 else FREEZE
-        if 0 <= x < nxt - c: e = sp(x, 4.2, .42); extrude(s, w, s.c.place(540 * q, 1500 * q, d, 0), d / 3.3 * (.25, .31, .31)[i] * (.35 + .65 * e) * (1 + .22 * x), deep=.05 * d / 3.3, col=WHITE if i < 2 else HOT, k=1.25 if i < 2 else .95, side=(.16, .02, .03), wdth=112, a=float(1 - ss(nxt - c - .10, nxt - c, x)), bias=-.5, mir=False)
+        if 0 <= x < nxt - c: e = sp(x, 4.2, .42); extrude(s, w, s.c.place(540 * q, 1500 * q, d, 0), d / 3.3 * (.25, .31, .31)[i] * (.35 + .65 * e) * (1 + .22 * x), deep=.05 * d / 3.3, col=WHITE if i < 2 else HOT, k=1.25 if i < 2 else .95, side=(.16, .02, .03), wdth=112, a=float(1 - ss(nxt - c - .10, nxt - c, x)), blur=0, bias=-.5, mir=False)
 def ripple(A, x, cx, cy, q):
     """time stops: a ring of bent light runs outwards from the hand and takes the colour with it"""
     if x < 0 or x > 1.1: return A

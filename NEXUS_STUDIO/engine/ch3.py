@@ -133,7 +133,7 @@ def load(t):
     x = (t - T16) / (MADE - .12 - T16); return float(np.interp(x, [0, .10, .22, .30, .48, .55, .72, .80, .90, .96, 1], [0, .16, .19, .42, .47, .71, .76, .93, .96, .97, 1.0]))
 @shot("S16", T16, MADE - .10)
 def s16(t, q):
-    x = t - T16; p = load(t); s = stage([-.25 + .2 * x, -3.0, 1.55], [0, 0, 1.62], 42, 0, t, q, focus=3.0, fstop=.5, bg=(.0008, .0008, .0018)); backdrop(s, clip("city_dusk", x), (0, 9, 2.6), 15, sat=.8, gain=.50, tint=(1.1, .8, .95), blur=5.6, soft=.2); w = 1.34; r_, up = turn(0); yr = 2013 + int(p * 13 + 1e-6)
+    x = t - T16; p = load(t); s = stage([-.25 + .2 * x, -3.0, 1.55], [0, 0, 1.62], 42, 0, t, q, focus=3.0, fstop=.5, bg=(.0008, .0008, .0018)); backdrop(s, clip("city_dusk", x), (0, 9, 2.6), 15, sat=.8, gain=.50, tint=(1.1, .8, .95), blur=5.6, soft=.2); w = 1.22; r_, up = turn(0); yr = 2013 + int(p * 13 + 1e-6)
     s.on([0, 0, 1.55], r_, up, lambda c: (c.drawRRect(rrect(-w / 2 - .018, -.058, w + .036, .116, .058), pt((.55, .66, .90), .8, .8, stroke=.006)), c.drawRRect(rrect(-w / 2, -.040, max(w * p, .08), .080, .040), pt(HOT, 1, 2.8)), text(c, "LOADING", -w / 2, -.13, .070, "I", 700, track=.14, paint=pt((.72, .80, .94), 1, 1)), text(c, f"{int(p * 100)}%", w / 2, -.13, .070, "I", 700, al="r", paint=pt((.72, .80, .94), 1, 1))), mir=True); extrude(s, str(yr), (0, 0, 2.20), .455, deep=.06, col=WHITE, k=1.15, wdth=108, side=(.16, .02, .03)); head(s, "13 YEARS", 1210, 96, t - YRS + .05, col=HOT, k=1.15) if t > YRS - .05 else None; A = s.render(floor=.45, glow=[(0, 0, (.030, .003, .006), 1.5)]); return dust(s, A, 200, t=t)
 @shot("S16b", MADE - .10, T17)
 def s16b(t, q):
@@ -143,6 +143,6 @@ def s16b(t, q):
         text(c, "24 HOURS" if day > .02 else "", 0, .36, .062, "I", 700, track=.14, al="c", paint=pt((.72, .80, .94), sm(0, .2, o + .3)))
     be = float(u(0, .36, x))
     if x < .9:
-        th = max(2 * math.pi * be, 1e-3); Lb = 1.50 + (2 * math.pi * R_ - 1.50) * be; rb = Lb / th; zb = s.c.place(540 * q, 1010 * q, 3.35, 0)[2]; zm = zb + (1.80 - R_ - zb) * be; ph = np.linspace(-th / 2, th / 2, 90); line3(s, np.c_[rb * np.sin(ph), 0 * ph + .25, zm + rb * (1 - np.cos(ph))], .030 - .012 * be, k=3.2, a=1 - sm(.40, .85, x), d=s.depth((0, .2, 1.8)))
+        th = max(2 * math.pi * be, 1e-3); Lb = 1.40 + (2 * math.pi * R_ - 1.40) * be; rb = Lb / th; zb = s.c.place(540 * q, 1010 * q, 3.35, 0)[2]; zm = zb + (1.80 - R_ - zb) * be; ph = np.linspace(-th / 2, th / 2, 90); line3(s, np.c_[rb * np.sin(ph), 0 * ph + .25, zm + rb * (1 - np.cos(ph))], .030 - .012 * be, k=3.2, a=1 - sm(.40, .85, x), d=s.depth((0, .2, 1.8)))
     s.on([0, .25, 1.80], r_, up, ring); txt = f"${int(n / 1e7) * 1e7 / 1e9:.2f}"; extrude(s, txt, (0, 0, 1.88), .325, deep=.06, col=WHITE, k=1.2 + .9 * math.exp(-max(t - W("N16", "dollars"), 0) * 6) * (t > W("N16", "dollars")), wdth=102, side=(.16, .02, .03)); s.on([0, -.02, 1.625], r_, up, lambda c: text(c, "BILLION", 0, 0, .118, "A", 900, 112, .04, "c", pt(HOT, sm(.1, .3, x), 1.25)), bias=-.05)
     head(s, "GTA VI", 372, 120, x + .1, k=1.05); hud(s, lambda c: text(c, "≈ $43,900 every second", 540, 1318, 48, "I", 700, al="c", paint=pt(WHITE, sm(.25, .5, o), 1.05))); source(s, "Take-Two Interactive, first day (19 Nov 2026), incl. pre-orders", sm(.1, .4, x)); A = s.render(floor=.45, glow=[(0, 0, (.030, .003, .006), 1.5)]); return dust(s, A, 200, t=t)

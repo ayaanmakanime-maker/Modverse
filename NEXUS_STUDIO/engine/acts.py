@@ -27,7 +27,7 @@ def _(t): z = zt(t, TG, T1); B = on_bar(SEC0, .60); return B + V(-.42 + .10 * z,
 @act("S01b", TG, T1, "clock", props=BAR)
 def _(p, L, cam):
     """a black hand closes around the second hand"""
-    p.at[:] = V(.44, .02, 0); p.yaw = -6; g = L(FREEZE); p.arm(0, "R", "reach", off=(.02, .05, .10)); p.key("elbow.R", 0, nrm(V(.55, -.55, -1))); p.arm(0, "L", "down"); hd = nrm(V(-1, .12, .10)); pa = V(0, -1, -.1); far = lambda t: hand_on(on_bar(SEC0, .60), hd, pa) + V(.30, -.10, -.06) * (1 - u(0, g - .03, t)) ** 1.0 + V(.008, 0, 0) * math.exp(-max(t - g, 0) * 12) * (t > g)
+    p.loose = .06; p.at[:] = V(.44, .02, 0); p.yaw = -6; g = L(FREEZE); p.arm(0, "R", "reach", off=(.02, .05, .10)); p.key("elbow.R", 0, nrm(V(.55, -.55, -1))); p.arm(0, "L", "down"); hd = nrm(V(-1, .12, .10)); pa = V(0, -1, -.1); far = lambda t: hand_on(on_bar(SEC0, .60), hd, pa) + V(.30, -.10, -.06) * (1 - u(0, g - .03, t)) ** 1.0 + V(.008, 0, 0) * math.exp(-max(t - g, 0) * 12) * (t > g)
     p.lock("R", -1, 99, far, hd, pa); p.fingers(0, "R", open=1); p.key("fing.R", g - .10, [dict(grip=.45, fist=.55).get(x, 0) for x in S.REST], 9.0, .8); p.look(0, on_bar(SEC0, .6)); return bar_prop(p, np.array([bar(t) for t in p.film]))
 @camera("S02")
 def _(t): z = zt(t, T1, T3); e = float(s5(0, 1, z * 1.15)); return V(-.34 + .62 * z, -3.55 + .55 * e, 1.40 + .10 * e), V(.14 + .05 * e, 0, 1.43 + .06 * e), 45

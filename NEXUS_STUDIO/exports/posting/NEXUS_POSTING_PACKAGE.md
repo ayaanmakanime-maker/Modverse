@@ -6,7 +6,7 @@ Nothing has been published. These texts are ready to copy.
 
 1. 2026 Was Actually Insane
 2. You've Already Forgotten Half of 2026
-3. 2026 Ended by Deleting a Second
+3. 2026: The Year They Voted to Abolish a Second
 4. Twelve Months. Three Minutes. One Stolen Second.
 5. What 2026 Looked Like to Something That Isn't Human
 
@@ -19,7 +19,7 @@ Also in `youtube_description.txt`.
 ```
 NEXUS stops the New Year countdown one second before midnight. Because this year deserves a second look.
 
-Twelve months, sixteen stories, one stolen second: from the raid on Caracas and an almost empty Strait of Hormuz to a flight around the Moon, a proof no human understands yet, India's first home title, and the vote that abolished the very second this film happens in.
+Twelve months, sixteen stories, one stolen second: from the raid on Caracas and an almost empty Strait of Hormuz to a flight around the Moon, a proof no human understands yet, the first T20 World Cup ever won by its own host, and the vote that abolished the very second this film happens in.
 
 Which one had you already forgotten?
 
@@ -60,7 +60,7 @@ Also in `instagram_caption.txt`.
 ```
 Sorry. Can we go back a second?
 
-2026 in three minutes, told by someone who technically lives inside a computer. From Caracas to the far side of the Moon, from a proof nobody understands to a song called Bangaranga, and India winning at home for the first time.
+2026 in three minutes, told by someone who technically lives inside a computer. From Caracas to the far side of the Moon, from a proof nobody understands to a song called Bangaranga, and the first T20 World Cup ever won by its own host: India.
 
 Tell me which one you had already forgotten. Be honest. I keep the records.
 
@@ -79,7 +79,7 @@ Instagram: the line at the end of the caption. Leave out tags for stories that y
 
 YouTube:
 
-> Which one had you already forgotten? I'll start: on 4 September the United Nations held a vote about a map. 164 to 1. It was a good vote. Nobody talks about it. (Every source is in the description.)
+> Which one had you already forgotten? I'll start: on 4 September, 171 countries voted on how big Africa is on a map. One of them said no. (Every source is in the description.)
 
 Instagram (sources, because links in captions do not work there):
 

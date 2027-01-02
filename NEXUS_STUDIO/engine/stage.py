@@ -220,8 +220,33 @@ def beam(s, base, x, y, w, h, ang=0.0, col=(.30, .45, .9), k=.05, soft=.5):
 def _vig(W, H, k): y, x = np.mgrid[0:H, 0:W].astype(np.float32); r = np.hypot((x - W / 2) / (W * .86), (y - H * .47) / (H * .66)); return (1 - k * np.clip((r - .42) / .75, 0, 1) ** 1.6)[..., None].astype(np.float32)
 @functools.lru_cache(4)
 def _grain(W, H, n=7): r = np.random.default_rng(5); return [cv2.GaussianBlur(r.normal(size=(H, W)).astype(np.float32), (0, 0), .62 * max(H / 1920, .5))[..., None] for _ in range(n)]
+@nb.njit(fastmath=True, cache=True)
+def _glow_src(x, thr, B):
+    for i in range(x.shape[0]):
+        for j in range(x.shape[1]):
+            r, g, b = x[i, j, 0], x[i, j, 1], x[i, j, 2]; r = r if r == r else 0.; g = g if g == g else 0.; b = b if b == b else 0.; m = max(r, g, b); f = min(max((m - thr) / max(m, 1e-6), 0.), 1.); B[i, j, 0] = min(r, 60.) * f; B[i, j, 1] = min(g, 60.) * f; B[i, j, 2] = min(b, 60.) * f
+@nb.njit(fastmath=True, cache=True)
+def _glow_add(x, b1, b2, b3, bloom, X, M):
+    for i in range(x.shape[0]):
+        for j in range(x.shape[1]):
+            m = 0.
+            for c in range(3): v = x[i, j, c]; v = min(v if v == v else 0., 60.) + (b1[i, j, c] * .45 + b2[i, j, c] * .33 + b3[i, j, c] * .22) * bloom; X[i, j, c] = v; m = max(m, v)
+            M[i, j] = min(max(m - 1., 0.), 6.)
+@nb.njit(fastmath=True, cache=True)
+def _look(x, h, tint, vig, grn, hal, exposure, sat, lift, grain, toe, knee, keep, lut, out):
+    """glow + halation + vignette + saturation + film curve + sRGB + grain, in one pass"""
+    nl = lut.shape[0] - 1
+    def cv(v):
+        v = max(v, 0.); v = v * (v + toe * .35) / (v + toe); return v if v < knee else knee + (1 - knee) * (1 - math.exp(-(v - knee) / (1 - knee)))
+    for i in range(x.shape[0]):
+        for j in range(x.shape[1]):
+            v = exposure * vig[i, j, 0]; o = h[i, j] * hal; r = (x[i, j, 0] + o * .9) * v * tint[0]; g = (x[i, j, 1] + o * .12) * v * tint[1]; b = (x[i, j, 2] + o * .07) * v * tint[2]
+            l = .2126 * r + .7152 * g + .0722 * b; r = max(l + (r - l) * sat, 0.); g = max(l + (g - l) * sat, 0.); b = max(l + (b - l) * sat, 0.); m = max(r, g, b); cm = cv(m); f = cm / max(m, 1e-6); hot = min(max((m - 1.1) / 5, 0.), 1.) * .55
+            r = (r * f + (cm - r * f) * hot) * keep + cv(r) * (1 - keep) + lift; g = (g * f + (cm - g * f) * hot) * keep + cv(g) * (1 - keep) + lift; b = (b * f + (cm - b * f) * hot) * keep + cv(b) * (1 - keep) + lift
+            p = math.sqrt(min(max(r, 0.), 1.)) * nl; q = int(p); R = lut[q] + (lut[min(q + 1, nl)] - lut[q]) * (p - q); p = math.sqrt(min(max(g, 0.), 1.)) * nl; q = int(p); G = lut[q] + (lut[min(q + 1, nl)] - lut[q]) * (p - q); p = math.sqrt(min(max(b, 0.), 1.)) * nl; q = int(p); B = lut[q] + (lut[min(q + 1, nl)] - lut[q]) * (p - q)
+            m = min(max((R + G + B) / 3, 0.), 1.); d = grn[i, j, 0] * grain * (.35 + .9 * math.sqrt(m) * (1 - .6 * m)); out[i, j, 0] = int(min(max((R + d) * 255 + .5, 0.), 255.)); out[i, j, 1] = int(min(max((G + d) * 255 + .5, 0.), 255.)); out[i, j, 2] = int(min(max((B + d) * 255 + .5, 0.), 255.))
+_LUT = look.srgb(np.linspace(0, 1, 4097) ** 2).astype(np.float32)                                # screen value over the square root of the light
 def finish(x, n=0, exposure=1.0, vig=.55, grain=.020, bloom=.42, thr=.85, sat=1.04, tint=(1, 1, 1), lift=0.0, hal=.10):
     """linear picture -> 8-bit sRGB"""
-    H, W = x.shape[:2]; k = H / 1920; x = np.nan_to_num(np.minimum(x, 60)).astype(np.float32); x = look.bloom(x, thr, bloom, (5 * k, 18 * k, 64 * k));
-    if hal: m = np.clip(x.max(-1, keepdims=True) - 1.0, 0, 6); x = x + look.blur(np.repeat(m, 1, 2), 11 * k).reshape(H, W, 1) * np.array([.9, .12, .07], np.float32) * hal
-    x = x * exposure * np.asarray(tint, np.float32) * _vig(W, H, vig); l = (x @ np.array([.2126, .7152, .0722], np.float32))[..., None]; x = l + (x - l) * sat; y = look.srgb(look.film(x, 1.0, keep=.90) + lift); g = _grain(W, H)[n % 7]; y = y + g * grain * (.35 + .9 * np.sqrt(np.clip(y.mean(-1, keepdims=True), 0, 1)) * (1 - .6 * np.clip(y.mean(-1, keepdims=True), 0, 1))); return np.clip(y * 255 + .5, 0, 255).astype(np.uint8)
+    H, W = x.shape[:2]; k = H / 1920; x = np.ascontiguousarray(x, np.float32); B, X = np.empty((2, H, W, 3), np.float32); M = np.empty((H, W), np.float32); out = np.empty((H, W, 3), np.uint8); _glow_src(x, thr, B)
+    _glow_add(x, look.blur(B, 5 * k), look.blur(B, 18 * k), look.blur(B, 64 * k), bloom, X, M); _look(X, look.blur(M, 11 * k) if hal else M, np.asarray(tint, np.float32), _vig(W, H, vig), _grain(W, H)[n % 7].astype(np.float32), hal, exposure, sat, lift, grain, .018, .72, .90, _LUT, out); return out

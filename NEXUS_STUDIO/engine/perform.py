@@ -60,7 +60,7 @@ DEF = dict(hips=(1.3, .95, 0), hips_r=(1.4, .9, 0), chest=(1.8, .74, .1), head=(
 class Perf:
     """p = Perf(4.0); p.arm(.5, 'L', 'present'); p.look(.4, 'cam'); D, X = p.solve(cam)"""
     def __init__(s, dur, seed=0, at=(0, 0, 0), yaw=0.0, stance=.125, life=1.0):
-        s.n = int(round(dur * FPS)); s.t = np.arange(s.n) / FPS; s.seed, s.at, s.yaw, s.life, s.stance = seed, np.array(at, float), yaw, life, stance; s.k = {}; s.beats, s.blinks, s.locks, s.looks, s.extra, s.noblink = [], [], [], [(0, "cam", .55, .12)], {}, []; s.walkd = None; s.seat = None; s.turns = []; s.knee = []
+        s.n = int(round(dur * FPS)); s.t = np.arange(s.n) / FPS; s.seed, s.at, s.yaw, s.life, s.stance = seed, np.array(at, float), yaw, life, stance; s.k = {}; s.beats, s.blinks, s.locks, s.looks, s.extra, s.noblink = [], [], [], [(0, "cam", .55, .12)], {}, []; s.walkd = None; s.seat = None; s.loose = 1.0; s.turns = []; s.knee = []
         s.set(0, hips=(0, 0, -.012), hips_r=(0, 0, 0), chest=(0, 1.5, 0), head=(0, 0, 0)); s.arm(0, "L", "down"); s.arm(0, "R", "down"); s.face(0, "neutral")
     def key(s, c, t, v, f=None, z=None, r=None): b = c.split(".")[0]; q = DEF.get(b, (2.5, .8, 0)); s.k.setdefault(c, []).append((t, np.atleast_1d(np.asarray(v, float)), f or q[0], z or q[1], q[2] if r is None else r)); return s
     def set(s, t, f=None, z=None, r=None, **kw):
@@ -193,7 +193,7 @@ class Perf:
             return np.clip(r, -.035, .035)
         R_ = {"uparm.L": ("uparm.L", "fore.L", 1), "uparm.R": ("uparm.R", "fore.R", 1), "fore.L": ("fore.L", "hand.L", 1), "fore.R": ("fore.R", "hand.R", 1), "torso": ("spine1", "chest", .8), "hood": ("head", "head", .7)}
         for k, (b0, b1, kk) in R_.items():
-            p = (X[b0] + X[b1]) / 2; w = lag(p, 2.4 if k != "hood" else 3.2, .30, kk) * 100; ax = nrm(X[b1] - X[b0] + 1e-9) if k not in ("torso", "hood") else None
+            p = (X[b0] + X[b1]) / 2; w = lag(p, 2.4 if k != "hood" else 3.2, .30, kk * s.loose) * 100; ax = nrm(X[b1] - X[b0] + 1e-9) if k not in ("torso", "hood") else None
             if ax is not None: w = w + (G - (ax @ G)[:, None] * ax) * 1.15; w = w - .6 * (w * ax).sum(1)[:, None] * ax
             w = S.ap(np.swapaxes(D[b0], 1, 2), np.clip(w, -3.2, 3.2))
             for i, a in enumerate("xyz"):

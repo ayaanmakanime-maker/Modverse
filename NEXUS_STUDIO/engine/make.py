@@ -19,7 +19,7 @@ def fast(t):
 if CH[0] != "ch0": FAST = []                                                                     # another episode
 else:
     import acts as AC
-    FAST = [(AC.PUSH, AC.T4, 3), (AC.HIT - .05, AC.HIT + .75, 3), (AC.T26 + 3.6, AC.T26 + 5.6, 3), (AC.T28, AC.T28 + 1.6, 2)]
+    FAST = [(AC.PUSH, AC.LET, 3), (AC.LET, AC.T3, 8), (AC.T3, AC.T3 + 1.3, 6), (AC.T4 - .70, AC.T4, 7), (AC.HIT - .05, AC.HIT + .75, 5), (AC.T26 + 3.6, AC.T26 + 5.6, 5), (AC.T28, AC.T28 + 1.6, 4)]
 def picture(s, n, q):
     t = n / FPS; k = fast(t)
     if k == 1: A = s[3](t, q)

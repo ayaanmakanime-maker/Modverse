@@ -1,6 +1,7 @@
 """Cycles computes only the key frames of a scene; the pictures between them are rebuilt by following every point of the body, its clothes and the things in its hands through their real 3D movement.
 Cloth grain and seams stay locked to the surface, edges come from the computed pictures, and a place that is hidden in one key frame is taken from the other one.
 usage: between.py keys <name|all>             -> writes the list of key frames into renders/perf/<name>.json
+       between.py reblur <name|all>          -> deletes finished pictures with fast movement, so that fill makes them again
        between.py fill <name|all> [worker workers]   -> renders/nexus/<name>/*.exr from renders/cy/<name>/*.exr"""
 import sys, os, json, numpy as np, cv2, numba as nb; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import skel as S
@@ -95,10 +96,15 @@ class Scene:
         def get(I, v, zz, k, w0):
             mx, my = x + v[..., 0] - .5, y + v[..., 1] - .5; p = cv2.remap(I, mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT); zk, gk = s.depth(k); vis = seen(g, zz, mx, my, gk, zk); ins = (mx > 1) & (my > 1) & (mx < s.cam.W - 2) & (my < s.cam.H - 2); return p, (vis * np.where(ins, 1.0, .02) + .002) * w0
         pa, wa = get(A, va, za, a, (b - i) / (b - a)); pb, wb = get(B, vb, zb, b, (i - a) / (b - a)); o = (pa * wa[..., None] + pb * wb[..., None]) / (wa + wb)[..., None]; o[..., 3] = np.clip(o[..., 3], 0, 1); o[..., :3] = np.maximum(o[..., :3], 0); return o
+def speed(s, i):
+    """how far the fastest parts move during one frame, in pixels"""
+    a, b = max(i - 1, 0), min(i + 1, s.n - 1); return float(np.percentile(np.abs(s.verts(b)[0] - s.verts(a)[0]) / max(b - a, 1), 99.8))
 def mblur(s, I, i, shutter=.5, N=9):
     """blur of movement for half a frame time, along the real path of every point of the body"""
     a, b = max(i - 1, 0), min(i + 1, s.n - 1); P, Z = s.verts(i); Pa, _ = s.verts(a); Pb, _ = s.verts(b); v = (Pb - Pa) / max(b - a, 1)
-    if np.percentile(np.abs(v), 99.8) < 3: return I
+    m = np.percentile(np.abs(v), 99.8)
+    if m < 3: return I
+    N = int(np.clip(np.ceil(m * shutter / 3.0), N, 45))                                         # fine enough that no separate outlines can be seen
     z, at, g = raster(P, Z, s.F, v.astype(np.float32), s.cam.W, s.cam.H, s.G); hit = z < 1e8
     if not hit.any(): return I
     _, lab = cv2.distanceTransformWithLabels((~hit).astype(np.uint8), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL); idx = np.zeros(lab.max() + 1, np.int64); ys, xs = np.where(hit); idx[lab[ys, xs]] = ys * s.cam.W + xs; w = at.reshape(-1, 2)[idx[lab]]; w = cv2.GaussianBlur(w, (0, 0), 3.0); y, x = np.mgrid[0:s.cam.H, 0:s.cam.W].astype(np.float32); o = np.zeros_like(I)
@@ -122,6 +128,8 @@ if __name__ == "__main__":
         s = Scene(nm, q)
         if mode == "keys":
             k = keys(s); s.job["frames"] = [int(i) for i in k]; s.job["out"] = f"{R}/renders/cy/{nm}"; s.job.update(blur=0, threads=4); json.dump(s.job, open(f"{R}/renders/perf/{nm}.json", "w"), indent=1); a = s.box[k]; mp = ((a[:, 2] - a[:, 0]) * (a[:, 3] - a[:, 1])).sum() / 1e6 * s.scale ** 2; tot += mp; print(nm, s.n, "frames", len(k), "keys", f"{mp:.0f} Mpx", flush=True)
+        elif mode == "reblur":
+            K = s.job["frames"]; f = [i for i in sorted({v for x, y in zip(K, K[1:]) if y - x == 1 for v in (x, y)}) if speed(s, i) * .5 > 27 and os.path.exists(f"{R}/renders/nexus/{nm}/{i:05d}.exr")]; [os.remove(f"{R}/renders/nexus/{nm}/{i:05d}.exr") for i in f]; print(nm, len(f), "fast pictures", f, flush=True)
         else:
             w, ws = (int(sys.argv[3]), int(sys.argv[4])) if len(sys.argv) > 4 else (0, 1); K = s.job["frames"]; out = f"{R}/renders/nexus/{nm}"; os.makedirs(out, exist_ok=True); segs = list(zip(K, K[1:]))
             for j, (a, b) in enumerate(segs):

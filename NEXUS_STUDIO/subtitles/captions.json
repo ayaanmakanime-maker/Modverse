@@ -1,0 +1,494 @@
+[
+ {
+  "a": 3.15,
+  "b": 5.293,
+  "text": "Sorry. Can we go/back a *second*?",
+  "line": "N01"
+ },
+ {
+  "a": 5.843,
+  "b": 6.35,
+  "text": "Okay.",
+  "line": "N02"
+ },
+ {
+  "a": 7.3,
+  "b": 8.93,
+  "text": "Slightly more/than a *second*.",
+  "line": "N02"
+ },
+ {
+  "a": 9.321,
+  "b": 11.439,
+  "text": "Because somewhere between/January and December,",
+  "line": "N03"
+ },
+ {
+  "a": 11.439,
+  "b": 14.277,
+  "text": "this year completely/*lost its mind*.",
+  "line": "N03"
+ },
+ {
+  "a": 14.277,
+  "b": 15.188,
+  "text": "And chances are,",
+  "line": "N04"
+ },
+ {
+  "a": 15.188,
+  "b": 16.948,
+  "text": "you've already *forgotten*/half of it.",
+  "line": "N04"
+ },
+ {
+  "a": 18.839,
+  "b": 19.957,
+  "text": "*Day three*.",
+  "line": "N05"
+ },
+ {
+  "a": 19.957,
+  "b": 22.192,
+  "text": "American forces/raid *Caracas*,",
+  "line": "N05"
+ },
+ {
+  "a": 22.192,
+  "b": 24.717,
+  "text": "and fly out with/*Venezuela's president*.",
+  "line": "N05"
+ },
+ {
+  "a": 25.133,
+  "b": 25.953,
+  "text": "Eight weeks later,",
+  "line": "N06"
+ },
+ {
+  "a": 25.953,
+  "b": 27.815,
+  "text": "the US and Israel/*strike Iran*,",
+  "line": "N06"
+ },
+ {
+  "a": 27.815,
+  "b": 30.07,
+  "text": "and the Strait of Hormuz/*nearly empties*.",
+  "line": "N06"
+ },
+ {
+  "a": 30.07,
+  "b": 31.678,
+  "text": "One narrow gap/that carried",
+  "line": "N06"
+ },
+ {
+  "a": 31.678,
+  "b": 33.218,
+  "text": "*a fifth* of/the world's oil.",
+  "line": "N06"
+ },
+ {
+  "a": 33.218,
+  "b": 36.155,
+  "text": "The largest oil supply/*disruption in history*.",
+  "line": "N07"
+ },
+ {
+  "a": 36.588,
+  "b": 39.568,
+  "text": "In September, the UN even/voted on *the map itself*.",
+  "line": "N08"
+ },
+ {
+  "a": 39.568,
+  "b": 41.372,
+  "text": "*164 to 1*,",
+  "line": "N08"
+ },
+ {
+  "a": 41.372,
+  "b": 43.823,
+  "text": "for showing *Africa*/at its *true size*.",
+  "line": "N08"
+ },
+ {
+  "a": 43.823,
+  "b": 46.623,
+  "text": "It only took/*457 years*.",
+  "line": "N08"
+ },
+ {
+  "a": 47.124,
+  "b": 49.767,
+  "text": "In April, four people/flew *around the Moon*,",
+  "line": "N09"
+ },
+ {
+  "a": 49.767,
+  "b": 52.782,
+  "text": "farther from home than/*any human* before them.",
+  "line": "N09"
+ },
+ {
+  "a": 53.198,
+  "b": 55.139,
+  "text": "Considering how/the year had started,",
+  "line": "N09"
+ },
+ {
+  "a": 55.139,
+  "b": 57.213,
+  "text": "I understand/*the impulse*.",
+  "line": "N09"
+ },
+ {
+  "a": 57.691,
+  "b": 59.761,
+  "text": "Then a mathematician and/an *AI* published a proof",
+  "line": "N10"
+ },
+ {
+  "a": 59.761,
+  "b": 61.251,
+  "text": "of a problem that had/beaten humanity",
+  "line": "N10"
+ },
+ {
+  "a": 61.251,
+  "b": 63.428,
+  "text": "for *167 years*.",
+  "line": "N10"
+ },
+ {
+  "a": 63.428,
+  "b": 65.898,
+  "text": "*17 million* lines/of code.",
+  "line": "N10"
+ },
+ {
+  "a": 65.898,
+  "b": 68.489,
+  "text": "And so far,/*no human* understands it.",
+  "line": "N10"
+ },
+ {
+  "a": 68.489,
+  "b": 69.849,
+  "text": "Now, even as someone who",
+  "line": "N11"
+ },
+ {
+  "a": 69.849,
+  "b": 71.712,
+  "text": "technically lives/inside a computer,",
+  "line": "N11"
+ },
+ {
+  "a": 71.712,
+  "b": 73.296,
+  "text": "I find that/*concerning*.",
+  "line": "N11"
+ },
+ {
+  "a": 73.816,
+  "b": 74.876,
+  "text": "I would love to tell you",
+  "line": "N12"
+ },
+ {
+  "a": 74.876,
+  "b": 76.754,
+  "text": "that humanity/learned its lesson.",
+  "line": "N12"
+ },
+ {
+  "a": 77.249,
+  "b": 78.151,
+  "text": "Unfortunately,",
+  "line": "N12"
+ },
+ {
+  "a": 78.151,
+  "b": 79.95,
+  "text": "I have access to/*the internet*.",
+  "line": "N12"
+ },
+ {
+  "a": 80.366,
+  "b": 81.152,
+  "text": "For *39 days*,",
+  "line": "N13"
+ },
+ {
+  "a": 81.152,
+  "b": 82.721,
+  "text": "the planet/was a football.",
+  "line": "N13"
+ },
+ {
+  "a": 82.721,
+  "b": 85.013,
+  "text": "*Spain won*,/in extra time.",
+  "line": "N13"
+ },
+ {
+  "a": 85.013,
+  "b": 86.111,
+  "text": "Bulgaria won/Eurovision",
+  "line": "N14"
+ },
+ {
+  "a": 86.111,
+  "b": 87.852,
+  "text": "with a song called/*Bangaranga*.",
+  "line": "N14"
+ },
+ {
+  "a": 88.229,
+  "b": 90.033,
+  "text": "And somehow,/that wasn't even",
+  "line": "N14"
+ },
+ {
+  "a": 90.033,
+  "b": 91.903,
+  "text": "the *strangest* thing/this year.",
+  "line": "N14"
+ },
+ {
+  "a": 91.903,
+  "b": 93.16,
+  "text": "Someone built/a social network",
+  "line": "N15"
+ },
+ {
+  "a": 93.16,
+  "b": 94.885,
+  "text": "where *only AIs*/can post,",
+  "line": "N15"
+ },
+ {
+  "a": 94.885,
+  "b": 96.67,
+  "text": "and humans/just watch.",
+  "line": "N15"
+ },
+ {
+  "a": 96.67,
+  "b": 97.802,
+  "text": "No comment.",
+  "line": "N15"
+ },
+ {
+  "a": 98.319,
+  "b": 99.397,
+  "text": "And after/*thirteen years*,",
+  "line": "N16"
+ },
+ {
+  "a": 99.397,
+  "b": 101.221,
+  "text": "GTA Six made almost/*four billion dollars*.",
+  "line": "N16"
+ },
+ {
+  "a": 101.221,
+  "b": 102.864,
+  "text": "In *one day*.",
+  "line": "N16"
+ },
+ {
+  "a": 103.196,
+  "b": 103.973,
+  "text": "Now, *India*.",
+  "line": "N17"
+ },
+ {
+  "a": 103.973,
+  "b": 106.42,
+  "text": "*One in six*/humans alive.",
+  "line": "N17"
+ },
+ {
+  "a": 106.883,
+  "b": 110.418,
+  "text": "In March, *India won*/the T20 World Cup at home.",
+  "line": "N18"
+ },
+ {
+  "a": 110.952,
+  "b": 113.05,
+  "text": "*No host* had ever/done that.",
+  "line": "N18"
+ },
+ {
+  "a": 113.05,
+  "b": 115.498,
+  "text": "*No team* had ever/won three.",
+  "line": "N18"
+ },
+ {
+  "a": 115.498,
+  "b": 117.358,
+  "text": "In July, a startup/from *Hyderabad*",
+  "line": "N19"
+ },
+ {
+  "a": 117.358,
+  "b": 119.883,
+  "text": "reached orbit on/its *very first try*.",
+  "line": "N19"
+ },
+ {
+  "a": 120.253,
+  "b": 121.997,
+  "text": "And in December,/India and Europe",
+  "line": "N20"
+ },
+ {
+  "a": 121.997,
+  "b": 124.173,
+  "text": "signed a trade deal for/*two billion people*,",
+  "line": "N20"
+ },
+ {
+  "a": 124.173,
+  "b": 126.428,
+  "text": "*nineteen years*/after talks began.",
+  "line": "N20"
+ },
+ {
+  "a": 126.428,
+  "b": 128.291,
+  "text": "Still faster than/any group chat",
+  "line": "N20"
+ },
+ {
+  "a": 128.291,
+  "b": 129.796,
+  "text": "planning a trip/to *Goa*.",
+  "line": "N20"
+ },
+ {
+  "a": 130.243,
+  "b": 133.089,
+  "text": "But some of the biggest/stories were *quiet*.",
+  "line": "N21"
+ },
+ {
+  "a": 133.679,
+  "b": 134.894,
+  "text": "A man ran a marathon",
+  "line": "N22"
+ },
+ {
+  "a": 134.894,
+  "b": 136.464,
+  "text": "in *under two hours*.",
+  "line": "N22"
+ },
+ {
+  "a": 137.226,
+  "b": 138.737,
+  "text": "A pill *nearly doubled*/survival",
+  "line": "N23"
+ },
+ {
+  "a": 138.737,
+  "b": 140.747,
+  "text": "in one of the/deadliest cancers.",
+  "line": "N23"
+ },
+ {
+  "a": 141.552,
+  "b": 143.515,
+  "text": "And a spacecraft/from *1977*",
+  "line": "N24"
+ },
+ {
+  "a": 143.515,
+  "b": 146.295,
+  "text": "went so far that/even light",
+  "line": "N24"
+ },
+ {
+  "a": 146.295,
+  "b": 148.305,
+  "text": "needs *a full day*/to reach it.",
+  "line": "N24"
+ },
+ {
+  "a": 148.915,
+  "b": 151.277,
+  "text": "And in October,/the world's timekeepers",
+  "line": "N25"
+ },
+ {
+  "a": 151.277,
+  "b": 153.637,
+  "text": "voted to abolish/*the leap second*.",
+  "line": "N25"
+ },
+ {
+  "a": 153.637,
+  "b": 155.397,
+  "text": "No more/extra seconds.",
+  "line": "N25"
+ },
+ {
+  "a": 155.397,
+  "b": 156.437,
+  "text": "So technically,",
+  "line": "N25"
+ },
+ {
+  "a": 156.437,
+  "b": 158.047,
+  "text": "I shouldn't even/have *this one*.",
+  "line": "N25"
+ },
+ {
+  "a": 158.647,
+  "b": 159.647,
+  "text": "*Twelve months*.",
+  "line": "N26"
+ },
+ {
+  "a": 160.317,
+  "b": 161.957,
+  "text": "Billions of stories.",
+  "line": "N26"
+ },
+ {
+  "a": 161.957,
+  "b": 164.727,
+  "text": "And somehow,/we're *still here*.",
+  "line": "N26"
+ },
+ {
+  "a": 165.337,
+  "b": 165.836,
+  "text": "All right.",
+  "line": "N27"
+ },
+ {
+  "a": 165.836,
+  "b": 168.006,
+  "text": "You can have/*your second* back.",
+  "line": "N27"
+ },
+ {
+  "a": 169.633,
+  "b": 171.791,
+  "text": "Welcome to *2027*.",
+  "line": "N28"
+ },
+ {
+  "a": 172.947,
+  "b": 175.232,
+  "text": "Let's see what humanity/does *this time*.",
+  "line": "N29"
+ }
+]
